@@ -145,14 +145,12 @@ export default function GalleryGrid({
 
   if (!items || items.length === 0) {
     return (
-      <div className='flex flex-col items-center justify-center rounded-3xl border border-stone-100 bg-white px-4 py-20 text-center'>
-        <div className='mb-4 flex size-20 items-center justify-center rounded-full border border-stone-100 bg-stone-50'>
-          <Maximize2 className='size-8 text-stone-300' />
+      <div className='flex flex-col items-center justify-center rounded-lg border border-line bg-raised px-4 py-20 text-center'>
+        <div className='mb-4 flex size-20 items-center justify-center rounded-full border border-line bg-canvas'>
+          <Maximize2 className='size-8 text-line-strong' />
         </div>
-        <h3 className='mb-2 text-xl font-semibold text-stone-700'>
-          {t('noImages')}
-        </h3>
-        <p className='max-w-sm text-stone-500'>{t('noImagesHint')}</p>
+        <h3 className='mb-2 text-xl font-semibold text-ink'>{t('noImages')}</h3>
+        <p className='max-w-sm text-ink-muted'>{t('noImagesHint')}</p>
       </div>
     )
   }
@@ -164,7 +162,7 @@ export default function GalleryGrid({
           {items.map((item) => (
             <div
               key={item.id}
-              className='group relative cursor-pointer break-inside-avoid overflow-hidden rounded-2xl bg-stone-100 shadow-sm transition duration-500 hover:shadow-xl'>
+              className='group relative cursor-pointer break-inside-avoid overflow-hidden rounded-lg bg-sunken shadow-sm transition duration-500 hover:shadow-md'>
               {/* Image */}
               <GalleryImage
                 item={item}
@@ -176,14 +174,14 @@ export default function GalleryGrid({
 
               {/* Overlay */}
               <div
-                className={`absolute inset-0 flex flex-col justify-end bg-linear-to-t from-stone-900/80 via-stone-900/20 to-transparent p-5 opacity-0 transition-opacity duration-300 ${revealOnInteract}`}>
+                className={`absolute inset-0 flex flex-col justify-end bg-linear-to-t from-scrim/80 via-scrim/20 to-transparent p-5 opacity-0 transition-opacity duration-300 ${revealOnInteract}`}>
                 <div
                   className={`translate-y-4 transform transition-transform duration-300 ${slideInOnInteract}`}>
-                  <h3 className='mb-1 line-clamp-2 text-lg leading-tight font-semibold text-white'>
+                  <h3 className='mb-1 line-clamp-2 text-lg leading-tight font-semibold text-snow'>
                     {item.title}
                   </h3>
                   {item.event_date && (
-                    <p className='flex items-center gap-1.5 text-sm font-medium text-stone-300'>
+                    <p className='flex items-center gap-1.5 text-sm font-medium text-line-strong'>
                       <CalendarDays className='size-3.5' />
                       {dayjs(item.event_date).format('DD/MM/YYYY')}
                     </p>
@@ -194,7 +192,7 @@ export default function GalleryGrid({
               {/* Top Right Icon */}
               <div
                 className={`absolute top-4 right-4 opacity-0 transition-opacity delay-100 duration-300 ${revealOnInteract}`}>
-                <div className='rounded-full bg-white/20 p-2 text-white backdrop-blur-md'>
+                <div className='rounded-full bg-raised/20 p-2 text-snow backdrop-blur-md'>
                   <Maximize2 className='size-4' />
                 </div>
               </div>
@@ -203,14 +201,14 @@ export default function GalleryGrid({
                 type='button'
                 aria-label={item.title}
                 onClick={() => setSelectedItem(item)}
-                className='absolute inset-0 z-10 cursor-pointer rounded-2xl ring-amber-500 focus-visible:ring-2'
+                className='absolute inset-0 z-10 cursor-pointer rounded-lg ring-focus focus-visible:ring-2'
               />
             </div>
           ))}
         </div>
       ) : (
         /* Timeline View */
-        <div className='relative space-y-10 pl-8 before:absolute before:top-3 before:bottom-3 before:left-[11px] before:w-0.5 before:bg-stone-200 sm:pl-12 sm:before:left-[19px]'>
+        <div className='relative space-y-10 pl-8 before:absolute before:top-3 before:bottom-3 before:left-[11px] before:w-0.5 before:bg-line sm:pl-12 sm:before:left-[19px]'>
           {timelineGroups.map((group) => (
             <div key={group.year} className='relative'>
               {/* Timeline Header Badge */}
@@ -219,9 +217,9 @@ export default function GalleryGrid({
                     list edge; the item starts at 32px (sm 48px). */}
                 <span
                   aria-hidden='true'
-                  className='absolute -left-[25px] size-2.5 rounded-full bg-amber-600 ring-4 ring-stone-50 sm:-left-[33px]'
+                  className='absolute -left-[25px] size-2.5 rounded-full bg-primary ring-4 ring-canvas sm:-left-[33px]'
                 />
-                <h2 className='font-serif text-xl font-semibold text-stone-900'>
+                <h2 className='font-display text-xl font-semibold text-ink'>
                   {group.year}
                 </h2>
               </div>
@@ -231,9 +229,9 @@ export default function GalleryGrid({
                 {group.items.map((item) => (
                   <div
                     key={item.id}
-                    className='group relative flex cursor-pointer flex-col justify-between rounded-2xl border border-stone-200/80 bg-white p-3 transition-colors duration-200 hover:border-amber-300'>
+                    className='group relative flex cursor-pointer flex-col justify-between rounded-lg border border-line bg-raised p-3 transition-colors duration-200 hover:border-primary/30'>
                     <div>
-                      <div className='relative mb-3 aspect-16/10 overflow-hidden rounded-lg bg-stone-100'>
+                      <div className='relative mb-3 aspect-16/10 overflow-hidden rounded-md bg-sunken'>
                         <GalleryImage
                           item={item}
                           width={600}
@@ -242,24 +240,24 @@ export default function GalleryGrid({
                           loading='lazy'
                         />
                         <div
-                          className={`absolute top-2 right-2 rounded-full bg-black/40 p-1.5 text-white opacity-0 backdrop-blur-md transition-opacity ${revealOnInteract}`}>
+                          className={`absolute top-2 right-2 rounded-full bg-scrim/40 p-1.5 text-snow opacity-0 backdrop-blur-md transition-opacity ${revealOnInteract}`}>
                           <Maximize2 className='size-3.5' />
                         </div>
                       </div>
 
                       {item.event_date && (
-                        <span className='mb-2 inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-2.5 py-1 text-sm font-medium text-amber-800'>
+                        <span className='mb-2 inline-flex items-center gap-1.5 rounded-md bg-primary-soft px-2.5 py-1 text-sm font-medium text-primary'>
                           <CalendarDays className='size-3' />
                           {dayjs(item.event_date).format('DD/MM/YYYY')}
                         </span>
                       )}
 
-                      <h3 className='line-clamp-2 text-base leading-snug font-semibold text-stone-900 transition-colors group-hover:text-amber-700'>
+                      <h3 className='line-clamp-2 text-base leading-snug font-semibold text-ink transition-colors group-hover:text-primary'>
                         {item.title}
                       </h3>
 
                       {item.description && (
-                        <p className='mt-1.5 line-clamp-2 text-sm leading-relaxed text-stone-500'>
+                        <p className='mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted'>
                           {item.description}
                         </p>
                       )}
@@ -268,7 +266,7 @@ export default function GalleryGrid({
                       type='button'
                       aria-label={item.title}
                       onClick={() => setSelectedItem(item)}
-                      className='absolute inset-0 cursor-pointer rounded-2xl ring-amber-500 focus-visible:ring-2'
+                      className='absolute inset-0 cursor-pointer rounded-lg ring-focus focus-visible:ring-2'
                     />
                   </div>
                 ))}

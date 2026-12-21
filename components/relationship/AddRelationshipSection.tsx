@@ -186,7 +186,8 @@ export default function AddRelationshipSection({
             type='button'
             onClick={() => handleSave(true)}
             disabled={processing}
-            className='btn mt-4 shrink-0'>
+            className='vui-btn mt-4 shrink-0'
+            data-variant='secondary'>
             {t('continueAction')}
           </button>
         </div>

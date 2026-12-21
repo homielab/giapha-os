@@ -18,7 +18,7 @@ export interface RelEdge {
 }
 
 export const getGenderStyle = (gender: string) => {
-  if (gender === 'male') return 'bg-sky-100 text-sky-600'
-  if (gender === 'female') return 'bg-rose-100 text-rose-600'
-  return 'bg-stone-100 text-stone-600'
+  if (gender === 'male') return 'bg-info-soft text-info'
+  if (gender === 'female') return 'bg-danger-soft text-danger'
+  return 'bg-sunken text-ink-muted'
 }

@@ -39,7 +39,7 @@ export function CheckboxIcon({ checked }: { checked: boolean }) {
     <m.svg
       initial={false}
       animate={{ opacity: checked ? 1 : 0, scale: checked ? 1 : 0.5 }}
-      className='pointer-events-none size-3 text-white'
+      className='pointer-events-none size-3 text-snow'
       fill='none'
       viewBox='0 0 24 24'
       stroke='currentColor'
@@ -80,8 +80,8 @@ export default function MemberGeneralFields({
       <div className='md:col-span-1'>
         <label
           htmlFor='member-full-name'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
-          {t('fullName')} <span className='text-red-500'>*</span>
+          className='mb-1.5 block text-sm font-medium text-ink'>
+          {t('fullName')} <span className='text-danger'>*</span>
         </label>
         <input
           id='member-full-name'
@@ -98,7 +98,7 @@ export default function MemberGeneralFields({
       <div className='md:col-span-1'>
         <label
           htmlFor='member-other-names'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
+          className='mb-1.5 block text-sm font-medium text-ink'>
           {t('otherNames')}
         </label>
         <input
@@ -115,8 +115,8 @@ export default function MemberGeneralFields({
       <div>
         <label
           htmlFor='member-gender'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
-          {t('gender')} <span className='text-red-500'>*</span>
+          className='mb-1.5 block text-sm font-medium text-ink'>
+          {t('gender')} <span className='text-danger'>*</span>
         </label>
         <div className='relative'>
           <select
@@ -128,7 +128,7 @@ export default function MemberGeneralFields({
             <option value='female'>{t('female')}</option>
             <option value='other'>{t('otherGender')}</option>
           </select>
-          <div className='pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-stone-500'>
+          <div className='pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-ink-muted'>
             <Settings2 className='size-4' />
           </div>
         </div>
@@ -143,11 +143,11 @@ export default function MemberGeneralFields({
               onChange={(e) => onIsInLawChange(e.target.checked)}
               className='peer sr-only'
             />
-            <div className='flex size-5 items-center justify-center rounded border-2 border-stone-300 transition-colors peer-checked:border-amber-500 peer-checked:bg-amber-500'>
+            <div className='flex size-5 items-center justify-center rounded border-2 border-line-strong transition-colors peer-checked:border-primary peer-checked:bg-primary'>
               <CheckboxIcon checked={isInLaw} />
             </div>
           </div>
-          <span className='text-sm font-medium text-stone-700 transition-colors group-hover:text-amber-700'>
+          <span className='text-sm font-medium text-ink transition-colors group-hover:text-primary'>
             {t('inLaw')}
           </span>
         </label>
@@ -156,7 +156,7 @@ export default function MemberGeneralFields({
       <div>
         <label
           htmlFor='member-birth-order'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
+          className='mb-1.5 block text-sm font-medium text-ink'>
           {t('birthOrder')}
         </label>
         <input
@@ -171,7 +171,7 @@ export default function MemberGeneralFields({
           }
           className={inputClasses}
         />
-        <p className='mt-1.5 flex items-center gap-1 text-sm text-stone-500'>
+        <p className='mt-1.5 flex items-center gap-1 text-sm text-ink-muted'>
           <span>💡</span> {t('leaveBlank')}
         </p>
       </div>
@@ -179,7 +179,7 @@ export default function MemberGeneralFields({
       <div>
         <label
           htmlFor='member-generation'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
+          className='mb-1.5 block text-sm font-medium text-ink'>
           {t('generation')}
         </label>
         <input
@@ -194,7 +194,7 @@ export default function MemberGeneralFields({
           }
           className={inputClasses}
         />
-        <p className='mt-1.5 flex items-center gap-1 text-sm text-stone-500'>
+        <p className='mt-1.5 flex items-center gap-1 text-sm text-ink-muted'>
           <span>💡</span> {t('leaveBlank')}
         </p>
 
@@ -205,7 +205,7 @@ export default function MemberGeneralFields({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               className='mt-3 overflow-hidden'>
-              <label className='group flex cursor-pointer items-start gap-3 rounded-xl border border-amber-200/60 bg-amber-50/50 p-3'>
+              <label className='group flex cursor-pointer items-start gap-3 rounded-lg border border-primary/30 bg-primary-soft/50 p-3'>
                 <div className='relative mt-0.5 flex items-center'>
                   <input
                     type='checkbox'
@@ -215,15 +215,15 @@ export default function MemberGeneralFields({
                     }
                     className='peer sr-only'
                   />
-                  <div className='flex size-4 items-center justify-center rounded border-2 border-stone-300 transition-colors peer-checked:border-amber-500 peer-checked:bg-amber-500 sm:size-5'>
+                  <div className='flex size-4 items-center justify-center rounded border-2 border-line-strong transition-colors peer-checked:border-primary peer-checked:bg-primary sm:size-5'>
                     <CheckboxIcon checked={updateDescendantGenerations} />
                   </div>
                 </div>
                 <div className='flex-1'>
-                  <span className='block text-sm font-medium text-stone-700 transition-colors group-hover:text-amber-700'>
+                  <span className='block text-sm font-medium text-ink transition-colors group-hover:text-primary'>
                     {t('updateDescendant')}
                   </span>
-                  <p className='mt-1 text-sm text-stone-500'>
+                  <p className='mt-1 text-sm text-ink-muted'>
                     {t('updateDescendantDescription')}
                   </p>
                 </div>
@@ -237,7 +237,7 @@ export default function MemberGeneralFields({
         <label
           id='member-birth-date-label'
           htmlFor='member-birth-day'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
+          className='mb-1.5 block text-sm font-medium text-ink'>
           {t('solarBirthDate')}
         </label>
         <div
@@ -290,7 +290,7 @@ export default function MemberGeneralFields({
       <div className='md:col-span-2'>
         <label
           htmlFor='member-note'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
+          className='mb-1.5 block text-sm font-medium text-ink'>
           {t('note')}
         </label>
         <textarea
@@ -302,7 +302,7 @@ export default function MemberGeneralFields({
           placeholder={t('notePlaceholder')}
           className={`${inputClasses} resize-none`}
         />
-        <p className='mt-1 text-right text-sm text-stone-500' aria-live='off'>
+        <p className='mt-1 text-right text-sm text-ink-muted' aria-live='off'>
           {note.length}/{MAX_NOTE}
         </p>
       </div>

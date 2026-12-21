@@ -22,34 +22,32 @@ export default function LineagePreviewTable({
   return (
     <div>
       <div className='mb-3 flex items-center justify-between'>
-        <p className='text-sm font-medium text-stone-500'>
-          <span className='font-medium text-stone-800'>{changedCount}</span>{' '}
+        <p className='text-sm font-medium text-ink-muted'>
+          <span className='font-medium text-ink'>{changedCount}</span>{' '}
           {t('membersWillUpdate')} /&nbsp;
-          <span className='font-medium text-stone-800'>
-            {updates.length}
-          </span>{' '}
+          <span className='font-medium text-ink'>{updates.length}</span>{' '}
           {t('total')}
         </p>
       </div>
 
-      <div className='overflow-hidden rounded-2xl border border-stone-200/80'>
+      <div className='overflow-hidden rounded-lg border border-line'>
         <div className='overflow-x-auto'>
           <table className='w-full text-sm'>
             <thead>
-              <tr className='border-b border-stone-200/80 bg-stone-50'>
-                <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-stone-600'>
+              <tr className='border-b border-line bg-canvas'>
+                <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-ink-muted'>
                   {t('name')}
                 </th>
-                <th className='px-4 py-3 text-center font-medium whitespace-nowrap text-stone-600'>
+                <th className='px-4 py-3 text-center font-medium whitespace-nowrap text-ink-muted'>
                   {t('generationColumn')}
                 </th>
-                <th className='px-4 py-3 text-center font-medium whitespace-nowrap text-stone-600'>
+                <th className='px-4 py-3 text-center font-medium whitespace-nowrap text-ink-muted'>
                   {t('orderColumn')}
                 </th>
-                <th className='px-4 py-3 text-center font-medium whitespace-nowrap text-stone-600'>
+                <th className='px-4 py-3 text-center font-medium whitespace-nowrap text-ink-muted'>
                   {t('inLawColumn')}
                 </th>
-                <th className='px-4 py-3 text-center font-medium text-stone-600'>
+                <th className='px-4 py-3 text-center font-medium text-ink-muted'>
                   {t('status')}
                 </th>
               </tr>
@@ -58,33 +56,33 @@ export default function LineagePreviewTable({
               {displayedRows.map((u, i) => (
                 <tr
                   key={u.id}
-                  className={`border-b border-stone-100 transition-colors last:border-0 ${
-                    u.changed ? 'bg-amber-50/40' : ''
-                  } ${i % 2 === 0 && !u.changed ? 'bg-white' : !u.changed ? 'bg-stone-50/30' : ''}`}>
-                  <td className='px-4 py-3 font-medium text-stone-800'>
+                  className={`border-b border-line transition-colors last:border-0 ${
+                    u.changed ? 'bg-primary-soft/40' : ''
+                  } ${i % 2 === 0 && !u.changed ? 'bg-raised' : !u.changed ? 'bg-canvas/30' : ''}`}>
+                  <td className='px-4 py-3 font-medium text-ink'>
                     {u.full_name}
                   </td>
                   <td className='px-4 py-3 text-center'>
-                    <span className='text-stone-500'>
+                    <span className='text-ink-muted'>
                       {u.old_generation ?? '—'}
                     </span>
                     {u.old_generation !== u.new_generation && (
                       <>
-                        <span className='mx-2 text-stone-300'>→</span>
-                        <span className='font-medium text-amber-700'>
+                        <span className='mx-2 text-line-strong'>→</span>
+                        <span className='font-medium text-primary'>
                           {u.new_generation ?? '—'}
                         </span>
                       </>
                     )}
                   </td>
                   <td className='px-4 py-3 text-center'>
-                    <span className='text-stone-500'>
+                    <span className='text-ink-muted'>
                       {u.old_birth_order ?? '—'}
                     </span>
                     {u.old_birth_order !== u.new_birth_order && (
                       <>
-                        <span className='mx-2 text-stone-300'>→</span>
-                        <span className='font-medium text-amber-700'>
+                        <span className='mx-2 text-line-strong'>→</span>
+                        <span className='font-medium text-primary'>
                           {u.new_birth_order ?? '—'}
                         </span>
                       </>
@@ -94,7 +92,7 @@ export default function LineagePreviewTable({
                     <span
                       className={
                         u.old_is_in_law !== u.new_is_in_law
-                          ? 'text-stone-500'
+                          ? 'text-ink-muted'
                           : ''
                       }>
                       {u.old_is_in_law
@@ -105,8 +103,8 @@ export default function LineagePreviewTable({
                     </span>
                     {u.old_is_in_law !== u.new_is_in_law && (
                       <>
-                        <span className='mx-2 text-stone-300'>→</span>
-                        <span className='font-medium text-amber-700'>
+                        <span className='mx-2 text-line-strong'>→</span>
+                        <span className='font-medium text-primary'>
                           {u.new_is_in_law
                             ? u.gender === 'male'
                               ? t('inLawMale')
@@ -118,11 +116,11 @@ export default function LineagePreviewTable({
                   </td>
                   <td className='px-4 py-3 text-center'>
                     {u.changed ? (
-                      <span className='inline-block rounded-full border border-amber-200/60 bg-amber-100 px-2 py-0.5 text-sm font-medium text-amber-700'>
+                      <span className='inline-block rounded-full border border-primary/30 bg-primary-soft px-2 py-0.5 text-sm font-medium text-primary'>
                         {t('updated')}
                       </span>
                     ) : (
-                      <span className='inline-block rounded-full border border-stone-200/60 bg-stone-100 px-2 py-0.5 text-sm font-medium text-stone-600'>
+                      <span className='inline-block rounded-full border border-line bg-sunken px-2 py-0.5 text-sm font-medium text-ink-muted'>
                         {t('unchanged')}
                       </span>
                     )}
@@ -137,7 +135,7 @@ export default function LineagePreviewTable({
       {updates.length > 20 && (
         <button
           onClick={() => setShowAll(!showAll)}
-          className='mx-auto mt-3 flex items-center gap-1.5 text-sm font-medium text-stone-500 transition-colors hover:text-amber-700'>
+          className='mx-auto mt-3 flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-primary'>
           {showAll ? (
             <>
               <ChevronUp className='size-4' /> {t('collapse')}

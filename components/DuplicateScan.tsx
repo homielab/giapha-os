@@ -89,7 +89,8 @@ export default function DuplicateScan() {
         ref={scanButtonRef}
         onClick={handleScan}
         disabled={isScanning}
-        className='btn w-full sm:w-auto'>
+        className='vui-btn w-full sm:w-auto'
+        data-variant='secondary'>
         {isScanning ? t('duplicateScanScanning') : t('duplicateScanRun')}
       </button>
 
@@ -110,10 +111,10 @@ export default function DuplicateScan() {
       {result && (
         <div className='mt-4 space-y-3'>
           {result.groups.length === 0 ? (
-            <p className='text-sm text-stone-500'>{t('duplicateScanNone')}</p>
+            <p className='text-sm text-ink-muted'>{t('duplicateScanNone')}</p>
           ) : (
             <>
-              <p className='text-sm text-stone-500'>
+              <p className='text-sm text-ink-muted'>
                 {t('duplicateScanFound', {
                   count: result.groups.length + result.remaining
                 })}
@@ -127,29 +128,29 @@ export default function DuplicateScan() {
                 {result.groups.map((group) => (
                   <div
                     key={group.members.map((m) => m.id).join('-')}
-                    className='overflow-hidden rounded-2xl border border-stone-200/80'>
-                    <div className='flex items-center justify-between border-b border-stone-200/80 bg-stone-50 px-4 py-2'>
-                      <span className='text-sm font-medium text-stone-500'>
+                    className='overflow-hidden rounded-lg border border-line'>
+                    <div className='flex items-center justify-between border-b border-line bg-canvas px-4 py-2'>
+                      <span className='text-sm font-medium text-ink-muted'>
                         {t('duplicateScanGroup')}
                       </span>
                       <button
                         onClick={() =>
                           setMergingIds(group.members.map((m) => m.id))
                         }
-                        className='text-sm font-medium text-amber-700 hover:underline'>
+                        className='text-sm font-medium text-primary hover:underline'>
                         {t('mergeButton')}
                       </button>
                     </div>
                     <table className='w-full text-sm'>
-                      <thead className='bg-stone-50'>
-                        <tr className='border-b border-stone-200/80'>
-                          <th className='px-4 py-2 text-left font-medium text-stone-600'>
+                      <thead className='bg-canvas'>
+                        <tr className='border-b border-line'>
+                          <th className='px-4 py-2 text-left font-medium text-ink-muted'>
                             {t('name')}
                           </th>
-                          <th className='px-4 py-2 text-left font-medium whitespace-nowrap text-stone-600'>
+                          <th className='px-4 py-2 text-left font-medium whitespace-nowrap text-ink-muted'>
                             {t('duplicateScanYears')}
                           </th>
-                          <th className='px-4 py-2 text-left font-medium whitespace-nowrap text-stone-600'>
+                          <th className='px-4 py-2 text-left font-medium whitespace-nowrap text-ink-muted'>
                             {t('duplicateScanRelationships')}
                           </th>
                           <th className='px-4 py-2' />
@@ -159,14 +160,14 @@ export default function DuplicateScan() {
                         {group.members.map((member) => (
                           <tr
                             key={member.id}
-                            className='border-b border-stone-100 bg-white last:border-0'>
-                            <td className='px-4 py-2 font-medium text-stone-800'>
+                            className='border-b border-line bg-raised last:border-0'>
+                            <td className='px-4 py-2 font-medium text-ink'>
                               {member.full_name}
                             </td>
-                            <td className='px-4 py-2 whitespace-nowrap text-stone-600'>
+                            <td className='px-4 py-2 whitespace-nowrap text-ink-muted'>
                               {years(member.birth_year, deathYearOf(member))}
                             </td>
-                            <td className='px-4 py-2 text-stone-600'>
+                            <td className='px-4 py-2 text-ink-muted'>
                               {member.relationshipCount}
                             </td>
                             <td className='px-4 py-2 text-right whitespace-nowrap'>
@@ -174,7 +175,7 @@ export default function DuplicateScan() {
                                 href={`/dashboard/members/${member.id}`}
                                 target='_blank'
                                 rel='noopener'
-                                className='font-medium text-amber-700 hover:underline'>
+                                className='font-medium text-primary hover:underline'>
                                 {t('duplicateScanOpen')}
                               </Link>
                             </td>

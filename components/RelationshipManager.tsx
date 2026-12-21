@@ -163,9 +163,13 @@ export default function RelationshipManager({
     return (
       <div
         role='alert'
-        className='flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-600'>
+        className='flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger'>
         <span>{loadError}</span>
-        <button type='button' onClick={handleRetry} className='btn'>
+        <button
+          type='button'
+          onClick={handleRetry}
+          className='vui-btn'
+          data-variant='secondary'>
           {t('tryAgain')}
         </button>
       </div>

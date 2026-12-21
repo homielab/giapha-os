@@ -24,11 +24,11 @@ import {
 import { FamilyEvent } from '@/utils/eventHelpers'
 
 const CARD_TONE_CLASSES: Record<string, string> = {
-  today: 'border-amber-300 bg-amber-50',
-  past: 'border-stone-200/50 bg-stone-50/60',
-  birthday: 'border-stone-200/60 bg-white/80 hover:border-blue-200',
-  custom: 'border-stone-200/60 bg-white/80 hover:border-purple-200',
-  death: 'border-stone-200/60 bg-white/80 hover:border-rose-200'
+  today: 'border-primary/30 bg-primary-soft',
+  past: 'border-line bg-canvas/60',
+  birthday: 'border-line bg-raised/80 hover:border-info/30',
+  custom: 'border-line bg-raised/80 hover:border-highlight/30',
+  death: 'border-line bg-raised/80 hover:border-danger/30'
 }
 
 function getCardTone(
@@ -45,11 +45,11 @@ function getCardTone(
 }
 
 const ICON_TONE_CLASSES: Record<string, string> = {
-  today: 'bg-amber-100 text-amber-600',
-  past: 'bg-stone-100 text-stone-400',
-  birthday: 'bg-blue-50 text-blue-500',
-  custom: 'bg-purple-50 text-purple-500',
-  death: 'bg-rose-50 text-rose-500'
+  today: 'bg-primary-soft text-primary',
+  past: 'bg-sunken text-ink-muted',
+  birthday: 'bg-info-soft text-info',
+  custom: 'bg-highlight-soft text-highlight',
+  death: 'bg-danger-soft text-danger'
 }
 
 function getIconTone(
@@ -70,10 +70,10 @@ function getDaysBadgeClasses(
   isPast: boolean,
   isSoon: boolean
 ) {
-  if (isToday) return 'bg-amber-100 text-amber-800'
-  if (isPast) return 'bg-stone-200/80 text-stone-500'
-  if (isSoon) return 'bg-red-100 text-red-600'
-  return 'bg-stone-100 text-stone-500'
+  if (isToday) return 'bg-primary-soft text-primary'
+  if (isPast) return 'bg-line/80 text-ink-muted'
+  if (isSoon) return 'bg-danger-soft text-danger'
+  return 'bg-sunken text-ink-muted'
 }
 
 function EventIcon({
@@ -128,10 +128,10 @@ export default function EventCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.04 }}
       {...clickableProps(isClickable ? handleClick : null)}
-      className={`group flex w-full ${isClickable ? 'cursor-pointer active:scale-[0.98]' : ''} items-start gap-3 rounded-2xl border p-3.5 text-left transition sm:gap-4 sm:p-4 ${getCardTone(isToday, isPast, isBirthday, isCustom)}`}>
+      className={`group flex w-full ${isClickable ? 'cursor-pointer active:scale-[0.98]' : ''} items-start gap-3 rounded-lg border p-3.5 text-left transition sm:gap-4 sm:p-4 ${getCardTone(isToday, isPast, isBirthday, isCustom)}`}>
       {/* Icon */}
       <div
-        className={`flex size-10 shrink-0 items-center justify-center rounded-xl sm:size-11 ${getIconTone(isToday, isPast, isBirthday, isCustom)}`}>
+        className={`flex size-10 shrink-0 items-center justify-center rounded-lg sm:size-11 ${getIconTone(isToday, isPast, isBirthday, isCustom)}`}>
         <EventIcon isBirthday={isBirthday} isCustom={isCustom} />
       </div>
 
@@ -142,8 +142,8 @@ export default function EventCard({
           <p
             className={`truncate text-sm font-medium transition-colors sm:text-sm ${
               isPast
-                ? 'text-stone-500'
-                : `text-stone-800 ${isClickable ? 'group-hover:text-amber-700' : ''}`
+                ? 'text-ink-muted'
+                : `text-ink ${isClickable ? 'group-hover:text-primary' : ''}`
             }`}>
             {eventTitle(event, t)}
           </p>
@@ -151,17 +151,17 @@ export default function EventCard({
             event.originDay &&
             event.originMonth &&
             getZodiacSign(event.originDay, event.originMonth) && (
-              <span className='shrink-0 rounded-md border border-indigo-200/60 bg-indigo-50 px-1.5 py-0.5 font-sans text-sm font-medium whitespace-nowrap text-indigo-700'>
+              <span className='shrink-0 rounded-md border border-info/30 bg-info-soft px-1.5 py-0.5 font-sans text-sm font-medium whitespace-nowrap text-info'>
                 {t(getZodiacSign(event.originDay, event.originMonth)!)}
               </span>
             )}
           {/* Days badge — inline with name */}
           <span
-            className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-0.5 text-sm leading-tight font-medium whitespace-nowrap ${getDaysBadgeClasses(isToday, isPast, isSoon)}`}>
+            className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-sm leading-tight font-medium whitespace-nowrap ${getDaysBadgeClasses(isToday, isPast, isSoon)}`}>
             {isToday && (
               <span className='relative flex size-1.5'>
-                <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75' />
-                <span className='relative inline-flex size-1.5 rounded-full bg-amber-600' />
+                <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75' />
+                <span className='relative inline-flex size-1.5 rounded-full bg-primary' />
               </span>
             )}
             {!isToday && <Clock className='size-2.5' />}
@@ -171,20 +171,20 @@ export default function EventCard({
 
         {/* Details */}
         <div className='mt-1 flex flex-col gap-0.5'>
-          <p className='flex items-center gap-1.5 text-sm leading-snug text-stone-500 sm:text-sm'>
+          <p className='flex items-center gap-1.5 text-sm leading-snug text-ink-muted sm:text-sm'>
             <CalendarDays className='size-3.5 shrink-0' />
-            <span className='font-medium text-stone-600'>{dateLabel}</span>
-            {yearsInfo && <span className='text-stone-500'>· {yearsInfo}</span>}
+            <span className='font-medium text-ink-muted'>{dateLabel}</span>
+            {yearsInfo && <span className='text-ink-muted'>· {yearsInfo}</span>}
           </p>
 
           {event.location && (
-            <p className='flex items-center gap-1.5 text-sm leading-snug text-stone-500 sm:text-sm'>
+            <p className='flex items-center gap-1.5 text-sm leading-snug text-ink-muted sm:text-sm'>
               <MapPin className='size-3.5 shrink-0' />
               <span className='truncate'>{event.location}</span>
             </p>
           )}
           {event.content && (
-            <p className='mt-0.5 flex items-start gap-1.5 text-sm leading-snug text-stone-500 sm:text-sm'>
+            <p className='mt-0.5 flex items-start gap-1.5 text-sm leading-snug text-ink-muted sm:text-sm'>
               <AlignLeft className='mt-0.5 size-3.5 shrink-0' />
               <span className='line-clamp-2'>{event.content}</span>
             </p>

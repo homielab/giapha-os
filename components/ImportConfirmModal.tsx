@@ -75,20 +75,20 @@ export default function ImportConfirmModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className='absolute inset-0 cursor-pointer bg-stone-900/40 backdrop-blur-sm'
+          className='absolute inset-0 cursor-pointer bg-scrim/40 backdrop-blur-sm'
           onClick={onCancel}
         />
         <m.div
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className='relative z-10 w-full max-w-md rounded-2xl border border-stone-200/60 bg-white p-6'>
+          className='relative z-10 w-full max-w-md rounded-lg border border-line bg-raised p-6'>
           <div className='mb-5 flex items-start gap-4'>
             <div
               className={`mt-1 shrink-0 rounded-full p-3 ${
                 append
-                  ? 'bg-amber-100/50 text-amber-700'
-                  : 'bg-rose-100/50 text-rose-600'
+                  ? 'bg-primary-soft/50 text-primary'
+                  : 'bg-danger-soft/50 text-danger'
               }`}>
               {append ? (
                 <UserPlus className='size-6' aria-hidden='true' />
@@ -97,18 +97,18 @@ export default function ImportConfirmModal({
               )}
             </div>
             <div>
-              <h3 id={titleId} className='text-lg font-semibold text-stone-800'>
+              <h3 id={titleId} className='text-lg font-semibold text-ink'>
                 {t(append ? 'appendConfirmTitle' : 'restoreConfirmTitle')}
               </h3>
               {onModeChange ? (
                 <fieldset className='mt-3' disabled={isImporting}>
-                  <legend className='text-sm font-medium text-stone-800'>
+                  <legend className='text-sm font-medium text-ink'>
                     {t('importModeLegend')}
                   </legend>
                   {(['replace', 'append'] as const).map((value) => (
                     <label
                       key={value}
-                      className='mt-1 flex items-center gap-2 text-sm text-stone-700'>
+                      className='mt-1 flex items-center gap-2 text-sm text-ink'>
                       <input
                         type='radio'
                         name={`${titleId}-mode`}
@@ -124,12 +124,12 @@ export default function ImportConfirmModal({
                   ))}
                 </fieldset>
               ) : null}
-              <p className='mt-2 text-sm leading-relaxed text-stone-600'>
+              <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
                 {t(append ? 'appendConfirmText' : 'restoreConfirmText', {
                   file: fileName
                 })}
               </p>
-              <p className='mt-3 text-sm font-medium text-stone-800'>
+              <p className='mt-3 text-sm font-medium text-ink'>
                 {t(append ? 'appendFileContains' : 'restoreFileContains', {
                   persons: summary.persons,
                   relationships: summary.relationships,
@@ -137,14 +137,14 @@ export default function ImportConfirmModal({
                 })}
               </p>
               {append && (
-                <p className='mt-3 rounded-lg bg-stone-100 p-2 text-sm text-stone-700'>
+                <p className='mt-3 rounded-md bg-sunken p-2 text-sm text-ink'>
                   {t('appendNotes')}
                 </p>
               )}
               {warning && (
                 <p
                   role='alert'
-                  className='mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-800'>
+                  className='mt-3 rounded-md bg-primary-soft p-2 text-sm text-primary'>
                   {t(
                     warning === 'ansel'
                       ? 'restoreEncodingAnsel'
@@ -155,7 +155,7 @@ export default function ImportConfirmModal({
               {truncated ? (
                 <p
                   role='alert'
-                  className='mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-800'>
+                  className='mt-3 rounded-md bg-primary-soft p-2 text-sm text-primary'>
                   {t('restoreTruncated', { count: truncated })}
                 </p>
               ) : null}
@@ -165,7 +165,7 @@ export default function ImportConfirmModal({
                 gedcom.droppedFamilyNotes > 0) ? (
                 <p
                   role='alert'
-                  className='mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-800'>
+                  className='mt-3 rounded-md bg-primary-soft p-2 text-sm text-primary'>
                   {t('restoreGedcomDropped', {
                     sources: gedcom.sources,
                     missingNotes: gedcom.missingNotes,
@@ -176,7 +176,7 @@ export default function ImportConfirmModal({
               {gedcom && gedcom.unnamed > 0 ? (
                 <p
                   role='alert'
-                  className='mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-800'>
+                  className='mt-3 rounded-md bg-primary-soft p-2 text-sm text-primary'>
                   {t('restoreGedcomUnnamed', {
                     count: gedcom.unnamed,
                     name: t('gedcomUnnamedPerson')
@@ -187,13 +187,13 @@ export default function ImportConfirmModal({
                 <fieldset
                   className='mt-3'
                   disabled={isImporting || isReadingFile}>
-                  <legend className='text-sm font-medium text-stone-800'>
+                  <legend className='text-sm font-medium text-ink'>
                     {t('restoreGedcomNameOrder')}
                   </legend>
                   {[true, false].map((value) => (
                     <label
                       key={String(value)}
-                      className='mt-1 flex items-center gap-2 text-sm text-stone-700'>
+                      className='mt-1 flex items-center gap-2 text-sm text-ink'>
                       <input
                         type='radio'
                         name={`${titleId}-name-order`}
@@ -210,7 +210,7 @@ export default function ImportConfirmModal({
                 </fieldset>
               ) : null}
               {exportedDate && (
-                <p className='mt-1 text-sm text-stone-500'>
+                <p className='mt-1 text-sm text-ink-muted'>
                   {t('restoreFileExportedAt', { date: exportedDate })}
                 </p>
               )}
@@ -218,19 +218,19 @@ export default function ImportConfirmModal({
                 type='button'
                 onClick={onDownloadBackup}
                 disabled={isDownloading || isImporting}
-                className='mt-3 inline-flex items-center gap-2 rounded-xl bg-stone-100 px-3 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-200 disabled:opacity-50'>
+                className='mt-3 inline-flex items-center gap-2 rounded-lg bg-sunken px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-line disabled:opacity-50'>
                 <Download className='size-4' />
                 {isDownloading
                   ? t('processingData')
                   : t('restoreDownloadCurrent')}
               </button>
               {downloadError && (
-                <p role='alert' className='mt-2 text-sm text-red-600'>
+                <p role='alert' className='mt-2 text-sm text-danger'>
                   {downloadError}
                 </p>
               )}
               {!append && (
-                <p className='mt-3 text-sm font-medium text-rose-600'>
+                <p className='mt-3 text-sm font-medium text-danger'>
                   {t('restoreIrreversible')}
                 </p>
               )}
@@ -242,16 +242,16 @@ export default function ImportConfirmModal({
               onClick={onCancel}
               data-autofocus
               disabled={isImporting}
-              className='rounded-xl bg-stone-100 px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-200 hover:text-stone-900'>
+              className='rounded-lg bg-sunken px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-line hover:text-ink'>
               {t('restoreCancel')}
             </button>
             <button
               onClick={onConfirm}
               disabled={isImporting || isReadingFile}
-              className={`rounded-xl px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors disabled:opacity-50 ${
+              className={`rounded-lg px-4 py-2 text-sm font-medium text-on-primary shadow-sm transition-colors disabled:opacity-50 ${
                 append
-                  ? 'bg-amber-700 hover:bg-amber-800'
-                  : 'bg-rose-600 hover:bg-rose-700'
+                  ? 'bg-primary hover:bg-primary-hover'
+                  : 'bg-danger hover:bg-danger'
               }`}>
               {append
                 ? t(isImporting ? 'appending' : 'appendConfirm')

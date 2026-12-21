@@ -22,56 +22,56 @@ export default function StatCardsGrid({ stats }: { stats: FamilyStatsResult }) {
     {
       label: t('totalMembers'),
       value: stats.total,
-      icon: <Users className='size-5 text-stone-600' />,
-      color: 'bg-stone-400'
+      icon: <Users className='size-5 text-ink-muted' />,
+      color: 'bg-line-strong'
     },
     {
       label: t('male'),
       value: stats.male,
-      icon: <Mars className='size-5 text-blue-600' />,
-      color: 'bg-blue-400'
+      icon: <Mars className='size-5 text-info' />,
+      color: 'bg-info'
     },
     {
       label: t('female'),
       value: stats.female,
-      icon: <Venus className='size-5 text-pink-500' />,
-      color: 'bg-pink-400'
+      icon: <Venus className='size-5 text-highlight' />,
+      color: 'bg-highlight'
     },
     {
       label: t('daughterInLawChild'),
       value: stats.daughtersInLaw,
-      icon: <Flower2 className='size-5 text-rose-500' />,
-      color: 'bg-rose-400'
+      icon: <Flower2 className='size-5 text-danger' />,
+      color: 'bg-danger'
     },
     {
       label: t('sonInLawChild'),
       value: stats.sonsInLaw,
-      icon: <Users className='size-5 text-indigo-500' />,
-      color: 'bg-indigo-400'
+      icon: <Users className='size-5 text-info' />,
+      color: 'bg-info'
     },
     {
       label: t('married'),
       value: stats.married,
-      icon: <Heart className='size-5 text-red-500' />,
-      color: 'bg-red-400'
+      icon: <Heart className='size-5 text-danger' />,
+      color: 'bg-danger'
     },
     {
       label: t('unmarried'),
       value: stats.unmarried,
-      icon: <HeartOff className='size-5 text-stone-400' />,
-      color: 'bg-stone-300'
+      icon: <HeartOff className='size-5 text-ink-muted' />,
+      color: 'bg-line'
     },
     {
       label: t('deceased'),
       value: stats.deceased,
-      icon: <Skull className='size-5 text-stone-500' />,
-      color: 'bg-stone-400'
+      icon: <Skull className='size-5 text-ink-muted' />,
+      color: 'bg-line-strong'
     },
     {
       label: t('firstChild'),
       value: stats.firstBorn,
-      icon: <Crown className='size-5 text-amber-500' />,
-      color: 'bg-amber-400'
+      icon: <Crown className='size-5 text-primary' />,
+      color: 'bg-primary'
     }
   ]
 

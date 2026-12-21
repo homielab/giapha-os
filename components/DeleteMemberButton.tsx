@@ -53,21 +53,21 @@ export default function DeleteMemberButton({
       <button
         onClick={handleDelete}
         disabled={isDeleting}
-        className='inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-red-100 px-4 py-4 text-sm font-medium text-red-800 transition duration-300 hover:-translate-y-1 hover:bg-red-200 hover:shadow-soft-hover disabled:cursor-not-allowed disabled:opacity-50'>
+        className='inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-danger-soft px-4 py-4 text-sm font-medium text-danger transition duration-300 hover:-translate-y-1 hover:bg-danger-soft hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50'>
         {isDeleting ? t('deletingProfile') : t('deleteProfile')}
       </button>
 
       {error && (
         <div
           {...noticeAria('error')}
-          className='animate-in fade-in slide-in-from-top-2 absolute top-full right-0 z-50 mt-2 w-72 rounded-lg border border-red-200 bg-red-50 p-3 duration-200'>
-          <div className='flex items-start gap-2 text-sm text-red-800'>
-            <AlertCircle className='mt-0.5 h-5 w-5 shrink-0 text-red-500' />
+          className='animate-in fade-in slide-in-from-top-2 absolute top-full right-0 z-50 mt-2 w-72 rounded-md border border-danger/30 bg-danger-soft p-3 duration-200'>
+          <div className='flex items-start gap-2 text-sm text-danger'>
+            <AlertCircle className='mt-0.5 h-5 w-5 shrink-0 text-danger' />
             <div className='flex-1 pr-4'>{error}</div>
             <button
               onClick={() => setError(null)}
               aria-label={t('clearError')}
-              className='absolute top-2 right-2 text-red-400 transition-colors hover:text-red-600'>
+              className='absolute top-2 right-2 text-danger transition-colors hover:text-danger'>
               <X className='h-4 w-4' />
             </button>
           </div>

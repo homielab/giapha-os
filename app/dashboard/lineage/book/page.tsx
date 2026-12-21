@@ -125,28 +125,28 @@ export default async function LineageBookPage() {
       <article
         key={p.id}
         id={`person-${p.id}`}
-        className='break-inside-avoid border-b border-stone-200/70 pb-4'>
-        <h3 className='text-base font-semibold text-stone-900'>
+        className='break-inside-avoid border-b border-line pb-4'>
+        <h3 className='text-base font-semibold text-ink'>
           {e.ordinal}. {p.full_name}{' '}
           {p.is_in_law && (
-            <span className='font-normal text-stone-500'>
+            <span className='font-normal text-ink-muted'>
               {t('lineageBookInLaw')}
             </span>
           )}
         </h3>
         {p.other_names && (
-          <p className='mt-0.5 text-sm text-stone-500'>
+          <p className='mt-0.5 text-sm text-ink-muted'>
             {t('lineageBookOtherNames', { names: p.other_names })}
           </p>
         )}
         {dates(p, e.deathLunar, e.burialPlace) && (
-          <p className='mt-1 text-sm text-stone-600'>
+          <p className='mt-1 text-sm text-ink-muted'>
             {dates(p, e.deathLunar, e.burialPlace)}
           </p>
         )}
         {e.parents.length > 0 && (
-          <p className='mt-1 text-sm text-stone-600'>
-            <span className='font-medium text-stone-800'>
+          <p className='mt-1 text-sm text-ink-muted'>
+            <span className='font-medium text-ink'>
               {t('lineageBookParents')}:{' '}
             </span>
             {e.parents
@@ -155,8 +155,8 @@ export default async function LineageBookPage() {
           </p>
         )}
         {e.spouses.length > 0 && (
-          <p className='mt-1 text-sm text-stone-600'>
-            <span className='font-medium text-stone-800'>
+          <p className='mt-1 text-sm text-ink-muted'>
+            <span className='font-medium text-ink'>
               {t('lineageBookSpouses')}:{' '}
             </span>
             {e.spouses
@@ -170,8 +170,8 @@ export default async function LineageBookPage() {
           </p>
         )}
         {e.children.length > 0 && (
-          <p className='mt-1 text-sm text-stone-600'>
-            <span className='font-medium text-stone-800'>
+          <p className='mt-1 text-sm text-ink-muted'>
+            <span className='font-medium text-ink'>
               {t('lineageBookChildren')}:{' '}
             </span>
             {e.children.map((x, i) => (
@@ -179,7 +179,7 @@ export default async function LineageBookPage() {
                 {i > 0 && ', '}
                 <a
                   href={`#person-${x.person.id}`}
-                  className='underline decoration-stone-300 underline-offset-2 hover:decoration-stone-600'>
+                  className='underline decoration-line-strong underline-offset-2 hover:decoration-line-strong'>
                   {x.person.full_name}
                 </a>
                 {x.adopted && ` ${t('lineageBookAdopted')}`}
@@ -188,7 +188,7 @@ export default async function LineageBookPage() {
           </p>
         )}
         {p.note && (
-          <p className='mt-1 text-sm whitespace-pre-line text-stone-600'>
+          <p className='mt-1 text-sm whitespace-pre-line text-ink-muted'>
             {p.note}
           </p>
         )}
@@ -197,12 +197,14 @@ export default async function LineageBookPage() {
   }
 
   return (
-    <main className='relative flex w-full flex-1 flex-col overflow-auto bg-stone-50/50 pt-8'>
+    <main className='relative flex w-full flex-1 flex-col overflow-auto bg-canvas/50 pt-8'>
       <div className='relative z-10 mx-auto w-full max-w-4xl px-4 pb-8 sm:px-6'>
         <div className='mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center'>
           <div>
-            <h1 className='title'>{title}</h1>
-            <p className='mt-2 max-w-2xl text-sm text-stone-500'>
+            <h1 className='font-display text-title font-semibold text-ink'>
+              {title}
+            </h1>
+            <p className='mt-2 max-w-2xl text-sm text-ink-muted'>
               {t('lineageBookDescription')}
             </p>
           </div>
@@ -210,20 +212,20 @@ export default async function LineageBookPage() {
         </div>
 
         {persons.length === 0 ? (
-          <p className='text-sm text-stone-500'>{t('lineageBookEmpty')}</p>
+          <p className='text-sm text-ink-muted'>{t('lineageBookEmpty')}</p>
         ) : (
-          <div className='rounded-2xl border border-stone-200/60 bg-white/80 p-6'>
-            <p className='text-xs text-stone-500'>{printedOn}</p>
+          <div className='rounded-lg border border-line bg-raised/80 p-6'>
+            <p className='text-xs text-ink-muted'>{printedOn}</p>
             <nav aria-label={t('lineageBookToc')} className='mt-2'>
-              <h2 className='text-sm font-semibold text-stone-800'>
+              <h2 className='text-sm font-semibold text-ink'>
                 {t('lineageBookToc')}
               </h2>
-              <ul className='mt-1 text-sm text-stone-600'>
+              <ul className='mt-1 text-sm text-ink-muted'>
                 {toc.map((item) => (
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className='underline decoration-stone-300 underline-offset-2 hover:decoration-stone-600'>
+                      className='underline decoration-line-strong underline-offset-2 hover:decoration-line-strong'>
                       {item.label}
                     </a>{' '}
                     — {t('lineageBookMembers', { count: item.count })}
@@ -239,7 +241,7 @@ export default async function LineageBookPage() {
             key={g.generation}
             id={`gen-${g.generation}`}
             className={sectionClass}>
-            <h2 className='text-xl font-semibold text-stone-900'>
+            <h2 className='text-xl font-semibold text-ink'>
               {t('lineageBookGeneration', { n: g.generation })}
             </h2>
             <div className='space-y-4'>{g.entries.map(entry)}</div>
@@ -248,7 +250,7 @@ export default async function LineageBookPage() {
 
         {book.unknown.length > 0 && (
           <section id='gen-unknown' className={sectionClass}>
-            <h2 className='text-xl font-semibold text-stone-900'>
+            <h2 className='text-xl font-semibold text-ink'>
               {t('lineageBookUnknownGeneration')}
             </h2>
             <div className='space-y-4'>{book.unknown.map(entry)}</div>
@@ -258,7 +260,7 @@ export default async function LineageBookPage() {
         <p className='mt-10 text-sm print:hidden'>
           <Link
             href='/dashboard/lineage'
-            className='font-medium text-amber-700 hover:underline'>
+            className='font-medium text-primary hover:underline'>
             {t('lineagePageTitle')}
           </Link>
         </p>

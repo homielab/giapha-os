@@ -29,7 +29,8 @@ export default function PrintButton({ title }: PrintButtonProps) {
     <button
       type='button'
       onClick={handlePrint}
-      className='btn flex flex-1 items-center justify-center gap-2 sm:flex-none print:hidden'>
+      className='vui-btn flex-1 sm:flex-none print:hidden'
+      data-variant='secondary'>
       <Printer className='size-4' aria-hidden='true' />
       {t('printProfile')}
     </button>

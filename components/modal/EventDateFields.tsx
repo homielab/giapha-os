@@ -6,7 +6,7 @@ import { useI18n } from '@/lib/i18n/useI18n'
 import { hasLeapMonth } from '@/utils/memberFormHelpers'
 
 const inputClasses =
-  'bg-white text-stone-900 placeholder-stone-500 block w-full rounded-xl border border-stone-300  focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white text-sm px-4 py-3 transition-colors outline-none!'
+  'bg-raised text-ink placeholder-ink-muted block w-full rounded-lg border border-line-strong  focus:border-primary focus:ring-2 focus:ring-focus focus:bg-raised text-sm px-4 py-3 transition-colors outline-none!'
 
 export type EventDateMode = 'solar' | 'lunar'
 
@@ -55,13 +55,13 @@ export default function EventDateFields({
               ? 'custom-event-date'
               : 'custom-event-lunar-day'
           }
-          className='block text-sm font-medium text-stone-700'>
-          {t('eventDate')} <span className='text-red-500'>*</span>
+          className='block text-sm font-medium text-ink'>
+          {t('eventDate')} <span className='text-danger'>*</span>
         </label>
         <button
           type='button'
           onClick={onToggleMode}
-          className='flex items-center gap-1.5 rounded-lg border border-stone-200/60 bg-stone-50 px-2.5 py-1 text-sm font-medium text-stone-500 transition-colors hover:bg-amber-50 hover:text-amber-700'>
+          className='flex items-center gap-1.5 rounded-md border border-line bg-canvas px-2.5 py-1 text-sm font-medium text-ink-muted transition-colors hover:bg-primary-soft hover:text-primary'>
           {dateMode === 'solar' ? (
             <>
               <Moon className='size-3' />
@@ -78,7 +78,7 @@ export default function EventDateFields({
 
       {dateMode === 'solar' ? (
         <div className='relative'>
-          <CalendarIcon className='absolute top-1/2 left-4 size-4 -translate-y-1/2 text-stone-400' />
+          <CalendarIcon className='absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-muted' />
           <input
             id='custom-event-date'
             required
@@ -131,12 +131,12 @@ export default function EventDateFields({
             />
           </div>
           {hasLeapMonth(lunarMonth, lunarYear) && (
-            <label className='flex items-center gap-2 text-sm text-stone-600'>
+            <label className='flex items-center gap-2 text-sm text-ink-muted'>
               <input
                 type='checkbox'
                 checked={lunarLeap}
                 onChange={(e) => onLunarLeapChange(e.target.checked)}
-                className='size-4 rounded border-stone-300'
+                className='size-4 rounded border-line-strong'
               />
               {t('lunarLeapMonth')}
             </label>
@@ -144,16 +144,16 @@ export default function EventDateFields({
           {lunarConvertError && (
             <p
               role='alert'
-              className='flex items-center gap-1 text-sm font-medium text-rose-500'>
+              className='flex items-center gap-1 text-sm font-medium text-danger'>
               <AlertCircle className='size-3' />
               {lunarConvertError}
             </p>
           )}
           {lunarSolarDate && (
-            <p className='flex items-center gap-1.5 text-sm text-stone-500'>
-              <Sun className='size-3 text-amber-500' />
+            <p className='flex items-center gap-1.5 text-sm text-ink-muted'>
+              <Sun className='size-3 text-primary' />
               {t('solarDate')}:{' '}
-              <span className='font-medium text-stone-700'>
+              <span className='font-medium text-ink'>
                 {lunarSolarDate.split('-').reverse().join('/')}
               </span>
             </p>

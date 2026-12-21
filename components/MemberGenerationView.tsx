@@ -55,13 +55,13 @@ export default function MemberGenerationView({
           return (
             <div key={gen} className='space-y-6'>
               <div className='flex items-center gap-3'>
-                <div className='h-px flex-1 bg-stone-200'></div>
-                <h3 className='rounded-full border border-amber-200/50 bg-amber-50 px-4 py-1.5 font-serif text-lg font-semibold text-amber-800'>
+                <div className='h-px flex-1 bg-line'></div>
+                <h3 className='rounded-full border border-primary/30 bg-primary-soft px-4 py-1.5 font-display text-lg font-semibold text-primary'>
                   {gen === '0'
                     ? t('unknownGeneration')
                     : t('generationOf', { generation: gen })}
                 </h3>
-                <div className='h-px flex-1 bg-stone-200'></div>
+                <div className='h-px flex-1 bg-line'></div>
               </div>
               <div className='space-y-9'>
                 {Array.from(familiesMap.values()).map((famPersons, idx) => (
@@ -71,7 +71,7 @@ export default function MemberGenerationView({
                   <div
                     key={idx}
                     className='pt-3 [contain-intrinsic-size:auto_480px] [content-visibility:auto]'>
-                    <div className='relative rounded-[2.5rem] border border-stone-300 bg-white p-5 sm:p-8'>
+                    <div className='relative rounded-[2.5rem] border border-line-strong bg-raised p-5 sm:p-8'>
                       <FamilyLabel
                         famPersons={famPersons}
                         familyIndex={idx}
@@ -103,9 +103,9 @@ export default function MemberGenerationView({
                                 {isCouple && (
                                   <>
                                     {/* Desktop & Tablet background */}
-                                    <div className='absolute -inset-3 z-0 hidden rounded-4xl border border-amber-200/80 bg-amber-50/70 md:block lg:-inset-4'></div>
+                                    <div className='absolute -inset-3 z-0 hidden rounded-lg border border-primary/30 bg-primary-soft/70 md:block lg:-inset-4'></div>
                                     {/* Mobile background */}
-                                    <div className='absolute -inset-2 z-0 rounded-3xl border border-amber-200/80 bg-amber-50/70 md:hidden'></div>
+                                    <div className='absolute -inset-2 z-0 rounded-lg border border-primary/30 bg-primary-soft/70 md:hidden'></div>
                                   </>
                                 )}
                                 <div
@@ -117,11 +117,11 @@ export default function MemberGenerationView({
                                       <PersonCard person={person} />
                                       {/* Visual link between spouses (desktop >= md) */}
                                       {isCouple && pIdx < group.length - 1 && (
-                                        <div className='absolute top-[50%] -right-3 z-10 hidden h-0.5 w-6 translate-x-1/2 bg-amber-300 md:block'></div>
+                                        <div className='absolute top-[50%] -right-3 z-10 hidden h-0.5 w-6 translate-x-1/2 bg-primary md:block'></div>
                                       )}
                                       {/* Visual link between spouses (mobile < md) */}
                                       {isCouple && pIdx < group.length - 1 && (
-                                        <div className='absolute -bottom-6 left-1/2 z-10 h-6 w-0.5 -translate-x-1/2 bg-amber-300 md:hidden'></div>
+                                        <div className='absolute -bottom-6 left-1/2 z-10 h-6 w-0.5 -translate-x-1/2 bg-primary md:hidden'></div>
                                       )}
                                     </div>
                                   ))}
@@ -174,7 +174,7 @@ function FamilyLabel({
   if (!label) return null
 
   return (
-    <div className='absolute -top-3 left-8 z-20 rounded-full border border-stone-300 bg-stone-100 px-3 py-0.5 text-sm font-medium text-stone-600'>
+    <div className='absolute -top-3 left-8 z-20 rounded-full border border-line-strong bg-sunken px-3 py-0.5 text-sm font-medium text-ink-muted'>
       {label}
     </div>
   )

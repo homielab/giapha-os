@@ -10,7 +10,7 @@ import { useAvatarUrl } from '@/context/AvatarUrlContext'
 const AVATAR_SIZE = {
   small: {
     box: 'size-8',
-    ring: 'shadow-xs ring-1',
+    ring: 'shadow-sm ring-1',
     px: 32,
     badge: '-right-0.5 -bottom-0.5 size-3.5 ring-1',
     icon: 'size-2.5'
@@ -36,7 +36,7 @@ function GenderBadge({
     gender === 'male' ? MaleIcon : gender === 'female' ? FemaleIcon : null
   return (
     <div
-      className={`absolute ${size.badge} flex items-center justify-center rounded-full shadow-xs ring-white ${getGenderStyle(gender)}`}>
+      className={`absolute ${size.badge} flex items-center justify-center rounded-full shadow-sm ring-raised ${getGenderStyle(gender)}`}>
       {Icon && <Icon className={size.icon} />}
     </div>
   )
@@ -57,7 +57,7 @@ export default function PersonAvatar({
   return (
     <div className='relative shrink-0'>
       <div
-        className={`flex ${size.box} items-center justify-center overflow-hidden rounded-full text-sm font-medium text-white ${size.ring} ring-white ${person ? bgClassName : 'bg-stone-100 text-stone-600'}`}>
+        className={`flex ${size.box} items-center justify-center overflow-hidden rounded-full text-sm font-medium text-snow ${size.ring} ring-raised ${person ? bgClassName : 'bg-sunken text-ink-muted'}`}>
         {url ? (
           <Image
             unoptimized

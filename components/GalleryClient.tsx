@@ -108,8 +108,10 @@ export default function GalleryClient({
         <div className='mb-8 flex flex-col items-stretch justify-between gap-4 sm:mb-12 sm:flex-row sm:items-center'>
           <div className='flex items-center gap-3'>
             <div>
-              <h1 className='title'>{t('galleryTitle')}</h1>
-              <p className='mt-2 text-sm text-stone-500 sm:text-sm'>
+              <h1 className='font-display text-title font-semibold text-ink'>
+                {t('galleryTitle')}
+              </h1>
+              <p className='mt-2 text-sm text-ink-muted sm:text-sm'>
                 {t('galleryDescription')}
               </p>
             </div>
@@ -134,7 +136,8 @@ export default function GalleryClient({
             {isAdmin && (
               <button
                 onClick={() => setIsModalOpen(true)}
-                className='btn-primary whitespace-nowrap'>
+                className='vui-btn whitespace-nowrap'
+                data-variant='primary'>
                 <Plus className='size-5' />
                 <span>{t('addImage')}</span>
               </button>
@@ -145,7 +148,7 @@ export default function GalleryClient({
         {viewMode && memberId && items.length === 0 ? (
           <p
             role='status'
-            className='rounded-3xl border border-stone-100 bg-white px-4 py-16 text-center text-stone-500'>
+            className='rounded-lg border border-line bg-raised px-4 py-16 text-center text-ink-muted'>
             {t('galleryFilterEmpty', { name: member?.full_name ?? '' })}
           </p>
         ) : viewMode ? (
@@ -170,31 +173,35 @@ export default function GalleryClient({
             {page > 1 ? (
               <Link
                 href={galleryHref({ page: page - 1, member: memberId })}
-                className='btn-outline px-3 py-2.5'
+                className='vui-btn'
+                data-variant='secondary'
                 aria-label={t('previousPage')}>
                 <ChevronLeft className='size-4' />
               </Link>
             ) : (
               <span
                 aria-hidden='true'
-                className='btn-outline pointer-events-none px-3 py-2.5 opacity-40'>
+                className='vui-btn pointer-events-none opacity-40'
+                data-variant='secondary'>
                 <ChevronLeft className='size-4' />
               </span>
             )}
-            <span className='text-sm text-stone-600'>
+            <span className='text-sm text-ink-muted'>
               {t('galleryPageStatus', { page, pageCount, total })}
             </span>
             {page < pageCount ? (
               <Link
                 href={galleryHref({ page: page + 1, member: memberId })}
-                className='btn-outline px-3 py-2.5'
+                className='vui-btn'
+                data-variant='secondary'
                 aria-label={t('nextPage')}>
                 <ChevronRight className='size-4' />
               </Link>
             ) : (
               <span
                 aria-hidden='true'
-                className='btn-outline pointer-events-none px-3 py-2.5 opacity-40'>
+                className='vui-btn pointer-events-none opacity-40'
+                data-variant='secondary'>
                 <ChevronRight className='size-4' />
               </span>
             )}

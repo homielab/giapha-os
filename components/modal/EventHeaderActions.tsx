@@ -17,7 +17,7 @@ export default function EventHeaderActions({
       <button
         type='button'
         onClick={onClose}
-        className='flex size-10 items-center justify-center rounded-full border border-stone-200/50 bg-stone-100/80 text-stone-600 transition-colors hover:bg-stone-200 hover:text-stone-900'
+        className='flex size-10 items-center justify-center rounded-full border border-line bg-sunken/80 text-ink-muted transition-colors hover:bg-line hover:text-ink'
         aria-label={t('close')}>
         <X className='size-5' />
       </button>

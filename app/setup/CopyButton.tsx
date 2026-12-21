@@ -26,10 +26,10 @@ export default function CopyButton({ content }: { content: string }) {
     <div className='w-full'>
       <button
         onClick={handleCopy}
-        className={`flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 font-medium shadow-sm transition duration-300 ${
+        className={`flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 font-medium shadow-sm transition duration-300 ${
           copied
-            ? 'bg-teal-500 text-white hover:bg-teal-600'
-            : 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow-md'
+            ? 'bg-success text-canvas hover:bg-success'
+            : 'bg-info text-canvas hover:bg-info hover:shadow-md'
         }`}>
         {copied ? (
           <>
@@ -46,7 +46,7 @@ export default function CopyButton({ content }: { content: string }) {
       {error && (
         <div
           role='alert'
-          className='animate-in fade-in slide-in-from-top-1 mt-2 flex items-center justify-center gap-2 rounded-lg border border-red-100 bg-red-50 p-2 text-sm text-red-600'>
+          className='animate-in fade-in slide-in-from-top-1 mt-2 flex items-center justify-center gap-2 rounded-md border border-danger/30 bg-danger-soft p-2 text-sm text-danger'>
           {error}
         </div>
       )}

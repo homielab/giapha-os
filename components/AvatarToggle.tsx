@@ -14,7 +14,7 @@ export default function AvatarToggle() {
   }
 
   return (
-    <button onClick={toggleAvatar} className='btn'>
+    <button onClick={toggleAvatar} className='vui-btn' data-variant='secondary'>
       {showAvatar ? (
         <EyeOff className='size-4 shrink-0' />
       ) : (

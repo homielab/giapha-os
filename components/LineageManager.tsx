@@ -54,7 +54,8 @@ function LineageActionButtons({
       <button
         onClick={onCompute}
         disabled={computing || applying}
-        className='btn-secondary'>
+        className='vui-btn'
+        data-variant='secondary'>
         {computing ? (
           <Loader2 className='size-4 animate-spin' />
         ) : (
@@ -64,7 +65,11 @@ function LineageActionButtons({
       </button>
 
       {hasChanges && (
-        <button onClick={onApply} disabled={applying} className='btn-primary'>
+        <button
+          onClick={onApply}
+          disabled={applying}
+          className='vui-btn'
+          data-variant='primary'>
           {applying ? (
             <Loader2 className='size-4 animate-spin' />
           ) : (
@@ -225,7 +230,7 @@ function LineageStatusBanners({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             role='alert'
-            className='flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700'>
+            className='flex items-start gap-3 rounded-lg border border-danger/30 bg-danger-soft p-4 text-sm font-medium text-danger'>
             <AlertCircle className='mt-0.5 size-5 shrink-0' />
             {error}
           </m.div>
@@ -241,7 +246,7 @@ function LineageStatusBanners({
             exit={{ opacity: 0 }}
             role='status'
             aria-live='polite'
-            className='flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-700'>
+            className='flex items-center gap-3 rounded-lg border border-success/30 bg-success-soft p-4 text-sm font-medium text-success'>
             <CheckCircle2 className='size-5 shrink-0' />
             {t('lineageApplied', { count: changedCount })}
           </m.div>
@@ -255,7 +260,7 @@ function LineageStatusBanners({
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className='flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-800'>
+            className='flex items-start gap-3 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm font-medium text-primary'>
             <AlertTriangle className='mt-0.5 size-5 shrink-0' />
             {warning}
           </m.div>

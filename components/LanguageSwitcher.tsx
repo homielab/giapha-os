@@ -9,8 +9,8 @@ export default function LanguageSwitcher() {
   const { locale, setLocale, t } = useI18n()
 
   return (
-    <label className='inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white/70 px-3 py-2 text-sm font-medium text-stone-600'>
-      <Languages className='size-4 text-stone-500' aria-hidden='true' />
+    <label className='inline-flex items-center gap-2 rounded-full border border-line bg-raised/70 px-3 py-2 text-sm font-medium text-ink-muted'>
+      <Languages className='size-4 text-ink-muted' aria-hidden='true' />
       <span className='sr-only'>{t('language')}</span>
       <select
         aria-label={t('language')}
@@ -18,7 +18,7 @@ export default function LanguageSwitcher() {
         onChange={(event) =>
           setLocale(event.target.value as (typeof locales)[number])
         }
-        className='cursor-pointer bg-transparent text-sm font-medium text-stone-700 outline-none'>
+        className='cursor-pointer bg-transparent text-sm font-medium text-ink outline-none'>
         <option value='vi'>{t('vietnamese')}</option>
         <option value='en'>{t('english')}</option>
       </select>

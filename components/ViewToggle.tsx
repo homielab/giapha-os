@@ -36,7 +36,7 @@ export default function ViewToggle() {
   ] as const
 
   return (
-    <div className='relative z-10 mx-auto mt-4 mb-2 flex w-fit rounded-full border border-stone-200/60 bg-stone-200/50 p-1.5 backdrop-blur-sm'>
+    <div className='relative z-10 mx-auto mt-4 mb-2 flex w-fit rounded-full border border-line bg-line/50 p-1.5 backdrop-blur-sm'>
       {tabs.map((tab) => {
         const isActive = currentView === tab.id
         return (
@@ -46,20 +46,18 @@ export default function ViewToggle() {
             {...toggleButtonProps(tab.label, isActive)}
             onClick={() => setView(tab.id as ViewMode)}
             className={`relative z-10 flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-300 ease-in-out sm:px-6 sm:py-2.5 ${
-              isActive
-                ? 'text-stone-900'
-                : 'text-stone-500 hover:text-stone-800'
+              isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
             }`}>
             {isActive && (
               <m.div
                 layoutId='activeTab'
-                className='absolute inset-0 z-[-1] rounded-full border border-stone-200/60 bg-white'
+                className='absolute inset-0 z-[-1] rounded-full border border-line bg-raised'
                 transition={{ type: 'spring', stiffness: 450, damping: 30 }}
               />
             )}
             <span
               aria-hidden='true'
-              className={`transition-colors duration-300 ${isActive ? 'text-amber-700' : 'text-stone-600'}`}>
+              className={`transition-colors duration-300 ${isActive ? 'text-primary' : 'text-ink-muted'}`}>
               {tab.icon}
             </span>
             <span className='hidden sm:block'>{tab.label}</span>

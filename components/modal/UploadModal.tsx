@@ -230,7 +230,7 @@ export default function UploadModal({
           transition={{ duration: 0.2 }}
           ref={dialogRef}
           aria-labelledby={titleId}
-          className='items-center justify-center bg-stone-900/40 p-4 backdrop-blur-sm outline-none open:flex sm:p-6'>
+          className='items-center justify-center bg-scrim/40 p-4 backdrop-blur-sm outline-none open:flex sm:p-6'>
           {/* Click-away backdrop */}
           <button
             type='button'
@@ -246,13 +246,13 @@ export default function UploadModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 15 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className='relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white/95 backdrop-blur-2xl'>
+            className='relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-line bg-raised/95 backdrop-blur-2xl'>
             {/* Sticky Header Actions */}
             <div className='absolute top-4 right-4 z-20 flex items-center gap-2 sm:top-5 sm:right-5'>
               <button
                 onClick={requestClose}
                 disabled={isUploading}
-                className='flex size-10 items-center justify-center rounded-full border border-stone-200/50 bg-stone-100/80 text-stone-600 transition-colors hover:bg-stone-200 hover:text-stone-900 disabled:cursor-not-allowed disabled:opacity-50'
+                className='flex size-10 items-center justify-center rounded-full border border-line bg-sunken/80 text-ink-muted transition-colors hover:bg-line hover:text-ink disabled:cursor-not-allowed disabled:opacity-50'
                 aria-label={t('close')}>
                 <X className='size-5' />
               </button>
@@ -261,7 +261,7 @@ export default function UploadModal({
             <div className='custom-scrollbar flex-1 overflow-y-auto px-4 pt-16 pb-8 sm:px-8'>
               <h2
                 id={titleId}
-                className='mb-6 font-serif text-xl font-semibold text-stone-800'>
+                className='mb-6 font-display text-xl font-semibold text-ink'>
                 {initialData ? t('editImage') : t('addToGallery')}
               </h2>
 
@@ -289,7 +289,7 @@ export default function UploadModal({
                 {error && (
                   <div
                     role='alert'
-                    className='rounded-xl border border-rose-100 bg-rose-50 p-3 text-sm text-rose-600'>
+                    className='rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger'>
                     {error}
                   </div>
                 )}

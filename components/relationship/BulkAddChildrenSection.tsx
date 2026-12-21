@@ -124,7 +124,7 @@ export default function BulkAddChildrenSection({
       {error && (
         <div
           role='alert'
-          className='animate-in fade-in slide-in-from-top-1 mt-2 flex items-start gap-2 rounded-lg border border-red-100 bg-red-50 p-3 text-sm text-red-600'>
+          className='animate-in fade-in slide-in-from-top-1 mt-2 flex items-start gap-2 rounded-md border border-danger/30 bg-danger-soft p-3 text-sm text-danger'>
           <svg
             className='mt-0.5 h-4 w-4 shrink-0'
             fill='none'

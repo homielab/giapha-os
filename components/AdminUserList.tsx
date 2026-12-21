@@ -171,7 +171,8 @@ export default function AdminUserList({
       <div className='flex justify-end'>
         <button
           onClick={() => setIsCreateModalOpen(true)}
-          className='btn-primary'>
+          className='vui-btn'
+          data-variant='primary'>
           <svg
             className='size-4'
             fill='none'
@@ -188,29 +189,29 @@ export default function AdminUserList({
         </button>
       </div>
 
-      <div className='overflow-hidden rounded-2xl border border-stone-200/60 bg-white/60 backdrop-blur-xl'>
+      <div className='overflow-hidden rounded-lg border border-line bg-raised/60 backdrop-blur-xl'>
         <div className='custom-scrollbar overflow-x-auto'>
           <table className='w-full text-left text-sm whitespace-nowrap'>
-            <thead className='border-b border-stone-200/60 bg-stone-50/50'>
+            <thead className='border-b border-line bg-canvas/50'>
               <tr>
-                <th className='px-6 py-4 text-sm font-medium text-stone-500'>
+                <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
                   {t('adminEmail')}
                 </th>
-                <th className='px-6 py-4 text-sm font-medium text-stone-500'>
+                <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
                   {t('adminRole')}
                 </th>
-                <th className='px-6 py-4 text-sm font-medium text-stone-500'>
+                <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
                   {t('adminStatus')}
                 </th>
-                <th className='px-6 py-4 text-sm font-medium text-stone-500'>
+                <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
                   {t('adminCreatedAt')}
                 </th>
-                <th className='px-6 py-4 text-right text-sm font-medium text-stone-500'>
+                <th className='px-6 py-4 text-right text-sm font-medium text-ink-muted'>
                   {t('adminActions')}
                 </th>
               </tr>
             </thead>
-            <tbody className='divide-y divide-stone-100'>
+            <tbody className='divide-y divide-line'>
               {users.map((user) => (
                 <AdminUserRow
                   key={user.id}
@@ -226,7 +227,7 @@ export default function AdminUserList({
                 <tr>
                   <td
                     colSpan={4}
-                    className='px-6 py-8 text-center text-stone-500'>
+                    className='px-6 py-8 text-center text-ink-muted'>
                     {t('adminNoUsers')}
                   </td>
                 </tr>

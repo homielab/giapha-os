@@ -6,7 +6,7 @@ import { useI18n } from '@/lib/i18n/useI18n'
 import { MAX_NOTE } from '@/utils/limits'
 
 const inputClasses =
-  'bg-white text-stone-900 placeholder-stone-500 block w-full rounded-xl border border-stone-300  focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white text-sm px-4 py-3 transition-colors outline-none!'
+  'bg-raised text-ink placeholder-ink-muted block w-full rounded-lg border border-line-strong  focus:border-primary focus:ring-2 focus:ring-focus focus:bg-raised text-sm px-4 py-3 transition-colors outline-none!'
 
 interface EventTextFieldsProps {
   location: string
@@ -27,11 +27,11 @@ export default function EventTextFields({
       <div>
         <label
           htmlFor='custom-event-location'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
+          className='mb-1.5 block text-sm font-medium text-ink'>
           {t('location')}
         </label>
         <div className='relative'>
-          <MapPin className='absolute top-1/2 left-4 size-4 -translate-y-1/2 text-stone-400' />
+          <MapPin className='absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-muted' />
           <input
             id='custom-event-location'
             type='text'
@@ -47,11 +47,11 @@ export default function EventTextFields({
       <div>
         <label
           htmlFor='custom-event-details'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
+          className='mb-1.5 block text-sm font-medium text-ink'>
           {t('details')}
         </label>
         <div className='relative'>
-          <AlignLeft className='absolute top-4 left-4 size-4 text-stone-400' />
+          <AlignLeft className='absolute top-4 left-4 size-4 text-ink-muted' />
           <textarea
             id='custom-event-details'
             rows={3}

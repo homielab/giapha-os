@@ -143,7 +143,7 @@ export default function MemberList({
 
       {(searchTerm || filterOption !== 'all') && (
         <p
-          className='-mt-4 mb-6 px-1 text-sm text-stone-500'
+          className='-mt-4 mb-6 px-1 text-sm text-ink-muted'
           aria-live='polite'>
           {t('showingMembers', {
             shown: filteredPersons.length,
@@ -178,7 +178,7 @@ export default function MemberList({
           )
         ) : (
           <div className='flex flex-col items-center gap-3 py-12 text-center'>
-            <p className='text-sm text-stone-500'>
+            <p className='text-sm text-ink-muted'>
               {initialPersons.length > 0
                 ? t('noMatchingMembers')
                 : t('noMembers')}
@@ -191,7 +191,8 @@ export default function MemberList({
                     setSearchTerm('')
                     setFilterOption('all')
                   }}
-                  className='btn'>
+                  className='vui-btn'
+                  data-variant='secondary'>
                   {t('clearFilters')}
                 </button>
               )}
@@ -199,7 +200,8 @@ export default function MemberList({
               <button
                 type='button'
                 onClick={() => setShowCreateMember(true)}
-                className='btn-primary'>
+                className='vui-btn'
+                data-variant='primary'>
                 <Plus className='size-4' strokeWidth={2.5} />
                 {t('addMember')}
               </button>
@@ -209,7 +211,7 @@ export default function MemberList({
 
         {remaining > 0 && (
           <div className='mt-8 flex flex-col items-center gap-3'>
-            <p className='text-sm text-stone-500' aria-live='polite'>
+            <p className='text-sm text-ink-muted' aria-live='polite'>
               {t('membersShownOfTotal', {
                 shown: shown.length,
                 total: sortedPersons.length
@@ -223,7 +225,8 @@ export default function MemberList({
                   visible: nextVisibleCount(visibleCount, sortedPersons.length)
                 })
               }
-              className='btn'>
+              className='vui-btn'
+              data-variant='secondary'>
               {t('showMoreMembers', { count: nextCount })}
             </button>
           </div>

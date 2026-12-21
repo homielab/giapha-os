@@ -35,7 +35,7 @@ export default function KinshipResult({
   return (
     <AnimatePresence mode='wait'>
       {result === null ? (
-        <m.div key='same' className='py-8 text-center text-stone-500'>
+        <m.div key='same' className='py-8 text-center text-ink-muted'>
           {t('chooseDifferentMembers')}
         </m.div>
       ) : (
@@ -47,9 +47,9 @@ export default function KinshipResult({
           transition={{ duration: 0.35 }}
           className='space-y-4'>
           {/* Description badge */}
-          <div className='flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4'>
-            <Sparkles className='size-5 shrink-0 text-amber-500' />
-            <p className='font-medium text-amber-800'>
+          <div className='flex items-center gap-3 rounded-lg border border-primary/30 bg-primary-soft px-5 py-4'>
+            <Sparkles className='size-5 shrink-0 text-primary' />
+            <p className='font-medium text-primary'>
               {describeKinship(result.description, t)}
             </p>
           </div>
@@ -60,14 +60,14 @@ export default function KinshipResult({
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1 }}
-              className='rounded-2xl border border-stone-200/60 bg-white/90 p-5'>
-              <p className='mb-3 text-sm font-medium text-stone-500'>
+              className='rounded-lg border border-line bg-raised/90 p-5'>
+              <p className='mb-3 text-sm font-medium text-ink-muted'>
                 {t('callsAs', {
                   name: personA.full_name,
                   other: personB.full_name
                 })}
               </p>
-              <p className='font-serif text-sm font-medium text-amber-600'>
+              <p className='font-display text-sm font-medium text-primary'>
                 {unknown
                   ? t('kinshipUnknownTerm')
                   : result.aCallsB || t('kinshipNoTerm')}
@@ -78,14 +78,14 @@ export default function KinshipResult({
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.15 }}
-              className='rounded-2xl border border-stone-200/60 bg-white/90 p-5'>
-              <p className='mb-3 text-sm font-medium text-stone-500'>
+              className='rounded-lg border border-line bg-raised/90 p-5'>
+              <p className='mb-3 text-sm font-medium text-ink-muted'>
                 {t('callsAs', {
                   name: personB.full_name,
                   other: personA.full_name
                 })}
               </p>
-              <p className='font-serif text-sm font-medium text-amber-600'>
+              <p className='font-display text-sm font-medium text-primary'>
                 {unknown
                   ? t('kinshipUnknownTerm')
                   : result.bCallsA || t('kinshipNoTerm')}
@@ -99,10 +99,10 @@ export default function KinshipResult({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.25 }}
-              className='rounded-2xl border border-stone-200/60 bg-stone-50 px-6 py-5'>
+              className='rounded-lg border border-line bg-canvas px-6 py-5'>
               <div className='mb-4 flex items-center gap-2'>
-                <GitMerge className='size-4 text-stone-500' />
-                <p className='text-sm font-medium text-stone-500'>
+                <GitMerge className='size-4 text-ink-muted' />
+                <p className='text-sm font-medium text-ink-muted'>
                   {t('relationPathAnalysis')}
                 </p>
               </div>
@@ -111,12 +111,12 @@ export default function KinshipResult({
                   <div
                     key={describePathStep(step, t)}
                     className='flex items-start gap-4'>
-                    <div className='mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white'>
-                      <span className='text-sm font-medium text-stone-500'>
+                    <div className='mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-line bg-raised'>
+                      <span className='text-sm font-medium text-ink-muted'>
                         {i + 1}
                       </span>
                     </div>
-                    <p className='pt-1 text-sm leading-relaxed text-stone-600'>
+                    <p className='pt-1 text-sm leading-relaxed text-ink-muted'>
                       {describePathStep(step, t)}
                     </p>
                   </div>
@@ -128,7 +128,7 @@ export default function KinshipResult({
           {/* Who is older is unknown: say whose data would settle it */}
           {result.description.uncertain &&
             result.description.uncertainPeople && (
-              <p className='px-1 text-sm text-amber-700'>
+              <p className='px-1 text-sm text-primary'>
                 {t('kinshipUncertainHint')}{' '}
                 {result.description.uncertainPeople.map((person, i) => (
                   <span key={person.id}>
@@ -146,7 +146,7 @@ export default function KinshipResult({
 
           {/* Spouse of an ancestor, not linked as parent: where to fix it */}
           {result.description.kind === 'spouseOfAncestor' && (
-            <p className='px-1 text-sm text-amber-700'>
+            <p className='px-1 text-sm text-primary'>
               {t('kinshipSpouseOfAncestorHint')}{' '}
               <Link
                 href={`/dashboard/members/${result.description.child.id}`}
@@ -159,14 +159,14 @@ export default function KinshipResult({
 
           {/* Gender 'other': why the term lists both forms */}
           {result.hasNeutralGender && (
-            <p className='px-1 text-sm text-stone-600'>
+            <p className='px-1 text-sm text-ink-muted'>
               {t('kinshipNeutralGenderHint')}
             </p>
           )}
 
           {/* Disclaimer for ambiguous terms */}
           {result.hasAmbiguousTerm && (
-            <p className='px-1 text-sm text-stone-500 italic'>
+            <p className='px-1 text-sm text-ink-muted italic'>
               {t('kinshipDisclaimer')}
             </p>
           )}

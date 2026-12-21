@@ -7,7 +7,7 @@ import { ReactNode } from 'react'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 const inputClasses =
-  'block w-full rounded-xl border border-stone-200/80 bg-white/50 py-3.5 pr-4 pl-11 text-stone-900 placeholder-stone-500 transition duration-200 outline-none focus:border-amber-400 focus:bg-white focus:ring-amber-400'
+  'block w-full rounded-lg border border-line bg-raised/50 py-3.5 pr-4 pl-11 text-ink placeholder-ink-muted transition duration-200 outline-none focus:border-primary focus:bg-raised focus:ring-focus'
 
 export function AuthField({
   id,
@@ -34,12 +34,12 @@ export function AuthField({
     <div className='relative'>
       <label
         htmlFor={id}
-        className='mb-1.5 ml-1 block text-sm font-medium text-stone-600'>
+        className='mb-1.5 ml-1 block text-sm font-medium text-ink-muted'>
         {label}
       </label>
       <div className='group relative flex items-center'>
         {icon && (
-          <span className='absolute left-3.5 size-5 text-stone-400 transition-colors group-focus-within:text-amber-500'>
+          <span className='absolute left-3.5 size-5 text-ink-muted transition-colors group-focus-within:text-primary'>
             {icon}
           </span>
         )}
@@ -74,7 +74,7 @@ export function AuthAlerts({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           role='alert'
-          className='rounded-xl border border-red-100/50 bg-red-50 p-3 text-center text-sm font-medium text-red-700'>
+          className='rounded-lg border border-danger/30 bg-danger-soft p-3 text-center text-sm font-medium text-danger'>
           {error}
         </m.div>
       )}
@@ -86,7 +86,7 @@ export function AuthAlerts({
           exit={{ opacity: 0, y: -10 }}
           role='status'
           aria-live='polite'
-          className='rounded-xl border border-teal-100/50 bg-teal-50 p-3 text-center text-sm font-medium text-teal-700'>
+          className='rounded-lg border border-success/30 bg-success-soft p-3 text-center text-sm font-medium text-success'>
           {successMessage}
         </m.div>
       )}
@@ -101,13 +101,13 @@ export function SsoNotice({ show, text }: { show: boolean; text: string }) {
     <m.div
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className='rounded-xl border border-amber-200/70 bg-amber-50 p-3 text-center text-sm font-medium text-amber-800'>
+      className='rounded-lg border border-primary/30 bg-primary-soft p-3 text-center text-sm font-medium text-primary'>
       <p>{text}</p>
       <a
         href={t('ssoGuideUrl')}
         target='_blank'
         rel='noopener noreferrer'
-        className='mt-2 inline-block font-medium text-amber-900 underline decoration-amber-400 underline-offset-2 hover:text-amber-700'>
+        className='mt-2 inline-block font-medium text-primary underline decoration-primary underline-offset-2 hover:text-primary'>
         {t('ssoGuide')}
       </a>
     </m.div>
@@ -121,8 +121,8 @@ export function DemoNotice({ show }: { show: boolean }) {
     <m.div
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className='mt-4 rounded-xl border border-amber-200/60 bg-amber-50 p-3'>
-      <p className='text-sm font-medium text-amber-800'>{t('demoNotice')}</p>
+      className='mt-4 rounded-lg border border-primary/30 bg-primary-soft p-3'>
+      <p className='text-sm font-medium text-primary'>{t('demoNotice')}</p>
     </m.div>
   )
 }
@@ -139,11 +139,11 @@ export function AuthSubmitButton({
     <button
       type='submit'
       disabled={loading}
-      className='group relative flex w-full items-center justify-center gap-2 rounded-xl border border-stone-800 bg-stone-900 px-4 py-4 text-sm font-medium text-white transition duration-300 hover:-translate-y-0.5 hover:bg-stone-800 focus:ring-2 focus:ring-stone-900 focus:ring-offset-2 focus:outline-none disabled:cursor-wait disabled:opacity-70'>
+      className='group relative flex w-full items-center justify-center gap-2 rounded-lg border border-ink bg-ink px-4 py-4 text-sm font-medium text-canvas transition duration-300 hover:-translate-y-0.5 hover:bg-ink focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:outline-none disabled:cursor-wait disabled:opacity-70'>
       {loading ? (
         <span className='flex items-center gap-2.5'>
           <svg
-            className='-ml-1 h-4 w-4 animate-spin text-white'
+            className='-ml-1 h-4 w-4 animate-spin text-snow'
             fill='none'
             viewBox='0 0 24 24'>
             <circle
@@ -190,7 +190,7 @@ export function AuthModeToggle({
         }
         onToggle(null)
       }}
-      className='w-full rounded-xl border border-stone-200/80 bg-white py-3.5 text-sm font-medium text-stone-600 transition-colors duration-200 hover:bg-stone-50 hover:text-stone-900 focus:outline-none'>
+      className='w-full rounded-lg border border-line bg-raised py-3.5 text-sm font-medium text-ink-muted transition-colors duration-200 hover:bg-canvas hover:text-ink focus:outline-none'>
       {isLogin ? t('noAccount') : t('hasAccount')}
     </button>
   )
@@ -204,8 +204,8 @@ export function AuthBackgroundDecor() {
       <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_800px_at_50%_-30%,#fef3c7,transparent)]'></div>
 
       <div className='pointer-events-none absolute inset-x-0 top-0 flex h-screen justify-center overflow-hidden'>
-        <div className='absolute top-[-10%] right-[-5%] h-[50vw] max-h-[600px] w-[50vw] max-w-[600px] rounded-full bg-amber-300/20 mix-blend-multiply blur-[100px]' />
-        <div className='absolute bottom-[0%] left-[-10%] h-[60vw] max-h-[800px] w-[60vw] max-w-[800px] rounded-full bg-rose-200/20 mix-blend-multiply blur-[120px]' />
+        <div className='absolute top-[-10%] right-[-5%] h-[50vw] max-h-[600px] w-[50vw] max-w-[600px] rounded-full bg-primary/20 mix-blend-multiply blur-[100px]' />
+        <div className='absolute bottom-[0%] left-[-10%] h-[60vw] max-h-[800px] w-[60vw] max-w-[800px] rounded-full bg-danger-soft/20 mix-blend-multiply blur-[120px]' />
       </div>
     </>
   )

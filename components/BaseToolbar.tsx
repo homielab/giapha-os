@@ -101,8 +101,8 @@ export default function BaseToolbar({
           onClick={() => setShowFilters(!showFilters)}
           className={`flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition duration-300 ${
             showFilters
-              ? 'border-amber-200 bg-amber-100/90 text-amber-800'
-              : 'border-stone-200/60 bg-white/80 text-stone-600 backdrop-blur-md hover:bg-white hover:text-stone-900'
+              ? 'border-primary/30 bg-primary-soft/90 text-primary'
+              : 'border-line bg-raised/80 text-ink-muted backdrop-blur-md hover:bg-raised hover:text-ink'
           }`}>
           <Filter className='size-4' aria-hidden='true' />
           <span className='hidden sm:inline'>{t('show')}</span>
@@ -116,32 +116,32 @@ export default function BaseToolbar({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.95 }}
               transition={{ duration: 0.15, ease: 'easeOut' }}
-              className='absolute top-full right-0 z-50 mt-2 flex w-48 flex-col gap-3 rounded-3xl border border-border bg-surface/95 p-4 backdrop-blur-xl'>
-              <div className='mb-1 text-sm font-medium text-stone-500'>
+              className='border-border bg-surface/95 absolute top-full right-0 z-50 mt-2 flex w-48 flex-col gap-3 rounded-lg border p-4 backdrop-blur-xl'>
+              <div className='mb-1 text-sm font-medium text-ink-muted'>
                 {t('display')}
               </div>
-              <label className='flex cursor-pointer items-center gap-2 text-sm text-stone-600 transition-colors select-none hover:text-stone-900'>
+              <label className='flex cursor-pointer items-center gap-2 text-sm text-ink-muted transition-colors select-none hover:text-ink'>
                 <input
                   type='checkbox'
                   checked={!showAvatar}
                   onChange={(e) => setShowAvatar(!e.target.checked)}
-                  className='size-4 cursor-pointer rounded text-amber-600 focus:ring-amber-500'
+                  className='size-4 cursor-pointer rounded text-primary focus:ring-focus'
                 />
                 {t('minimal')}
               </label>
               {setHideExpandButtons && (
-                <label className='flex cursor-pointer items-center gap-2 text-sm text-stone-600 transition-colors select-none hover:text-stone-900'>
+                <label className='flex cursor-pointer items-center gap-2 text-sm text-ink-muted transition-colors select-none hover:text-ink'>
                   <input
                     type='checkbox'
                     checked={!!hideExpandButtons}
                     onChange={(e) => setHideExpandButtons(e.target.checked)}
-                    className='size-4 cursor-pointer rounded text-amber-600 focus:ring-amber-500'
+                    className='size-4 cursor-pointer rounded text-primary focus:ring-focus'
                   />
                   {t('hideExpandCollapse')}
                 </label>
               )}
               {setAutoCollapseLevel && (
-                <label className='flex cursor-pointer items-center justify-between gap-2 text-sm text-stone-600 transition-colors select-none hover:text-stone-900'>
+                <label className='flex cursor-pointer items-center justify-between gap-2 text-sm text-ink-muted transition-colors select-none hover:text-ink'>
                   <span>{t('generations')}</span>
                   <input
                     type='number'
@@ -152,66 +152,66 @@ export default function BaseToolbar({
                       const val = e.target.valueAsNumber
                       setAutoCollapseLevel(Number.isFinite(val) ? val : 0)
                     }}
-                    className='w-14 rounded-lg border border-stone-200 px-2 py-1 text-center text-sm focus:ring-1 focus:ring-amber-400 focus:outline-none'
+                    className='w-14 rounded-md border border-line px-2 py-1 text-center text-sm focus:ring-1 focus:ring-focus focus:outline-none'
                   />
                 </label>
               )}
 
-              <div className='my-1 flex h-px w-full items-center gap-2 bg-stone-100 font-medium text-stone-400'></div>
-              <div className='mb-1 text-sm font-medium text-stone-500'>
+              <div className='my-1 flex h-px w-full items-center gap-2 bg-sunken font-medium text-ink-muted'></div>
+              <div className='mb-1 text-sm font-medium text-ink-muted'>
                 {t('filters')}
               </div>
-              <label className='flex cursor-pointer items-center gap-2 text-sm text-stone-600 transition-colors select-none hover:text-stone-900'>
+              <label className='flex cursor-pointer items-center gap-2 text-sm text-ink-muted transition-colors select-none hover:text-ink'>
                 <input
                   type='checkbox'
                   checked={hideDaughtersInLaw}
                   onChange={(e) => setHideDaughtersInLaw(e.target.checked)}
-                  className='size-4 cursor-pointer rounded text-amber-600 focus:ring-amber-500'
+                  className='size-4 cursor-pointer rounded text-primary focus:ring-focus'
                 />
                 {t('hideDaughtersInLaw')}
               </label>
-              <label className='flex cursor-pointer items-center gap-2 text-sm text-stone-600 transition-colors select-none hover:text-stone-900'>
+              <label className='flex cursor-pointer items-center gap-2 text-sm text-ink-muted transition-colors select-none hover:text-ink'>
                 <input
                   type='checkbox'
                   checked={hideSonsInLaw}
                   onChange={(e) => setHideSonsInLaw(e.target.checked)}
-                  className='size-4 cursor-pointer rounded text-amber-600 focus:ring-amber-500'
+                  className='size-4 cursor-pointer rounded text-primary focus:ring-focus'
                 />
                 {t('hideSonsInLaw')}
               </label>
-              <label className='flex cursor-pointer items-center gap-2 text-sm text-stone-600 transition-colors select-none hover:text-stone-900'>
+              <label className='flex cursor-pointer items-center gap-2 text-sm text-ink-muted transition-colors select-none hover:text-ink'>
                 <input
                   type='checkbox'
                   checked={hideDaughters}
                   onChange={(e) => setHideDaughters(e.target.checked)}
-                  className='size-4 cursor-pointer rounded text-amber-600 focus:ring-amber-500'
+                  className='size-4 cursor-pointer rounded text-primary focus:ring-focus'
                 />
                 {t('hideDaughters')}
               </label>
-              <label className='flex cursor-pointer items-center gap-2 text-sm text-stone-600 transition-colors select-none hover:text-stone-900'>
+              <label className='flex cursor-pointer items-center gap-2 text-sm text-ink-muted transition-colors select-none hover:text-ink'>
                 <input
                   type='checkbox'
                   checked={hideSons}
                   onChange={(e) => setHideSons(e.target.checked)}
-                  className='size-4 cursor-pointer rounded text-amber-600 focus:ring-amber-500'
+                  className='size-4 cursor-pointer rounded text-primary focus:ring-focus'
                 />
                 {t('hideSons')}
               </label>
-              <label className='flex cursor-pointer items-center gap-2 text-sm text-stone-600 transition-colors select-none hover:text-stone-900'>
+              <label className='flex cursor-pointer items-center gap-2 text-sm text-ink-muted transition-colors select-none hover:text-ink'>
                 <input
                   type='checkbox'
                   checked={hideMales}
                   onChange={(e) => setHideMales(e.target.checked)}
-                  className='size-4 cursor-pointer rounded text-amber-600 focus:ring-amber-500'
+                  className='size-4 cursor-pointer rounded text-primary focus:ring-focus'
                 />
                 {t('hideMales')}
               </label>
-              <label className='flex cursor-pointer items-center gap-2 text-sm text-stone-600 transition-colors select-none hover:text-stone-900'>
+              <label className='flex cursor-pointer items-center gap-2 text-sm text-ink-muted transition-colors select-none hover:text-ink'>
                 <input
                   type='checkbox'
                   checked={hideFemales}
                   onChange={(e) => setHideFemales(e.target.checked)}
-                  className='size-4 cursor-pointer rounded text-amber-600 focus:ring-amber-500'
+                  className='size-4 cursor-pointer rounded text-primary focus:ring-focus'
                 />
                 {t('hideFemales')}
               </label>

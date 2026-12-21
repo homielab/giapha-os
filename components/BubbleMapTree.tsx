@@ -282,8 +282,8 @@ export default function BubbleMapTree({
 
   if (error) {
     return (
-      <div className='absolute inset-0 flex items-center justify-center overflow-hidden rounded-2xl border border-stone-200/60 bg-stone-50 p-4 text-center'>
-        <span className='text-stone-500'>
+      <div className='absolute inset-0 flex items-center justify-center overflow-hidden rounded-lg border border-line bg-canvas p-4 text-center'>
+        <span className='text-ink-muted'>
           {t('unsupportedBrowser', { error: error.message })}
         </span>
       </div>
@@ -293,10 +293,8 @@ export default function BubbleMapTree({
   return (
     <div
       ref={fullscreenRef}
-      className={`absolute inset-0 overflow-hidden bg-stone-50 ${
-        isFullscreen
-          ? 'rounded-none border-0'
-          : 'rounded-2xl border border-stone-200/60'
+      className={`absolute inset-0 overflow-hidden bg-canvas ${
+        isFullscreen ? 'rounded-none border-0' : 'rounded-lg border border-line'
       }`}>
       {/* In the toolbar row like the other views; inside the canvas in
           full screen, where that row is hidden. */}

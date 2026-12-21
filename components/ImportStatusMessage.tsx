@@ -27,10 +27,10 @@ export default function ImportStatusMessage({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           {...noticeAria(status.type)}
-          className={`flex items-center gap-3 rounded-xl border p-4 ${
+          className={`flex items-center gap-3 rounded-lg border p-4 ${
             status.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-              : 'border-rose-200 bg-rose-50 text-rose-800'
+              ? 'border-success/30 bg-success-soft text-success'
+              : 'border-danger/30 bg-danger-soft text-danger'
           }`}>
           {status.type === 'success' ? (
             <CheckCircle2 className='size-5 shrink-0' />

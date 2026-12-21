@@ -20,17 +20,17 @@ export default function GalleryViewSwitcher({
     { view: 'grid' as const, label: t('gridView'), Icon: LayoutGrid }
   ]
   return (
-    <div className='flex items-center rounded-xl border border-stone-200/60 bg-stone-100 p-1'>
+    <div className='flex items-center rounded-lg border border-line bg-sunken p-1'>
       {options.map(({ view, label, Icon }) => (
         <button
           key={view}
           type='button'
           onClick={() => onChange(view)}
           {...toggleButtonProps(label, value === view)}
-          className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+          className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition ${
             value === view
-              ? 'bg-white text-stone-900 shadow-xs'
-              : 'text-stone-500 hover:text-stone-800'
+              ? 'bg-raised text-ink shadow-sm'
+              : 'text-ink-muted hover:text-ink'
           }`}
           title={label}>
           <Icon className='size-4' aria-hidden='true' />

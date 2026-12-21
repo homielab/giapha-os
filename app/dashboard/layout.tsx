@@ -26,12 +26,12 @@ export default async function DashboardLayout({
 
   if (!profile?.is_active) {
     return (
-      <div className='flex min-h-screen flex-col bg-neutral font-sans text-primary'>
-        <header className='sticky top-0 z-30 border-b border-stone-200 bg-white/80 transition-colors duration-200'>
+      <div className='flex min-h-screen flex-col bg-canvas font-sans text-primary'>
+        <header className='sticky top-0 z-30 border-b border-line bg-raised/80 transition-colors duration-200'>
           <div className='mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8'>
             <div className='flex items-center gap-4'>
               <Link href='/' className='group flex items-center gap-2'>
-                <h1 className='font-serif text-xl font-semibold text-stone-800 transition-colors group-hover:text-amber-700 sm:text-2xl'>
+                <h1 className='font-display text-xl font-semibold text-ink transition-colors group-hover:text-primary sm:text-2xl'>
                   {config.siteName}
                 </h1>
               </Link>
@@ -45,8 +45,8 @@ export default async function DashboardLayout({
           </div>
         </header>
         <main className='flex flex-1 flex-col items-center justify-center p-4'>
-          <div className='card-feature w-full max-w-md text-center'>
-            <div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 text-amber-600'>
+          <div className='w-full max-w-md rounded-lg bg-raised p-8 text-center shadow-sm'>
+            <div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft text-primary'>
               <svg
                 className='size-8'
                 fill='none'
@@ -60,27 +60,27 @@ export default async function DashboardLayout({
                 />
               </svg>
             </div>
-            <h2 className='mb-2 font-serif text-2xl font-semibold text-stone-800'>
+            <h2 className='mb-2 font-display text-2xl font-semibold text-ink'>
               {t('pendingTitle')}
             </h2>
-            <p className='text-stone-600'>{t('pendingDescription')}</p>
-            <p className='mt-4 text-sm text-stone-500 italic'>
+            <p className='text-ink-muted'>{t('pendingDescription')}</p>
+            <p className='mt-4 text-sm text-ink-muted italic'>
               {t('pendingNote')}
             </p>
           </div>
         </main>
-        <Footer className='mt-auto border-t border-stone-200 bg-white' />
+        <Footer className='mt-auto border-t border-line bg-raised' />
       </div>
     )
   }
 
   return (
     <UserProvider user={user} profile={profile}>
-      <div className='flex min-h-screen flex-col bg-neutral font-sans text-primary print:bg-white'>
+      <div className='flex min-h-screen flex-col bg-canvas font-sans text-primary print:bg-raised'>
         <DashboardHeader />
         {children}
         <Footer
-          className='mt-auto border-t border-stone-200 bg-white'
+          className='mt-auto border-t border-line bg-raised'
           showDisclaimer={true}
         />
       </div>

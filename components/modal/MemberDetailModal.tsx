@@ -51,7 +51,7 @@ export function ModalHeaderActions({
         /* In edit mode — show back button */
         <button
           onClick={onBack}
-          className='inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-stone-200/50 bg-stone-100/80 px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors duration-300 hover:bg-stone-200'>
+          className='inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-line bg-sunken/80 px-3 py-2.5 text-sm font-medium text-ink transition-colors duration-300 hover:bg-line'>
           <ArrowLeft className='size-4' />
           <span className='hidden sm:inline'>{t('backToPrevious')}</span>
         </button>
@@ -61,18 +61,23 @@ export function ModalHeaderActions({
             {/* Every role; the new URL has no memberModalId, so the modal closes */}
             <ViewOnTreeLink
               personId={person.id}
-              className='btn-amber text-sm'
+              className='vui-btn'
+              data-variant='primary'
               compact
             />
             {canEdit && (
               <>
                 <Link
                   href={`/dashboard/members/${person.id}`}
-                  className='btn-amber text-sm'>
+                  className='vui-btn'
+                  data-variant='primary'>
                   <ExternalLink className='size-4' />
                   <span className='hidden sm:inline'>{t('view')}</span>
                 </Link>
-                <button onClick={onStartEdit} className='btn-amber text-sm'>
+                <button
+                  onClick={onStartEdit}
+                  className='vui-btn'
+                  data-variant='primary'>
                   <Edit2 className='size-4' />
                   <span className='hidden sm:inline'>{t('editMember')}</span>
                 </button>
@@ -83,7 +88,7 @@ export function ModalHeaderActions({
       )}
       <button
         onClick={onClose}
-        className='flex size-10 items-center justify-center rounded-full border border-stone-200/50 bg-stone-100/80 text-stone-600 transition-colors hover:bg-stone-200 hover:text-stone-900'
+        className='flex size-10 items-center justify-center rounded-full border border-line bg-sunken/80 text-ink-muted transition-colors hover:bg-line hover:text-ink'
         aria-label={t('close')}>
         <X className='size-5' />
       </button>
@@ -324,7 +329,7 @@ export default function MemberDetailModal() {
           transition={{ duration: 0.15, ease: 'easeOut' }}
           ref={dialogRef}
           aria-label={dialogLabel}
-          className='items-center justify-center bg-stone-900/50 outline-none open:flex sm:p-6'>
+          className='items-center justify-center bg-scrim/50 outline-none open:flex sm:p-6'>
           {/* Click-away backdrop (disabled while editing/creating to avoid accidental close) */}
           {!isEditing && !showCreateMember && (
             <button
@@ -347,7 +352,7 @@ export default function MemberDetailModal() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.98, opacity: 0 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='relative flex h-full w-full max-w-4xl flex-col overflow-hidden bg-white sm:h-[90dvh] sm:rounded-3xl sm:border sm:border-stone-200'>
+            className='relative flex h-full w-full max-w-4xl flex-col overflow-hidden bg-raised sm:h-[90dvh] sm:rounded-lg sm:border sm:border-line'>
             <ModalHeaderActions
               isEditing={isEditing}
               canEdit={canEdit}

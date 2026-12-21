@@ -44,7 +44,7 @@ export default function MemberDeathFields({
 }: MemberDeathFieldsProps) {
   const { t } = useI18n()
   return (
-    <div className='rounded-2xl border border-stone-200/60 bg-stone-50/50 p-5 md:col-span-2'>
+    <div className='rounded-lg border border-line bg-canvas/50 p-5 md:col-span-2'>
       <div className='flex flex-col gap-4'>
         <label className='group flex items-center gap-3'>
           <div className='relative flex items-center'>
@@ -54,11 +54,11 @@ export default function MemberDeathFields({
               onChange={(e) => onDeceasedChange(e.target.checked)}
               className='peer sr-only'
             />
-            <div className='flex size-5 items-center justify-center rounded border-2 border-stone-300 transition-colors peer-checked:border-stone-600 peer-checked:bg-stone-600'>
+            <div className='flex size-5 items-center justify-center rounded border-2 border-line-strong transition-colors peer-checked:border-ink peer-checked:bg-line-strong'>
               <CheckboxIcon checked={isDeceased} />
             </div>
           </div>
-          <span className='text-sm font-medium text-stone-700 transition-colors group-hover:text-stone-900'>
+          <span className='text-sm font-medium text-ink transition-colors group-hover:text-ink'>
             {t('deceasedStatus')}
           </span>
         </label>
@@ -71,7 +71,7 @@ export default function MemberDeathFields({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             className='mt-5 overflow-hidden'>
-            <p className='mb-4 text-sm text-stone-500 italic'>
+            <p className='mb-4 text-sm text-ink-muted italic'>
               {t('dateHint')}
             </p>
 
@@ -81,7 +81,7 @@ export default function MemberDeathFields({
                 <label
                   id='member-lunar-death-date-label'
                   htmlFor='member-lunar-death-day'
-                  className='mb-2 block text-sm font-medium text-stone-700'>
+                  className='mb-2 block text-sm font-medium text-ink'>
                   {t('lunarDeathDate')}
                 </label>
                 <div
@@ -124,12 +124,12 @@ export default function MemberDeathFields({
                   />
                 </div>
                 {hasLeapMonth(deathLunarMonth, deathLunarYear) && (
-                  <label className='mt-2 flex items-center gap-2 text-sm text-stone-600'>
+                  <label className='mt-2 flex items-center gap-2 text-sm text-ink-muted'>
                     <input
                       type='checkbox'
                       checked={deathLunarLeap}
                       onChange={(e) => onLunarLeapChange(e.target.checked)}
-                      className='size-4 rounded border-stone-300'
+                      className='size-4 rounded border-line-strong'
                     />
                     {t('lunarLeapMonth')}
                   </label>
@@ -141,7 +141,7 @@ export default function MemberDeathFields({
                 <label
                   id='member-death-date-label'
                   htmlFor='member-death-day'
-                  className='mb-2 block text-sm font-medium text-stone-700'>
+                  className='mb-2 block text-sm font-medium text-ink'>
                   {t('solarDeathDate')}
                 </label>
                 <div
@@ -189,7 +189,7 @@ export default function MemberDeathFields({
               <div>
                 <label
                   htmlFor='member-burial-place'
-                  className='mb-2 block text-sm font-medium text-stone-700'>
+                  className='mb-2 block text-sm font-medium text-ink'>
                   {t('burialPlace')}
                 </label>
                 <input
@@ -213,7 +213,7 @@ export default function MemberDeathFields({
 export function DeceasedPhoneWarning() {
   const { t } = useI18n()
   return (
-    <p className='mt-1.5 flex items-center gap-1 text-sm font-medium text-rose-500'>
+    <p className='mt-1.5 flex items-center gap-1 text-sm font-medium text-danger'>
       <AlertCircle className='size-3' />
       {t('deceasedPhone')}
     </p>

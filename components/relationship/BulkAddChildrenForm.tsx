@@ -54,8 +54,8 @@ export default function BulkAddChildrenForm({
   }
 
   return (
-    <div className='mt-4 rounded-xl border border-sky-200 bg-sky-50/50 p-4 sm:p-5'>
-      <h4 className='mb-3 text-base font-semibold text-sky-800'>
+    <div className='mt-4 rounded-lg border border-info/30 bg-info-soft/50 p-4 sm:p-5'>
+      <h4 className='mb-3 text-base font-semibold text-info'>
         {t('addBulkChildren')}
       </h4>
 
@@ -63,7 +63,7 @@ export default function BulkAddChildrenForm({
         <div>
           <label
             htmlFor='bulk-spouse'
-            className='mb-1 block text-sm font-medium text-stone-600'>
+            className='mb-1 block text-sm font-medium text-ink-muted'>
             {t('otherParent')}
           </label>
           <select
@@ -71,7 +71,7 @@ export default function BulkAddChildrenForm({
             name='bulk-spouse'
             value={selectedSpouseId}
             onChange={(e) => onSpouseChange(e.target.value)}
-            className='block w-full max-w-full rounded-lg border border-stone-300 bg-white p-2 text-sm text-stone-900 transition-colors focus:border-sky-500 focus:ring-sky-500 sm:p-2.5'>
+            className='block w-full max-w-full rounded-md border border-line-strong bg-raised p-2 text-sm text-ink transition-colors focus:border-info focus:ring-focus sm:p-2.5'>
             <option value='unknown'>{t('unknownOtherParent')}</option>
             {spouseOptions.map((rel) => (
               <option key={rel.id} value={rel.targetPerson.id}>
@@ -82,21 +82,21 @@ export default function BulkAddChildrenForm({
         </div>
 
         <div className='space-y-3'>
-          <span className='mb-1 block text-sm font-medium text-stone-600'>
+          <span className='mb-1 block text-sm font-medium text-ink-muted'>
             {t('childrenList')}
           </span>
           {bulkChildren.map((child, index) => (
             <div
               key={child.id}
-              className='rounded-xl border border-stone-200/80 bg-white p-3 sm:p-4'>
+              className='rounded-lg border border-line bg-raised p-3 sm:p-4'>
               {/* Header: number + remove */}
               <div className='mb-2.5 flex items-center justify-between'>
-                <span className='rounded-md bg-sky-50 px-2 py-0.5 text-sm font-medium text-sky-600'>
+                <span className='rounded-md bg-info-soft px-2 py-0.5 text-sm font-medium text-info'>
                   {t('nthChild', { count: index + 1 })}
                 </span>
                 <button
                   onClick={() => removeRow(index)}
-                  className='rounded-lg p-1.5 text-sm text-stone-500 transition-colors hover:bg-red-50 hover:text-red-500'
+                  className='rounded-md p-1.5 text-sm text-ink-muted transition-colors hover:bg-danger-soft hover:text-danger'
                   title={t('remove')}>
                   ✕
                 </button>
@@ -114,7 +114,7 @@ export default function BulkAddChildrenForm({
                   onChange={(e) =>
                     updateRow(index, { birthOrder: e.target.value })
                   }
-                  className='w-14 shrink-0 rounded-lg border border-stone-300 bg-stone-50 px-1 py-2 text-center text-sm text-stone-900 placeholder-stone-500 transition-colors focus:border-sky-500 focus:ring-sky-500'
+                  className='w-14 shrink-0 rounded-md border border-line-strong bg-canvas px-1 py-2 text-center text-sm text-ink placeholder-ink-muted transition-colors focus:border-info focus:ring-focus'
                 />
                 <input
                   id={`child-name-${child.id}`}
@@ -125,7 +125,7 @@ export default function BulkAddChildrenForm({
                   maxLength={MAX_NAME}
                   value={child.name}
                   onChange={(e) => updateRow(index, { name: e.target.value })}
-                  className='w-[calc(100%-4rem)] min-w-0 rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-sm text-stone-900 placeholder-stone-500 transition-colors focus:border-sky-500 focus:ring-sky-500 sm:w-auto sm:flex-1'
+                  className='w-[calc(100%-4rem)] min-w-0 rounded-md border border-line-strong bg-canvas px-3 py-2 text-sm text-ink placeholder-ink-muted transition-colors focus:border-info focus:ring-focus sm:w-auto sm:flex-1'
                 />
                 <select
                   id={`child-gender-${child.id}`}
@@ -137,7 +137,7 @@ export default function BulkAddChildrenForm({
                       gender: e.target.value as 'male' | 'female' | 'other'
                     })
                   }
-                  className='w-[calc(50%-0.25rem)] shrink-0 rounded-lg border border-stone-300 bg-stone-50 px-2 py-2 text-sm text-stone-900 transition-colors focus:border-sky-500 focus:ring-sky-500 sm:w-24'>
+                  className='w-[calc(50%-0.25rem)] shrink-0 rounded-md border border-line-strong bg-canvas px-2 py-2 text-sm text-ink transition-colors focus:border-info focus:ring-focus sm:w-24'>
                   <option value='male'>{t('male')}</option>
                   <option value='female'>{t('female')}</option>
                   <option value='other'>{t('otherGender')}</option>
@@ -152,7 +152,7 @@ export default function BulkAddChildrenForm({
                   onChange={(e) =>
                     updateRow(index, { birthYear: e.target.value })
                   }
-                  className='w-[calc(50%-0.25rem)] shrink-0 rounded-lg border border-stone-300 bg-stone-50 px-2 py-2 text-sm text-stone-900 placeholder-stone-500 transition-colors focus:border-sky-500 focus:ring-sky-500 sm:w-24'
+                  className='w-[calc(50%-0.25rem)] shrink-0 rounded-md border border-line-strong bg-canvas px-2 py-2 text-sm text-ink placeholder-ink-muted transition-colors focus:border-info focus:ring-focus sm:w-24'
                 />
               </div>
             </div>
@@ -160,23 +160,23 @@ export default function BulkAddChildrenForm({
 
           <button
             onClick={addRow}
-            className='w-full rounded-xl border-2 border-dashed border-sky-200 bg-sky-50/50 py-2.5 text-sm font-medium text-sky-600 transition-colors hover:border-sky-300 hover:bg-sky-50'>
+            className='w-full rounded-lg border-2 border-dashed border-info/30 bg-info-soft/50 py-2.5 text-sm font-medium text-info transition-colors hover:border-info/30 hover:bg-info-soft'>
             + {t('addRow')}
           </button>
         </div>
 
-        <div className='flex gap-2 border-t border-stone-200 pt-4'>
+        <div className='flex gap-2 border-t border-line pt-4'>
           <button
             onClick={onSave}
             disabled={
               processing || bulkChildren.every((c) => c.name.trim() === '')
             }
-            className='flex-1 rounded-md bg-sky-600 py-2 text-sm font-medium text-white transition-colors hover:bg-sky-700 disabled:opacity-50 sm:rounded-lg sm:py-2.5'>
+            className='flex-1 rounded-md bg-info py-2 text-sm font-medium text-canvas transition-colors hover:bg-info disabled:opacity-50 sm:rounded-md sm:py-2.5'>
             {processing ? t('saving') : t('saveAll')}
           </button>
           <button
             onClick={onCancel}
-            className='rounded-md border border-stone-300 bg-white px-4 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-50 sm:rounded-lg sm:py-2.5'>
+            className='rounded-md border border-line-strong bg-raised px-4 py-2 text-sm text-ink transition-colors hover:bg-canvas sm:rounded-md sm:py-2.5'>
             {t('cancel')}
           </button>
         </div>

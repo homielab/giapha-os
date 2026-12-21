@@ -11,7 +11,7 @@ import {
 } from '@/utils/eventHelpers'
 
 const inputClasses =
-  'bg-white text-stone-900 block w-full rounded-xl border border-stone-300  focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white text-sm px-4 py-3 transition-colors outline-none!'
+  'bg-raised text-ink block w-full rounded-lg border border-line-strong  focus:border-primary focus:ring-2 focus:ring-focus focus:bg-raised text-sm px-4 py-3 transition-colors outline-none!'
 
 const LABELS: Record<CustomEventRecurrence, TranslationKey> = {
   none: 'recurrenceNone',
@@ -33,11 +33,11 @@ export default function EventRecurrenceField({
     <div>
       <label
         htmlFor='custom-event-recurrence'
-        className='mb-1.5 block text-sm font-medium text-stone-700'>
+        className='mb-1.5 block text-sm font-medium text-ink'>
         {t('eventRecurrence')}
       </label>
       <div className='relative'>
-        <Repeat className='pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-stone-400' />
+        <Repeat className='pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-muted' />
         <select
           id='custom-event-recurrence'
           value={recurrence}
@@ -58,7 +58,7 @@ export default function EventRecurrenceField({
       {recurrence === 'yearly_lunar' && (
         <p
           id='custom-event-recurrence-hint'
-          className='mt-1.5 text-sm text-stone-500'>
+          className='mt-1.5 text-sm text-ink-muted'>
           {t('recurrenceLunarHint')}
         </p>
       )}

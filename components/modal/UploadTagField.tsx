@@ -30,9 +30,7 @@ export default function UploadTagField({
 
   return (
     <div role='group' aria-labelledby={labelId}>
-      <p
-        id={labelId}
-        className='mb-1.5 block text-sm font-medium text-stone-700'>
+      <p id={labelId} className='mb-1.5 block text-sm font-medium text-ink'>
         {t('galleryTagMembers')}
       </p>
       {selected.length > 0 && (
@@ -40,7 +38,7 @@ export default function UploadTagField({
           {selected.map((person) => (
             <li
               key={person.id}
-              className='inline-flex items-center gap-1 rounded-full bg-amber-50 py-1 pr-1 pl-3 text-sm font-medium text-amber-900'>
+              className='inline-flex items-center gap-1 rounded-full bg-primary-soft py-1 pr-1 pl-3 text-sm font-medium text-primary'>
               <span>{person.full_name}</span>
               <button
                 type='button'
@@ -48,7 +46,7 @@ export default function UploadTagField({
                   onChange(selectedIds.filter((id) => id !== person.id))
                 }
                 aria-label={t('galleryTagRemove', { name: person.full_name })}
-                className='flex size-6 items-center justify-center rounded-full text-amber-800 transition-colors hover:bg-amber-100'>
+                className='flex size-6 items-center justify-center rounded-full text-primary transition-colors hover:bg-primary-soft'>
                 <X className='size-3.5' aria-hidden='true' />
               </button>
             </li>

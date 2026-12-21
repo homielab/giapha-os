@@ -6,7 +6,7 @@ import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 const fieldClasses =
-  'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-stone-900 placeholder-stone-500 transition-colors focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none sm:py-2.5'
+  'w-full rounded-md border border-line-strong bg-raised px-3 py-2 text-ink placeholder-ink-muted transition-colors focus:border-primary focus:ring-1 focus:ring-focus focus:outline-none sm:py-2.5'
 
 interface AdminCreateUserModalProps {
   isCreating: boolean
@@ -26,18 +26,18 @@ export default function AdminCreateUserModal({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className='items-center justify-center bg-stone-900/40 p-4 backdrop-blur-sm transition-opacity duration-300 outline-none open:flex'>
-      <div className='w-full max-w-md transform overflow-hidden rounded-2xl border border-stone-200/60 bg-white/95 backdrop-blur-xl transition-colors'>
-        <div className='flex items-center justify-between border-b border-stone-100/80 bg-stone-50/50 px-6 py-5'>
+      className='items-center justify-center bg-scrim/40 p-4 backdrop-blur-sm transition-opacity duration-300 outline-none open:flex'>
+      <div className='w-full max-w-md transform overflow-hidden rounded-lg border border-line bg-raised/95 backdrop-blur-xl transition-colors'>
+        <div className='flex items-center justify-between border-b border-line bg-canvas/50 px-6 py-5'>
           <h3
             id={titleId}
-            className='font-serif text-xl font-semibold text-stone-800'>
+            className='font-display text-xl font-semibold text-ink'>
             {t('adminCreateTitle')}
           </h3>
           <button
             onClick={onClose}
             aria-label={t('close')}
-            className='flex size-8 items-center justify-center rounded-full text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-600'>
+            className='flex size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink-muted'>
             <svg
               className='size-5'
               fill='none'
@@ -58,8 +58,8 @@ export default function AdminCreateUserModal({
             <div>
               <label
                 htmlFor='admin-create-email'
-                className='mb-1 block text-sm font-medium text-stone-700'>
-                {t('adminEmail')} <span className='text-red-500'>*</span>
+                className='mb-1 block text-sm font-medium text-ink'>
+                {t('adminEmail')} <span className='text-danger'>*</span>
               </label>
               <input
                 id='admin-create-email'
@@ -75,8 +75,8 @@ export default function AdminCreateUserModal({
             <div>
               <label
                 htmlFor='admin-create-password'
-                className='mb-1 block text-sm font-medium text-stone-700'>
-                {t('password')} <span className='text-red-500'>*</span>
+                className='mb-1 block text-sm font-medium text-ink'>
+                {t('password')} <span className='text-danger'>*</span>
               </label>
               <input
                 id='admin-create-password'
@@ -92,7 +92,7 @@ export default function AdminCreateUserModal({
             <div>
               <label
                 htmlFor='admin-create-role'
-                className='mb-1 block text-sm font-medium text-stone-700'>
+                className='mb-1 block text-sm font-medium text-ink'>
                 {t('adminRole')}
               </label>
               <select
@@ -109,7 +109,7 @@ export default function AdminCreateUserModal({
             <div>
               <label
                 htmlFor='admin-create-status'
-                className='mb-1 block text-sm font-medium text-stone-700'>
+                className='mb-1 block text-sm font-medium text-ink'>
                 {t('adminStatus')}
               </label>
               <select
@@ -124,10 +124,18 @@ export default function AdminCreateUserModal({
           </div>
 
           <div className='mt-8 flex justify-end gap-3 pt-2'>
-            <button type='button' onClick={onClose} className='btn'>
+            <button
+              type='button'
+              onClick={onClose}
+              className='vui-btn'
+              data-variant='secondary'>
               {t('adminCancel')}
             </button>
-            <button type='submit' disabled={isCreating} className='btn-primary'>
+            <button
+              type='submit'
+              disabled={isCreating}
+              className='vui-btn'
+              data-variant='primary'>
               {isCreating ? t('adminCreating') : t('adminCreateUser')}
             </button>
           </div>

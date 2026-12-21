@@ -19,19 +19,21 @@ export default function UploadModalActions({
 }: UploadModalActionsProps) {
   const { t } = useI18n()
   return (
-    <div className='flex justify-end gap-3 border-t border-stone-100 pt-4'>
+    <div className='flex justify-end gap-3 border-t border-line pt-4'>
       <button
         type='button'
         onClick={onClose}
         disabled={isUploading}
-        className='btn'>
+        className='vui-btn'
+        data-variant='secondary'>
         {t('restoreCancel')}
       </button>
       <button
         type='submit'
         form='upload-form'
         disabled={isUploading || !canSubmit}
-        className='btn-primary flex items-center gap-2'>
+        className='vui-btn'
+        data-variant='primary'>
         {isUploading ? (
           <>
             <Loader2 className='size-4 animate-spin' />

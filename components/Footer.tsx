@@ -15,10 +15,10 @@ export default function Footer({
 
   return (
     <footer
-      className={`py-8 text-center text-sm text-stone-500 ${className} backdrop-blur-sm print:hidden`}>
+      className={`py-8 text-center text-sm text-ink-muted ${className} backdrop-blur-sm print:hidden`}>
       <div className='mx-auto max-w-7xl px-4'>
         {showDisclaimer && (
-          <p className='mb-4 inline-block rounded-full border border-amber-200/50 bg-amber-50 px-3 py-1 text-sm text-amber-800/80'>
+          <p className='mb-4 inline-block rounded-full border border-primary/30 bg-primary-soft px-3 py-1 text-sm text-primary'>
             {t('footerDisclaimer')}
           </p>
         )}
@@ -27,7 +27,7 @@ export default function Footer({
             href='https://github.com/homielab/giapha-os'
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-flex items-center gap-1.5 font-medium text-stone-600 transition-colors hover:text-amber-700'>
+            className='inline-flex items-center gap-1.5 font-medium text-ink-muted transition-colors hover:text-primary'>
             <svg
               viewBox='0 0 24 24'
               width='16'
@@ -46,7 +46,7 @@ export default function Footer({
             href='https://homielab.com'
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-flex items-center gap-1.5 font-medium text-green-600 transition-colors hover:text-amber-700'>
+            className='inline-flex items-center gap-1.5 font-medium text-success transition-colors hover:text-primary'>
             HomieLab
           </a>
         </p>

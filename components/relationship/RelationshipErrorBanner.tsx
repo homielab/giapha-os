@@ -3,8 +3,8 @@
 import { useI18n } from '@/lib/i18n/useI18n'
 
 const TONES = {
-  error: 'border-red-100 bg-red-50 text-red-600',
-  warning: 'border-amber-200 bg-amber-50 text-amber-800'
+  error: 'border-danger/30 bg-danger-soft text-danger',
+  warning: 'border-primary/30 bg-primary-soft text-primary'
 }
 
 export default function RelationshipErrorBanner({
@@ -20,10 +20,10 @@ export default function RelationshipErrorBanner({
   return (
     <div
       role='alert'
-      className={`animate-in fade-in slide-in-from-top-2 mt-4 flex items-center justify-between gap-2 rounded-xl border p-3 text-sm ${TONES[tone]}`}>
+      className={`animate-in fade-in slide-in-from-top-2 mt-4 flex items-center justify-between gap-2 rounded-lg border p-3 text-sm ${TONES[tone]}`}>
       <div className='flex items-center gap-2'>
         <svg
-          className={`h-5 w-5 shrink-0 ${tone === 'warning' ? 'text-amber-500' : 'text-red-500'}`}
+          className={`h-5 w-5 shrink-0 ${tone === 'warning' ? 'text-primary' : 'text-danger'}`}
           fill='none'
           viewBox='0 0 24 24'
           stroke='currentColor'>
@@ -39,7 +39,7 @@ export default function RelationshipErrorBanner({
       <button
         onClick={onDismiss}
         aria-label={t('clearError')}
-        className={`p-1 transition-colors ${tone === 'warning' ? 'text-amber-500 hover:text-amber-700' : 'text-red-400 hover:text-red-600'}`}>
+        className={`p-1 transition-colors ${tone === 'warning' ? 'text-primary hover:text-primary' : 'text-danger hover:text-danger'}`}>
         <svg
           className='h-4 w-4'
           fill='none'

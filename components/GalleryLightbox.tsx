@@ -45,7 +45,7 @@ export default function GalleryLightbox({
   const hasPrev = !!onPrev && position > 1
   const hasNext = !!onNext && position < total
   const navButton =
-    'absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/40 p-3 text-white/80 transition-colors hover:bg-black/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-30'
+    'absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-scrim/40 p-3 text-snow transition-colors hover:bg-scrim/60 hover:text-snow disabled:cursor-not-allowed disabled:opacity-30'
   return (
     <dialog
       ref={dialogRef}
@@ -60,22 +60,22 @@ export default function GalleryLightbox({
           onNext?.()
         }
       }}
-      className='animate-in fade-in items-center justify-center bg-black/90 p-4 backdrop-blur-sm duration-200 outline-none open:flex'>
+      className='animate-in fade-in items-center justify-center bg-scrim/90 p-4 backdrop-blur-sm duration-200 outline-none open:flex'>
       <button
         onClick={onClose}
         aria-label={t('close')}
-        className='absolute top-4 right-4 z-10 rounded-full p-3 text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:top-8 sm:right-8'>
+        className='absolute top-4 right-4 z-10 rounded-full p-3 text-snow transition-colors hover:bg-raised/10 hover:text-snow sm:top-8 sm:right-8'>
         <X className='size-6' />
       </button>
 
-      <div className='flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-stone-950 shadow-2xl lg:flex-row'>
+      <div className='flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-ink shadow-md lg:flex-row'>
         {/* Image Section */}
-        <div className='relative flex min-h-[50vh] flex-1 items-center justify-center bg-black/50 p-4 lg:min-h-0'>
+        <div className='relative flex min-h-[50vh] flex-1 items-center justify-center bg-scrim/50 p-4 lg:min-h-0'>
           <GalleryImage
             item={item}
             width={1200}
             height={800}
-            className='max-h-[80vh] max-w-full rounded-lg object-contain'
+            className='max-h-[80vh] max-w-full rounded-md object-contain'
           />
           {total > 1 && (
             <>
@@ -97,7 +97,7 @@ export default function GalleryLightbox({
               </button>
               <p
                 aria-live='polite'
-                className='absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-sm font-medium text-white tabular-nums'>
+                className='absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-scrim/50 px-3 py-1 text-sm font-medium text-snow tabular-nums'>
                 {t('galleryImagePosition', { position, total })}
               </p>
             </>
@@ -105,16 +105,16 @@ export default function GalleryLightbox({
         </div>
 
         {/* Content Section */}
-        <div className='flex max-h-[40vh] w-full flex-col overflow-y-auto bg-white lg:max-h-none lg:w-96'>
+        <div className='flex max-h-[40vh] w-full flex-col overflow-y-auto bg-raised lg:max-h-none lg:w-96'>
           <div className='flex-1 p-6 sm:p-8'>
             <h2
               id={titleId}
-              className='mb-4 text-2xl leading-tight font-semibold text-stone-800'>
+              className='mb-4 text-2xl leading-tight font-semibold text-ink'>
               {item.title}
             </h2>
 
             {item.event_date && (
-              <div className='mb-6 flex items-center gap-2 border-b border-stone-100 pb-6 font-medium text-stone-500'>
+              <div className='mb-6 flex items-center gap-2 border-b border-line pb-6 font-medium text-ink-muted'>
                 <CalendarDays className='size-4' />
                 <span>{dayjs(item.event_date).format('DD/MM/YYYY')}</span>
               </div>
@@ -122,7 +122,7 @@ export default function GalleryLightbox({
 
             {people.length > 0 && (
               <div className='mb-6'>
-                <h3 className='mb-2 text-sm font-medium text-stone-500'>
+                <h3 className='mb-2 text-sm font-medium text-ink-muted'>
                   {t('galleryInPhoto')}
                 </h3>
                 <ul className='flex flex-wrap gap-2'>
@@ -130,7 +130,7 @@ export default function GalleryLightbox({
                     <li key={person.id}>
                       <Link
                         href={`/dashboard/members/${person.id}`}
-                        className='inline-block rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-900 transition-colors hover:bg-amber-100'>
+                        className='inline-block rounded-full bg-primary-soft px-3 py-1 text-sm font-medium text-primary transition-colors hover:bg-primary-soft'>
                         {person.name}
                       </Link>
                     </li>
@@ -140,17 +140,17 @@ export default function GalleryLightbox({
             )}
 
             {item.description ? (
-              <div className='prose prose-stone text-stone-600'>
+              <div className='prose prose-vui text-ink-muted'>
                 <p className='leading-relaxed whitespace-pre-wrap'>
                   {item.description}
                 </p>
               </div>
             ) : (
-              <p className='text-stone-500 italic'>{t('noDescription')}</p>
+              <p className='text-ink-muted italic'>{t('noDescription')}</p>
             )}
           </div>
 
-          <div className='flex items-center justify-between border-t border-stone-100 bg-stone-50 p-6 text-sm font-medium text-stone-500'>
+          <div className='flex items-center justify-between border-t border-line bg-canvas p-6 text-sm font-medium text-ink-muted'>
             <span>
               {t('addedOn')} {dayjs(item.created_at).format('DD/MM/YYYY')}
             </span>
@@ -162,13 +162,13 @@ export default function GalleryLightbox({
                     onClose()
                     if (onEdit) onEdit(item)
                   }}
-                  className='rounded-lg bg-stone-100/80 px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition-colors hover:bg-stone-200 hover:text-stone-900'>
+                  className='rounded-md bg-sunken/80 px-4 py-2 text-sm font-medium text-ink shadow-sm transition-colors hover:bg-line hover:text-ink'>
                   {t('edit')}
                 </button>
                 <button
                   onClick={() => onDelete(item)}
                   disabled={isDeleting}
-                  className='rounded-md bg-red-100 px-4 py-2 text-sm font-medium text-red-800 transition-colors hover:bg-red-200 disabled:cursor-not-allowed disabled:opacity-50'>
+                  className='rounded-md bg-danger-soft px-4 py-2 text-sm font-medium text-danger transition-colors hover:bg-danger-soft disabled:cursor-not-allowed disabled:opacity-50'>
                   {isDeleting ? t('deleting') : t('delete')}
                 </button>
               </div>

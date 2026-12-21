@@ -73,7 +73,7 @@ export default function KinshipPersonSelector({
 
   return (
     <div className='relative w-full min-w-0 flex-1'>
-      <p className='mb-2 text-sm font-medium text-stone-500'>{label}</p>
+      <p className='mb-2 text-sm font-medium text-ink-muted'>{label}</p>
       <button
         ref={buttonRef}
         type='button'
@@ -82,18 +82,16 @@ export default function KinshipPersonSelector({
         aria-controls={open ? listId : undefined}
         aria-label={`${label}: ${selected ? selected.full_name : t('selectMember')}`}
         onClick={() => (open ? close(false) : setOpen(true))}
-        className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition ${
+        className={`flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-left transition ${
           selected
-            ? 'border-amber-300 bg-amber-50 text-stone-800'
-            : 'border-stone-200 bg-white/80 text-stone-500 hover:border-amber-200'
+            ? 'border-primary/30 bg-primary-soft text-ink'
+            : 'border-line bg-raised/80 text-ink-muted hover:border-primary/30'
         }`}>
         <PersonAvatar
           person={selected}
           large
           bgClassName={
-            selected
-              ? getAvatarBg(selected.gender)
-              : 'bg-stone-100 text-stone-600'
+            selected ? getAvatarBg(selected.gender) : 'bg-sunken text-ink-muted'
           }
         />
 
@@ -101,7 +99,7 @@ export default function KinshipPersonSelector({
           {selected ? selected.full_name : t('selectMember')}
         </span>
         {selected?.birth_year && (
-          <span className='shrink-0 text-sm text-stone-500'>
+          <span className='shrink-0 text-sm text-ink-muted'>
             ({selected.birth_year})
           </span>
         )}
@@ -118,10 +116,10 @@ export default function KinshipPersonSelector({
               if (!e.currentTarget.parentElement?.contains(e.relatedTarget))
                 close(false)
             }}
-            className='absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-2xl border border-stone-200/60 bg-white'>
-            <div className='border-b border-stone-100 p-3'>
+            className='absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-lg border border-line bg-raised'>
+            <div className='border-b border-line p-3'>
               <div className='relative'>
-                <Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-stone-400' />
+                <Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted' />
                 <input
                   ref={inputRef}
                   type='text'
@@ -135,7 +133,7 @@ export default function KinshipPersonSelector({
                   aria-label={t('searchName')}
                   onKeyDown={onInputKeyDown}
                   placeholder={t('searchName')}
-                  className='w-full rounded-xl border border-stone-200 py-2 pr-4 pl-9 text-sm focus:border-amber-400 focus:outline-none sm:text-sm'
+                  className='w-full rounded-lg border border-line py-2 pr-4 pl-9 text-sm focus:border-primary focus:outline-none sm:text-sm'
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value)
@@ -159,23 +157,23 @@ export default function KinshipPersonSelector({
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => choose(p)}
                   className={`flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left transition-colors ${
-                    i === active ? 'bg-amber-50' : ''
+                    i === active ? 'bg-primary-soft' : ''
                   }`}>
                   <PersonAvatar
                     person={p}
                     bgClassName={getAvatarBg(p.gender)}
                   />
 
-                  <span className='truncate text-sm font-medium text-stone-700'>
+                  <span className='truncate text-sm font-medium text-ink'>
                     {p.full_name}
                   </span>
                   {p.birth_year && (
-                    <span className='ml-auto shrink-0 text-sm text-stone-500'>
+                    <span className='ml-auto shrink-0 text-sm text-ink-muted'>
                       {p.birth_year}
                     </span>
                   )}
                   {p.generation != null && (
-                    <span className='shrink-0 rounded-md bg-emerald-50 px-1.5 py-0.5 text-sm text-emerald-600'>
+                    <span className='shrink-0 rounded-md bg-success-soft px-1.5 py-0.5 text-sm text-success'>
                       {t('generationLabel', { generation: p.generation })}
                     </span>
                   )}
@@ -187,7 +185,7 @@ export default function KinshipPersonSelector({
               aria-live='polite'
               className={
                 filtered.length === 0
-                  ? 'py-6 text-center text-sm text-stone-500'
+                  ? 'py-6 text-center text-sm text-ink-muted'
                   : 'sr-only'
               }>
               {filtered.length === 0

@@ -24,12 +24,12 @@ export default function AdminNotificationToast({
           animate={{ opacity: 1, y: 0, x: '-50%' }}
           exit={{ opacity: 0, y: -20, x: '-50%' }}
           {...noticeAria(notification.type)}
-          className={`fixed top-1/2 left-1/2 z-100 flex max-w-[90vw] min-w-[320px] items-center gap-3 rounded-xl border px-6 py-3 ${
+          className={`fixed top-1/2 left-1/2 z-100 flex max-w-[90vw] min-w-[320px] items-center gap-3 rounded-lg border px-6 py-3 ${
             notification.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50/90 text-emerald-800'
+              ? 'border-success/30 bg-success-soft/90 text-success'
               : notification.type === 'error'
-                ? 'border-red-200 bg-red-50/90 text-red-800'
-                : 'border-amber-200 bg-amber-50/90 text-amber-800'
+                ? 'border-danger/30 bg-danger-soft/90 text-danger'
+                : 'border-primary/30 bg-primary-soft/90 text-primary'
           }`}>
           {notification.type === 'success' && (
             <svg

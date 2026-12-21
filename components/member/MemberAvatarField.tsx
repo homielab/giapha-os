@@ -62,12 +62,12 @@ export default function MemberAvatarField({
     <div className='mt-2 md:col-span-2'>
       <label
         htmlFor='member-avatar'
-        className='mb-2.5 block text-sm font-medium text-stone-700'>
+        className='mb-2.5 block text-sm font-medium text-ink'>
         {t('avatar')}
       </label>
-      <div className='flex flex-col items-start gap-5 rounded-xl border border-stone-100 bg-stone-50/50 p-4 sm:flex-row sm:items-center'>
+      <div className='flex flex-col items-start gap-5 rounded-lg border border-line bg-canvas/50 p-4 sm:flex-row sm:items-center'>
         <div
-          className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-white text-sm font-medium text-white sm:h-24 sm:w-24 ${!avatarPreview ? (gender === 'male' ? 'bg-linear-to-br from-sky-400 to-sky-700' : gender === 'female' ? 'bg-linear-to-br from-rose-400 to-rose-700' : 'bg-linear-to-br from-stone-400 to-stone-600') : ''}`}>
+          className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-raised text-sm font-medium text-snow sm:h-24 sm:w-24 ${!avatarPreview ? (gender === 'male' ? 'bg-linear-to-br from-info to-info' : gender === 'female' ? 'bg-linear-to-br from-danger to-danger' : 'bg-linear-to-br from-line-strong to-line-strong') : ''}`}>
           {avatarPreview ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -98,7 +98,7 @@ export default function MemberAvatarField({
               />
               <button
                 type='button'
-                className='flex items-center gap-2 rounded-lg border border-amber-200/50 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-700 transition-colors hover:border-amber-300 hover:bg-amber-100'>
+                className='flex items-center gap-2 rounded-md border border-primary/30 bg-primary-soft px-4 py-2 text-sm font-medium text-primary transition-colors hover:border-primary/30 hover:bg-primary-soft'>
                 {processingAvatar ? (
                   <Loader2 className='size-4 animate-spin' />
                 ) : (
@@ -111,14 +111,14 @@ export default function MemberAvatarField({
               <button
                 type='button'
                 onClick={onRemove}
-                className='flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-100 hover:text-rose-700'>
+                className='flex items-center gap-2 rounded-md border border-danger/30 bg-danger-soft px-4 py-2 text-sm font-medium text-danger transition-colors hover:bg-danger-soft hover:text-danger'>
                 <Trash2 className='size-4' />
                 {t('removePhoto')}
               </button>
             )}
           </div>
-          <p className='mt-2.5 flex items-center gap-1.5 text-sm text-stone-500'>
-            <AlertCircle className='h-3.5 w-3.5 text-stone-400' />
+          <p className='mt-2.5 flex items-center gap-1.5 text-sm text-ink-muted'>
+            <AlertCircle className='h-3.5 w-3.5 text-ink-muted' />
             {t('imageSupport')}
           </p>
         </div>

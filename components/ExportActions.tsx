@@ -17,19 +17,22 @@ export default function ExportActions({
       <button
         onClick={() => onExport('json')}
         disabled={isExporting}
-        className='btn-primary w-full'>
+        className='vui-btn w-full'
+        data-variant='primary'>
         {isExporting ? t('processingData') : t('exportJson')}
       </button>
       <button
         onClick={() => onExport('gedcom')}
         disabled={isExporting}
-        className='btn w-full bg-stone-100 font-medium text-stone-700 hover:bg-stone-200'>
+        className='vui-btn w-full'
+        data-variant='secondary'>
         {isExporting ? t('processingData') : t('exportGedcom')}
       </button>
       <button
         onClick={() => onExport('csv')}
         disabled={isExporting}
-        className='btn w-full bg-stone-100 font-medium text-stone-700 hover:bg-stone-200 sm:col-span-2 lg:col-span-1'>
+        className='vui-btn w-full sm:col-span-2 lg:col-span-1'
+        data-variant='secondary'>
         {isExporting ? t('processingData') : t('exportCsv')}
       </button>
     </div>

@@ -316,8 +316,8 @@ export default function ExportButton({
         disabled={isExporting}
         className={`flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${
           showMenu
-            ? 'border-amber-200 bg-amber-100/90 text-amber-800'
-            : 'border-stone-200/60 bg-white/80 text-stone-600 backdrop-blur-md hover:bg-white hover:text-stone-900'
+            ? 'border-primary/30 bg-primary-soft/90 text-primary'
+            : 'border-line bg-raised/80 text-ink-muted backdrop-blur-md hover:bg-raised hover:text-ink'
         }`}>
         {isExporting ? (
           <Loader2 className='size-4 shrink-0 animate-spin' />
@@ -337,11 +337,11 @@ export default function ExportButton({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='absolute top-full right-0 z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-stone-200/60 bg-white/90 py-2 backdrop-blur-xl sm:right-auto sm:left-0'>
+            className='absolute top-full right-0 z-50 mt-2 w-64 overflow-hidden rounded-lg border border-line bg-raised/90 py-2 backdrop-blur-xl sm:right-auto sm:left-0'>
             <button
               type='button'
               onClick={() => handleExport('png')}
-              className='flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium text-stone-700 transition-colors hover:bg-amber-50 hover:text-amber-700'>
+              className='flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-primary-soft hover:text-primary'>
               <FileImage className='size-4' />
               {t('saveAsImage')}
             </button>
@@ -350,8 +350,8 @@ export default function ExportButton({
                 type='button'
                 key={format}
                 onClick={() => handleExport(format)}
-                className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium transition-colors hover:bg-amber-50 hover:text-amber-700 ${
-                  pdfFormat === format ? 'text-amber-700' : 'text-stone-700'
+                className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium transition-colors hover:bg-primary-soft hover:text-primary ${
+                  pdfFormat === format ? 'text-primary' : 'text-ink'
                 }`}>
                 <FileText className='size-4 shrink-0' />
                 {format === 'single'
@@ -372,11 +372,11 @@ export default function ExportButton({
             initial={{ opacity: 0, scale: 0.95, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -10 }}
-            className='absolute top-full right-0 z-50 mt-2 flex w-64 flex-col gap-1 rounded-lg border border-red-200 bg-red-50 p-3'>
+            className='absolute top-full right-0 z-50 mt-2 flex w-64 flex-col gap-1 rounded-md border border-danger/30 bg-danger-soft p-3'>
             <div className='flex items-start justify-between'>
               <div className='flex items-start gap-2'>
-                <AlertCircle className='mt-0.5 h-4 w-4 shrink-0 text-red-500' />
-                <span className='text-sm leading-snug font-medium text-red-800'>
+                <AlertCircle className='mt-0.5 h-4 w-4 shrink-0 text-danger' />
+                <span className='text-sm leading-snug font-medium text-danger'>
                   {error}
                 </span>
               </div>
@@ -384,7 +384,7 @@ export default function ExportButton({
                 type='button'
                 onClick={() => setError(null)}
                 aria-label={t('clearError')}
-                className='shrink-0 text-red-400 transition-colors hover:text-red-600'>
+                className='shrink-0 text-danger transition-colors hover:text-danger'>
                 <X className='h-4 w-4' />
               </button>
             </div>

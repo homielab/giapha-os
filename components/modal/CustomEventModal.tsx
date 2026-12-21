@@ -226,7 +226,7 @@ export default function CustomEventModal({
           transition={{ duration: 0.2 }}
           ref={dialogRef}
           aria-labelledby={titleId}
-          className='items-center justify-center bg-stone-900/40 p-4 backdrop-blur-sm outline-none open:flex sm:p-6'>
+          className='items-center justify-center bg-scrim/40 p-4 backdrop-blur-sm outline-none open:flex sm:p-6'>
           {/* Click-away backdrop */}
           <button
             type='button'
@@ -241,13 +241,13 @@ export default function CustomEventModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
             transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-            className='relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white/95 backdrop-blur-2xl'>
+            className='relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-line bg-raised/95 backdrop-blur-2xl'>
             <EventHeaderActions onClose={requestClose} />
 
             <div className='custom-scrollbar flex-1 overflow-y-auto px-4 pt-16 pb-8 sm:px-8'>
               <h2
                 id={titleId}
-                className='mb-6 font-serif text-xl font-semibold text-stone-800'>
+                className='mb-6 font-display text-xl font-semibold text-ink'>
                 {eventToEdit ? t('editEvent') : t('addCustomEvent')}
               </h2>
 
@@ -258,7 +258,7 @@ export default function CustomEventModal({
                   variants={formSectionVariants}
                   initial='hidden'
                   animate='show'
-                  className='space-y-5 rounded-2xl border border-stone-200/80 bg-white/80 p-5 sm:p-6'>
+                  className='space-y-5 rounded-lg border border-line bg-raised/80 p-5 sm:p-6'>
                   <EventNameField name={name} onNameChange={setName} />
 
                   <EventDateFields

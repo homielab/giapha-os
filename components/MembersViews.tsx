@@ -27,7 +27,7 @@ const BubbleMapTree = dynamic(
           const { t } = useI18n()
 
           return (
-            <div className='absolute inset-0 flex items-center justify-center rounded-2xl border border-stone-200/60 bg-stone-50 p-4 text-center text-stone-500'>
+            <div className='absolute inset-0 flex items-center justify-center rounded-lg border border-line bg-canvas p-4 text-center text-ink-muted'>
               {t('unsupportedBrowserNoDetails')}
             </div>
           )
@@ -96,7 +96,7 @@ export default function MembersViews({
 
   return (
     <>
-      <main className='flex flex-1 flex-col overflow-auto bg-stone-50/50'>
+      <main className='flex flex-1 flex-col overflow-auto bg-canvas/50'>
         {currentView !== 'list' && persons.length > 0 && activeRootId && (
           <div className='relative z-20 mx-auto flex w-full max-w-7xl flex-col flex-wrap items-center gap-4 px-4 pt-6 pb-2 sm:flex-row sm:justify-between sm:px-6 lg:px-8'>
             <RootSelector persons={persons} currentRootId={activeRootId} />

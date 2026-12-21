@@ -33,7 +33,7 @@ export default function GalleryImage({
       <div
         role='img'
         aria-label={`${item.title}: ${t('galleryImageUnavailable')}`}
-        className='flex aspect-4/3 h-full w-full flex-col items-center justify-center gap-2 bg-stone-100 p-4 text-center text-sm text-stone-500'>
+        className='flex aspect-4/3 h-full w-full flex-col items-center justify-center gap-2 bg-sunken p-4 text-center text-sm text-ink-muted'>
         <ImageOff className='size-6' aria-hidden='true' />
         {t('galleryImageUnavailable')}
       </div>

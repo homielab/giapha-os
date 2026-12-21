@@ -20,9 +20,9 @@ import { isImeComposing, pickerKeyNavigation } from '@/utils/pickerNavigation'
 import { getAvatarBg } from '@/utils/styleHelpers'
 
 const getGenderStyle = (gender: string) => {
-  if (gender === 'male') return 'bg-sky-100 text-sky-600'
-  if (gender === 'female') return 'bg-rose-100 text-rose-600'
-  return 'bg-stone-100 text-stone-600'
+  if (gender === 'male') return 'bg-info-soft text-info'
+  if (gender === 'female') return 'bg-danger-soft text-danger'
+  return 'bg-sunken text-ink-muted'
 }
 
 export function PersonAvatarBadge({
@@ -40,7 +40,7 @@ export function PersonAvatarBadge({
   return (
     <div className='relative shrink-0'>
       <div
-        className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium shadow-xs ring-1 ring-white ${bgClassName}`}>
+        className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium shadow-sm ring-1 ring-raised ${bgClassName}`}>
         {url ? (
           <Image
             unoptimized
@@ -55,7 +55,7 @@ export function PersonAvatarBadge({
         ) : null}
       </div>
       <div
-        className={`absolute -right-0.5 -bottom-0.5 flex size-3.5 items-center justify-center rounded-full shadow-xs ring-1 ring-white ${getGenderStyle(person.gender)}`}>
+        className={`absolute -right-0.5 -bottom-0.5 flex size-3.5 items-center justify-center rounded-full shadow-sm ring-1 ring-raised ${getGenderStyle(person.gender)}`}>
         {person.gender === 'male' ? (
           <MaleIcon className='size-2.5' label={t('male')} />
         ) : person.gender === 'female' ? (
@@ -91,10 +91,10 @@ export function PersonOptionRow({
       onMouseEnter={onHover}
       onMouseDown={(e) => e.preventDefault()}
       onClick={() => onSelect(person.id)}
-      className={`group/item flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition duration-200 ${
+      className={`group/item flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm transition duration-200 ${
         isSelected
-          ? 'border border-amber-200/50 bg-amber-50 text-amber-900'
-          : `border border-transparent text-stone-700 hover:bg-stone-100/80 ${isActive ? 'bg-stone-100/80' : ''}`
+          ? 'border border-primary/30 bg-primary-soft text-primary'
+          : `border border-transparent text-ink hover:bg-sunken/80 ${isActive ? 'bg-sunken/80' : ''}`
       }`}>
       <PersonAvatarBadge
         person={person}
@@ -104,22 +104,22 @@ export function PersonOptionRow({
 
       <div className='min-w-0 flex-1 text-left'>
         <p
-          className={`truncate ${isSelected ? 'font-medium' : 'font-medium group-hover/item:text-stone-900'}`}>
+          className={`truncate ${isSelected ? 'font-medium' : 'font-medium group-hover/item:text-ink'}`}>
           {person.full_name}{' '}
           {person.birth_year ? (
-            <span className='font-normal text-stone-500'>
+            <span className='font-normal text-ink-muted'>
               ({person.birth_year})
             </span>
           ) : null}
         </p>
         {person.generation != null && (
-          <p className='text-sm font-medium text-stone-500'>
+          <p className='text-sm font-medium text-ink-muted'>
             {t('generationLabel', { generation: person.generation })}
           </p>
         )}
       </div>
 
-      {isSelected && <Check className='size-4 shrink-0 text-amber-600' />}
+      {isSelected && <Check className='size-4 shrink-0 text-primary' />}
     </button>
   )
 }
@@ -160,20 +160,20 @@ export function SelectorTrigger({
       aria-expanded={isOpen}
       aria-controls={isOpen ? listId : undefined}
       onClick={onToggle}
-      className={`group flex w-full items-center gap-3 rounded-xl border bg-white/60 px-3 py-2 text-sm transition duration-300 focus:ring-2 focus:ring-amber-500/20 focus:outline-none ${isOpen ? 'border-amber-300 bg-white ring-2 ring-amber-500/10' : 'border-stone-200/60 hover:border-amber-300 hover:bg-white/90'}`}>
+      className={`group flex w-full items-center gap-3 rounded-lg border bg-raised/60 px-3 py-2 text-sm transition duration-300 focus:ring-2 focus:ring-focus focus:outline-none ${isOpen ? 'border-primary/30 bg-raised ring-2 ring-focus/10' : 'border-line hover:border-primary/30 hover:bg-raised/90'}`}>
       {currentPerson ? (
         <PersonAvatarBadge
           person={currentPerson}
-          bgClassName={`${getAvatarBg(currentPerson.gender)} text-white`}
+          bgClassName={`${getAvatarBg(currentPerson.gender)} text-snow`}
           fallback={<DefaultAvatar gender={currentPerson.gender} size={32} />}
         />
       ) : (
         <div className='relative shrink-0'>
           <div
-            className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium shadow-xs ring-2 ring-white ${
+            className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium shadow-sm ring-2 ring-raised ${
               isAllSelected
-                ? 'bg-stone-500 text-white'
-                : 'bg-stone-100 text-stone-600'
+                ? 'bg-line-strong text-snow'
+                : 'bg-sunken text-ink-muted'
             }`}>
             {isAllSelected ? <AllIcon className='size-4' /> : '?'}
           </div>
@@ -182,11 +182,11 @@ export function SelectorTrigger({
 
       <div className='min-w-0 flex-1 text-left'>
         {label && (
-          <p className='mb-0.5 text-sm leading-none font-medium text-stone-500'>
+          <p className='mb-0.5 text-sm leading-none font-medium text-ink-muted'>
             {resolvedLabel}
           </p>
         )}
-        <p className='truncate leading-tight font-medium text-stone-800 select-none'>
+        <p className='truncate leading-tight font-medium text-ink select-none'>
           {currentPerson
             ? `${currentPerson.full_name} ${currentPerson.birth_year ? `(${currentPerson.birth_year})` : ''}`
             : isAllSelected
@@ -199,7 +199,7 @@ export function SelectorTrigger({
         animate={{ rotate: isOpen ? 180 : 0 }}
         transition={{ duration: 0.3, ease: 'easeInOut' }}>
         <ChevronDown
-          className={`size-4 shrink-0 transition-colors ${isOpen ? 'text-amber-600' : 'text-stone-400 group-hover:text-stone-600'}`}
+          className={`size-4 shrink-0 transition-colors ${isOpen ? 'text-primary' : 'text-ink-muted group-hover:text-ink-muted'}`}
         />
       </m.div>
     </button>
@@ -260,10 +260,10 @@ export function SelectorDropdown({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 8, scale: 0.98 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className='absolute z-50 mt-2 flex max-h-80 w-full flex-col overflow-hidden rounded-xl border border-stone-200/80 bg-white/95 ring-1 ring-black/5 backdrop-blur-xl'>
-      <div className='sticky top-0 z-10 border-b border-stone-100/80 bg-stone-50/50 p-2 backdrop-blur-sm'>
+      className='absolute z-50 mt-2 flex max-h-80 w-full flex-col overflow-hidden rounded-lg border border-line bg-raised/95 ring-1 ring-ink backdrop-blur-xl'>
+      <div className='sticky top-0 z-10 border-b border-line bg-canvas/50 p-2 backdrop-blur-sm'>
         <div className='relative'>
-          <Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-stone-400' />
+          <Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted' />
           <input
             ref={inputRef}
             type='text'
@@ -278,7 +278,7 @@ export function SelectorDropdown({
             }
             aria-label={t('searchMembers')}
             onKeyDown={onInputKeyDown}
-            className='w-full rounded-lg border border-stone-200/80 bg-white py-2 pr-3 pl-9 text-sm text-stone-900 placeholder-stone-500 transition outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20'
+            className='w-full rounded-md border border-line bg-raised py-2 pr-3 pl-9 text-sm text-ink placeholder-ink-muted transition outline-none focus:border-primary focus:ring-2 focus:ring-focus'
             placeholder={t('searchMembers')}
             value={searchTerm}
             onChange={(e) => {
@@ -302,24 +302,24 @@ export function SelectorDropdown({
             onMouseEnter={() => setActive(0)}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => onSelect(null)}
-            className={`group/item mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition duration-200 ${
+            className={`group/item mb-1 flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm transition duration-200 ${
               selectedId === null
-                ? 'border border-amber-200/50 bg-amber-50 text-amber-900'
-                : `border border-transparent text-stone-700 hover:bg-stone-100/80 ${active === 0 ? 'bg-stone-100/80' : ''}`
+                ? 'border border-primary/30 bg-primary-soft text-primary'
+                : `border border-transparent text-ink hover:bg-sunken/80 ${active === 0 ? 'bg-sunken/80' : ''}`
             }`}>
             <div className='relative shrink-0'>
-              <div className='flex size-8 items-center justify-center rounded-full bg-stone-500 text-white shadow-xs ring-1 ring-white'>
+              <div className='flex size-8 items-center justify-center rounded-full bg-line-strong text-snow shadow-sm ring-1 ring-raised'>
                 <AllIcon className='size-4' />
               </div>
             </div>
             <div className='min-w-0 flex-1 text-left'>
               <p
-                className={`truncate ${selectedId === null ? 'font-medium' : 'font-medium group-hover/item:text-stone-900'}`}>
+                className={`truncate ${selectedId === null ? 'font-medium' : 'font-medium group-hover/item:text-ink'}`}>
                 {resolvedAllOptionLabel}
               </p>
             </div>
             {selectedId === null && (
-              <Check className='size-4 shrink-0 text-amber-600' />
+              <Check className='size-4 shrink-0 text-primary' />
             )}
           </button>
         )}
@@ -340,13 +340,13 @@ export function SelectorDropdown({
           </div>
         ) : (
           <div className='flex flex-col items-center justify-center gap-2 px-4 py-8 text-center'>
-            <div className='mb-1 flex size-10 items-center justify-center rounded-full bg-stone-100'>
-              <Search className='size-5 text-stone-300' />
+            <div className='mb-1 flex size-10 items-center justify-center rounded-full bg-sunken'>
+              <Search className='size-5 text-line-strong' />
             </div>
-            <div className='text-sm font-medium text-stone-600'>
+            <div className='text-sm font-medium text-ink-muted'>
               {t('noSearchResults')}
             </div>
-            <div className='text-sm text-stone-500'>{t('tryOtherName')}</div>
+            <div className='text-sm text-ink-muted'>{t('tryOtherName')}</div>
           </div>
         )}
       </div>

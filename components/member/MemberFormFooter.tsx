@@ -49,11 +49,15 @@ export default function MemberFormFooter({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className='flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-700'>
+            className='flex items-start gap-3 rounded-lg border border-danger/30 bg-danger-soft p-4 text-sm font-medium text-danger'>
             <AlertCircle className='mt-0.5 size-5 shrink-0' />
             <p className='min-w-0 flex-1'>{error}</p>
             {onReload && (
-              <button type='button' onClick={onReload} className='btn'>
+              <button
+                type='button'
+                onClick={onReload}
+                className='vui-btn'
+                data-variant='secondary'>
                 {t('reloadPage')}
               </button>
             )}
@@ -67,10 +71,14 @@ export default function MemberFormFooter({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className='flex flex-wrap items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-800'>
+            className='flex flex-wrap items-start gap-3 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm font-medium text-primary'>
             <AlertTriangle className='mt-0.5 size-5 shrink-0' />
             <p className='min-w-0 flex-1 whitespace-pre-line'>{confirmation}</p>
-            <button type='button' onClick={onConfirm} className='btn'>
+            <button
+              type='button'
+              onClick={onConfirm}
+              className='vui-btn'
+              data-variant='secondary'>
               {t('continueAction')}
             </button>
           </m.div>
@@ -83,10 +91,14 @@ export default function MemberFormFooter({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className='flex flex-wrap items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-800'>
+            className='flex flex-wrap items-start gap-3 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm font-medium text-primary'>
             <AlertTriangle className='mt-0.5 size-5 shrink-0' />
             <p className='min-w-0 flex-1'>{warning}</p>
-            <button type='button' onClick={onContinue} className='btn'>
+            <button
+              type='button'
+              onClick={onContinue}
+              className='vui-btn'
+              data-variant='secondary'>
               {t('continueAction')}
             </button>
           </m.div>
@@ -99,13 +111,18 @@ export default function MemberFormFooter({
         animate='show'
         transition={{ delay: 0.2 }}
         className='flex justify-end gap-3 pt-6 sm:gap-4'>
-        <button type='button' onClick={onCancel} className='btn'>
+        <button
+          type='button'
+          onClick={onCancel}
+          className='vui-btn'
+          data-variant='secondary'>
           {t('cancel')}
         </button>
         <button
           type='submit'
           disabled={loading || processingAvatar}
-          className='btn-primary disabled:pointer-events-none disabled:opacity-60'>
+          className='vui-btn'
+          data-variant='primary'>
           {loading && <Loader2 className='size-4 animate-spin' />}
           {loading
             ? t('saving')

@@ -27,16 +27,16 @@ export function StatusCard({
 }) {
   return (
     <section
-      className={`rounded-2xl border p-5 ${
+      className={`rounded-lg border p-5 ${
         ok
-          ? 'border-emerald-200 bg-emerald-50/70'
-          : 'border-amber-200 bg-amber-50/70'
+          ? 'border-success/30 bg-success-soft/70'
+          : 'border-primary/30 bg-primary-soft/70'
       }`}>
       <div className='flex items-start gap-3'>
         {icon}
         <div className='min-w-0'>
-          <p className='text-sm font-medium text-stone-600'>{title}</p>
-          <h3 className='mt-1 text-base font-semibold text-stone-900'>
+          <p className='text-sm font-medium text-ink-muted'>{title}</p>
+          <h3 className='mt-1 text-base font-semibold text-ink'>
             {ok ? description : title}
           </h3>
           {children}
@@ -49,20 +49,20 @@ export function StatusCard({
 export function UnavailablePanel({ status }: { status: MigrationStatus }) {
   const { t } = useI18n()
   return (
-    <section className='rounded-2xl border border-amber-200 bg-amber-50/70 p-5 sm:p-6'>
+    <section className='rounded-lg border border-primary/30 bg-primary-soft/70 p-5 sm:p-6'>
       <div className='flex items-start gap-3'>
-        <AlertTriangle className='mt-0.5 size-5 shrink-0 text-amber-700' />
+        <AlertTriangle className='mt-0.5 size-5 shrink-0 text-primary' />
         <div>
-          <h2 className='text-base font-semibold text-stone-900'>
+          <h2 className='text-base font-semibold text-ink'>
             {t('migrationUnavailable')}
           </h2>
-          <p className='mt-1 text-sm text-stone-600'>
+          <p className='mt-1 text-sm text-ink-muted'>
             {status.error || t('migrationConfigureRetry')}
           </p>
           {!status.configured && (
             <Link
               href='/setup'
-              className='mt-3 inline-flex text-sm font-medium text-stone-800 underline underline-offset-2 hover:text-amber-800'>
+              className='mt-3 inline-flex text-sm font-medium text-ink underline underline-offset-2 hover:text-primary'>
               {t('databaseSetupGuide')}
             </Link>
           )}
@@ -75,14 +75,14 @@ export function UnavailablePanel({ status }: { status: MigrationStatus }) {
 export function SystemUpdatedPanel() {
   const { t } = useI18n()
   return (
-    <section className='rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6'>
+    <section className='rounded-lg border border-success/30 bg-success-soft/70 p-5 sm:p-6'>
       <div className='flex items-start gap-3'>
-        <CheckCircle2 className='mt-0.5 size-5 shrink-0 text-emerald-700' />
+        <CheckCircle2 className='mt-0.5 size-5 shrink-0 text-success' />
         <div>
-          <h2 className='text-base font-semibold text-stone-900'>
+          <h2 className='text-base font-semibold text-ink'>
             {t('systemUpdated')}
           </h2>
-          <p className='mt-1 text-sm text-stone-600'>{t('systemSynced')}</p>
+          <p className='mt-1 text-sm text-ink-muted'>{t('systemSynced')}</p>
         </div>
       </div>
     </section>
@@ -105,43 +105,43 @@ export function SourceStatusCard({
       : t('sourceUnknown')
   return (
     <section
-      className={`rounded-2xl border p-5 ${
+      className={`rounded-lg border p-5 ${
         isCurrent
-          ? 'border-emerald-200 bg-emerald-50/70'
-          : 'border-amber-200 bg-amber-50/70'
+          ? 'border-success/30 bg-success-soft/70'
+          : 'border-primary/30 bg-primary-soft/70'
       }`}>
       <div className='flex items-start gap-3'>
         {isCurrent ? (
-          <CheckCircle2 className='mt-0.5 size-5 shrink-0 text-emerald-700' />
+          <CheckCircle2 className='mt-0.5 size-5 shrink-0 text-success' />
         ) : (
-          <AlertTriangle className='mt-0.5 size-5 shrink-0 text-amber-700' />
+          <AlertTriangle className='mt-0.5 size-5 shrink-0 text-primary' />
         )}
         <div className='min-w-0'>
-          <p className='text-sm font-medium text-stone-600'>
+          <p className='text-sm font-medium text-ink-muted'>
             {t('sourceCodeLabel')}
           </p>
-          <h3 className='mt-1 text-base font-semibold text-stone-900'>
+          <h3 className='mt-1 text-base font-semibold text-ink'>
             {sourceStatusLabel}
           </h3>
-          <p className='mt-2 text-sm text-stone-600'>
+          <p className='mt-2 text-sm text-ink-muted'>
             {t('runningVersion')}{' '}
-            <span className='font-mono text-stone-800'>
+            <span className='font-mono text-ink'>
               {status.source.currentVersion || t('unknownVersion')}
             </span>{' '}
             · {t('latestVersion')}{' '}
-            <span className='font-mono text-stone-800'>
+            <span className='font-mono text-ink'>
               {status.source.latestVersion || t('unknownVersion')}
             </span>
           </p>
           {status.source.error && (
-            <p className='mt-2 text-sm text-stone-600'>{status.source.error}</p>
+            <p className='mt-2 text-sm text-ink-muted'>{status.source.error}</p>
           )}
           {sourceNeedsUpdate && (
             <a
               href={status.source.readmeUrl}
               target='_blank'
               rel='noreferrer'
-              className='mt-3 inline-flex text-sm font-medium text-stone-800 underline underline-offset-2 hover:text-amber-800'>
+              className='mt-3 inline-flex text-sm font-medium text-ink underline underline-offset-2 hover:text-primary'>
               {t('sourceUpdateGuide')}
             </a>
           )}
@@ -155,25 +155,25 @@ export function DatabaseStatusCard({ status }: { status: MigrationStatus }) {
   const { t } = useI18n()
   return (
     <section
-      className={`rounded-2xl border p-5 ${
+      className={`rounded-lg border p-5 ${
         status.databaseReachable
-          ? 'border-emerald-200 bg-emerald-50/70'
-          : 'border-amber-200 bg-amber-50/70'
+          ? 'border-success/30 bg-success-soft/70'
+          : 'border-primary/30 bg-primary-soft/70'
       }`}>
       <div className='flex items-start gap-3'>
         {status.databaseReachable ? (
-          <CheckCircle2 className='mt-0.5 size-5 shrink-0 text-emerald-700' />
+          <CheckCircle2 className='mt-0.5 size-5 shrink-0 text-success' />
         ) : (
-          <ServerCog className='mt-0.5 size-5 shrink-0 text-amber-700' />
+          <ServerCog className='mt-0.5 size-5 shrink-0 text-primary' />
         )}
         <div>
-          <p className='text-sm font-medium text-stone-600'>{t('database')}</p>
-          <h3 className='mt-1 text-base font-semibold text-stone-900'>
+          <p className='text-sm font-medium text-ink-muted'>{t('database')}</p>
+          <h3 className='mt-1 text-base font-semibold text-ink'>
             {status.databaseReachable
               ? t('databaseConnected')
               : t('databaseUnavailable')}
           </h3>
-          <p className='mt-2 text-sm text-stone-600'>
+          <p className='mt-2 text-sm text-ink-muted'>
             {status.databaseReachable
               ? t('databaseCanUpdate')
               : status.configured
@@ -201,30 +201,30 @@ export function PendingMigrationsPanel({
 }) {
   const { t } = useI18n()
   return (
-    <section className='rounded-2xl border border-stone-200/60 bg-white/70 p-5 backdrop-blur-xl sm:p-6'>
+    <section className='rounded-lg border border-line bg-raised/70 p-5 backdrop-blur-xl sm:p-6'>
       <div className='flex items-start gap-3'>
-        <div className='rounded-xl bg-amber-50 p-2.5 text-amber-700'>
+        <div className='rounded-lg bg-primary-soft p-2.5 text-primary'>
           <ArrowUpCircle className='size-5' />
         </div>
         <div>
-          <h2 className='text-base font-semibold text-stone-900'>
+          <h2 className='text-base font-semibold text-ink'>
             {t('pendingChanges')}
           </h2>
-          <p className='mt-1 text-sm text-stone-500'>
+          <p className='mt-1 text-sm text-ink-muted'>
             {t('pendingMigrations', { count: pendingMigrations.length })}
           </p>
         </div>
       </div>
 
-      <div className='mt-5 divide-y divide-stone-100 rounded-xl border border-stone-200/80 bg-white/60'>
+      <div className='mt-5 divide-y divide-line rounded-lg border border-line bg-raised/60'>
         {pendingMigrations.map((migration) => (
           <div
             key={migration.id}
             className='flex items-center justify-between gap-3 px-4 py-3'>
-            <span className='min-w-0 truncate font-mono text-sm text-stone-600'>
+            <span className='min-w-0 truncate font-mono text-sm text-ink-muted'>
               {migration.file.split('/').pop()}
             </span>
-            <span className='shrink-0 text-sm font-medium text-amber-700'>
+            <span className='shrink-0 text-sm font-medium text-primary'>
               {t('notRun')}
             </span>
           </div>
@@ -232,7 +232,7 @@ export function PendingMigrationsPanel({
       </div>
 
       {sourceNeedsUpdate ? (
-        <p className='mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800'>
+        <p className='mt-4 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm text-primary'>
           {t('updateSourceFirst')}
         </p>
       ) : (
@@ -240,7 +240,8 @@ export function PendingMigrationsPanel({
           type='button'
           onClick={onRun}
           disabled={isRunning || isRefreshing}
-          className='btn-primary mt-5 disabled:cursor-wait disabled:opacity-60'>
+          className='vui-btn mt-5'
+          data-variant='primary'>
           {isRunning ? (
             <Loader2 className='size-4 animate-spin' />
           ) : (

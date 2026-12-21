@@ -119,18 +119,18 @@ export default function GlobalMemberSearch() {
         aria-haspopup='dialog'
         aria-keyshortcuts='Control+K Meta+K'
         title={t('globalSearchOpen')}
-        className='inline-flex size-10 items-center justify-center rounded-full border border-stone-200 bg-white/70 text-stone-600 transition-colors hover:text-amber-700'>
+        className='inline-flex size-10 items-center justify-center rounded-full border border-line bg-raised/70 text-ink-muted transition-colors hover:text-primary'>
         <Search className='size-4' aria-hidden='true' />
       </button>
       {open && (
         <dialog
           ref={dialogRef}
           aria-label={t('globalSearchTitle')}
-          className='items-start justify-center bg-black/40 p-4 pt-[15vh] outline-none open:flex'
+          className='items-start justify-center bg-scrim/40 p-4 pt-[15vh] outline-none open:flex'
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) close()
           }}>
-          <div className='w-full max-w-lg rounded-2xl border border-border bg-surface p-3 shadow-xl'>
+          <div className='border-border bg-surface w-full max-w-lg rounded-lg border p-3 shadow-md'>
             <input
               data-autofocus
               type='text'
@@ -149,7 +149,7 @@ export default function GlobalMemberSearch() {
                 setActive(0)
               }}
               onKeyDown={onInputKeyDown}
-              className='w-full rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-stone-800 outline-none focus:border-amber-500'
+              className='w-full rounded-lg border border-line bg-raised px-4 py-2.5 text-ink outline-none focus:border-primary'
             />
             <ul
               id={listId}
@@ -164,16 +164,14 @@ export default function GlobalMemberSearch() {
                   aria-selected={i === active}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => go(member.id)}
-                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm ${
-                    i === active
-                      ? 'bg-amber-50 text-amber-800'
-                      : 'text-stone-700'
+                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-sm ${
+                    i === active ? 'bg-primary-soft text-primary' : 'text-ink'
                   }`}>
                   <span className='truncate font-medium'>
                     {member.full_name}
                   </span>
                   {years && (
-                    <span className='shrink-0 text-sm text-stone-500'>
+                    <span className='shrink-0 text-sm text-ink-muted'>
                       {years}
                     </span>
                   )}
@@ -182,7 +180,7 @@ export default function GlobalMemberSearch() {
             </ul>
             <div role='status' aria-live='polite' className='px-3 py-2 text-sm'>
               {loadError ? (
-                <span className='text-red-600'>
+                <span className='text-danger'>
                   {t('globalSearchLoadError', { error: loadError })}{' '}
                   <button
                     type='button'
@@ -195,7 +193,7 @@ export default function GlobalMemberSearch() {
                   </button>
                 </span>
               ) : (
-                <span className='text-stone-500'>{status}</span>
+                <span className='text-ink-muted'>{status}</span>
               )}
             </div>
           </div>

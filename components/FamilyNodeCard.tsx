@@ -25,7 +25,7 @@ function PersonAvatar({ person }: { person: Person }) {
   return (
     <div className='relative z-10 mb-1.5 sm:mb-2'>
       <div
-        className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm text-white shadow-lg ring-2 ring-white transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12 sm:text-sm md:h-14 md:w-14 md:text-sm ${getAvatarBg(person.gender)} `}>
+        className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm text-snow shadow-md ring-2 ring-raised transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12 sm:text-sm md:h-14 md:w-14 md:text-sm ${getAvatarBg(person.gender)} `}>
         {avatarUrl(person.avatar_url) ? (
           <Image
             unoptimized
@@ -64,7 +64,7 @@ function PersonName({
     return (
       <button
         type='button'
-        className='cursor-pointer text-center text-sm leading-tight font-medium text-stone-800 transition-colors group-hover:text-amber-700 hover:underline sm:text-sm md:text-sm'
+        className='cursor-pointer text-center text-sm leading-tight font-medium text-ink transition-colors group-hover:text-primary hover:underline sm:text-sm md:text-sm'
         title={person.full_name}
         onClick={(e) => {
           e.stopPropagation()
@@ -78,7 +78,7 @@ function PersonName({
 
   return (
     <div
-      className='cursor-pointer text-center text-sm leading-tight font-medium text-stone-800 transition-colors group-hover:text-amber-800 sm:text-sm md:text-sm'
+      className='cursor-pointer text-center text-sm leading-tight font-medium text-ink transition-colors group-hover:text-primary sm:text-sm md:text-sm'
       title={person.full_name}>
       {nameText}
     </div>
@@ -87,7 +87,7 @@ function PersonName({
 
 function CornerBadge({ symbol }: { symbol: string }) {
   return (
-    <div className='absolute top-[15%] -left-2.5 z-100 flex size-5 items-center justify-center rounded-full bg-white text-sm font-medium text-stone-500 shadow-sm sm:-left-3.5 sm:size-6 sm:text-sm'>
+    <div className='absolute top-[15%] -left-2.5 z-100 flex size-5 items-center justify-center rounded-full bg-raised text-sm font-medium text-ink-muted shadow-sm sm:-left-3.5 sm:size-6 sm:text-sm'>
       <span className='leading-none'>{symbol}</span>
     </div>
   )
@@ -105,12 +105,12 @@ function FamilyNodeCard({
 
   const content = (
     <div
-      className={`group relative flex h-full flex-col items-center justify-start rounded-3xl px-1 py-2 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 ${isDeceased ? 'opacity-80 grayscale-[0.4]' : ''} ${showAvatar ? 'w-20 bg-surface hover:shadow-soft-hover sm:w-24 md:w-28' : 'px-3'} `}>
+      className={`group relative flex h-full flex-col items-center justify-start rounded-lg px-1 py-2 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 ${isDeceased ? 'opacity-80 grayscale-[0.4]' : ''} ${showAvatar ? 'bg-surface w-20 hover:shadow-md sm:w-24 md:w-28' : 'px-3'} `}>
       {onClickCard && (
         <button
           type='button'
           aria-label={person.full_name}
-          className='absolute inset-0 z-20 rounded-3xl'
+          className='absolute inset-0 z-20 rounded-lg'
           onClick={onClickCard}
         />
       )}
@@ -138,7 +138,7 @@ function FamilyNodeCard({
     <button
       type='button'
       onClick={() => setMemberModalId(person.id)}
-      className='block w-fit rounded-3xl'>
+      className='block w-fit rounded-lg'>
       {content}
     </button>
   )

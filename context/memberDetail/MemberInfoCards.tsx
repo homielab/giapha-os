@@ -31,11 +31,11 @@ function BirthCard({ person }: { person: Person }) {
   return (
     <m.div
       variants={itemVariants}
-      className='rounded-2xl border border-stone-200/60 bg-white p-4 transition-colors hover:border-amber-200/60'>
+      className='rounded-lg border border-line bg-raised p-4 transition-colors hover:border-primary/30'>
       <div className='mb-2 flex items-center justify-between'>
         <div className='flex items-center gap-2'>
-          <span className='size-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]'></span>
-          <h3 className='text-base font-semibold text-stone-400'>
+          <span className='size-2 rounded-full bg-success shadow-[0_0_8px_rgba(52,211,153,0.5)]'></span>
+          <h3 className='text-base font-semibold text-ink-muted'>
             {t('birth')}
           </h3>
         </div>
@@ -46,7 +46,7 @@ function BirthCard({ person }: { person: Person }) {
               person.birth_month,
               person.birth_day
             ) && (
-              <span className='rounded-md border border-rose-200/60 bg-rose-50 px-1.5 py-0.5 font-sans text-sm font-medium whitespace-nowrap text-rose-700'>
+              <span className='rounded-md border border-danger/30 bg-danger-soft px-1.5 py-0.5 font-sans text-sm font-medium whitespace-nowrap text-danger'>
                 {t('zodiacAge')}{' '}
                 {t(
                   getZodiacAnimal(
@@ -60,14 +60,14 @@ function BirthCard({ person }: { person: Person }) {
           {person.birth_day &&
             person.birth_month &&
             getZodiacSign(person.birth_day, person.birth_month) && (
-              <span className='rounded-md border border-indigo-200/60 bg-indigo-50 px-1.5 py-0.5 font-sans text-sm font-medium whitespace-nowrap text-indigo-700'>
+              <span className='rounded-md border border-info/30 bg-info-soft px-1.5 py-0.5 font-sans text-sm font-medium whitespace-nowrap text-info'>
                 {t(getZodiacSign(person.birth_day, person.birth_month)!)}
               </span>
             )}
         </div>
       </div>
-      <div className='space-y-1.5 border-l-2 border-stone-100 pl-4'>
-        <p className='text-sm font-medium text-stone-800 sm:text-sm'>
+      <div className='space-y-1.5 border-l-2 border-line pl-4'>
+        <p className='text-sm font-medium text-ink sm:text-sm'>
           {formatDisplayDate(
             person.birth_year,
             person.birth_month,
@@ -76,8 +76,8 @@ function BirthCard({ person }: { person: Person }) {
           )}
         </p>
         {(person.birth_year || person.birth_month || person.birth_day) && (
-          <p className='flex items-center gap-1.5 text-sm font-medium text-stone-500'>
-            <span className='rounded border border-stone-200/60 bg-stone-50/80 px-1.5 py-0.5 text-sm'>
+          <p className='flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
+            <span className='rounded border border-line bg-canvas/80 px-1.5 py-0.5 text-sm'>
               {t('lunar')}
             </span>
             {getLunarDateString(
@@ -99,13 +99,13 @@ function DeathCard({ person }: { person: Person }) {
   return (
     <m.div
       variants={itemVariants}
-      className='rounded-2xl border border-stone-200/60 bg-white p-4 transition-colors hover:border-amber-200/60'>
+      className='rounded-lg border border-line bg-raised p-4 transition-colors hover:border-primary/30'>
       <div className='mb-2 flex items-center gap-2'>
-        <span className='size-2 rounded-full bg-stone-400 shadow-[0_0_8px_rgba(156,163,175,0.5)]'></span>
-        <h3 className='text-base font-semibold text-stone-400'>{t('death')}</h3>
+        <span className='size-2 rounded-full bg-line-strong shadow-[0_0_8px_rgba(156,163,175,0.5)]'></span>
+        <h3 className='text-base font-semibold text-ink-muted'>{t('death')}</h3>
       </div>
-      <div className='space-y-1.5 border-l-2 border-stone-100 pl-4'>
-        <p className='text-sm font-medium text-stone-800 sm:text-sm'>
+      <div className='space-y-1.5 border-l-2 border-line pl-4'>
+        <p className='text-sm font-medium text-ink sm:text-sm'>
           {person.death_day || person.death_month || person.death_year
             ? formatDisplayDate(
                 person.death_year,
@@ -126,8 +126,8 @@ function DeathCard({ person }: { person: Person }) {
           person.death_lunar_year ||
           person.death_lunar_month ||
           person.death_lunar_day) && (
-          <p className='flex items-center gap-1.5 text-sm font-medium text-stone-500'>
-            <span className='rounded border border-stone-200/60 bg-stone-50/80 px-1.5 py-0.5 text-sm'>
+          <p className='flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
+            <span className='rounded border border-line bg-canvas/80 px-1.5 py-0.5 text-sm'>
               {t('lunar')}
             </span>
             {person.death_lunar_day ||
@@ -148,13 +148,13 @@ function DeathCard({ person }: { person: Person }) {
           </p>
         )}
         {burialPlace && (
-          <p className='flex items-start gap-1.5 text-sm font-medium text-stone-600'>
+          <p className='flex items-start gap-1.5 text-sm font-medium text-ink-muted'>
             <MapPin
-              className='mt-0.5 size-3.5 shrink-0 text-stone-400'
+              className='mt-0.5 size-3.5 shrink-0 text-ink-muted'
               aria-hidden='true'
             />
             <span>
-              <span className='text-stone-500'>{t('burialPlace')}:</span>{' '}
+              <span className='text-ink-muted'>{t('burialPlace')}:</span>{' '}
               {burialPlace}
             </span>
           </p>
@@ -191,12 +191,12 @@ function AgeCard({
   return (
     <m.div
       variants={itemVariants}
-      className='relative flex flex-col justify-center overflow-hidden rounded-2xl border border-amber-200/50 bg-linear-to-br from-amber-50 to-orange-50/40 p-4 transition-colors'>
-      <Leaf className='absolute -right-4 -bottom-4 h-20 w-20 rotate-12 text-amber-500/10' />
+      className='relative flex flex-col justify-center overflow-hidden rounded-lg border border-primary/30 bg-linear-to-br from-primary-soft to-accent-soft/40 p-4 transition-colors'>
+      <Leaf className='absolute -right-4 -bottom-4 h-20 w-20 rotate-12 text-primary' />
       <div className='relative z-10 mb-1.5 flex items-center gap-2'>
         <span
-          className={`size-2 rounded-full ${ageData.isDeceased ? 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]' : 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]'}`}></span>
-        <p className='text-sm font-medium text-amber-800/60'>
+          className={`size-2 rounded-full ${ageData.isDeceased ? 'bg-primary shadow-[0_0_8px_rgba(251,191,36,0.6)]' : 'bg-success shadow-[0_0_8px_rgba(52,211,153,0.6)]'}`}></span>
+        <p className='text-sm font-medium text-primary'>
           {ageData.isDeceased
             ? ageData.age >= 60
               ? t('longevity')
@@ -205,9 +205,9 @@ function AgeCard({
         </p>
       </div>
       <div className='relative z-10 pl-4'>
-        <p className='bg-linear-to-br from-amber-700 to-amber-900 bg-clip-text text-sm font-medium text-transparent sm:text-sm'>
+        <p className='bg-linear-to-br from-primary to-primary-hover bg-clip-text text-sm font-medium text-transparent sm:text-sm'>
           {ageData.age}
-          <span className='ml-1.5 text-sm font-medium text-amber-700/60 sm:text-sm'>
+          <span className='ml-1.5 text-sm font-medium text-primary sm:text-sm'>
             {t('yearsOldLabel')}
           </span>
         </p>

@@ -3,7 +3,7 @@
 import { useI18n } from '@/lib/i18n/useI18n'
 
 const inputClasses =
-  'bg-white text-stone-900 placeholder-stone-500 block w-full rounded-xl border border-stone-300  focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white text-sm px-4 py-3 transition-colors outline-none!'
+  'bg-raised text-ink placeholder-ink-muted block w-full rounded-lg border border-line-strong  focus:border-primary focus:ring-2 focus:ring-focus focus:bg-raised text-sm px-4 py-3 transition-colors outline-none!'
 
 interface UploadFormFieldsProps {
   title: string
@@ -28,8 +28,8 @@ export default function UploadFormFields({
       <div>
         <label
           htmlFor='upload-image-title'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
-          {t('imageTitle')} <span className='text-red-500'>*</span>
+          className='mb-1.5 block text-sm font-medium text-ink'>
+          {t('imageTitle')} <span className='text-danger'>*</span>
         </label>
         <input
           id='upload-image-title'
@@ -45,7 +45,7 @@ export default function UploadFormFields({
       <div>
         <label
           htmlFor='upload-image-date'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
+          className='mb-1.5 block text-sm font-medium text-ink'>
           {t('eventDate')}
         </label>
         <input
@@ -60,7 +60,7 @@ export default function UploadFormFields({
       <div>
         <label
           htmlFor='upload-image-description'
-          className='mb-1.5 block text-sm font-medium text-stone-700'>
+          className='mb-1.5 block text-sm font-medium text-ink'>
           {t('eventDescription')}
         </label>
         <textarea

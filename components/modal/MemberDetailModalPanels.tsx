@@ -31,13 +31,16 @@ export function ErrorPanel({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.12 }}
       className='flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center'>
-      <div className='mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-red-500 shadow-inner'>
+      <div className='mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-danger-soft text-danger shadow-none'>
         <AlertCircle className='size-8' />
       </div>
-      <p role='alert' className='text-sm font-medium text-red-600'>
+      <p role='alert' className='text-sm font-medium text-danger'>
         {error}
       </p>
-      <button onClick={onClose} className='btn mt-2 rounded-full'>
+      <button
+        onClick={onClose}
+        className='vui-btn mt-2'
+        data-variant='secondary'>
         {t('close')}
       </button>
     </m.div>
@@ -65,7 +68,7 @@ export function EditPanel({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.12 }}
       className='custom-scrollbar flex-1 overflow-y-auto px-4 pt-16 pb-8 sm:px-8'>
-      <h2 className='mb-6 font-serif text-xl font-semibold text-stone-800'>
+      <h2 className='mb-6 font-display text-xl font-semibold text-ink'>
         {t('editMember')}
       </h2>
       <MemberForm
@@ -97,7 +100,7 @@ export function CreatePanel({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.12 }}
       className='custom-scrollbar flex-1 overflow-y-auto px-4 pt-16 pb-8 sm:px-8'>
-      <h2 className='mb-6 font-serif text-xl font-semibold text-stone-800'>
+      <h2 className='mb-6 font-display text-xl font-semibold text-ink'>
         {t('newMember')}
       </h2>
       <MemberForm isAdmin={isAdmin} onSuccess={onSuccess} onCancel={onCancel} />

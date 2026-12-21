@@ -105,7 +105,7 @@ export default function LunarRecompute() {
       title={t('lunarRecomputeTitle')}
       description={t('lunarRecomputeDescription')}
       accent='amber'>
-      <div className='mb-4 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800'>
+      <div className='mb-4 flex items-start gap-3 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm text-primary'>
         <AlertTriangle className='mt-0.5 size-5 shrink-0' />
         <div className='space-y-1'>
           <p>{t('lunarRecomputeWarning')}</p>
@@ -116,17 +116,18 @@ export default function LunarRecompute() {
       <button
         onClick={handleCheck}
         disabled={busy}
-        className='btn w-full sm:w-auto'>
+        className='vui-btn w-full sm:w-auto'
+        data-variant='secondary'>
         {isChecking ? t('lunarRecomputeChecking') : t('lunarRecomputeCheck')}
       </button>
 
       {rows && (
         <div className='mt-4 space-y-3'>
           {rows.length === 0 ? (
-            <p className='text-sm text-stone-500'>{t('lunarRecomputeNone')}</p>
+            <p className='text-sm text-ink-muted'>{t('lunarRecomputeNone')}</p>
           ) : (
             <>
-              <p className='text-sm text-stone-500'>
+              <p className='text-sm text-ink-muted'>
                 {t('lunarRecomputeFound', {
                   count: rows.length,
                   selected: selected.size
@@ -142,7 +143,8 @@ export default function LunarRecompute() {
               <button
                 onClick={() => setShowConfirm(true)}
                 disabled={busy || selected.size === 0}
-                className='btn-primary w-full disabled:pointer-events-none disabled:opacity-50 sm:w-auto'>
+                className='vui-btn w-full sm:w-auto'
+                data-variant='primary'>
                 {t('lunarRecomputeApply', { count: selected.size })}
               </button>
             </>
@@ -166,28 +168,28 @@ export default function LunarRecompute() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className='absolute inset-0 cursor-pointer bg-stone-900/40 backdrop-blur-sm'
+              className='absolute inset-0 cursor-pointer bg-scrim/40 backdrop-blur-sm'
               onClick={() => !isApplying && setShowConfirm(false)}
             />
             <m.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className='relative z-10 w-full max-w-md rounded-2xl border border-stone-200/60 bg-white p-6'>
+              className='relative z-10 w-full max-w-md rounded-lg border border-line bg-raised p-6'>
               <div className='mb-5 flex items-start gap-4'>
-                <div className='mt-1 shrink-0 rounded-full bg-amber-100/50 p-3 text-amber-600'>
+                <div className='mt-1 shrink-0 rounded-full bg-primary-soft/50 p-3 text-primary'>
                   <AlertTriangle className='size-6' />
                 </div>
                 <div>
                   <h3
                     id='lunar-recompute-confirm-title'
-                    className='text-lg font-semibold text-stone-800'>
+                    className='text-lg font-semibold text-ink'>
                     {t('lunarRecomputeConfirmTitle')}
                   </h3>
-                  <p className='mt-2 text-sm leading-relaxed text-stone-600'>
+                  <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
                     {t('lunarRecomputeConfirmText', { count: selected.size })}
                   </p>
-                  <p className='mt-2 text-sm font-medium text-amber-700'>
+                  <p className='mt-2 text-sm font-medium text-primary'>
                     {t('lunarRecomputeBackupHint')}
                   </p>
                 </div>
@@ -197,13 +199,13 @@ export default function LunarRecompute() {
                   onClick={() => setShowConfirm(false)}
                   disabled={isApplying}
                   data-autofocus
-                  className='rounded-xl bg-stone-100 px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-200 hover:text-stone-900'>
+                  className='rounded-lg bg-sunken px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-line hover:text-ink'>
                   {t('cancel')}
                 </button>
                 <button
                   onClick={handleApply}
                   disabled={isApplying}
-                  className='rounded-xl bg-amber-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-amber-700 disabled:opacity-50'>
+                  className='rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover disabled:opacity-50'>
                   {isApplying
                     ? t('lunarRecomputeApplying')
                     : t('lunarRecomputeConfirmContinue')}

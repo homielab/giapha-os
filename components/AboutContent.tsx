@@ -16,14 +16,17 @@ export default function AboutContent({ siteName }: AboutContentProps) {
   const { t } = useI18n()
 
   return (
-    <div className='relative flex min-h-screen flex-col bg-neutral selection:bg-amber-200 selection:text-amber-900'>
+    <div className='relative flex min-h-screen flex-col bg-canvas'>
       <div className='pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-size-[24px_24px]'></div>
 
       <div className='absolute top-6 right-6 z-20'>
         <LanguageSwitcher />
       </div>
 
-      <Link href='/dashboard' className='btn absolute top-6 left-6 z-20'>
+      <Link
+        href='/dashboard'
+        className='vui-btn absolute top-6 left-6 z-20'
+        data-variant='secondary'>
         <ArrowLeft className='size-4 transition-transform group-hover:-translate-x-1' />
         {t('back')}
       </Link>
@@ -33,74 +36,72 @@ export default function AboutContent({ siteName }: AboutContentProps) {
           initial={{ opacity: 0, scale: 0.98, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           className='w-full max-w-3xl'>
-          <div className='mt-6 mb-8 rounded-3xl border border-stone-200 bg-white p-8 sm:p-12'>
+          <div className='mt-6 mb-8 rounded-lg border border-line bg-raised p-8 sm:p-12'>
             <div className='mb-6 flex items-center gap-3'>
-              <div className='rounded-2xl bg-amber-100/50 p-3 text-amber-700'>
+              <div className='rounded-lg bg-primary-soft/50 p-3 text-primary'>
                 <Info className='size-6' />
               </div>
-              <h1 className='title'>{t('aboutTitle')}</h1>
+              <h1 className='font-display text-title font-semibold text-ink'>
+                {t('aboutTitle')}
+              </h1>
             </div>
 
             <div className='max-w-none'>
-              <p className='mb-8 text-sm leading-relaxed text-stone-600'>
+              <p className='mb-8 text-sm leading-relaxed text-ink-muted'>
                 {t('aboutDescription', { siteName })}
               </p>
 
-              <div className='mt-8 mb-4 flex items-center gap-3 border-t border-stone-100 pt-8'>
-                <div className='rounded-xl bg-rose-50 p-2.5 text-rose-600'>
+              <div className='mt-8 mb-4 flex items-center gap-3 border-t border-line pt-8'>
+                <div className='rounded-lg bg-danger-soft p-2.5 text-danger'>
                   <ShieldAlert className='size-5' />
                 </div>
-                <h2 className='text-xl font-semibold text-stone-900'>
+                <h2 className='text-xl font-semibold text-ink'>
                   {t('privacyTitle')}
                 </h2>
               </div>
 
-              <div className='rounded-2xl border border-stone-200/60 bg-stone-50 p-6 text-sm leading-relaxed'>
-                <p className='mb-4 inline-block rounded-lg border border-stone-200 bg-white px-3 py-2 font-medium text-stone-800'>
+              <div className='rounded-lg border border-line bg-canvas p-6 text-sm leading-relaxed'>
+                <p className='mb-4 inline-block rounded-md border border-line bg-raised px-3 py-2 font-medium text-ink'>
                   {t('sourceOnly')}
                 </p>
 
-                <ul className='list-disc space-y-4 pl-5 text-stone-600'>
+                <ul className='list-disc space-y-4 pl-5 text-ink-muted'>
                   <li>
-                    <strong className='text-stone-800'>
-                      {t('selfHostedTitle')}
-                    </strong>{' '}
+                    <strong className='text-ink'>{t('selfHostedTitle')}</strong>{' '}
                     {t('selfHostedText')}
                   </li>
                   <li>
-                    <strong className='text-stone-800'>
-                      {t('noDataTitle')}
-                    </strong>{' '}
+                    <strong className='text-ink'>{t('noDataTitle')}</strong>{' '}
                     {t('noDataText')}
                   </li>
                   <li>
-                    <strong className='text-stone-800'>
+                    <strong className='text-ink'>
                       {t('dataControlTitle')}
                     </strong>{' '}
                     {t('dataControlText')}
                   </li>
                   <li>
-                    <strong className='text-stone-800'>{t('demoTitle')}</strong>{' '}
+                    <strong className='text-ink'>{t('demoTitle')}</strong>{' '}
                     {t('demoText')}
                   </li>
                 </ul>
               </div>
 
-              <div className='mt-8 mb-4 flex items-center gap-3 border-t border-stone-100 pt-8'>
-                <div className='rounded-xl bg-blue-50 p-2.5 text-blue-600'>
+              <div className='mt-8 mb-4 flex items-center gap-3 border-t border-line pt-8'>
+                <div className='rounded-lg bg-info-soft p-2.5 text-info'>
                   <Mail className='size-5' />
                 </div>
-                <h2 className='text-xl font-semibold text-stone-900'>
+                <h2 className='text-xl font-semibold text-ink'>
                   {t('contactTitle')}
                 </h2>
               </div>
 
-              <p className='mb-8 text-sm leading-relaxed text-stone-600'>
+              <p className='mb-8 text-sm leading-relaxed text-ink-muted'>
                 {t('contactText')}
                 {` `}
                 <a
                   href='mailto:giaphaos@homielab.com'
-                  className='mt-2 inline-flex items-center gap-1.5 font-medium text-amber-700 transition-colors hover:text-amber-600'>
+                  className='mt-2 inline-flex items-center gap-1.5 font-medium text-primary transition-colors hover:text-primary'>
                   giaphaos@homielab.com
                 </a>
               </p>

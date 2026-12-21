@@ -35,18 +35,18 @@ import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
 const eventTypeConfig = {
   birthday: {
     icon: Cake,
-    color: 'text-amber-600',
-    bg: 'bg-amber-50'
+    color: 'text-primary',
+    bg: 'bg-primary-soft'
   },
   death_anniversary: {
     icon: Flower2,
-    color: 'text-purple-600',
-    bg: 'bg-purple-50'
+    color: 'text-highlight',
+    bg: 'bg-highlight-soft'
   },
   custom_event: {
     icon: Star,
-    color: 'text-emerald-600',
-    bg: 'bg-emerald-50'
+    color: 'text-success',
+    bg: 'bg-success-soft'
   }
 }
 
@@ -154,29 +154,29 @@ export default async function DashboardLaunchpad() {
   return (
     <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>
       {/* ── Today's Date & Upcoming Events ─────────────────── */}
-      <section className='group relative mb-10 block overflow-hidden rounded-3xl border border-stone-200/60 bg-white transition-colors duration-300 focus-within:border-stone-400 hover:border-stone-400'>
+      <section className='group relative mb-10 block overflow-hidden rounded-lg border border-line bg-raised transition-colors duration-300 focus-within:border-line-strong hover:border-line-strong'>
         {/* Subtle background flair */}
-        <div className='pointer-events-none absolute top-0 right-0 h-64 w-64 translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-50/50 opacity-50 blur-3xl'></div>
+        <div className='pointer-events-none absolute top-0 right-0 h-64 w-64 translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-soft/50 opacity-50 blur-3xl'></div>
 
         <div className='relative flex flex-col items-center gap-6 p-6 sm:gap-8 sm:p-8 md:flex-row'>
           {/* Date section */}
-          <div className='flex w-full flex-col items-center gap-4 border-stone-100 text-center md:w-[35%] md:items-start md:border-r md:pr-8 md:text-left'>
-            <div className='flex size-16 shrink-0 items-center justify-center rounded-2xl border border-stone-100 bg-stone-50 text-stone-600 transition-colors duration-300 group-hover:border-stone-200'>
+          <div className='flex w-full flex-col items-center gap-4 border-line text-center md:w-[35%] md:items-start md:border-r md:pr-8 md:text-left'>
+            <div className='flex size-16 shrink-0 items-center justify-center rounded-lg border border-line bg-canvas text-ink-muted transition-colors duration-300 group-hover:border-line'>
               <CalendarDays className='size-7' />
             </div>
             <div className='mt-1'>
-              <p className='text-sm font-medium text-stone-800 sm:text-sm'>
+              <p className='text-sm font-medium text-ink sm:text-sm'>
                 {lunar.solarStr}
               </p>
-              <div className='mt-3 inline-flex items-center gap-2 rounded-full border border-stone-100 bg-stone-50 px-3.5 py-1.5'>
-                <span className='text-sm font-medium text-stone-500'>
+              <div className='mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3.5 py-1.5'>
+                <span className='text-sm font-medium text-ink-muted'>
                   {t('dashboardTodayLunar')}
                 </span>
-                <span className='text-sm font-medium text-stone-700'>
+                <span className='text-sm font-medium text-ink'>
                   {lunar.lunarDayStr}
                 </span>
               </div>
-              <p className='mt-2 flex items-center justify-center gap-1 pl-1 text-sm font-medium text-stone-500 md:justify-start'>
+              <p className='mt-2 flex items-center justify-center gap-1 pl-1 text-sm font-medium text-ink-muted md:justify-start'>
                 {t('lunarYear', { year: lunar.lunarYear })}
               </p>
             </div>
@@ -188,17 +188,17 @@ export default async function DashboardLaunchpad() {
               <div className='space-y-4'>
                 <Link
                   href='/dashboard/events'
-                  className='flex items-center justify-between after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-amber-500'>
-                  <span className='flex items-center gap-2.5 text-sm font-medium text-stone-500'>
+                  className='flex items-center justify-between after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-focus'>
+                  <span className='flex items-center gap-2.5 text-sm font-medium text-ink-muted'>
                     <span className='relative flex size-2'>
-                      <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75'></span>
-                      <span className='relative inline-flex size-2 rounded-full bg-amber-500'></span>
+                      <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75'></span>
+                      <span className='relative inline-flex size-2 rounded-full bg-primary'></span>
                     </span>
                     {t('upcomingEvents', { count: upcomingEvents.length })}
                   </span>
                   <ArrowRight
                     aria-hidden='true'
-                    className='size-5 text-stone-300 transition duration-300 group-hover:text-stone-500'
+                    className='size-5 text-line-strong transition duration-300 group-hover:text-ink-muted'
                   />
                 </Link>
                 <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
@@ -209,16 +209,16 @@ export default async function DashboardLaunchpad() {
                       <Link
                         key={`${evt.type}-${evt.personId}-${evt.nextOccurrence.getTime()}`}
                         href={eventHref(evt)}
-                        className='relative z-10 flex items-center gap-3.5 rounded-2xl border border-transparent bg-stone-50/50 p-3 transition-colors duration-300 hover:border-stone-100 hover:bg-stone-50 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none'>
+                        className='relative z-10 flex items-center gap-3.5 rounded-lg border border-transparent bg-canvas/50 p-3 transition-colors duration-300 hover:border-line hover:bg-canvas focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none'>
                         <div
-                          className={`size-10 rounded-xl ${cfg.bg} flex shrink-0 items-center justify-center border border-white`}>
+                          className={`size-10 rounded-lg ${cfg.bg} flex shrink-0 items-center justify-center border border-raised`}>
                           <Icon className={`size-4 ${cfg.color}`} />
                         </div>
                         <div className='min-w-0 flex-1'>
-                          <span className='block truncate text-sm font-medium text-stone-700'>
+                          <span className='block truncate text-sm font-medium text-ink'>
                             {eventTitle(evt, t)}
                           </span>
-                          <span className='block pt-0.5 text-sm font-medium text-stone-500'>
+                          <span className='block pt-0.5 text-sm font-medium text-ink-muted'>
                             {evt.daysUntil === 0
                               ? t('today')
                               : evt.daysUntil === 1
@@ -234,7 +234,7 @@ export default async function DashboardLaunchpad() {
                   })}
                 </div>
                 {upcomingEvents.length > 4 && (
-                  <p className='mt-2 text-center text-sm font-medium text-stone-500 sm:text-left'>
+                  <p className='mt-2 text-center text-sm font-medium text-ink-muted sm:text-left'>
                     {t('moreEvents', {
                       count: upcomingEvents.length - 4
                     })}
@@ -243,15 +243,15 @@ export default async function DashboardLaunchpad() {
               </div>
             ) : (
               <div className='flex h-full flex-col items-center justify-center gap-3 py-6 opacity-80'>
-                <div className='rounded-2xl border border-stone-100 bg-stone-50 p-4 text-stone-400 transition-colors duration-300 group-hover:text-stone-500'>
+                <div className='rounded-lg border border-line bg-canvas p-4 text-ink-muted transition-colors duration-300 group-hover:text-ink-muted'>
                   <CalendarDays className='size-6' />
                 </div>
                 <Link
                   href='/dashboard/events'
-                  className='px-4 text-center font-medium text-stone-500 after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-amber-500'>
+                  className='px-4 text-center font-medium text-ink-muted after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-focus'>
                   {t('noUpcomingEvents')}
                 </Link>
-                <div className='mt-1 flex items-center gap-2 text-sm font-medium text-stone-500 transition-colors group-hover:text-stone-600'>
+                <div className='mt-1 flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors group-hover:text-ink-muted'>
                   <span>{t('viewYearEvents')}</span>
                   <ArrowRight className='size-4' />
                 </div>
@@ -273,7 +273,7 @@ export default async function DashboardLaunchpad() {
 
         {isAdmin && (
           <section>
-            <h3 className='mb-4 font-serif text-xl font-semibold text-stone-800'>
+            <h3 className='mb-4 font-display text-xl font-semibold text-ink'>
               {t('adminSection')}
             </h3>
             <div className={FEATURE_GRID}>
@@ -304,15 +304,15 @@ function FeatureCard({ feature }: { feature: Feature }) {
   return (
     <Link
       href={feature.href}
-      className='group flex items-center gap-4 rounded-2xl border border-border bg-white p-4 transition-colors duration-200 hover:border-amber-300'>
-      <span className='flex size-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700'>
+      className='group border-border flex items-center gap-4 rounded-lg border bg-raised p-4 transition-colors duration-200 hover:border-primary/30'>
+      <span className='flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary'>
         <Icon className='size-5' aria-hidden='true' />
       </span>
       <span className='min-w-0'>
-        <span className='block font-semibold text-stone-800 transition-colors group-hover:text-amber-700'>
+        <span className='block font-semibold text-ink transition-colors group-hover:text-primary'>
           {feature.title}
         </span>
-        <span className='mt-0.5 line-clamp-2 block text-sm text-stone-500'>
+        <span className='mt-0.5 line-clamp-2 block text-sm text-ink-muted'>
           {feature.description}
         </span>
       </span>

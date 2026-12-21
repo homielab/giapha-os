@@ -33,15 +33,15 @@ export default function MemberListToolbar({
 
   return (
     <div className='relative mb-8'>
-      <div className='relative z-10 flex w-full flex-col items-start justify-between gap-4 rounded-2xl border border-stone-200/60 bg-white/60 p-4 backdrop-blur-xl transition-colors duration-300 sm:flex-row sm:items-center sm:p-5'>
+      <div className='relative z-10 flex w-full flex-col items-start justify-between gap-4 rounded-lg border border-line bg-raised/60 p-4 backdrop-blur-xl transition-colors duration-300 sm:flex-row sm:items-center sm:p-5'>
         <div className='flex w-full flex-1 flex-col gap-4 sm:w-auto sm:flex-row'>
           <div className='group relative max-w-sm flex-1'>
-            <Search className='absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-stone-400 transition-colors group-focus-within:text-amber-500' />
+            <Search className='absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-muted transition-colors group-focus-within:text-primary' />
             <input
               type='search'
               placeholder={t('searchMembers')}
               aria-label={t('searchMembers')}
-              className='w-full rounded-xl border border-stone-200/80 bg-white/90 py-2.5 pr-10 pl-10 text-sm text-stone-900 placeholder-stone-500 transition-colors focus:border-amber-400 focus:ring-2 focus:ring-amber-500/20 focus:outline-none [&::-webkit-search-cancel-button]:appearance-none'
+              className='w-full rounded-lg border border-line bg-raised/90 py-2.5 pr-10 pl-10 text-sm text-ink placeholder-ink-muted transition-colors focus:border-primary focus:ring-2 focus:ring-focus focus:outline-none [&::-webkit-search-cancel-button]:appearance-none'
               value={searchTerm}
               onChange={(e) => onSearchTermChange(e.target.value)}
               onKeyDown={(e) => {
@@ -53,7 +53,7 @@ export default function MemberListToolbar({
               <button
                 type='button'
                 onClick={() => onSearchTermChange('')}
-                className='absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-700'
+                className='absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink'
                 aria-label={t('clearSearch')}
                 title={t('clearSearch')}>
                 <X className='size-4' />
@@ -62,10 +62,10 @@ export default function MemberListToolbar({
           </div>
           <div className='flex w-full flex-col items-center gap-2 sm:w-auto sm:flex-row sm:gap-3'>
             <div className='relative w-full sm:w-auto'>
-              <Filter className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-stone-400' />
+              <Filter className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted' />
               <select
                 aria-label={t('filterLabel')}
-                className='w-full appearance-none rounded-xl border border-stone-200/80 bg-white/90 py-2.5 pr-8 pl-9 text-sm font-medium text-stone-700 transition hover:border-amber-300 focus:border-amber-400 focus:bg-white focus:ring-2 focus:ring-amber-500/20 focus:outline-none sm:w-40'
+                className='w-full appearance-none rounded-lg border border-line bg-raised/90 py-2.5 pr-8 pl-9 text-sm font-medium text-ink transition hover:border-primary/30 focus:border-primary focus:bg-raised focus:ring-2 focus:ring-focus focus:outline-none sm:w-40'
                 value={filterOption}
                 onChange={(e) => onFilterOptionChange(e.target.value)}>
                 <option value='all'>{t('all')}</option>
@@ -91,7 +91,7 @@ export default function MemberListToolbar({
               </select>
               <div className='pointer-events-none absolute inset-y-0 right-0 flex items-center px-2'>
                 <svg
-                  className='size-4 text-stone-400'
+                  className='size-4 text-ink-muted'
                   fill='none'
                   stroke='currentColor'
                   viewBox='0 0 24 24'>
@@ -105,10 +105,10 @@ export default function MemberListToolbar({
             </div>
 
             <div className='relative w-full sm:w-auto'>
-              <ArrowUpDown className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-stone-400' />
+              <ArrowUpDown className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted' />
               <select
                 aria-label={t('sortLabel')}
-                className='w-full appearance-none rounded-xl border border-stone-200/80 bg-white/90 py-2.5 pr-8 pl-9 text-sm font-medium text-stone-700 transition hover:border-amber-300 focus:border-amber-400 focus:bg-white focus:ring-2 focus:ring-amber-500/20 focus:outline-none sm:w-52'
+                className='w-full appearance-none rounded-lg border border-line bg-raised/90 py-2.5 pr-8 pl-9 text-sm font-medium text-ink transition hover:border-primary/30 focus:border-primary focus:bg-raised focus:ring-2 focus:ring-focus focus:outline-none sm:w-52'
                 value={sortOption}
                 onChange={(e) => onSortOptionChange(e.target.value)}>
                 <option value='birth_asc'>{t('birthAsc')}</option>
@@ -122,7 +122,7 @@ export default function MemberListToolbar({
               </select>
               <div className='pointer-events-none absolute inset-y-0 right-0 flex items-center px-2'>
                 <svg
-                  className='size-4 text-stone-400'
+                  className='size-4 text-ink-muted'
                   fill='none'
                   stroke='currentColor'
                   viewBox='0 0 24 24'>
@@ -139,7 +139,8 @@ export default function MemberListToolbar({
         {canEdit && (
           <button
             onClick={() => setShowCreateMember(true)}
-            className='btn-primary'>
+            className='vui-btn'
+            data-variant='primary'>
             <Plus className='size-4' strokeWidth={2.5} />
             {t('addMember')}
           </button>

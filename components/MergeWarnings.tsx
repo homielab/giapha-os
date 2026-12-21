@@ -23,7 +23,7 @@ export default function MergeWarnings({
   return (
     <div
       role='alert'
-      className='mt-4 space-y-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800'>
+      className='mt-4 space-y-2 rounded-lg border border-danger/30 bg-danger-soft p-3 text-sm text-danger'>
       <p className='font-semibold'>{t('mergeWarningsTitle')}</p>
       <ul className='list-disc pl-5'>
         {warnings.map((warning) => (

@@ -37,7 +37,7 @@ export default function InstallButton() {
         type='button'
         onClick={install}
         disabled={installing}
-        className='flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 px-6 py-3 font-medium text-white transition-colors hover:bg-stone-800 disabled:opacity-60'>
+        className='flex w-full items-center justify-center gap-2 rounded-lg bg-ink px-6 py-3 font-medium text-canvas transition-colors hover:bg-ink disabled:opacity-60'>
         {installing ? (
           <Loader2 className='size-5 animate-spin' aria-hidden='true' />
         ) : (
@@ -48,7 +48,7 @@ export default function InstallButton() {
       {error && (
         <p
           role='alert'
-          className='mt-2 rounded-lg border border-red-100 bg-red-50 p-2 text-sm text-red-600'>
+          className='mt-2 rounded-md border border-danger/30 bg-danger-soft p-2 text-sm text-danger'>
           {error}
         </p>
       )}

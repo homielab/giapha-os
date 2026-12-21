@@ -255,9 +255,9 @@ export default function MemberForm({
         variants={formSectionVariants}
         initial='hidden'
         animate='show'
-        className='rounded-2xl border border-stone-200/80 bg-white/80 p-5 sm:p-8'>
-        <h3 className='mb-6 flex items-center gap-2 border-b border-stone-100 pb-4 font-serif text-lg font-semibold text-stone-800 sm:text-xl'>
-          <User className='size-5 text-amber-600' />
+        className='rounded-lg border border-line bg-raised/80 p-5 sm:p-8'>
+        <h3 className='mb-6 flex items-center gap-2 border-b border-line pb-4 font-display text-lg font-semibold text-ink sm:text-xl'>
+          <User className='size-5 text-primary' />
           {t('generalInfo')}
         </h3>
         <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>

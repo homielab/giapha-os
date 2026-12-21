@@ -148,20 +148,20 @@ export default function MergePersonsModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className='absolute inset-0 cursor-pointer bg-stone-900/40 backdrop-blur-sm'
+          className='absolute inset-0 cursor-pointer bg-scrim/40 backdrop-blur-sm'
           onClick={onCancel}
         />
         <m.div
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className='relative z-10 max-h-[90vh] w-full max-w-2xl overflow-auto rounded-2xl border border-stone-200/60 bg-white p-6'>
-          <h2 id={titleId} className='text-lg font-semibold text-stone-900'>
+          className='relative z-10 max-h-[90vh] w-full max-w-2xl overflow-auto rounded-lg border border-line bg-raised p-6'>
+          <h2 id={titleId} className='text-lg font-semibold text-ink'>
             {t('mergeTitle')}
           </h2>
-          <p className='mt-1 text-sm text-stone-500'>{t('mergeDescription')}</p>
+          <p className='mt-1 text-sm text-ink-muted'>{t('mergeDescription')}</p>
 
-          <div className='mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800'>
+          <div className='mt-4 rounded-lg border border-primary/30 bg-primary-soft p-3 text-sm text-primary'>
             {t('mergeBackupFirst')}{' '}
             <Link href='/dashboard/data' className='font-medium underline'>
               {t('mergeBackupLink')}
@@ -169,24 +169,24 @@ export default function MergePersonsModal({
           </div>
 
           <div className='mt-4 space-y-2'>
-            <p className='text-sm font-semibold text-stone-600'>
+            <p className='text-sm font-semibold text-ink-muted'>
               {t('mergeKeepTag')} / {t('mergeDropTag')}
             </p>
             {members.map((member) => (
               <div
                 key={member.id}
-                className={`flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border p-3 text-sm ${
+                className={`flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border p-3 text-sm ${
                   member.id === keepId
-                    ? 'border-emerald-300 bg-emerald-50'
+                    ? 'border-success/30 bg-success-soft'
                     : member.id === dropId
-                      ? 'border-rose-200 bg-rose-50'
-                      : 'border-stone-200'
+                      ? 'border-danger/30 bg-danger-soft'
+                      : 'border-line'
                 }`}>
                 <span className='min-w-40 flex-1'>
-                  <span className='block font-medium text-stone-900'>
+                  <span className='block font-medium text-ink'>
                     {member.full_name}
                   </span>
-                  <span className='block text-sm text-stone-500'>
+                  <span className='block text-sm text-ink-muted'>
                     {t('duplicateScanYears')}:{' '}
                     {years(member.birth_year, deathYearOf(member))}
                   </span>
@@ -212,7 +212,7 @@ export default function MergePersonsModal({
               </div>
             ))}
           </div>
-          <p className='mt-2 text-sm text-stone-500'>{t('mergeKeeperHint')}</p>
+          <p className='mt-2 text-sm text-ink-muted'>{t('mergeKeeperHint')}</p>
 
           {keepId !== dropId && keepId !== '' && dropId !== '' && (
             <>
@@ -220,7 +220,8 @@ export default function MergePersonsModal({
                 <button
                   onClick={loadPreview}
                   disabled={isLoadingPreview}
-                  className='btn btn-outline mt-4'>
+                  className='vui-btn mt-4'
+                  data-variant='secondary'>
                   {isLoadingPreview
                     ? t('mergePreviewLoading')
                     : t('mergePreviewButton')}
@@ -236,16 +237,16 @@ export default function MergePersonsModal({
               )}
 
               {preview && (
-                <div className='mt-4 space-y-3 rounded-xl border border-stone-200 p-4 text-sm'>
+                <div className='mt-4 space-y-3 rounded-lg border border-line p-4 text-sm'>
                   {!hasPreviewChanges && (
-                    <p className='text-stone-500'>{t('mergeNothingToMove')}</p>
+                    <p className='text-ink-muted'>{t('mergeNothingToMove')}</p>
                   )}
                   {preview.moved.length > 0 && (
                     <div>
-                      <p className='font-medium text-stone-800'>
+                      <p className='font-medium text-ink'>
                         {t('mergeMoved', { count: preview.moved.length })}
                       </p>
-                      <ul className='mt-1 list-disc pl-5 text-stone-600'>
+                      <ul className='mt-1 list-disc pl-5 text-ink-muted'>
                         {preview.moved.map((rel) => (
                           <li key={rel.id}>
                             {relationshipLabel(rel.type, rel.otherName ?? '')}
@@ -255,7 +256,7 @@ export default function MergePersonsModal({
                     </div>
                   )}
                   {preview.droppedPair.length > 0 && (
-                    <p className='text-stone-600'>
+                    <p className='text-ink-muted'>
                       {t('mergeDroppedPair', {
                         count: preview.droppedPair.length
                       })}
@@ -263,12 +264,12 @@ export default function MergePersonsModal({
                   )}
                   {preview.droppedDuplicates.length > 0 && (
                     <div>
-                      <p className='font-medium text-stone-800'>
+                      <p className='font-medium text-ink'>
                         {t('mergeDroppedDuplicates', {
                           count: preview.droppedDuplicates.length
                         })}
                       </p>
-                      <ul className='mt-1 list-disc pl-5 text-stone-600'>
+                      <ul className='mt-1 list-disc pl-5 text-ink-muted'>
                         {preview.droppedDuplicates.map((rel) => (
                           <li key={rel.id}>
                             {relationshipLabel(rel.type, rel.otherName ?? '')}
@@ -279,12 +280,12 @@ export default function MergePersonsModal({
                   )}
                   {preview.personFills.length > 0 && (
                     <div>
-                      <p className='font-medium text-stone-800'>
+                      <p className='font-medium text-ink'>
                         {t('mergeFieldsFilled', {
                           count: preview.personFills.length
                         })}
                       </p>
-                      <ul className='mt-1 list-disc pl-5 text-stone-600'>
+                      <ul className='mt-1 list-disc pl-5 text-ink-muted'>
                         {preview.personFills.map((fill) => (
                           <li key={fill.key}>
                             {t(`mergeField_${fill.key}`)}:{' '}
@@ -297,16 +298,16 @@ export default function MergePersonsModal({
                     </div>
                   )}
                   {preview.privateMoved && (
-                    <p className='text-stone-600'>{t('mergePrivateMoved')}</p>
+                    <p className='text-ink-muted'>{t('mergePrivateMoved')}</p>
                   )}
                   {preview.privateFills.length > 0 && (
                     <div>
-                      <p className='font-medium text-stone-800'>
+                      <p className='font-medium text-ink'>
                         {t('mergePrivateFilled', {
                           count: preview.privateFills.length
                         })}
                       </p>
-                      <ul className='mt-1 list-disc pl-5 text-stone-600'>
+                      <ul className='mt-1 list-disc pl-5 text-ink-muted'>
                         {preview.privateFills.map((fill) => (
                           <li key={fill.key}>
                             {t(`mergePrivate_${fill.key}`)}: {fill.value}
@@ -316,19 +317,19 @@ export default function MergePersonsModal({
                     </div>
                   )}
                   {preview.otherNamesAdded.length > 0 && (
-                    <p className='text-stone-600'>
+                    <p className='text-ink-muted'>
                       {t('mergeOtherNames', {
                         names: preview.otherNamesAdded.join(', ')
                       })}
                     </p>
                   )}
                   {preview.noteAppended && (
-                    <p className='text-stone-600'>{t('mergeNoteAppended')}</p>
+                    <p className='text-ink-muted'>{t('mergeNoteAppended')}</p>
                   )}
                   {preview.moved.length === 0 &&
                     preview.droppedDuplicates.length === 0 &&
                     preview.personFills.length === 0 && (
-                      <p className='text-sm text-stone-500'>
+                      <p className='text-sm text-ink-muted'>
                         {t('mergeNoRelationships')}
                       </p>
                     )}
@@ -345,14 +346,14 @@ export default function MergePersonsModal({
 
               <div className='mt-4 space-y-2'>
                 <label className='block space-y-1.5'>
-                  <span className='text-sm font-semibold text-stone-600'>
+                  <span className='text-sm font-semibold text-ink-muted'>
                     {t('mergeConfirmLabel', { name: drop?.full_name ?? '' })}
                   </span>
                   <input
                     value={confirmText}
                     onChange={(e) => setConfirmText(e.target.value)}
                     disabled={!preview || needsAcknowledge}
-                    className='w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:border-stone-900 disabled:cursor-not-allowed disabled:bg-stone-100'
+                    className='w-full rounded-lg border border-line-strong px-3.5 py-2.5 text-sm outline-none focus:border-ink disabled:cursor-not-allowed disabled:bg-sunken'
                   />
                 </label>
               </div>
@@ -369,14 +370,15 @@ export default function MergePersonsModal({
                 <button
                   onClick={onCancel}
                   disabled={isMerging}
-                  className='btn'
+                  className='vui-btn'
+                  data-variant='secondary'
                   data-autofocus>
                   {t('cancel')}
                 </button>
                 <button
                   onClick={submit}
                   disabled={!canMerge || isMerging}
-                  className='inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-red-100 px-4 py-4 text-sm font-medium text-red-800 transition duration-300 hover:-translate-y-1 hover:bg-red-200 hover:shadow-soft-hover disabled:cursor-not-allowed disabled:opacity-50'>
+                  className='inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-danger-soft px-4 py-4 text-sm font-medium text-danger transition duration-300 hover:-translate-y-1 hover:bg-danger-soft hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50'>
                   {isMerging ? t('mergeMerging') : t('mergeConfirmButton')}
                 </button>
               </div>

@@ -55,7 +55,7 @@ function NodeAvatar({ person }: { person: Person }) {
   return (
     <div className='relative shrink-0'>
       <div
-        className={`flex size-10 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-white shadow-md ring-2 ring-white transition-transform duration-300 group-hover/card:scale-105 ${getAvatarBg(person.gender)}`}>
+        className={`flex size-10 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-snow shadow-md ring-2 ring-raised transition-transform duration-300 group-hover/card:scale-105 ${getAvatarBg(person.gender)}`}>
         {avatarUrl(person.avatar_url) ? (
           <Image
             unoptimized
@@ -82,10 +82,10 @@ function InLawBadge({ person }: { person: Person }) {
         <span
           className={`inline-flex items-center rounded border px-1.5 py-0.5 text-sm font-medium ${
             person.gender === 'male'
-              ? 'border-sky-200/60 bg-sky-50 text-sky-700'
+              ? 'border-info/30 bg-info-soft text-info'
               : person.gender === 'female'
-                ? 'border-rose-200/60 bg-rose-50 text-rose-700'
-                : 'border-stone-200/60 bg-stone-50 text-stone-700'
+                ? 'border-danger/30 bg-danger-soft text-danger'
+                : 'border-line bg-canvas text-ink'
           }`}>
           {person.gender === 'male'
             ? t('inLawMale')
@@ -110,7 +110,7 @@ function NodeCard({
   const { t } = useI18n()
   return (
     <div
-      className={`group/card relative flex flex-wrap items-center gap-2 overflow-hidden rounded-2xl border border-stone-200/60 bg-white/60 p-2 transition duration-300 hover:border-amber-300 hover:bg-white/90 sm:p-2.5 ${person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
+      className={`group/card relative flex flex-wrap items-center gap-2 overflow-hidden rounded-lg border border-line bg-raised/60 p-2 transition duration-300 hover:border-primary/30 hover:bg-raised/90 sm:p-2.5 ${person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
       <button
         type='button'
         aria-label={person.full_name}
@@ -121,12 +121,12 @@ function NodeCard({
         <div className='flex min-w-0 flex-1 items-center gap-2.5'>
           {ctx.showAvatar && <NodeAvatar person={person} />}
           <div className='flex min-w-0 flex-1 flex-col'>
-            <span className='mb-0.5 truncate text-sm leading-tight font-medium text-stone-900 transition-colors group-hover/card:text-amber-700'>
+            <span className='mb-0.5 truncate text-sm leading-tight font-medium text-ink transition-colors group-hover/card:text-primary'>
               {person.full_name}
             </span>
-            <span className='flex items-center gap-1 truncate text-sm font-medium text-stone-500'>
+            <span className='flex items-center gap-1 truncate text-sm font-medium text-ink-muted'>
               <svg
-                className='size-3 shrink-0 text-stone-400'
+                className='size-3 shrink-0 text-ink-muted'
                 fill='none'
                 viewBox='0 0 24 24'
                 stroke='currentColor'>
@@ -162,7 +162,7 @@ function SpouseChips({
   const avatarUrl = useAvatarUrl()
   const { t } = useI18n()
   return (
-    <div className='relative z-30 ml-1 flex flex-wrap gap-1.5 pl-2 before:absolute before:top-1/2 before:left-0 before:h-[70%] before:w-px before:-translate-y-1/2 before:bg-stone-200/80'>
+    <div className='relative z-30 ml-1 flex flex-wrap gap-1.5 pl-2 before:absolute before:top-1/2 before:left-0 before:h-[70%] before:w-px before:-translate-y-1/2 before:bg-line/80'>
       {spouses.map((spouseData) => {
         return (
           <button
@@ -172,7 +172,7 @@ function SpouseChips({
               e.stopPropagation()
               ctx.setMemberModalId(spouseData.person.id)
             }}
-            className={`group/spouse flex cursor-pointer flex-col items-center gap-1 rounded-xl border border-stone-200/60 bg-stone-50/50 p-1.5 transition hover:border-amber-300 hover:bg-white ${spouseData.person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}
+            className={`group/spouse flex cursor-pointer flex-col items-center gap-1 rounded-lg border border-line bg-canvas/50 p-1.5 transition hover:border-primary/30 hover:bg-raised ${spouseData.person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}
             title={
               spouseData.note ||
               (spouseData.person.gender === 'male'
@@ -181,7 +181,7 @@ function SpouseChips({
             }>
             {ctx.showAvatar && (
               <div
-                className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-white shadow-sm ring-2 ring-white transition-transform duration-300 group-hover/spouse:scale-105 ${getAvatarBg(spouseData.person.gender)}`}>
+                className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-snow shadow-sm ring-2 ring-raised transition-transform duration-300 group-hover/spouse:scale-105 ${getAvatarBg(spouseData.person.gender)}`}>
                 {avatarUrl(spouseData.person.avatar_url) ? (
                   <Image
                     unoptimized
@@ -196,7 +196,7 @@ function SpouseChips({
                 )}
               </div>
             )}
-            <span className='max-w-12.5 truncate text-center text-sm font-medium text-stone-600'>
+            <span className='max-w-12.5 truncate text-center text-sm font-medium text-ink-muted'>
               {spouseData.person.full_name.split(' ').pop()}
             </span>
           </button>
@@ -210,7 +210,7 @@ function NodeConnectors({ isLast }: { isLast: boolean }) {
   return (
     <>
       <div
-        className='absolute border-l-[1.5px] border-stone-300'
+        className='absolute border-l-[1.5px] border-line-strong'
         style={{
           left: '0',
           top: '-16px',
@@ -218,7 +218,7 @@ function NodeConnectors({ isLast }: { isLast: boolean }) {
           height: isLast ? '40px' : '100%'
         }}></div>
       <div
-        className='absolute rounded-bl-xl border-b-[1.5px] border-l-[1.5px] border-stone-300'
+        className='absolute rounded-bl-lg border-b-[1.5px] border-l-[1.5px] border-line-strong'
         style={{
           left: '0',
           top: '24px',
@@ -247,7 +247,7 @@ export function ExpandToggle({
   const { t } = useI18n()
   if (!visible) {
     return (
-      <div className='h-1.5 w-1.5 rounded-full bg-stone-300 ring-2 ring-white'></div>
+      <div className='h-1.5 w-1.5 rounded-full bg-line ring-2 ring-raised'></div>
     )
   }
   return (
@@ -256,7 +256,7 @@ export function ExpandToggle({
       type='button'
       {...EXPORT_IGNORE_PROPS}
       // The visible box stays 20px; ::after widens the touch target to 40px
-      className="relative flex size-5 items-center justify-center rounded border border-stone-200 bg-white text-stone-500 transition-colors after:absolute after:-inset-2.5 after:content-[''] hover:bg-amber-50 hover:text-amber-600"
+      className="relative flex size-5 items-center justify-center rounded border border-line bg-raised text-ink-muted transition-colors after:absolute after:-inset-2.5 after:content-[''] hover:bg-primary-soft hover:text-primary"
       title={isExpanded ? t('collapse') : t('expand')}
       aria-label={t('branchOf', { name })}
       aria-expanded={isExpanded}>

@@ -21,20 +21,24 @@ export default function DashboardError({
 
   return (
     <main className='flex flex-1 flex-col items-center justify-center p-4'>
-      <div className='w-full max-w-md rounded-3xl border border-stone-200 bg-white p-8 text-center'>
-        <div className='mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-red-50 text-red-500'>
+      <div className='w-full max-w-md rounded-lg border border-line bg-raised p-8 text-center'>
+        <div className='mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-danger-soft text-danger'>
           <AlertCircle className='size-7' />
         </div>
-        <h2 className='mb-2 font-serif text-xl font-semibold text-stone-800'>
+        <h2 className='mb-2 font-display text-xl font-semibold text-ink'>
           {t('pageErrorTitle')}
         </h2>
-        <p className='text-sm text-stone-500'>{t('pageErrorDescription')}</p>
+        <p className='text-sm text-ink-muted'>{t('pageErrorDescription')}</p>
         <div className='mt-6 flex flex-wrap justify-center gap-3'>
-          <button type='button' onClick={reset} className='btn-primary'>
+          <button
+            type='button'
+            onClick={reset}
+            className='vui-btn'
+            data-variant='primary'>
             <RotateCcw className='size-4' />
             {t('tryAgain')}
           </button>
-          <Link href='/dashboard' className='btn'>
+          <Link href='/dashboard' className='vui-btn' data-variant='secondary'>
             {t('home')}
           </Link>
         </div>

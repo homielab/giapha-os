@@ -24,16 +24,16 @@ export default function MemberPhotoStrip({
   return (
     <section
       aria-labelledby='member-photos-title'
-      className='mt-6 rounded-2xl border border-stone-200/60 bg-white/60 p-4 sm:p-6 print:hidden'>
+      className='mt-6 rounded-lg border border-line bg-raised/60 p-4 sm:p-6 print:hidden'>
       <div className='mb-4 flex items-center justify-between gap-3'>
         <h2
           id='member-photos-title'
-          className='font-serif text-xl font-semibold text-stone-800'>
+          className='font-display text-xl font-semibold text-ink'>
           {t('memberPhotos')}
         </h2>
         <Link
           href={galleryHref({ member: personId })}
-          className='text-sm font-medium text-amber-800 underline-offset-2 hover:underline'>
+          className='text-sm font-medium text-primary underline-offset-2 hover:underline'>
           {t('memberPhotosSeeAll', { total })}
         </Link>
       </div>
@@ -43,7 +43,7 @@ export default function MemberPhotoStrip({
             <Link
               href={galleryHref({ member: personId, photo: item.id })}
               title={t('memberPhotoOpen', { title: item.title })}
-              className='block size-28 overflow-hidden rounded-xl bg-stone-100 ring-amber-500 transition hover:opacity-90 focus-visible:ring-2 sm:size-32'>
+              className='block size-28 overflow-hidden rounded-lg bg-sunken ring-focus transition hover:opacity-90 focus-visible:ring-2 sm:size-32'>
               <GalleryImage
                 item={item}
                 width={256}

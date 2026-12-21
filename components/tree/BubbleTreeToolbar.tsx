@@ -25,11 +25,11 @@ export default function BubbleTreeToolbar({
 }: BubbleTreeToolbarProps) {
   const { t } = useI18n()
   return (
-    <div className='flex h-10 items-center gap-1 rounded-full border border-stone-200/60 bg-white/80 px-1'>
+    <div className='flex h-10 items-center gap-1 rounded-full border border-line bg-raised/80 px-1'>
       <button
         type='button'
         onClick={() => onZoomChange(Math.max(0.1, zoomLevel - 0.1))}
-        className='flex size-8 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus:ring-2 focus:ring-amber-400 focus:outline-none'
+        className='flex size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink focus:ring-2 focus:ring-focus focus:outline-none'
         aria-label={t('zoomOut')}
         title={t('zoomOut')}>
         <Minus className='size-4' />
@@ -41,35 +41,35 @@ export default function BubbleTreeToolbar({
         step='0.1'
         value={zoomLevel}
         onChange={(event) => onZoomChange(Number(event.currentTarget.value))}
-        className='h-1.5 w-20 cursor-pointer accent-amber-600 sm:w-28'
+        className='h-1.5 w-20 cursor-pointer accent-primary sm:w-28'
         aria-label={t('zoomLevel')}
         title={t('zoomLevel')}
       />
-      <span className='w-10 text-center text-sm font-medium text-stone-500 tabular-nums'>
+      <span className='w-10 text-center text-sm font-medium text-ink-muted tabular-nums'>
         {Math.round(zoomLevel * 100)}%
       </span>
       <button
         type='button'
         onClick={() => onZoomChange(Math.min(4, zoomLevel + 0.1))}
-        className='flex size-8 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus:ring-2 focus:ring-amber-400 focus:outline-none'
+        className='flex size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink focus:ring-2 focus:ring-focus focus:outline-none'
         aria-label={t('zoomIn')}
         title={t('zoomIn')}>
         <Plus className='size-4' />
       </button>
-      <div className='mx-0.5 h-5 w-px bg-stone-200' aria-hidden='true' />
+      <div className='mx-0.5 h-5 w-px bg-line' aria-hidden='true' />
       <button
         type='button'
         onClick={onResetZoom}
-        className='flex size-8 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus:ring-2 focus:ring-amber-400 focus:outline-none'
+        className='flex size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink focus:ring-2 focus:ring-focus focus:outline-none'
         aria-label={t('resetZoomLevel')}
         title={t('resetZoomLevel')}>
         <Scan className='size-4' />
       </button>
-      <div className='mx-0.5 h-5 w-px bg-stone-200' aria-hidden='true' />
+      <div className='mx-0.5 h-5 w-px bg-line' aria-hidden='true' />
       <button
         type='button'
         onClick={onToggleFullscreen}
-        className='flex size-8 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus:ring-2 focus:ring-amber-400 focus:outline-none'
+        className='flex size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink focus:ring-2 focus:ring-focus focus:outline-none'
         aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
         aria-pressed={isFullscreen}
         title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>

@@ -13,11 +13,11 @@ export default function SsoButtons({
   return (
     <>
       <div className='relative flex items-center py-2'>
-        <div className='grow border-t border-stone-200'></div>
-        <span className='mx-4 shrink-0 text-sm font-medium text-stone-500'>
+        <div className='grow border-t border-line'></div>
+        <span className='mx-4 shrink-0 text-sm font-medium text-ink-muted'>
           {t('or')}
         </span>
-        <div className='grow border-t border-stone-200'></div>
+        <div className='grow border-t border-line'></div>
       </div>
 
       <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
@@ -25,7 +25,7 @@ export default function SsoButtons({
           type='button'
           disabled={loading}
           onClick={() => onOAuth('google')}
-          className='flex w-full items-center justify-center gap-2.5 rounded-xl border border-stone-200/80 bg-white py-3.5 text-sm font-medium text-stone-700 transition duration-200 hover:bg-stone-50 hover:text-stone-900 focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 focus:outline-none disabled:cursor-wait disabled:opacity-60'>
+          className='flex w-full items-center justify-center gap-2.5 rounded-lg border border-line bg-raised py-3.5 text-sm font-medium text-ink transition duration-200 hover:bg-canvas hover:text-ink focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:outline-none disabled:cursor-wait disabled:opacity-60'>
           <svg aria-hidden='true' className='size-4' viewBox='0 0 24 24'>
             <path
               fill='#4285F4'
@@ -51,7 +51,7 @@ export default function SsoButtons({
           type='button'
           disabled={loading}
           onClick={() => onOAuth('facebook')}
-          className='flex w-full items-center justify-center gap-2.5 rounded-xl border border-stone-200/80 bg-white py-3.5 text-sm font-medium text-stone-700 transition duration-200 hover:bg-stone-50 hover:text-stone-900 focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 focus:outline-none disabled:cursor-wait disabled:opacity-60'>
+          className='flex w-full items-center justify-center gap-2.5 rounded-lg border border-line bg-raised py-3.5 text-sm font-medium text-ink transition duration-200 hover:bg-canvas hover:text-ink focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:outline-none disabled:cursor-wait disabled:opacity-60'>
           <svg aria-hidden='true' className='size-4' viewBox='0 0 24 24'>
             <path
               fill='#1877F2'

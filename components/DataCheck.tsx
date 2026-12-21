@@ -128,7 +128,8 @@ export default function DataCheck() {
       <button
         onClick={handleRun}
         disabled={isRunning}
-        className='btn w-full sm:w-auto'>
+        className='vui-btn w-full sm:w-auto'
+        data-variant='secondary'>
         {isRunning ? t('dataCheckRunning') : t('dataCheckRun')}
       </button>
 
@@ -141,10 +142,10 @@ export default function DataCheck() {
       {result && (
         <div className='mt-4 space-y-3'>
           {total === 0 ? (
-            <p className='text-sm text-stone-500'>{t('dataCheckNone')}</p>
+            <p className='text-sm text-ink-muted'>{t('dataCheckNone')}</p>
           ) : (
             <>
-              <p className='text-sm text-stone-500'>
+              <p className='text-sm text-ink-muted'>
                 {t('dataCheckFound', { count: total })}
               </p>
               <div className='max-h-96 space-y-3 overflow-auto'>
@@ -154,16 +155,16 @@ export default function DataCheck() {
                   return (
                     <section
                       key={kind}
-                      className='overflow-hidden rounded-2xl border border-stone-200/80'>
-                      <h3 className='border-b border-stone-200/80 bg-stone-50 px-4 py-2 text-sm font-medium text-stone-700'>
+                      className='overflow-hidden rounded-lg border border-line'>
+                      <h3 className='border-b border-line bg-canvas px-4 py-2 text-sm font-medium text-ink'>
                         {t(KIND_TITLES[kind])} ({result.counts[kind]})
                       </h3>
-                      <ul className='divide-y divide-stone-100 text-sm'>
+                      <ul className='divide-y divide-line text-sm'>
                         {items.map((f, i) => (
                           <li
                             key={`${f.people.map((p) => p.id).join('-')}-${i}`}
                             className='flex flex-wrap items-center justify-between gap-2 px-4 py-2'>
-                            <span className='text-stone-700'>
+                            <span className='text-ink'>
                               {t(messageKey(f), f.params)}
                             </span>
                             <span className='flex gap-3 whitespace-nowrap'>
@@ -174,7 +175,7 @@ export default function DataCheck() {
                                   target='_blank'
                                   rel='noopener'
                                   aria-label={`${t('dataCheckOpen')}: ${p.name}`}
-                                  className='font-medium text-amber-700 hover:underline'>
+                                  className='font-medium text-primary hover:underline'>
                                   {f.people.length > 1
                                     ? p.name
                                     : t('dataCheckOpen')}
@@ -185,7 +186,7 @@ export default function DataCheck() {
                         ))}
                       </ul>
                       {result.counts[kind] > items.length && (
-                        <p className='border-t border-stone-100 px-4 py-2 text-sm text-stone-500'>
+                        <p className='border-t border-line px-4 py-2 text-sm text-ink-muted'>
                           {t('dataCheckLimited', { shown: items.length })}
                         </p>
                       )}

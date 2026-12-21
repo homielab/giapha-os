@@ -256,7 +256,7 @@ export default function FamilyTree({
 
   if (roots.length === 0)
     return (
-      <div className='p-10 text-center text-stone-500'>{t('noTreeData')}</div>
+      <div className='p-10 text-center text-ink-muted'>{t('noTreeData')}</div>
     )
 
   return (
@@ -291,7 +291,7 @@ export default function FamilyTree({
         role='group'
         aria-label={t('treeCanvasLabel')}
         aria-describedby={keyboardHintId}
-        className={`h-full w-full [touch-action:pan-x_pan-y] overflow-auto bg-stone-50 ${isPressed ? 'cursor-grabbing' : 'cursor-grab'}`}
+        className={`h-full w-full [touch-action:pan-x_pan-y] overflow-auto bg-canvas ${isPressed ? 'cursor-grabbing' : 'cursor-grab'}`}
         tabIndex={0}
         onKeyDown={(e) => {
           // Keyboard users get the same "release" affordance as mouse users:

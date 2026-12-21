@@ -55,8 +55,8 @@ export default async function GalleryPage({
       <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>
         <div
           role='alert'
-          className='rounded-2xl border border-red-200 bg-red-50 p-6 text-red-800'>
-          <h1 className='mb-2 font-serif text-xl font-semibold'>
+          className='rounded-lg border border-danger/30 bg-danger-soft p-6 text-danger'>
+          <h1 className='mb-2 font-display text-xl font-semibold'>
             {t('galleryLoadErrorTitle')}
           </h1>
           <p className='text-sm'>{t('galleryLoadErrorDescription')}</p>

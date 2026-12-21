@@ -16,7 +16,7 @@ export default function EventErrorBanner({ error }: EventErrorBannerProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95 }}
           role='alert'
-          className='mb-6 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-700'>
+          className='mb-6 flex items-start gap-3 rounded-lg border border-danger/30 bg-danger-soft p-4 text-sm font-medium text-danger'>
           <AlertCircle className='mt-0.5 size-5 shrink-0' />
           <p>{error}</p>
         </m.div>

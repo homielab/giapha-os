@@ -110,7 +110,7 @@ export default function KinshipFinder({ persons, relationships }: Props) {
   return (
     <div className='space-y-6'>
       {/* ── Selector row ── */}
-      <div className='rounded-2xl border border-stone-200/60 bg-white/80 p-4 sm:p-6'>
+      <div className='rounded-lg border border-line bg-raised/80 p-4 sm:p-6'>
         <div className='flex flex-col items-center gap-3 sm:flex-row sm:items-end sm:gap-4'>
           <KinshipPersonSelector
             label={t('memberA')}
@@ -124,7 +124,7 @@ export default function KinshipFinder({ persons, relationships }: Props) {
             onClick={swap}
             aria-label={t('swapMembers')}
             title={t('swapMembers')}
-            className='flex size-10 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-stone-100 text-stone-500 transition-colors hover:bg-amber-100 hover:text-amber-600 sm:mb-0.5'>
+            className='flex size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-sunken text-ink-muted transition-colors hover:bg-primary-soft hover:text-primary sm:mb-0.5'>
             <ArrowLeftRight
               className='size-4 rotate-90 sm:rotate-0'
               aria-hidden='true'
@@ -144,7 +144,7 @@ export default function KinshipFinder({ persons, relationships }: Props) {
       {personA && personB ? (
         <KinshipResult personA={personA} personB={personB} result={result} />
       ) : (
-        <div className='py-16 text-center text-stone-500'>
+        <div className='py-16 text-center text-ink-muted'>
           <Users className='mx-auto mb-3 size-12 opacity-30' />
           <p className='font-medium'>{t('chooseTwoMembers')}</p>
         </div>

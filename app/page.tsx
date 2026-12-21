@@ -20,7 +20,7 @@ export async function generateMetadata() {
 export default async function HomePage() {
   const { t, locale } = await getServerTranslations()
   return (
-    <div className='relative flex min-h-screen flex-col overflow-hidden bg-neutral selection:bg-amber-200 selection:text-amber-900'>
+    <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas'>
       <JsonLd
         data={websiteJsonLd({ description: t('landingDescription'), locale })}
       />
@@ -29,8 +29,8 @@ export default async function HomePage() {
       <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_800px_at_50%_-30%,#fef3c7,transparent)]'></div>
 
       <div className='pointer-events-none absolute inset-x-0 top-0 flex h-screen justify-center overflow-hidden'>
-        <div className='absolute top-[-10%] right-[-5%] h-[50vw] max-h-[600px] w-[50vw] max-w-[600px] rounded-full bg-amber-300/20 mix-blend-multiply blur-[100px]' />
-        <div className='absolute top-[20%] left-[-10%] h-[60vw] max-h-[800px] w-[60vw] max-w-[800px] rounded-full bg-rose-200/20 mix-blend-multiply blur-[120px]' />
+        <div className='absolute top-[-10%] right-[-5%] h-[50vw] max-h-[600px] w-[50vw] max-w-[600px] rounded-full bg-primary/20 mix-blend-multiply blur-[100px]' />
+        <div className='absolute top-[20%] left-[-10%] h-[60vw] max-h-[800px] w-[60vw] max-w-[800px] rounded-full bg-danger-soft/20 mix-blend-multiply blur-[120px]' />
       </div>
 
       <div className='absolute top-6 right-6 z-20'>

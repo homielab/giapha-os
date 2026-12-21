@@ -287,7 +287,7 @@ export default function DataImportExport({
           description={
             <>
               {t('backupDataDescription')}
-              <span className='mt-1 block text-sm text-stone-500'>
+              <span className='mt-1 block text-sm text-ink-muted'>
                 {t('backupPhotosNote')}
               </span>
             </>
@@ -297,8 +297,8 @@ export default function DataImportExport({
             {personsError ? (
               <div
                 role='alert'
-                className='flex items-center gap-2 rounded-lg border border-red-100 bg-red-50 p-3 text-left text-sm text-red-600'>
-                <AlertTriangle className='h-5 w-5 shrink-0 text-red-500' />
+                className='flex items-center gap-2 rounded-md border border-danger/30 bg-danger-soft p-3 text-left text-sm text-danger'>
+                <AlertTriangle className='h-5 w-5 shrink-0 text-danger' />
                 <span>
                   {t('exportPersonsLoadError', { error: personsError })}
                 </span>
@@ -330,8 +330,8 @@ export default function DataImportExport({
                 className='mt-4'>
                 <div
                   role='alert'
-                  className='flex items-center gap-2 rounded-lg border border-red-100 bg-red-50 p-3 text-left text-sm text-red-600'>
-                  <AlertTriangle className='h-5 w-5 shrink-0 text-red-500' />
+                  className='flex items-center gap-2 rounded-md border border-danger/30 bg-danger-soft p-3 text-left text-sm text-danger'>
+                  <AlertTriangle className='h-5 w-5 shrink-0 text-danger' />
                   <span>{exportError}</span>
                 </div>
               </m.div>
@@ -346,7 +346,7 @@ export default function DataImportExport({
           description={
             <>
               {t('restoreDataDescription')}{' '}
-              <span className='font-medium text-rose-600'>
+              <span className='font-medium text-danger'>
                 {t('restoreWarning')}
               </span>
             </>
@@ -362,7 +362,8 @@ export default function DataImportExport({
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={isImporting || isReadingFile}
-            className='btn w-full'>
+            className='vui-btn w-full'
+            data-variant='secondary'>
             {isImporting || isReadingFile
               ? t('processingData')
               : t('chooseRestoreFile')}
@@ -399,7 +400,8 @@ export default function DataImportExport({
             <button
               type='button'
               onClick={() => requestDuplicateScan()}
-              className='btn whitespace-nowrap'>
+              className='vui-btn whitespace-nowrap'
+              data-variant='secondary'>
               {t('scanDuplicatesNow')}
             </button>
           ) : null

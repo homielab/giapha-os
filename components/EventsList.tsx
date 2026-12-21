@@ -193,37 +193,37 @@ export default function EventsList({
       <m.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        className='relative mb-8 flex flex-col justify-between gap-6 overflow-hidden rounded-3xl border border-stone-200/60 bg-white p-6 transition-colors duration-300 hover:border-stone-400 sm:flex-row sm:items-center sm:p-8'>
+        className='relative mb-8 flex flex-col justify-between gap-6 overflow-hidden rounded-lg border border-line bg-raised p-6 transition-colors duration-300 hover:border-line-strong sm:flex-row sm:items-center sm:p-8'>
         {/* Subtle background flair */}
-        <div className='pointer-events-none absolute top-0 right-0 h-64 w-64 translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-50/50 opacity-50 blur-3xl'></div>
+        <div className='pointer-events-none absolute top-0 right-0 h-64 w-64 translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-soft/50 opacity-50 blur-3xl'></div>
 
         <div className='relative flex items-center gap-4 sm:gap-6'>
-          <div className='flex size-16 shrink-0 items-center justify-center rounded-2xl border border-stone-100 bg-stone-50 text-stone-600'>
+          <div className='flex size-16 shrink-0 items-center justify-center rounded-lg border border-line bg-canvas text-ink-muted'>
             <CalendarDays className='size-8' />
           </div>
           <div>
-            <p className='text-sm font-medium text-stone-800 sm:text-sm'>
+            <p className='text-sm font-medium text-ink sm:text-sm'>
               {todayDate.solar}
             </p>
             {todayDate.lunar && (
-              <div className='mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-full border border-stone-100 bg-stone-50 px-3.5 py-1'>
-                <span className='text-sm font-medium text-stone-500'>
+              <div className='mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-canvas px-3.5 py-1'>
+                <span className='text-sm font-medium text-ink-muted'>
                   {t('lunarCalendar')}
                 </span>
-                <span className='text-sm font-medium text-stone-700'>
+                <span className='text-sm font-medium text-ink'>
                   {todayDate.lunar}
                 </span>
               </div>
             )}
             {(todayCount > 0 || soonCount > 0) && (
-              <p className='mt-3 flex items-start gap-2.5 text-sm font-medium text-stone-500 sm:items-center'>
+              <p className='mt-3 flex items-start gap-2.5 text-sm font-medium text-ink-muted sm:items-center'>
                 <span className='relative mt-1 flex size-2.5 shrink-0 sm:mt-0'>
-                  <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75'></span>
-                  <span className='relative inline-flex size-2.5 rounded-full bg-amber-500'></span>
+                  <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75'></span>
+                  <span className='relative inline-flex size-2.5 rounded-full bg-primary'></span>
                 </span>
                 <span className='flex flex-wrap items-center gap-1.5'>
                   {todayCount > 0 && (
-                    <span className='font-medium text-stone-700'>
+                    <span className='font-medium text-ink'>
                       {t('eventsToday', { count: todayCount })}
                     </span>
                   )}
@@ -242,18 +242,20 @@ export default function EventsList({
         <div className='relative z-10 flex w-full flex-col gap-2 sm:w-auto'>
           <button
             onClick={handleOpenCreateModal}
-            className='btn-primary w-full sm:w-auto'>
-            <Plus className='size-5 text-stone-300' />
+            className='vui-btn w-full sm:w-auto'
+            data-variant='primary'>
+            <Plus className='size-5 text-line-strong' />
             <span>{t('addEvent')}</span>
           </button>
           <button
             onClick={handleDownloadIcs}
             title={t('addToCalendarHint')}
-            className='btn w-full sm:w-auto'>
+            className='vui-btn w-full sm:w-auto'
+            data-variant='secondary'>
             <CalendarPlus className='size-5' />
             <span>{t('addToCalendar')}</span>
           </button>
-          <label className='flex items-center justify-center gap-2 text-sm text-stone-600'>
+          <label className='flex items-center justify-center gap-2 text-sm text-ink-muted'>
             <span>{t('icsRemindLabel')}</span>
             <select
               value={remindDays}
@@ -262,7 +264,7 @@ export default function EventsList({
                 setRemindChoice(days)
                 writeIcsRemind(days)
               }}
-              className='rounded-lg border border-stone-200/80 bg-white/90 px-2 py-1 text-sm text-stone-700 focus:border-amber-400 focus:ring-2 focus:ring-amber-500/20 focus:outline-none'>
+              className='rounded-md border border-line bg-raised/90 px-2 py-1 text-sm text-ink focus:border-primary focus:ring-2 focus:ring-focus focus:outline-none'>
               {ICS_REMIND_CHOICES.map((days) => (
                 <option key={days} value={days}>
                   {days === 0
@@ -272,7 +274,7 @@ export default function EventsList({
               ))}
             </select>
           </label>
-          <p className='text-center text-sm text-stone-500'>
+          <p className='text-center text-sm text-ink-muted'>
             {t('addToCalendarUntil', { year: icsLastYear() })}
           </p>
         </div>
@@ -299,12 +301,12 @@ export default function EventsList({
                 setFilter(tab.key)
                 setShowCount(20)
               }}
-              className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
                 filter === tab.key
                   ? filter === 'past'
-                    ? 'border border-stone-300 bg-stone-200 text-stone-800'
-                    : 'border border-amber-300 bg-amber-100 text-amber-900'
-                  : 'border border-stone-200/60 bg-white/80 text-stone-600 hover:border-amber-200 hover:text-amber-700'
+                    ? 'border border-line-strong bg-line text-ink'
+                    : 'border border-primary/30 bg-primary-soft text-primary'
+                  : 'border border-line bg-raised/80 text-ink-muted hover:border-primary/30 hover:text-primary'
               }`}>
               {tab.label}
             </button>
@@ -312,7 +314,7 @@ export default function EventsList({
           <span
             role='status'
             aria-live='polite'
-            className='ml-auto self-center text-sm text-stone-500'>
+            className='ml-auto self-center text-sm text-ink-muted'>
             {t('eventCount', { count: filtered.length })}
             {filter === 'past' ? t('eventPastYear') : ''}
           </span>
@@ -321,12 +323,12 @@ export default function EventsList({
         {/* Toggle options — hide when viewing past events */}
         {filter !== 'past' && (
           <div className='flex px-1'>
-            <label className='flex cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-600 transition-colors select-none hover:text-stone-900'>
+            <label className='flex cursor-pointer items-center gap-2.5 text-sm font-medium text-ink-muted transition-colors select-none hover:text-ink'>
               <input
                 type='checkbox'
                 checked={showDeceasedBirthdays}
                 onChange={(e) => setShowDeceasedBirthdays(e.target.checked)}
-                className='size-4 rounded-md border-stone-300 text-amber-500 transition focus:ring-amber-500'
+                className='size-4 rounded-md border-line-strong text-primary transition focus:ring-focus'
               />
               {t('showDeceasedBirthdays')}
             </label>
@@ -336,7 +338,7 @@ export default function EventsList({
 
       {/* Event list */}
       {visible.length === 0 ? (
-        <div className='py-16 text-center text-stone-500'>
+        <div className='py-16 text-center text-ink-muted'>
           <CalendarDays className='mx-auto mb-3 size-10 opacity-40' />
           <p className='font-medium'>{t('noEvents')}</p>
           <p className='mt-1 text-sm'>{t('noEventsHint')}</p>
@@ -361,7 +363,8 @@ export default function EventsList({
       {filtered.length > showCount && (
         <button
           onClick={() => setShowCount((n) => n + 20)}
-          className='btn w-full'>
+          className='vui-btn w-full'
+          data-variant='secondary'>
           {t('loadMoreEvents', { count: filtered.length - showCount })}
         </button>
       )}

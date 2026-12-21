@@ -18,19 +18,19 @@ export default function RelationshipAddButtons({
     <div className='mt-4 flex flex-col gap-3 sm:flex-row print:hidden'>
       <button
         onClick={onAddRelation}
-        className='flex-1 rounded-xl border-2 border-dashed border-stone-200 bg-stone-50/50 py-3 text-sm font-medium text-stone-500 transition-colors duration-200 hover:border-amber-400 hover:bg-stone-50 hover:text-amber-700 sm:rounded-2xl'>
+        className='flex-1 rounded-lg border-2 border-dashed border-line bg-canvas/50 py-3 text-sm font-medium text-ink-muted transition-colors duration-200 hover:border-primary hover:bg-canvas hover:text-primary sm:rounded-lg'>
         + {t('addRelationship')}
       </button>
 
       <button
         onClick={onAddBulk}
-        className='flex-1 rounded-xl border-2 border-dashed border-stone-200 bg-stone-50/50 py-3 text-sm font-medium text-stone-500 transition-colors duration-200 hover:border-sky-400 hover:bg-stone-50 hover:text-sky-700 sm:rounded-2xl'>
+        className='flex-1 rounded-lg border-2 border-dashed border-line bg-canvas/50 py-3 text-sm font-medium text-ink-muted transition-colors duration-200 hover:border-info hover:bg-canvas hover:text-info sm:rounded-lg'>
         + {t('addChildren')}
       </button>
 
       <button
         onClick={onAddSpouse}
-        className='flex-1 rounded-xl border-2 border-dashed border-stone-200 bg-stone-50/50 py-3 text-sm font-medium text-stone-500 transition-colors duration-200 hover:border-rose-400 hover:bg-stone-50 hover:text-rose-700 sm:rounded-2xl'>
+        className='flex-1 rounded-lg border-2 border-dashed border-line bg-canvas/50 py-3 text-sm font-medium text-ink-muted transition-colors duration-200 hover:border-danger hover:bg-canvas hover:text-danger sm:rounded-lg'>
         + {t('addSpouse')}
       </button>
     </div>

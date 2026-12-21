@@ -77,17 +77,17 @@ export default function UpgradeManager({
 
   return (
     <div className='space-y-5'>
-      <section className='rounded-2xl border border-stone-200/60 bg-white/70 p-5 backdrop-blur-xl sm:p-6'>
+      <section className='rounded-lg border border-line bg-raised/70 p-5 backdrop-blur-xl sm:p-6'>
         <div className='flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'>
           <div className='flex items-start gap-3'>
-            <div className='rounded-xl bg-amber-50 p-2.5 text-amber-700'>
+            <div className='rounded-lg bg-primary-soft p-2.5 text-primary'>
               <ArrowUpCircle className='size-5' />
             </div>
             <div>
-              <h2 className='font-serif text-xl font-semibold text-stone-900'>
+              <h2 className='font-display text-xl font-semibold text-ink'>
                 {t('upgradeCheckTitle')}
               </h2>
-              <p className='mt-1 max-w-2xl text-sm text-stone-500'>
+              <p className='mt-1 max-w-2xl text-sm text-ink-muted'>
                 {t('upgradeCheckDescription')}
               </p>
             </div>
@@ -96,7 +96,8 @@ export default function UpgradeManager({
             type='button'
             onClick={refreshStatus}
             disabled={isRefreshing || isRunning}
-            className='btn self-start whitespace-nowrap disabled:cursor-wait disabled:opacity-60'>
+            className='vui-btn self-start whitespace-nowrap'
+            data-variant='secondary'>
             <RefreshCw
               className={`size-4 ${isRefreshing ? 'animate-spin' : ''}`}
             />
@@ -114,7 +115,7 @@ export default function UpgradeManager({
       </div>
 
       {message && (
-        <div className='rounded-xl border border-stone-200 bg-stone-50 p-4 text-sm text-stone-700'>
+        <div className='rounded-lg border border-line bg-canvas p-4 text-sm text-ink'>
           {message}
         </div>
       )}

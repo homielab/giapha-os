@@ -50,7 +50,7 @@ export function TreeExpandToggle({
         e.preventDefault()
         onToggle(e.currentTarget)
       }}
-      className='absolute -bottom-3 left-1/2 z-100 flex size-6 -translate-x-1/2 items-center justify-center rounded-full border border-stone-200/80 bg-white text-stone-500 transition-colors hover:border-amber-300 hover:text-amber-600'
+      className='absolute -bottom-3 left-1/2 z-100 flex size-6 -translate-x-1/2 items-center justify-center rounded-full border border-line bg-raised text-ink-muted transition-colors hover:border-primary/30 hover:text-primary'
       title={isCollapsed ? t('expand') : t('collapse')}
       aria-label={t('branchOf', { name })}
       aria-expanded={!isCollapsed}>
@@ -105,7 +105,7 @@ const TreeNode = memo(function TreeNode({
         data-level={level}>
         {/* Main Person & Spouses Row */}
         <div
-          className={`relative z-10 flex h-full items-stretch ${ctx.showAvatar ? 'rounded-2xl border border-stone-200/80 bg-white' : ''}`}>
+          className={`relative z-10 flex h-full items-stretch ${ctx.showAvatar ? 'rounded-lg border border-line bg-raised' : ''}`}>
           <FamilyNodeCard person={data.person} level={level} />
 
           {/* A ring before every spouse: each is married to the person on

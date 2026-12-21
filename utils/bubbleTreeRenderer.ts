@@ -215,7 +215,7 @@ export function createBubbleTreeRenderer({
     .join('g')
     .attr(
       'class',
-      'bubble-node focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600'
+      'bubble-node focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus'
     )
     .attr('tabindex', 0)
     .attr('role', 'button')

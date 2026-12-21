@@ -26,11 +26,11 @@ export default function LunarRecomputeTable({
   const allSelected = rows.length > 0 && selected.size === rows.length
 
   return (
-    <div className='overflow-hidden rounded-2xl border border-stone-200/80'>
+    <div className='overflow-hidden rounded-lg border border-line'>
       <div className='max-h-96 overflow-auto'>
         <table className='w-full text-sm'>
-          <thead className='sticky top-0 bg-stone-50'>
-            <tr className='border-b border-stone-200/80'>
+          <thead className='sticky top-0 bg-canvas'>
+            <tr className='border-b border-line'>
               <th className='w-10 px-4 py-3 text-left'>
                 <input
                   type='checkbox'
@@ -38,19 +38,19 @@ export default function LunarRecomputeTable({
                   onChange={onToggleAll}
                   disabled={disabled}
                   aria-label={t('lunarRecomputeSelectAll')}
-                  className='size-4 rounded-md border-stone-300 text-amber-500 transition focus:ring-amber-500'
+                  className='size-4 rounded-md border-line-strong text-primary transition focus:ring-focus'
                 />
               </th>
-              <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-stone-600'>
+              <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-ink-muted'>
                 {t('name')}
               </th>
-              <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-stone-600'>
+              <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-ink-muted'>
                 {t('lunarRecomputeSolar')}
               </th>
-              <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-stone-600'>
+              <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-ink-muted'>
                 {t('lunarRecomputeStored')}
               </th>
-              <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-stone-600'>
+              <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-ink-muted'>
                 {t('lunarRecomputeNew')}
               </th>
             </tr>
@@ -59,8 +59,8 @@ export default function LunarRecomputeTable({
             {rows.map((row) => (
               <tr
                 key={row.id}
-                className={`border-b border-stone-100 last:border-0 ${
-                  selected.has(row.id) ? 'bg-amber-50/40' : 'bg-white'
+                className={`border-b border-line last:border-0 ${
+                  selected.has(row.id) ? 'bg-primary-soft/40' : 'bg-raised'
                 }`}>
                 <td className='px-4 py-3'>
                   <input
@@ -71,19 +71,19 @@ export default function LunarRecomputeTable({
                     aria-label={t('lunarRecomputeSelectRow', {
                       name: row.fullName
                     })}
-                    className='size-4 rounded-md border-stone-300 text-amber-500 transition focus:ring-amber-500'
+                    className='size-4 rounded-md border-line-strong text-primary transition focus:ring-focus'
                   />
                 </td>
-                <td className='px-4 py-3 font-medium text-stone-800'>
+                <td className='px-4 py-3 font-medium text-ink'>
                   {row.fullName}
                 </td>
-                <td className='px-4 py-3 whitespace-nowrap text-stone-600'>
+                <td className='px-4 py-3 whitespace-nowrap text-ink-muted'>
                   {formatDate(row.solar)}
                 </td>
-                <td className='px-4 py-3 whitespace-nowrap text-stone-500'>
+                <td className='px-4 py-3 whitespace-nowrap text-ink-muted'>
                   {formatDate(row.stored)}
                 </td>
-                <td className='px-4 py-3 font-medium whitespace-nowrap text-amber-700'>
+                <td className='px-4 py-3 font-medium whitespace-nowrap text-primary'>
                   {formatDate(row.recomputed)}
                   {row.recomputed.leap && ` (${t('lunarRecomputeLeap')})`}
                 </td>
