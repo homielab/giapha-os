@@ -1,12 +1,9 @@
 'use client'
 
-import { AlertCircle, CalendarIcon, Moon, Sun } from 'lucide-react'
+import { CalendarIcon, Moon, Sun } from 'lucide-react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
 import { hasLeapMonth } from '@/utils/memberFormHelpers'
-
-const inputClasses =
-  'bg-raised text-ink placeholder-ink-muted block w-full rounded-lg border border-line-strong  focus:border-primary focus:ring-2 focus:ring-focus focus:bg-raised text-sm px-4 py-3 transition-colors outline-none!'
 
 export type EventDateMode = 'solar' | 'lunar'
 
@@ -46,8 +43,10 @@ export default function EventDateFields({
 }: EventDateFieldsProps) {
   const { t } = useI18n()
   return (
-    <div>
-      <div className='mb-1.5 flex items-center justify-between'>
+    <div
+      className='vui-field'
+      data-invalid={lunarConvertError ? '' : undefined}>
+      <div className='flex items-center justify-between gap-2'>
         <label
           id='custom-event-date-label'
           htmlFor={
@@ -55,21 +54,23 @@ export default function EventDateFields({
               ? 'custom-event-date'
               : 'custom-event-lunar-day'
           }
-          className='block text-sm font-medium text-ink'>
-          {t('eventDate')} <span className='text-danger'>*</span>
+          className='vui-label'>
+          {t('eventDate')} <span className='vui-required'>*</span>
         </label>
         <button
           type='button'
           onClick={onToggleMode}
-          className='flex items-center gap-1.5 rounded-md border border-line bg-canvas px-2.5 py-1 text-sm font-medium text-ink-muted transition-colors hover:bg-primary-soft hover:text-primary'>
+          className='vui-btn'
+          data-variant='quiet'
+          data-size='sm'>
           {dateMode === 'solar' ? (
             <>
-              <Moon className='size-3' />
+              <Moon className='size-4' aria-hidden='true' />
               {t('enterLunar')}
             </>
           ) : (
             <>
-              <Sun className='size-3' />
+              <Sun className='size-4' aria-hidden='true' />
               {t('enterSolar')}
             </>
           )}
@@ -78,12 +79,15 @@ export default function EventDateFields({
 
       {dateMode === 'solar' ? (
         <div className='relative'>
-          <CalendarIcon className='absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-muted' />
+          <CalendarIcon
+            className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted'
+            aria-hidden='true'
+          />
           <input
             id='custom-event-date'
             required
             type='date'
-            className={`${inputClasses} pl-11`}
+            className='vui-input w-full pl-9'
             value={eventDate}
             onChange={(e) => onEventDateChange(e.target.value)}
           />
@@ -98,6 +102,10 @@ export default function EventDateFields({
               id='custom-event-lunar-day'
               type='number'
               aria-label={t('day')}
+              aria-invalid={lunarConvertError ? true : undefined}
+              aria-describedby={
+                lunarConvertError ? 'custom-event-lunar-error' : undefined
+              }
               placeholder={t('day')}
               min='1'
               max='30'
@@ -105,11 +113,15 @@ export default function EventDateFields({
               onChange={(e) =>
                 onLunarDayChange(e.target.value ? Number(e.target.value) : '')
               }
-              className={inputClasses}
+              className='vui-input w-full'
             />
             <input
               type='number'
               aria-label={t('month')}
+              aria-invalid={lunarConvertError ? true : undefined}
+              aria-describedby={
+                lunarConvertError ? 'custom-event-lunar-error' : undefined
+              }
               placeholder={t('month')}
               min='1'
               max='12'
@@ -117,41 +129,42 @@ export default function EventDateFields({
               onChange={(e) =>
                 onLunarMonthChange(e.target.value ? Number(e.target.value) : '')
               }
-              className={inputClasses}
+              className='vui-input w-full'
             />
             <input
               type='number'
               aria-label={t('year')}
+              aria-invalid={lunarConvertError ? true : undefined}
+              aria-describedby={
+                lunarConvertError ? 'custom-event-lunar-error' : undefined
+              }
               placeholder={t('year')}
               value={lunarYear}
               onChange={(e) =>
                 onLunarYearChange(e.target.value ? Number(e.target.value) : '')
               }
-              className={inputClasses}
+              className='vui-input w-full'
             />
           </div>
           {hasLeapMonth(lunarMonth, lunarYear) && (
-            <label className='flex items-center gap-2 text-sm text-ink-muted'>
+            <label className='vui-check text-sm'>
               <input
                 type='checkbox'
                 checked={lunarLeap}
                 onChange={(e) => onLunarLeapChange(e.target.checked)}
-                className='size-4 rounded border-line-strong'
+                className='vui-checkbox'
               />
               {t('lunarLeapMonth')}
             </label>
           )}
           {lunarConvertError && (
-            <p
-              role='alert'
-              className='flex items-center gap-1 text-sm font-medium text-danger'>
-              <AlertCircle className='size-3' />
+            <p id='custom-event-lunar-error' role='alert' className='vui-hint'>
               {lunarConvertError}
             </p>
           )}
           {lunarSolarDate && (
             <p className='flex items-center gap-1.5 text-sm text-ink-muted'>
-              <Sun className='size-3 text-primary' />
+              <Sun className='size-4 text-primary' aria-hidden='true' />
               {t('solarDate')}:{' '}
               <span className='font-medium text-ink'>
                 {lunarSolarDate.split('-').reverse().join('/')}

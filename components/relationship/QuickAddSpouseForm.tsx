@@ -32,17 +32,15 @@ export default function QuickAddSpouseForm({
 }: QuickAddSpouseFormProps) {
   const { t } = useI18n()
   return (
-    <div className='mt-4 rounded-lg border border-danger/30 bg-danger-soft/50 p-4 sm:p-5'>
-      <h4 className='mb-3 text-base font-semibold text-danger'>
+    <div className='mt-4 rounded-lg border border-line bg-sunken p-4 [--vui-focus-gap:var(--vui-color-bg-sunken)] sm:p-5'>
+      <h4 className='mb-3 text-base font-semibold text-ink'>
         {t('addQuickSpouse')}
       </h4>
 
       <div className='space-y-3'>
-        <div>
-          <label
-            htmlFor='spouse-name'
-            className='mb-1 block text-sm font-medium text-ink-muted'>
-            {t('fullName')} <span className='text-danger'>*</span>
+        <div className='vui-field'>
+          <label htmlFor='spouse-name' className='vui-label'>
+            {t('fullName')} <span className='vui-required'>*</span>
           </label>
           <input
             id='spouse-name'
@@ -52,14 +50,12 @@ export default function QuickAddSpouseForm({
             maxLength={MAX_NAME}
             value={newSpouseName}
             onChange={(e) => onNameChange(e.target.value)}
-            className='block w-full rounded-md border border-line-strong bg-raised p-2 text-sm text-ink placeholder-ink-muted transition-colors focus:border-danger focus:ring-focus sm:p-2.5'
+            className='vui-input w-full'
           />
         </div>
 
-        <div>
-          <label
-            htmlFor='spouse-birth-year'
-            className='mb-1 block text-sm font-medium text-ink-muted'>
+        <div className='vui-field'>
+          <label htmlFor='spouse-birth-year' className='vui-label'>
             {t('optionalBirthYear')}
           </label>
           <input
@@ -69,14 +65,12 @@ export default function QuickAddSpouseForm({
             placeholder={t('birthYearExample')}
             value={newSpouseBirthYear}
             onChange={(e) => onBirthYearChange(e.target.value)}
-            className='block w-full rounded-md border border-line-strong bg-raised p-2 text-sm text-ink placeholder-ink-muted transition-colors focus:border-danger focus:ring-focus sm:p-2.5'
+            className='vui-input w-full'
           />
         </div>
 
-        <div>
-          <label
-            htmlFor='spouse-note'
-            className='mb-1 block text-sm font-medium text-ink-muted'>
+        <div className='vui-field'>
+          <label htmlFor='spouse-note' className='vui-label'>
             {t('relationshipNoteExample')}
           </label>
           <input
@@ -87,7 +81,7 @@ export default function QuickAddSpouseForm({
             maxLength={MAX_NOTE}
             value={newSpouseNote}
             onChange={(e) => onNoteChange(e.target.value)}
-            className='block w-full rounded-md border border-line-strong bg-raised p-2 text-sm text-ink placeholder-ink-muted transition-colors focus:border-danger focus:ring-focus sm:p-2.5'
+            className='vui-input w-full'
           />
         </div>
 
@@ -104,34 +98,27 @@ export default function QuickAddSpouseForm({
 
         <div className='flex gap-2 pt-2'>
           <button
+            type='button'
             onClick={onSave}
             disabled={!newSpouseName.trim() || processing}
-            className='flex-1 rounded-md bg-danger py-2 text-sm font-medium text-canvas transition-colors hover:bg-danger disabled:opacity-50 sm:rounded-md sm:py-2.5'>
+            className='vui-btn flex-1'
+            data-variant='primary'>
             {processing ? t('saving') : t('save')}
           </button>
           <button
+            type='button'
             onClick={onCancel}
-            className='rounded-md border border-line-strong bg-raised px-4 py-2 text-sm text-ink transition-colors hover:bg-canvas sm:rounded-md sm:py-2.5'>
+            className='vui-btn'
+            data-variant='secondary'>
             {t('cancel')}
           </button>
         </div>
         {error && (
           <div
             role='alert'
-            className='animate-in fade-in slide-in-from-top-1 mt-2 flex items-center gap-2 rounded-md border border-danger/30 bg-danger-soft p-3 text-sm text-danger'>
-            <svg
-              className='h-4 w-4 shrink-0'
-              fill='none'
-              viewBox='0 0 24 24'
-              stroke='currentColor'>
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth={2}
-                d='M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
-              />
-            </svg>
-            {error}
+            className='vui-alert animate-in fade-in slide-in-from-top-1 mt-2'
+            data-tone='danger'>
+            <p className='vui-alert-text'>{error}</p>
           </div>
         )}
       </div>

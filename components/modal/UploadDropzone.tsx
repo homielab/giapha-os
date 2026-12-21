@@ -27,7 +27,7 @@ export default function UploadDropzone({
   const { t } = useI18n()
   return (
     <div
-      className={`relative rounded-lg border-2 border-dashed p-8 text-center transition-colors ${preview ? 'border-line bg-canvas' : 'border-line-strong hover:border-highlight hover:bg-highlight-soft/50'}`}
+      className={`relative rounded-lg border-2 border-dashed p-8 text-center transition-colors ${preview ? 'border-line bg-sunken' : 'border-line-strong hover:border-primary hover:bg-primary-soft'}`}
       onDragOver={onDragOver}
       onDrop={onDrop}>
       {!preview && (
@@ -55,14 +55,18 @@ export default function UploadDropzone({
               onRemovePreview()
             }}
             aria-label={t('delete')}
-            className='absolute top-2 right-2 rounded-full bg-raised/90 p-1.5 text-ink shadow-md backdrop-blur-sm hover:text-danger'>
-            <X className='size-4' />
+            title={t('delete')}
+            className='vui-btn absolute top-2 right-2'
+            data-variant='secondary'
+            data-size='sm'
+            data-icon>
+            <X className='size-4' aria-hidden='true' />
           </button>
         </div>
       ) : (
         <div className='flex flex-col items-center justify-center space-y-3'>
           <div className='rounded-full bg-sunken p-4 text-ink-muted'>
-            <UploadCloud className='size-8' />
+            <UploadCloud className='size-8' aria-hidden='true' />
           </div>
           <div>
             <p className='text-sm font-medium text-ink'>{t('chooseImage')}</p>

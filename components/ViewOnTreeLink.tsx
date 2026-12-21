@@ -9,6 +9,8 @@ import { treeViewHref } from '@/utils/viewMode'
 interface ViewOnTreeLinkProps {
   personId: string
   className?: string
+  /** vui button look (with className 'vui-btn'). */
+  'data-variant'?: 'secondary' | 'quiet'
   /** Icon only on small screens; the label still names the link. */
   compact?: boolean
 }
@@ -17,6 +19,7 @@ interface ViewOnTreeLinkProps {
 export default function ViewOnTreeLink({
   personId,
   className,
+  'data-variant': variant,
   compact = false
 }: ViewOnTreeLinkProps) {
   const { t } = useI18n()
@@ -25,6 +28,7 @@ export default function ViewOnTreeLink({
     <Link
       href={treeViewHref(personId)}
       className={className}
+      data-variant={variant}
       aria-label={compact ? label : undefined}
       title={compact ? label : undefined}>
       <Network className='size-4' aria-hidden='true' />

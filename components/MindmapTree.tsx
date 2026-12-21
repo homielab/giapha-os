@@ -87,9 +87,11 @@ export default function MindmapTree({
     return (
       <div className='p-12 text-center'>
         <div className='mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-sunken'>
-          <Share2 className='size-8 text-line-strong' />
+          <Share2 className='size-8 text-line-strong' aria-hidden='true' />
         </div>
-        <p className='font-medium text-ink-muted'>{t('emptyFamilyTree')}</p>
+        <p className='text-sm font-medium text-ink-muted'>
+          {t('emptyFamilyTree')}
+        </p>
       </div>
     )
   }

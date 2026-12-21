@@ -119,18 +119,20 @@ export default function GlobalMemberSearch() {
         aria-haspopup='dialog'
         aria-keyshortcuts='Control+K Meta+K'
         title={t('globalSearchOpen')}
-        className='inline-flex size-10 items-center justify-center rounded-full border border-line bg-raised/70 text-ink-muted transition-colors hover:text-primary'>
+        className='vui-btn'
+        data-variant='secondary'
+        data-icon>
         <Search className='size-4' aria-hidden='true' />
       </button>
       {open && (
         <dialog
           ref={dialogRef}
           aria-label={t('globalSearchTitle')}
-          className='items-start justify-center bg-scrim/40 p-4 pt-[15vh] outline-none open:flex'
+          className='items-start justify-center bg-scrim/60 p-4 pt-[15vh] outline-none open:flex'
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) close()
           }}>
-          <div className='border-border bg-surface w-full max-w-lg rounded-lg border p-3 shadow-md'>
+          <div className='w-full max-w-lg rounded-lg bg-raised p-3 shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)]'>
             <input
               data-autofocus
               type='text'
@@ -149,7 +151,8 @@ export default function GlobalMemberSearch() {
                 setActive(0)
               }}
               onKeyDown={onInputKeyDown}
-              className='w-full rounded-lg border border-line bg-raised px-4 py-2.5 text-ink outline-none focus:border-primary'
+              className='vui-input w-full'
+              data-size='lg'
             />
             <ul
               id={listId}

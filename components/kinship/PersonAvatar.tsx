@@ -4,20 +4,27 @@ import Image from 'next/image'
 
 import DefaultAvatar from '@/components/DefaultAvatar'
 import { FemaleIcon, MaleIcon } from '@/components/GenderIcons'
-import { getGenderStyle, PersonNode } from '@/components/kinship/kinshipTypes'
+import { PersonNode } from '@/components/kinship/kinshipTypes'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
+
+/** Gender badge colours: male info, female highlight (DESIGN.md). */
+function genderBadgeStyle(gender: PersonNode['gender']) {
+  if (gender === 'male') return 'bg-info-soft text-info'
+  if (gender === 'female') return 'bg-highlight-soft text-highlight'
+  return 'bg-sunken text-ink-muted'
+}
 
 const AVATAR_SIZE = {
   small: {
     box: 'size-8',
-    ring: 'shadow-sm ring-1',
+    ring: 'ring-1',
     px: 32,
     badge: '-right-0.5 -bottom-0.5 size-3.5 ring-1',
     icon: 'size-2.5'
   },
   large: {
     box: 'size-10',
-    ring: 'shadow-sm ring-2',
+    ring: 'ring-2',
     px: 40,
     badge: '-right-1 -bottom-1 size-4 ring-2',
     icon: 'size-3'
@@ -36,7 +43,7 @@ function GenderBadge({
     gender === 'male' ? MaleIcon : gender === 'female' ? FemaleIcon : null
   return (
     <div
-      className={`absolute ${size.badge} flex items-center justify-center rounded-full shadow-sm ring-raised ${getGenderStyle(gender)}`}>
+      className={`absolute ${size.badge} flex items-center justify-center rounded-full ring-raised ${genderBadgeStyle(gender)}`}>
       {Icon && <Icon className={size.icon} />}
     </div>
   )
@@ -62,7 +69,7 @@ export default function PersonAvatar({
           <Image
             unoptimized
             src={url}
-            alt={person!.full_name}
+            alt=''
             width={size.px}
             height={size.px}
             className='h-full w-full object-cover'

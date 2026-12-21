@@ -27,7 +27,7 @@ function GenerationRow({
   const pct = max > 0 ? (count / max) * 100 : 0
   return (
     <div className='flex items-center gap-3'>
-      <span className='w-14 shrink-0 text-sm font-medium text-ink-muted'>
+      <span className='w-20 shrink-0 text-sm font-medium whitespace-nowrap text-ink-muted'>
         {t('generationLabel', { generation: gen })}
       </span>
       <div className='h-2 flex-1 overflow-hidden rounded-full bg-sunken'>
@@ -36,7 +36,7 @@ function GenerationRow({
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.6, delay, ease: 'easeOut' }}
           style={{ width: `${pct}%` }}
-          className='h-full origin-left rounded-full bg-primary'
+          className='h-full origin-left rounded-full bg-chart-1'
         />
       </div>
       <span className='w-8 shrink-0 text-right text-sm font-medium text-ink'>
@@ -88,7 +88,7 @@ function LifespanCard({ lifespan }: Pick<FamilyStatsResult, 'lifespan'>) {
       transition={{ duration: 0.4, delay: 0.6 }}
       className='rounded-lg bg-raised p-8 shadow-sm'>
       <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-        <Hourglass className='size-4 text-success' />
+        <Hourglass className='size-4 text-ink-muted' aria-hidden='true' />
         {t('lifespanTitle')}
       </h2>
       <dl className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
@@ -117,7 +117,7 @@ function LifespanCard({ lifespan }: Pick<FamilyStatsResult, 'lifespan'>) {
           <div className='space-y-3'>
             {lifespan.byDecade.map(({ decade, average, count }) => (
               <div key={decade} className='flex items-center gap-3'>
-                <span className='w-14 shrink-0 text-sm font-medium text-ink-muted'>
+                <span className='w-20 shrink-0 text-sm font-medium whitespace-nowrap text-ink-muted'>
                   {t('lifespanDecade', { decade })}
                 </span>
                 <div className='h-2 flex-1 overflow-hidden rounded-full bg-sunken'>
@@ -125,7 +125,7 @@ function LifespanCard({ lifespan }: Pick<FamilyStatsResult, 'lifespan'>) {
                     style={{
                       width: `${maxAvg > 0 ? (average / maxAvg) * 100 : 0}%`
                     }}
-                    className='h-full rounded-full bg-success'
+                    className='h-full rounded-full bg-chart-3'
                   />
                 </div>
                 <span className='w-28 shrink-0 text-right text-sm text-ink'>
@@ -160,7 +160,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
           transition={{ duration: 0.4, delay: 0.5 }}
           className='rounded-lg bg-raised p-8 shadow-sm'>
           <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-            <Crown className='size-4 text-primary' />
+            <Crown className='size-4 text-ink-muted' aria-hidden='true' />
             {t('generationDistribution')}
           </h2>
           <div className='space-y-3'>
@@ -187,9 +187,9 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.65 }}
-        className='rounded-lg border border-line bg-raised/80 p-6'>
+        className='rounded-lg bg-raised p-8 shadow-sm'>
         <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-          <Users className='size-4 text-ink-muted' />
+          <Users className='size-4 text-ink-muted' aria-hidden='true' />
           {t('genderRatio')}
         </h2>
         <div className='flex h-5 gap-px overflow-hidden rounded-full'>
@@ -214,7 +214,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
                   initial={{ flex: 0 }}
                   animate={{ flex: stats.other }}
                   transition={{ duration: 0.7, delay: 0.7 }}
-                  className='flex items-center justify-center bg-line-strong'
+                  className='flex items-center justify-center bg-chart-8'
                   title={`${t('otherGender')}: ${stats.other}`}
                 />
               )}
@@ -238,7 +238,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
           </span>
           {stats.other > 0 && (
             <span className='flex items-center gap-2 text-ink-muted'>
-              <span className='inline-block size-3 rounded-full bg-line-strong' />
+              <span className='inline-block size-3 rounded-full bg-chart-8' />
               {t('otherGender')} — {t('peopleCount', { count: stats.other })} (
               {Math.round((stats.other / stats.total) * 100)}%)
             </span>
@@ -256,7 +256,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
             transition={{ duration: 0.4, delay: 0.8 }}
             className='rounded-lg bg-raised p-8 shadow-sm'>
             <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-              <Star className='size-4 text-highlight' />
+              <Star className='size-4 text-ink-muted' aria-hidden='true' />
               {t('zodiacSigns')}
             </h2>
             <div className='space-y-3'>
@@ -277,7 +277,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
                           delay: 0.85 + i * 0.07,
                           ease: 'easeOut'
                         }}
-                        className='h-full origin-left rounded-full bg-highlight'
+                        className='h-full origin-left rounded-full bg-chart-6'
                       />
                     </div>
                     <span className='w-8 shrink-0 text-right text-sm font-medium text-ink'>
@@ -301,7 +301,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
             transition={{ duration: 0.4, delay: 0.95 }}
             className='rounded-lg bg-raised p-8 shadow-sm'>
             <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-              <Moon className='size-4 text-accent' />
+              <Moon className='size-4 text-ink-muted' aria-hidden='true' />
               {t('chineseZodiac')}
             </h2>
             <div className='space-y-3'>
@@ -322,7 +322,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
                           delay: 1 + i * 0.07,
                           ease: 'easeOut'
                         }}
-                        className='h-full origin-left rounded-full bg-accent'
+                        className='h-full origin-left rounded-full bg-chart-4'
                       />
                     </div>
                     <span className='w-8 shrink-0 text-right text-sm font-medium text-ink'>

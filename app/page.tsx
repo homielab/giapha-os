@@ -2,6 +2,8 @@ import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import LandingHero from '@/components/LandingHero'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import { Lotus } from '@/components/ui/lotus'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { websiteJsonLd } from '@/lib/jsonLd'
 import { publicPageMetadata } from '@/lib/metadata'
@@ -24,24 +26,26 @@ export default async function HomePage() {
       <JsonLd
         data={websiteJsonLd({ description: t('landingDescription'), locale })}
       />
-      {/* Decorative background grid and blurs */}
-      <div className='pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-size-[24px_24px]'></div>
-      <div className='pointer-events-none absolute inset-0 bg-[radial-gradient(circle_800px_at_50%_-30%,#fef3c7,transparent)]'></div>
-
-      <div className='pointer-events-none absolute inset-x-0 top-0 flex h-screen justify-center overflow-hidden'>
-        <div className='absolute top-[-10%] right-[-5%] h-[50vw] max-h-[600px] w-[50vw] max-w-[600px] rounded-full bg-primary/20 mix-blend-multiply blur-[100px]' />
-        <div className='absolute top-[20%] left-[-10%] h-[60vw] max-h-[800px] w-[60vw] max-w-[800px] rounded-full bg-danger-soft/20 mix-blend-multiply blur-[120px]' />
-      </div>
-
-      <div className='absolute top-6 right-6 z-20'>
+      {/* The one bold element: a lotus bleeding off the top right corner,
+          beside the hero text, never under it. */}
+      <Lotus
+        animate
+        className='pointer-events-none absolute top-0 right-0 w-[520px] max-w-none translate-x-[45%] -translate-y-[40%] lg:w-[820px] lg:translate-x-[35%] lg:-translate-y-[10%]'
+      />
+      <div className='absolute top-6 right-6 z-20 flex items-center gap-2'>
         <LanguageSwitcher />
+        <ThemeToggle
+          data-size={undefined}
+          toDarkLabel={t('themeToDark')}
+          toLightLabel={t('themeToLight')}
+        />
       </div>
 
-      <main className='relative z-10 flex w-full flex-1 flex-col items-center justify-center px-4 py-20 md:py-32'>
+      <main className='relative flex w-full flex-1 flex-col items-center justify-center px-4 pt-72 pb-20 md:py-32'>
         <LandingHero siteName={config.siteName} />
       </main>
 
-      <Footer className='relative z-10 border-none bg-transparent' />
+      <Footer className='relative z-10' />
     </div>
   )
 }

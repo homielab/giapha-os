@@ -18,28 +18,24 @@ export function MindmapExpandControls({
   const expandLabel = `${t('expand')} ${t('all')}`
 
   return (
-    <div className='flex h-10 items-center overflow-hidden rounded-full border border-line bg-raised/80 backdrop-blur-md transition-opacity'>
+    <div className='flex h-10 items-center overflow-hidden rounded-md border border-line-strong bg-raised'>
       <button
         type='button'
         onClick={() => setExpandSignal({ type: 'collapse', ts: Date.now() })}
-        className='flex h-full items-center gap-1.5 px-3 font-medium text-ink-muted transition-colors hover:bg-sunken/50 md:px-4'
+        className='flex h-full items-center gap-1.5 px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-sunken hover:text-ink md:px-4'
         aria-label={collapseLabel}
         title={collapseLabel}>
         <ChevronsDownUp className='size-4' aria-hidden='true' />
-        <span className='hidden text-sm sm:inline sm:text-sm'>
-          {t('collapse')}
-        </span>
+        <span className='hidden sm:inline'>{t('collapse')}</span>
       </button>
       <button
         type='button'
         onClick={() => setExpandSignal({ type: 'expand', ts: Date.now() })}
-        className='flex h-full items-center gap-1.5 border-r border-line px-3 font-medium text-ink-muted transition-colors hover:bg-sunken/50 md:px-4'
+        className='flex h-full items-center gap-1.5 border-l border-line px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-sunken hover:text-ink md:px-4'
         aria-label={expandLabel}
         title={expandLabel}>
         <ChevronsUpDown className='size-4' aria-hidden='true' />
-        <span className='hidden text-sm sm:inline sm:text-sm'>
-          {t('expand')}
-        </span>
+        <span className='hidden sm:inline'>{t('expand')}</span>
       </button>
     </div>
   )

@@ -146,11 +146,13 @@ export default function GalleryGrid({
   if (!items || items.length === 0) {
     return (
       <div className='flex flex-col items-center justify-center rounded-lg border border-line bg-raised px-4 py-20 text-center'>
-        <div className='mb-4 flex size-20 items-center justify-center rounded-full border border-line bg-canvas'>
-          <Maximize2 className='size-8 text-line-strong' />
+        <div className='mb-4 flex size-20 items-center justify-center rounded-full bg-sunken'>
+          <Maximize2 className='size-8 text-line-strong' aria-hidden='true' />
         </div>
-        <h3 className='mb-2 text-xl font-semibold text-ink'>{t('noImages')}</h3>
-        <p className='max-w-sm text-ink-muted'>{t('noImagesHint')}</p>
+        <h3 className='mb-2 font-display text-xl font-semibold text-ink'>
+          {t('noImages')}
+        </h3>
+        <p className='max-w-sm text-sm text-ink-muted'>{t('noImagesHint')}</p>
       </div>
     )
   }
@@ -181,8 +183,8 @@ export default function GalleryGrid({
                     {item.title}
                   </h3>
                   {item.event_date && (
-                    <p className='flex items-center gap-1.5 text-sm font-medium text-line-strong'>
-                      <CalendarDays className='size-3.5' />
+                    <p className='flex items-center gap-1.5 text-sm font-medium text-snow'>
+                      <CalendarDays className='size-3.5' aria-hidden='true' />
                       {dayjs(item.event_date).format('DD/MM/YYYY')}
                     </p>
                   )}
@@ -192,8 +194,8 @@ export default function GalleryGrid({
               {/* Top Right Icon */}
               <div
                 className={`absolute top-4 right-4 opacity-0 transition-opacity delay-100 duration-300 ${revealOnInteract}`}>
-                <div className='rounded-full bg-raised/20 p-2 text-snow backdrop-blur-md'>
-                  <Maximize2 className='size-4' />
+                <div className='rounded-full bg-scrim/40 p-2 text-snow'>
+                  <Maximize2 className='size-4' aria-hidden='true' />
                 </div>
               </div>
 
@@ -240,14 +242,16 @@ export default function GalleryGrid({
                           loading='lazy'
                         />
                         <div
-                          className={`absolute top-2 right-2 rounded-full bg-scrim/40 p-1.5 text-snow opacity-0 backdrop-blur-md transition-opacity ${revealOnInteract}`}>
-                          <Maximize2 className='size-3.5' />
+                          className={`absolute top-2 right-2 rounded-full bg-scrim/40 p-1.5 text-snow opacity-0 transition-opacity ${revealOnInteract}`}>
+                          <Maximize2 className='size-3.5' aria-hidden='true' />
                         </div>
                       </div>
 
                       {item.event_date && (
-                        <span className='mb-2 inline-flex items-center gap-1.5 rounded-md bg-primary-soft px-2.5 py-1 text-sm font-medium text-primary'>
-                          <CalendarDays className='size-3' />
+                        <span
+                          className='vui-tag mb-2 gap-1.5'
+                          data-tone='primary'>
+                          <CalendarDays className='size-3' aria-hidden='true' />
                           {dayjs(item.event_date).format('DD/MM/YYYY')}
                         </span>
                       )}

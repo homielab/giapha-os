@@ -1,11 +1,13 @@
 'use client'
 
+import { X } from 'lucide-react'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 
 const TONES = {
-  error: 'border-danger/30 bg-danger-soft text-danger',
-  warning: 'border-primary/30 bg-primary-soft text-primary'
-}
+  error: 'danger',
+  warning: 'accent'
+} as const
 
 export default function RelationshipErrorBanner({
   error,
@@ -20,39 +22,22 @@ export default function RelationshipErrorBanner({
   return (
     <div
       role='alert'
-      className={`animate-in fade-in slide-in-from-top-2 mt-4 flex items-center justify-between gap-2 rounded-lg border p-3 text-sm ${TONES[tone]}`}>
-      <div className='flex items-center gap-2'>
-        <svg
-          className={`h-5 w-5 shrink-0 ${tone === 'warning' ? 'text-primary' : 'text-danger'}`}
-          fill='none'
-          viewBox='0 0 24 24'
-          stroke='currentColor'>
-          <path
-            strokeLinecap='round'
-            strokeLinejoin='round'
-            strokeWidth={2}
-            d='M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z'
-          />
-        </svg>
-        <span>{error}</span>
+      className='vui-alert animate-in fade-in slide-in-from-top-2 mt-4 items-center'
+      data-tone={TONES[tone]}>
+      <div className='flex items-center justify-between gap-2'>
+        <p className='vui-alert-text'>{error}</p>
+        <button
+          type='button'
+          onClick={onDismiss}
+          aria-label={t('clearError')}
+          title={t('clearError')}
+          className='vui-btn shrink-0'
+          data-variant='quiet'
+          data-size='sm'
+          data-icon>
+          <X className='size-4' aria-hidden='true' />
+        </button>
       </div>
-      <button
-        onClick={onDismiss}
-        aria-label={t('clearError')}
-        className={`p-1 transition-colors ${tone === 'warning' ? 'text-primary hover:text-primary' : 'text-danger hover:text-danger'}`}>
-        <svg
-          className='h-4 w-4'
-          fill='none'
-          viewBox='0 0 24 24'
-          stroke='currentColor'>
-          <path
-            strokeLinecap='round'
-            strokeLinejoin='round'
-            strokeWidth={2}
-            d='M6 18L18 6M6 6l12 12'
-          />
-        </svg>
-      </button>
     </div>
   )
 }

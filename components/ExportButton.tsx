@@ -1,14 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import {
-  AlertCircle,
-  Download,
-  FileImage,
-  FileText,
-  Loader2,
-  X
-} from 'lucide-react'
+import { Download, FileImage, FileText, Loader2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import { usePopupMenu } from '@/hooks/usePopupMenu'
@@ -29,6 +22,36 @@ import {
 } from '@/utils/pdfTiles'
 
 const PDF_FORMAT_KEY = 'giapha-pdf-format'
+
+// jsPDF and canvas need literal colours: the light-theme ("Men ngọc") vui
+// token values from @homielab/vui/dist/tokens.css, used on paper whatever the
+// screen theme is, and as fallbacks when a variable can't be read.
+const LIGHT_CANVAS = '#e4e9df' // --vui-color-bg-canvas (ngoc-100)
+const LIGHT_RAISED = '#f4f6f0' // --vui-color-bg-raised (ngoc-50)
+const LIGHT_INK_MUTED = '#4b5346' // --vui-color-text-muted (ngoc-700)
+
+/** The resolved value of a vui colour token where `element` sits. */
+function tokenColor(element: Element, name: string, fallback: string) {
+  return getComputedStyle(element).getPropertyValue(name).trim() || fallback
+}
+
+/**
+ * Switches the subtree to the light theme (vui tokens live on [data-theme]
+ * selectors) and returns the function that puts the old value back.
+ */
+function forceLightTheme(element: HTMLElement) {
+  const previous = element.getAttribute('data-theme')
+  const previousColor = element.style.color
+  element.setAttribute('data-theme', 'light')
+  // The inherited text colour was resolved in the screen theme: resolve it
+  // again here, so text without its own colour class turns dark too.
+  element.style.color = 'var(--vui-color-text-default)'
+  return () => {
+    if (previous === null) element.removeAttribute('data-theme')
+    else element.setAttribute('data-theme', previous)
+    element.style.color = previousColor
+  }
+}
 const PDF_FORMATS: PdfPageFormat[] = ['single', 'a4', 'a3']
 
 // The menu is closed while hydrating, so reading storage here cannot mismatch.
@@ -125,8 +148,13 @@ export default function ExportButton({
     const pixelRatio = getPixelRatio(width, height)
     // Loaded on click so the tree views don't ship the export libraries.
     const { toPng } = await import('html-to-image')
+    // The image keeps the theme on screen, on its own canvas colour.
     const url = await toPng(element, {
-      backgroundColor: '#f5f5f4',
+      backgroundColor: tokenColor(
+        document.documentElement,
+        '--vui-color-bg-canvas',
+        LIGHT_CANVAS
+      ),
       cacheBust: true,
       filter: keepInExport,
       height,
@@ -153,20 +181,30 @@ export default function ExportButton({
       import('jspdf')
     ])
 
-    const imgData = await toPng(element, {
-      backgroundColor: '#f5f5f4',
-      cacheBust: true,
-      filter: keepInExport,
-      height: cssHeight,
-      pixelRatio,
-      style: {
-        height: `${cssHeight}px`,
-        transform: 'none',
-        transformOrigin: 'top left',
-        width: `${cssWidth}px`
-      },
-      width: cssWidth
-    })
+    // Paper is light: capture the tree in the light theme even when the
+    // screen is dark, so the page prints and reads well.
+    const restoreTheme = forceLightTheme(element)
+    let imgData: string
+    let paper: string
+    try {
+      paper = tokenColor(element, '--vui-color-bg-canvas', LIGHT_CANVAS)
+      imgData = await toPng(element, {
+        backgroundColor: paper,
+        cacheBust: true,
+        filter: keepInExport,
+        height: cssHeight,
+        pixelRatio,
+        style: {
+          height: `${cssHeight}px`,
+          transform: 'none',
+          transformOrigin: 'top left',
+          width: `${cssWidth}px`
+        },
+        width: cssWidth
+      })
+    } finally {
+      restoreTheme()
+    }
 
     // Measure the rasterized image (CSS px * pixelRatio) so the PDF page
     // matches the actual bitmap aspect ratio instead of assuming scroll size.
@@ -223,7 +261,7 @@ export default function ExportButton({
         const sh = Math.min(Math.round(tile.h / ptPerPx), imgHeight - sy)
         canvas.width = sw
         canvas.height = sh
-        ctx.fillStyle = '#f5f5f4'
+        ctx.fillStyle = paper
         ctx.fillRect(0, 0, sw, sh)
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh)
         tiled.addImage(
@@ -239,7 +277,7 @@ export default function ExportButton({
         const label = `${t('pdfPageLabel')} ${tile.row + 1},${tile.col + 1} / ${plan.rows}x${plan.cols} (${index + 1}/${total})`
         tiled.setFontSize(8)
         const textWidth = tiled.getTextWidth(label)
-        tiled.setFillColor(255, 255, 255)
+        tiled.setFillColor(LIGHT_RAISED)
         tiled.rect(
           page.width - textWidth - 12,
           page.height - 16,
@@ -247,7 +285,7 @@ export default function ExportButton({
           12,
           'F'
         )
-        tiled.setTextColor(87, 83, 78)
+        tiled.setTextColor(LIGHT_INK_MUTED)
         tiled.text(label, page.width - 8, page.height - 7, { align: 'right' })
       })
       tiled.save(filename)
@@ -314,15 +352,15 @@ export default function ExportButton({
         {...buttonProps}
         onClick={toggleMenu}
         disabled={isExporting}
-        className={`flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${
-          showMenu
-            ? 'border-primary/30 bg-primary-soft/90 text-primary'
-            : 'border-line bg-raised/80 text-ink-muted backdrop-blur-md hover:bg-raised hover:text-ink'
-        }`}>
+        className='vui-btn aria-expanded:bg-primary-soft aria-expanded:text-primary'
+        data-variant='secondary'>
         {isExporting ? (
-          <Loader2 className='size-4 shrink-0 animate-spin' />
+          <Loader2
+            className='size-4 shrink-0 animate-spin'
+            aria-hidden='true'
+          />
         ) : (
-          <Download className='size-4 shrink-0' />
+          <Download className='size-4 shrink-0' aria-hidden='true' />
         )}
         <span className='hidden min-w-max sm:inline'>
           {isExporting ? t('exporting') : t('exportFile')}
@@ -337,12 +375,12 @@ export default function ExportButton({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='absolute top-full right-0 z-50 mt-2 w-64 overflow-hidden rounded-lg border border-line bg-raised/90 py-2 backdrop-blur-xl sm:right-auto sm:left-0'>
+            className='absolute top-full right-0 z-50 mt-2 w-64 overflow-hidden rounded-lg bg-raised py-2 shadow-md sm:right-auto sm:left-0'>
             <button
               type='button'
               onClick={() => handleExport('png')}
               className='flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-primary-soft hover:text-primary'>
-              <FileImage className='size-4' />
+              <FileImage className='size-4' aria-hidden='true' />
               {t('saveAsImage')}
             </button>
             {PDF_FORMATS.map((format) => (
@@ -353,7 +391,7 @@ export default function ExportButton({
                 className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium transition-colors hover:bg-primary-soft hover:text-primary ${
                   pdfFormat === format ? 'text-primary' : 'text-ink'
                 }`}>
-                <FileText className='size-4 shrink-0' />
+                <FileText className='size-4 shrink-0' aria-hidden='true' />
                 {format === 'single'
                   ? t('saveAsPdf')
                   : format === 'a4'
@@ -372,20 +410,20 @@ export default function ExportButton({
             initial={{ opacity: 0, scale: 0.95, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -10 }}
-            className='absolute top-full right-0 z-50 mt-2 flex w-64 flex-col gap-1 rounded-md border border-danger/30 bg-danger-soft p-3'>
-            <div className='flex items-start justify-between'>
-              <div className='flex items-start gap-2'>
-                <AlertCircle className='mt-0.5 h-4 w-4 shrink-0 text-danger' />
-                <span className='text-sm leading-snug font-medium text-danger'>
-                  {error}
-                </span>
-              </div>
+            className='vui-alert absolute top-full right-0 z-50 mt-2 w-64 shadow-md'
+            data-tone='danger'>
+            <div className='flex items-start justify-between gap-2'>
+              <p className='vui-alert-text text-sm'>{error}</p>
               <button
                 type='button'
                 onClick={() => setError(null)}
                 aria-label={t('clearError')}
-                className='shrink-0 text-danger transition-colors hover:text-danger'>
-                <X className='h-4 w-4' />
+                title={t('clearError')}
+                className='vui-btn -my-1.5 -mr-2 shrink-0'
+                data-variant='quiet'
+                data-size='sm'
+                data-icon>
+                <X className='size-4' aria-hidden='true' />
               </button>
             </div>
           </m.div>

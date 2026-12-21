@@ -77,11 +77,11 @@ export default function UpgradeManager({
 
   return (
     <div className='space-y-5'>
-      <section className='rounded-lg border border-line bg-raised/70 p-5 backdrop-blur-xl sm:p-6'>
+      <section className='rounded-lg border border-line bg-raised p-5 sm:p-6'>
         <div className='flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'>
           <div className='flex items-start gap-3'>
             <div className='rounded-lg bg-primary-soft p-2.5 text-primary'>
-              <ArrowUpCircle className='size-5' />
+              <ArrowUpCircle className='size-5' aria-hidden='true' />
             </div>
             <div>
               <h2 className='font-display text-xl font-semibold text-ink'>
@@ -96,10 +96,11 @@ export default function UpgradeManager({
             type='button'
             onClick={refreshStatus}
             disabled={isRefreshing || isRunning}
-            className='vui-btn self-start whitespace-nowrap'
+            className='vui-btn self-start'
             data-variant='secondary'>
             <RefreshCw
               className={`size-4 ${isRefreshing ? 'animate-spin' : ''}`}
+              aria-hidden='true'
             />
             {t('checkAgain')}
           </button>
@@ -115,9 +116,9 @@ export default function UpgradeManager({
       </div>
 
       {message && (
-        <div className='rounded-lg border border-line bg-canvas p-4 text-sm text-ink'>
+        <p className='vui-alert text-sm' data-tone='info'>
           {message}
-        </div>
+        </p>
       )}
 
       {!status.databaseReachable ? (

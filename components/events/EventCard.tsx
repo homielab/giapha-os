@@ -23,12 +23,14 @@ import {
 } from '@/utils/eventCardLabels'
 import { FamilyEvent } from '@/utils/eventHelpers'
 
+// Birthdays success, custom events info, death anniversaries highlight (an
+// occasion); today is the active item. Each card also has its own icon.
 const CARD_TONE_CLASSES: Record<string, string> = {
-  today: 'border-primary/30 bg-primary-soft',
-  past: 'border-line bg-canvas/60',
-  birthday: 'border-line bg-raised/80 hover:border-info/30',
-  custom: 'border-line bg-raised/80 hover:border-highlight/30',
-  death: 'border-line bg-raised/80 hover:border-danger/30'
+  today: 'border-primary bg-primary-soft',
+  past: 'border-line bg-sunken',
+  birthday: 'border-line bg-raised hover:border-success',
+  custom: 'border-line bg-raised hover:border-info',
+  death: 'border-line bg-raised hover:border-highlight'
 }
 
 function getCardTone(
@@ -47,9 +49,9 @@ function getCardTone(
 const ICON_TONE_CLASSES: Record<string, string> = {
   today: 'bg-primary-soft text-primary',
   past: 'bg-sunken text-ink-muted',
-  birthday: 'bg-info-soft text-info',
-  custom: 'bg-highlight-soft text-highlight',
-  death: 'bg-danger-soft text-danger'
+  birthday: 'bg-success-soft text-success',
+  custom: 'bg-info-soft text-info',
+  death: 'bg-highlight-soft text-highlight'
 }
 
 function getIconTone(
@@ -65,15 +67,12 @@ function getIconTone(
   return ICON_TONE_CLASSES.death
 }
 
-function getDaysBadgeClasses(
-  isToday: boolean,
-  isPast: boolean,
-  isSoon: boolean
-) {
-  if (isToday) return 'bg-primary-soft text-primary'
-  if (isPast) return 'bg-line/80 text-ink-muted'
-  if (isSoon) return 'bg-danger-soft text-danger'
-  return 'bg-sunken text-ink-muted'
+/** data-tone of the days badge (a vui-tag); neutral when undefined. */
+function getDaysBadgeTone(isToday: boolean, isPast: boolean, isSoon: boolean) {
+  if (isToday) return 'primary'
+  if (isPast) return undefined
+  if (isSoon) return 'accent'
+  return undefined
 }
 
 function EventIcon({
@@ -83,9 +82,11 @@ function EventIcon({
   isBirthday: boolean
   isCustom: boolean
 }) {
-  if (isBirthday) return <Cake className='size-4.5 sm:size-5' />
-  if (isCustom) return <Star className='size-4.5 sm:size-5' />
-  return <Flower className='size-4.5 sm:size-5' />
+  if (isBirthday)
+    return <Cake className='size-4.5 sm:size-5' aria-hidden='true' />
+  if (isCustom)
+    return <Star className='size-4.5 sm:size-5' aria-hidden='true' />
+  return <Flower className='size-4.5 sm:size-5' aria-hidden='true' />
 }
 
 export default function EventCard({
@@ -131,7 +132,7 @@ export default function EventCard({
       className={`group flex w-full ${isClickable ? 'cursor-pointer active:scale-[0.98]' : ''} items-start gap-3 rounded-lg border p-3.5 text-left transition sm:gap-4 sm:p-4 ${getCardTone(isToday, isPast, isBirthday, isCustom)}`}>
       {/* Icon */}
       <div
-        className={`flex size-10 shrink-0 items-center justify-center rounded-lg sm:size-11 ${getIconTone(isToday, isPast, isBirthday, isCustom)}`}>
+        className={`flex size-10 shrink-0 items-center justify-center rounded-md sm:size-11 ${getIconTone(isToday, isPast, isBirthday, isCustom)}`}>
         <EventIcon isBirthday={isBirthday} isCustom={isCustom} />
       </div>
 
@@ -140,7 +141,7 @@ export default function EventCard({
         {/* Top row: name + badge */}
         <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
           <p
-            className={`truncate text-sm font-medium transition-colors sm:text-sm ${
+            className={`truncate text-sm font-medium transition-colors ${
               isPast
                 ? 'text-ink-muted'
                 : `text-ink ${isClickable ? 'group-hover:text-primary' : ''}`
@@ -151,41 +152,45 @@ export default function EventCard({
             event.originDay &&
             event.originMonth &&
             getZodiacSign(event.originDay, event.originMonth) && (
-              <span className='shrink-0 rounded-md border border-info/30 bg-info-soft px-1.5 py-0.5 font-sans text-sm font-medium whitespace-nowrap text-info'>
+              <span className='vui-tag shrink-0 whitespace-nowrap'>
                 {t(getZodiacSign(event.originDay, event.originMonth)!)}
               </span>
             )}
           {/* Days badge — inline with name */}
           <span
-            className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-sm leading-tight font-medium whitespace-nowrap ${getDaysBadgeClasses(isToday, isPast, isSoon)}`}>
+            className='vui-tag shrink-0 gap-1 whitespace-nowrap'
+            data-tone={getDaysBadgeTone(isToday, isPast, isSoon)}>
             {isToday && (
               <span className='relative flex size-1.5'>
                 <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75' />
                 <span className='relative inline-flex size-1.5 rounded-full bg-primary' />
               </span>
             )}
-            {!isToday && <Clock className='size-2.5' />}
+            {!isToday && <Clock className='size-2.5' aria-hidden='true' />}
             {daysUntilLabel(event.daysUntil, t)}
           </span>
         </div>
 
         {/* Details */}
         <div className='mt-1 flex flex-col gap-0.5'>
-          <p className='flex items-center gap-1.5 text-sm leading-snug text-ink-muted sm:text-sm'>
-            <CalendarDays className='size-3.5 shrink-0' />
+          <p className='flex items-center gap-1.5 text-sm leading-snug text-ink-muted'>
+            <CalendarDays className='size-3.5 shrink-0' aria-hidden='true' />
             <span className='font-medium text-ink-muted'>{dateLabel}</span>
             {yearsInfo && <span className='text-ink-muted'>· {yearsInfo}</span>}
           </p>
 
           {event.location && (
-            <p className='flex items-center gap-1.5 text-sm leading-snug text-ink-muted sm:text-sm'>
-              <MapPin className='size-3.5 shrink-0' />
+            <p className='flex items-center gap-1.5 text-sm leading-snug text-ink-muted'>
+              <MapPin className='size-3.5 shrink-0' aria-hidden='true' />
               <span className='truncate'>{event.location}</span>
             </p>
           )}
           {event.content && (
-            <p className='mt-0.5 flex items-start gap-1.5 text-sm leading-snug text-ink-muted sm:text-sm'>
-              <AlignLeft className='mt-0.5 size-3.5 shrink-0' />
+            <p className='mt-0.5 flex items-start gap-1.5 text-sm leading-snug text-ink-muted'>
+              <AlignLeft
+                className='mt-0.5 size-3.5 shrink-0'
+                aria-hidden='true'
+              />
               <span className='line-clamp-2'>{event.content}</span>
             </p>
           )}

@@ -35,8 +35,8 @@ import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
 const eventTypeConfig = {
   birthday: {
     icon: Cake,
-    color: 'text-primary',
-    bg: 'bg-primary-soft'
+    color: 'text-accent',
+    bg: 'bg-accent-soft'
   },
   death_anniversary: {
     icon: Flower2,
@@ -155,20 +155,15 @@ export default async function DashboardLaunchpad() {
     <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>
       {/* ── Today's Date & Upcoming Events ─────────────────── */}
       <section className='group relative mb-10 block overflow-hidden rounded-lg border border-line bg-raised transition-colors duration-300 focus-within:border-line-strong hover:border-line-strong'>
-        {/* Subtle background flair */}
-        <div className='pointer-events-none absolute top-0 right-0 h-64 w-64 translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-soft/50 opacity-50 blur-3xl'></div>
-
         <div className='relative flex flex-col items-center gap-6 p-6 sm:gap-8 sm:p-8 md:flex-row'>
           {/* Date section */}
           <div className='flex w-full flex-col items-center gap-4 border-line text-center md:w-[35%] md:items-start md:border-r md:pr-8 md:text-left'>
-            <div className='flex size-16 shrink-0 items-center justify-center rounded-lg border border-line bg-canvas text-ink-muted transition-colors duration-300 group-hover:border-line'>
-              <CalendarDays className='size-7' />
+            <div className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-sunken text-ink-muted'>
+              <CalendarDays className='size-7' aria-hidden='true' />
             </div>
             <div className='mt-1'>
-              <p className='text-sm font-medium text-ink sm:text-sm'>
-                {lunar.solarStr}
-              </p>
-              <div className='mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3.5 py-1.5'>
+              <p className='text-sm font-medium text-ink'>{lunar.solarStr}</p>
+              <div className='mt-3 inline-flex items-center gap-2 rounded-md bg-sunken px-3 py-1.5'>
                 <span className='text-sm font-medium text-ink-muted'>
                   {t('dashboardTodayLunar')}
                 </span>
@@ -209,10 +204,13 @@ export default async function DashboardLaunchpad() {
                       <Link
                         key={`${evt.type}-${evt.personId}-${evt.nextOccurrence.getTime()}`}
                         href={eventHref(evt)}
-                        className='relative z-10 flex items-center gap-3.5 rounded-lg border border-transparent bg-canvas/50 p-3 transition-colors duration-300 hover:border-line hover:bg-canvas focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none'>
+                        className='relative z-10 flex items-center gap-3.5 rounded-md bg-canvas p-3 transition-colors duration-200 hover:bg-sunken focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none'>
                         <div
-                          className={`size-10 rounded-lg ${cfg.bg} flex shrink-0 items-center justify-center border border-raised`}>
-                          <Icon className={`size-4 ${cfg.color}`} />
+                          className={`size-10 rounded-md ${cfg.bg} flex shrink-0 items-center justify-center`}>
+                          <Icon
+                            className={`size-4 ${cfg.color}`}
+                            aria-hidden='true'
+                          />
                         </div>
                         <div className='min-w-0 flex-1'>
                           <span className='block truncate text-sm font-medium text-ink'>
@@ -242,18 +240,18 @@ export default async function DashboardLaunchpad() {
                 )}
               </div>
             ) : (
-              <div className='flex h-full flex-col items-center justify-center gap-3 py-6 opacity-80'>
-                <div className='rounded-lg border border-line bg-canvas p-4 text-ink-muted transition-colors duration-300 group-hover:text-ink-muted'>
-                  <CalendarDays className='size-6' />
+              <div className='flex h-full flex-col items-center justify-center gap-3 py-6'>
+                <div className='rounded-lg bg-sunken p-4 text-ink-muted'>
+                  <CalendarDays className='size-6' aria-hidden='true' />
                 </div>
                 <Link
                   href='/dashboard/events'
-                  className='px-4 text-center font-medium text-ink-muted after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-focus'>
+                  className='px-4 text-center text-sm font-medium text-ink after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-focus'>
                   {t('noUpcomingEvents')}
                 </Link>
-                <div className='mt-1 flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors group-hover:text-ink-muted'>
+                <div className='mt-1 flex items-center gap-2 text-sm font-medium text-primary'>
                   <span>{t('viewYearEvents')}</span>
-                  <ArrowRight className='size-4' />
+                  <ArrowRight className='size-4' aria-hidden='true' />
                 </div>
               </div>
             )}
@@ -273,7 +271,7 @@ export default async function DashboardLaunchpad() {
 
         {isAdmin && (
           <section>
-            <h3 className='mb-4 font-display text-xl font-semibold text-ink'>
+            <h3 className='mb-4 font-display text-heading font-semibold text-ink'>
               {t('adminSection')}
             </h3>
             <div className={FEATURE_GRID}>
@@ -297,19 +295,19 @@ interface Feature {
 
 const FEATURE_GRID = 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'
 
-// One accent (amber) for every feature: the title and the icon tell them
+// One colour (primary) for every feature: the title and the icon tell them
 // apart, not a colour each.
 function FeatureCard({ feature }: { feature: Feature }) {
   const Icon = feature.icon
   return (
     <Link
       href={feature.href}
-      className='group border-border flex items-center gap-4 rounded-lg border bg-raised p-4 transition-colors duration-200 hover:border-primary/30'>
-      <span className='flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary'>
+      className='group flex items-center gap-4 rounded-lg border border-line bg-raised p-4 transition-colors duration-200 hover:border-line-strong'>
+      <span className='flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary'>
         <Icon className='size-5' aria-hidden='true' />
       </span>
       <span className='min-w-0'>
-        <span className='block font-semibold text-ink transition-colors group-hover:text-primary'>
+        <span className='block text-sm font-semibold text-ink transition-colors group-hover:text-primary'>
           {feature.title}
         </span>
         <span className='mt-0.5 line-clamp-2 block text-sm text-ink-muted'>

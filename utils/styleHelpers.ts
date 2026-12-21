@@ -1,5 +1,7 @@
+// Filled avatar behind initials or the default figure: male info (chàm),
+// female highlight (sen); text on it uses text-canvas.
 export function getAvatarBg(gender: string) {
-  if (gender === 'male') return 'bg-linear-to-br from-info to-info'
-  if (gender === 'female') return 'bg-linear-to-br from-danger to-danger'
-  return 'bg-linear-to-br from-line-strong to-line-strong'
+  if (gender === 'male') return 'bg-info'
+  if (gender === 'female') return 'bg-highlight'
+  return 'bg-line-strong'
 }

@@ -59,6 +59,8 @@ function getRequestTranslations(request: Request) {
 
 type Translator = (key: TranslationKey, values?: TranslationValues) => string
 
+// A standalone page without the app CSS, so colours are the Vietnam UI light
+// token hex values (node_modules/@homielab/vui/dist/tokens.css).
 function htmlResponse(content: string, status = 200, locale: Locale = 'vi') {
   const title = getMessages(locale).approvalTitle
 
@@ -70,9 +72,9 @@ function htmlResponse(content: string, status = 200, locale: Locale = 'vi') {
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>${escapeHtml(config.siteName)} - ${title}</title>
         </head>
-        <body style="margin:0;background:#fafaf9;font-family:Arial,sans-serif;color:#292524">
+        <body style="margin:0;background:#e4e9df;font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.5;color:#1e211b">
           <main style="box-sizing:border-box;max-width:560px;margin:0 auto;padding:48px 20px">
-            <section style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(28,25,23,.06)">
+            <section style="background:#f4f6f0;border:1px solid #c5cebd;border-radius:16px;padding:32px">
               ${content}
             </section>
           </main>
@@ -110,7 +112,7 @@ async function getRequest(token: string) {
 
 function invalidRequestResponse(locale: Locale, t: Translator) {
   return htmlResponse(
-    `<h1 style="margin-top:0;color:#991b1b">${t('approvalInvalidTitle')}</h1><p>${t('approvalInvalidText')}</p>`,
+    `<h1 style="margin-top:0;font-weight:600;color:#5f2a10">${t('approvalInvalidTitle')}</h1><p>${t('approvalInvalidText')}</p>`,
     404,
     locale
   )
@@ -118,7 +120,7 @@ function invalidRequestResponse(locale: Locale, t: Translator) {
 
 function processedResponse(locale: Locale, t: Translator) {
   return htmlResponse(
-    `<h1 style="margin-top:0;color:#166534">${t('approvalProcessedTitle')}</h1><p>${t('approvalProcessedText')}</p>`,
+    `<h1 style="margin-top:0;font-weight:600;color:#3d6829">${t('approvalProcessedTitle')}</h1><p>${t('approvalProcessedText')}</p>`,
     200,
     locale
   )
@@ -126,7 +128,7 @@ function processedResponse(locale: Locale, t: Translator) {
 
 function revokedResponse(locale: Locale, t: Translator) {
   return htmlResponse(
-    `<h1 style="margin-top:0;color:#991b1b">${t('approvalRevokedTitle')}</h1><p>${t('approvalRevokedText')}</p>`,
+    `<h1 style="margin-top:0;font-weight:600;color:#5f2a10">${t('approvalRevokedTitle')}</h1><p>${t('approvalRevokedText')}</p>`,
     410,
     locale
   )
@@ -178,15 +180,15 @@ export async function GET(_request: Request, { params }: RouteContext) {
     }
 
     return htmlResponse(
-      `<h1 style="margin-top:0;color:#b45309">${t('approvalTitle')}</h1>
+      `<h1 style="margin-top:0;font-weight:600;color:#1e211b">${t('approvalTitle')}</h1>
       <p>${t('approvalPendingText')}</p>
-      <p style="font-weight:700">${escapeHtml(request.email)}</p>
+      <p style="font-weight:600">${escapeHtml(request.email)}</p>
       <form method="post">
-        <button type="submit" style="border:0;border-radius:8px;background:#d97706;color:#fff;cursor:pointer;font-size:16px;padding:11px 18px">
+        <button type="submit" style="border:0;border-radius:8px;background:#a8231a;color:#fbf3ea;cursor:pointer;font:inherit;font-size:16px;font-weight:600;padding:12px 20px">
           ${t('approvalConfirm')}
         </button>
       </form>
-      <p style="color:#78716c;font-size:13px;margin-bottom:0">${t('approvalIgnore')}</p>
+      <p style="color:#4b5346;font-size:13px;margin-bottom:0">${t('approvalIgnore')}</p>
     `,
       200,
       locale
@@ -194,7 +196,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
   } catch (error) {
     console.error('Cannot open the pending-user approval link:', error)
     return htmlResponse(
-      `<h1 style="margin-top:0;color:#991b1b">${t('approvalConfigErrorTitle')}</h1><p>${t('approvalConfigErrorText')}</p>`,
+      `<h1 style="margin-top:0;font-weight:600;color:#5f2a10">${t('approvalConfigErrorTitle')}</h1><p>${t('approvalConfigErrorText')}</p>`,
       503,
       locale
     )
@@ -212,7 +214,7 @@ export async function POST(_request: Request, { params }: RouteContext) {
       (requestReferer && !requestReferer.startsWith(`${requestOrigin}/`))
     ) {
       return htmlResponse(
-        `<h1 style="margin-top:0;color:#991b1b">${t('approvalInvalidRequestTitle')}</h1>`,
+        `<h1 style="margin-top:0;font-weight:600;color:#5f2a10">${t('approvalInvalidRequestTitle')}</h1>`,
         403,
         locale
       )
@@ -235,7 +237,7 @@ export async function POST(_request: Request, { params }: RouteContext) {
         'Cannot approve pending user: run the database migrations (approve_user_request is missing).'
       )
       return htmlResponse(
-        `<h1 style="margin-top:0;color:#991b1b">${t('approvalUpgradeTitle')}</h1><p>${t('approvalUpgradeText')}</p>`,
+        `<h1 style="margin-top:0;font-weight:600;color:#5f2a10">${t('approvalUpgradeTitle')}</h1><p>${t('approvalUpgradeText')}</p>`,
         503,
         locale
       )
@@ -246,7 +248,7 @@ export async function POST(_request: Request, { params }: RouteContext) {
     switch (result.status) {
       case 'approved':
         return htmlResponse(
-          `<h1 style="margin-top:0;color:#166534">${t('approvalSuccessTitle')}</h1><p>${t('approvalSuccessText', { email: `<strong>${escapeHtml(result.email ?? '')}</strong>` })}</p>`,
+          `<h1 style="margin-top:0;font-weight:600;color:#3d6829">${t('approvalSuccessTitle')}</h1><p>${t('approvalSuccessText', { email: `<strong>${escapeHtml(result.email ?? '')}</strong>` })}</p>`,
           200,
           locale
         )
@@ -256,7 +258,7 @@ export async function POST(_request: Request, { params }: RouteContext) {
         return revokedResponse(locale, t)
       case 'not_found':
         return htmlResponse(
-          `<h1 style="margin-top:0;color:#991b1b">${t('approvalNotFoundTitle')}</h1><p>${t('approvalNotFoundText')}</p>`,
+          `<h1 style="margin-top:0;font-weight:600;color:#5f2a10">${t('approvalNotFoundTitle')}</h1><p>${t('approvalNotFoundText')}</p>`,
           404,
           locale
         )
@@ -271,7 +273,7 @@ export async function POST(_request: Request, { params }: RouteContext) {
   } catch (error) {
     console.error('Cannot approve pending user:', error)
     return htmlResponse(
-      `<h1 style="margin-top:0;color:#991b1b">${t('approvalFailureTitle')}</h1><p>${t('approvalFailureText')}</p>`,
+      `<h1 style="margin-top:0;font-weight:600;color:#5f2a10">${t('approvalFailureTitle')}</h1><p>${t('approvalFailureText')}</p>`,
       500,
       locale
     )

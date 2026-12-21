@@ -36,7 +36,7 @@ export default function UploadModalActions({
         data-variant='primary'>
         {isUploading ? (
           <>
-            <Loader2 className='size-4 animate-spin' />
+            <Loader2 className='size-4 animate-spin' aria-hidden='true' />
             {t('savingEvent')}
           </>
         ) : isEdit ? (

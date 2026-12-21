@@ -60,10 +60,11 @@ export default function RelationshipList({
                     key={rel.id}
                     className='group flex items-center justify-between'>
                     <button
+                      type='button'
                       onClick={() => onPersonClick(rel.targetPerson.id)}
                       className='-mx-2.5 flex flex-1 items-center gap-3 rounded-lg p-2.5 text-left transition-colors duration-200 hover:bg-sunken'>
                       <div
-                        className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm text-snow ${getAvatarBg(rel.targetPerson.gender)}`}>
+                        className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm text-canvas ${getAvatarBg(rel.targetPerson.gender)}`}>
                         {avatarUrl(rel.targetPerson.avatar_url) ? (
                           <Image
                             unoptimized
@@ -98,11 +99,13 @@ export default function RelationshipList({
                     </button>
                     {canEdit && rel.direction !== 'child_in_law' && (
                       <button
+                        type='button'
                         onClick={() => onDelete(rel.id)}
-                        className='ml-2 flex items-center justify-center rounded-md p-2 text-line-strong transition-colors hover:bg-danger-soft hover:text-danger sm:p-2.5 print:hidden'
+                        className='ml-2 flex items-center justify-center rounded-md p-2 text-ink-muted transition-colors hover:bg-danger-soft hover:text-danger sm:p-2.5 print:hidden'
                         title={t('deleteRelationship')}
                         aria-label={t('deleteRelationship')}>
                         <svg
+                          aria-hidden='true'
                           xmlns='http://www.w3.org/2000/svg'
                           width='16'
                           height='16'

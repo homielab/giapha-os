@@ -1,6 +1,6 @@
 'use client'
 
-import { AlertCircle, Image as ImageIcon, Loader2, Trash2 } from 'lucide-react'
+import { Image as ImageIcon, Loader2, Trash2 } from 'lucide-react'
 
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -60,14 +60,12 @@ export default function MemberAvatarField({
 
   return (
     <div className='mt-2 md:col-span-2'>
-      <label
-        htmlFor='member-avatar'
-        className='mb-2.5 block text-sm font-medium text-ink'>
+      <label htmlFor='member-avatar' className='vui-label mb-2 block'>
         {t('avatar')}
       </label>
-      <div className='flex flex-col items-start gap-5 rounded-lg border border-line bg-canvas/50 p-4 sm:flex-row sm:items-center'>
+      <div className='flex flex-col items-start gap-5 rounded-lg border border-line bg-sunken p-4 sm:flex-row sm:items-center'>
         <div
-          className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-raised text-sm font-medium text-snow sm:h-24 sm:w-24 ${!avatarPreview ? (gender === 'male' ? 'bg-linear-to-br from-info to-info' : gender === 'female' ? 'bg-linear-to-br from-danger to-danger' : 'bg-linear-to-br from-line-strong to-line-strong') : ''}`}>
+          className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-raised text-sm font-medium sm:h-24 sm:w-24 ${!avatarPreview ? (gender === 'male' ? 'bg-info text-canvas' : gender === 'female' ? 'bg-highlight text-canvas' : 'bg-raised text-ink-muted') : ''}`}>
           {avatarPreview ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -80,9 +78,7 @@ export default function MemberAvatarField({
               className='h-full w-full object-cover'
             />
           ) : (
-            <span className='opacity-90'>
-              {fullName ? fullName.charAt(0).toUpperCase() : '?'}
-            </span>
+            <span>{fullName ? fullName.charAt(0).toUpperCase() : '?'}</span>
           )}
         </div>
         <div className='w-full flex-1'>
@@ -98,11 +94,12 @@ export default function MemberAvatarField({
               />
               <button
                 type='button'
-                className='flex items-center gap-2 rounded-md border border-primary/30 bg-primary-soft px-4 py-2 text-sm font-medium text-primary transition-colors hover:border-primary/30 hover:bg-primary-soft'>
+                className='vui-btn'
+                data-variant='secondary'>
                 {processingAvatar ? (
-                  <Loader2 className='size-4 animate-spin' />
+                  <Loader2 className='size-4 animate-spin' aria-hidden='true' />
                 ) : (
-                  <ImageIcon className='size-4' />
+                  <ImageIcon className='size-4' aria-hidden='true' />
                 )}
                 {t('chooseNewPhoto')}
               </button>
@@ -111,16 +108,14 @@ export default function MemberAvatarField({
               <button
                 type='button'
                 onClick={onRemove}
-                className='flex items-center gap-2 rounded-md border border-danger/30 bg-danger-soft px-4 py-2 text-sm font-medium text-danger transition-colors hover:bg-danger-soft hover:text-danger'>
-                <Trash2 className='size-4' />
+                className='vui-btn'
+                data-variant='danger'>
+                <Trash2 className='size-4' aria-hidden='true' />
                 {t('removePhoto')}
               </button>
             )}
           </div>
-          <p className='mt-2.5 flex items-center gap-1.5 text-sm text-ink-muted'>
-            <AlertCircle className='h-3.5 w-3.5 text-ink-muted' />
-            {t('imageSupport')}
-          </p>
+          <p className='vui-hint mt-2'>{t('imageSupport')}</p>
         </div>
       </div>
     </div>

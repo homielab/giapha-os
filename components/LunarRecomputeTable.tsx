@@ -29,7 +29,7 @@ export default function LunarRecomputeTable({
     <div className='overflow-hidden rounded-lg border border-line'>
       <div className='max-h-96 overflow-auto'>
         <table className='w-full text-sm'>
-          <thead className='sticky top-0 bg-canvas'>
+          <thead className='sticky top-0 bg-sunken'>
             <tr className='border-b border-line'>
               <th className='w-10 px-4 py-3 text-left'>
                 <input
@@ -38,7 +38,7 @@ export default function LunarRecomputeTable({
                   onChange={onToggleAll}
                   disabled={disabled}
                   aria-label={t('lunarRecomputeSelectAll')}
-                  className='size-4 rounded-md border-line-strong text-primary transition focus:ring-focus'
+                  className='vui-checkbox'
                 />
               </th>
               <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-ink-muted'>
@@ -60,7 +60,7 @@ export default function LunarRecomputeTable({
               <tr
                 key={row.id}
                 className={`border-b border-line last:border-0 ${
-                  selected.has(row.id) ? 'bg-primary-soft/40' : 'bg-raised'
+                  selected.has(row.id) ? 'bg-primary-soft' : 'bg-raised'
                 }`}>
                 <td className='px-4 py-3'>
                   <input
@@ -71,7 +71,7 @@ export default function LunarRecomputeTable({
                     aria-label={t('lunarRecomputeSelectRow', {
                       name: row.fullName
                     })}
-                    className='size-4 rounded-md border-line-strong text-primary transition focus:ring-focus'
+                    className='vui-checkbox'
                   />
                 </td>
                 <td className='px-4 py-3 font-medium text-ink'>

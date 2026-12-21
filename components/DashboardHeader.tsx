@@ -5,16 +5,19 @@ import config from '@/app/config'
 import GlobalMemberSearch from '@/components/GlobalMemberSearch'
 import HeaderMenu from '@/components/HeaderMenu'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
+import { getServerTranslations } from '@/lib/i18n/server'
 
-export default function DashboardHeader() {
+export default async function DashboardHeader() {
+  const { t } = await getServerTranslations()
   return (
-    <header className='border-border bg-surface/80 sticky top-0 z-30 border-b backdrop-blur-xl transition-colors duration-200 print:hidden'>
+    <header className='sticky top-0 z-30 border-b border-line bg-raised print:hidden'>
       <div className='mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8'>
         <div className='flex items-center gap-4'>
           <Link
             href='/dashboard'
             className='group flex items-center gap-2 sm:gap-3'>
-            <div className='relative size-10 shrink-0 overflow-hidden rounded-lg transition-colors'>
+            <div className='relative size-10 shrink-0 overflow-hidden rounded-lg'>
               <Image
                 src='/icon.png'
                 alt=''
@@ -28,9 +31,14 @@ export default function DashboardHeader() {
             </span>
           </Link>
         </div>
-        <div className='flex items-center gap-4'>
+        <div className='flex items-center gap-2 sm:gap-3'>
           <GlobalMemberSearch />
           <LanguageSwitcher />
+          <ThemeToggle
+            data-size={undefined}
+            toDarkLabel={t('themeToDark')}
+            toLightLabel={t('themeToLight')}
+          />
           <HeaderMenu />
         </div>
       </div>

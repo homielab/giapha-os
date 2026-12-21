@@ -1,9 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { Settings2 } from 'lucide-react'
 
-import { inputClasses } from '@/components/member/memberFormStyles'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { Gender } from '@/types'
 import { MAX_NAME, MAX_NOTE } from '@/utils/limits'
@@ -34,21 +32,6 @@ interface MemberGeneralFieldsProps {
   onNoteChange: (value: string) => void
 }
 
-export function CheckboxIcon({ checked }: { checked: boolean }) {
-  return (
-    <m.svg
-      initial={false}
-      animate={{ opacity: checked ? 1 : 0, scale: checked ? 1 : 0.5 }}
-      className='pointer-events-none size-3 text-snow'
-      fill='none'
-      viewBox='0 0 24 24'
-      stroke='currentColor'
-      strokeWidth={4}>
-      <path strokeLinecap='round' strokeLinejoin='round' d='M5 13l4 4L19 7' />
-    </m.svg>
-  )
-}
-
 export default function MemberGeneralFields({
   fullName,
   onFullNameChange,
@@ -77,11 +60,9 @@ export default function MemberGeneralFields({
   const { t } = useI18n()
   return (
     <>
-      <div className='md:col-span-1'>
-        <label
-          htmlFor='member-full-name'
-          className='mb-1.5 block text-sm font-medium text-ink'>
-          {t('fullName')} <span className='text-danger'>*</span>
+      <div className='vui-field md:col-span-1'>
+        <label htmlFor='member-full-name' className='vui-label'>
+          {t('fullName')} <span className='vui-required'>*</span>
         </label>
         <input
           id='member-full-name'
@@ -90,15 +71,13 @@ export default function MemberGeneralFields({
           maxLength={MAX_NAME}
           value={fullName}
           onChange={(e) => onFullNameChange(e.target.value)}
-          className={inputClasses}
+          className='vui-input w-full'
           placeholder={t('fullNamePlaceholder')}
         />
       </div>
 
-      <div className='md:col-span-1'>
-        <label
-          htmlFor='member-other-names'
-          className='mb-1.5 block text-sm font-medium text-ink'>
+      <div className='vui-field md:col-span-1'>
+        <label htmlFor='member-other-names' className='vui-label'>
           {t('otherNames')}
         </label>
         <input
@@ -107,56 +86,42 @@ export default function MemberGeneralFields({
           maxLength={MAX_NOTE}
           value={otherNames}
           onChange={(e) => onOtherNamesChange(e.target.value)}
-          className={inputClasses}
+          className='vui-input w-full'
           placeholder={t('otherNamesPlaceholder')}
         />
       </div>
 
-      <div>
-        <label
-          htmlFor='member-gender'
-          className='mb-1.5 block text-sm font-medium text-ink'>
-          {t('gender')} <span className='text-danger'>*</span>
+      <div className='vui-field'>
+        <label htmlFor='member-gender' className='vui-label'>
+          {t('gender')} <span className='vui-required'>*</span>
         </label>
-        <div className='relative'>
+        <div className='vui-select-wrap'>
           <select
             id='member-gender'
             value={gender}
             onChange={(e) => onGenderChange(e.target.value as Gender)}
-            className={`${inputClasses} appearance-none`}>
+            className='vui-select w-full'>
             <option value='male'>{t('male')}</option>
             <option value='female'>{t('female')}</option>
             <option value='other'>{t('otherGender')}</option>
           </select>
-          <div className='pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-ink-muted'>
-            <Settings2 className='size-4' />
-          </div>
         </div>
       </div>
 
       <div className='mt-2 flex items-center sm:mt-7'>
-        <label className='group flex items-center gap-3'>
-          <div className='relative flex items-center'>
-            <input
-              type='checkbox'
-              checked={isInLaw}
-              onChange={(e) => onIsInLawChange(e.target.checked)}
-              className='peer sr-only'
-            />
-            <div className='flex size-5 items-center justify-center rounded border-2 border-line-strong transition-colors peer-checked:border-primary peer-checked:bg-primary'>
-              <CheckboxIcon checked={isInLaw} />
-            </div>
-          </div>
-          <span className='text-sm font-medium text-ink transition-colors group-hover:text-primary'>
-            {t('inLaw')}
-          </span>
+        <label className='vui-check text-sm'>
+          <input
+            type='checkbox'
+            checked={isInLaw}
+            onChange={(e) => onIsInLawChange(e.target.checked)}
+            className='vui-checkbox'
+          />
+          {t('inLaw')}
         </label>
       </div>
 
-      <div>
-        <label
-          htmlFor='member-birth-order'
-          className='mb-1.5 block text-sm font-medium text-ink'>
+      <div className='vui-field'>
+        <label htmlFor='member-birth-order' className='vui-label'>
           {t('birthOrder')}
         </label>
         <input
@@ -169,17 +134,16 @@ export default function MemberGeneralFields({
           onChange={(e) =>
             onBirthOrderChange(e.target.value ? Number(e.target.value) : '')
           }
-          className={inputClasses}
+          aria-describedby='member-birth-order-hint'
+          className='vui-input w-full'
         />
-        <p className='mt-1.5 flex items-center gap-1 text-sm text-ink-muted'>
-          <span>💡</span> {t('leaveBlank')}
+        <p id='member-birth-order-hint' className='vui-hint'>
+          {t('leaveBlank')}
         </p>
       </div>
 
-      <div>
-        <label
-          htmlFor='member-generation'
-          className='mb-1.5 block text-sm font-medium text-ink'>
+      <div className='vui-field'>
+        <label htmlFor='member-generation' className='vui-label'>
           {t('generation')}
         </label>
         <input
@@ -192,10 +156,11 @@ export default function MemberGeneralFields({
           onChange={(e) =>
             onGenerationChange(e.target.value ? Number(e.target.value) : '')
           }
-          className={inputClasses}
+          aria-describedby='member-generation-hint'
+          className='vui-input w-full'
         />
-        <p className='mt-1.5 flex items-center gap-1 text-sm text-ink-muted'>
-          <span>💡</span> {t('leaveBlank')}
+        <p id='member-generation-hint' className='vui-hint'>
+          {t('leaveBlank')}
         </p>
 
         <AnimatePresence>
@@ -205,39 +170,35 @@ export default function MemberGeneralFields({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               className='mt-3 overflow-hidden'>
-              <label className='group flex cursor-pointer items-start gap-3 rounded-lg border border-primary/30 bg-primary-soft/50 p-3'>
-                <div className='relative mt-0.5 flex items-center'>
+              <div className='vui-check-item rounded-md bg-accent-soft p-3'>
+                <label className='vui-check text-sm font-medium'>
                   <input
                     type='checkbox'
                     checked={updateDescendantGenerations}
                     onChange={(e) =>
                       onUpdateDescendantGenerationsChange(e.target.checked)
                     }
-                    className='peer sr-only'
+                    aria-describedby='member-update-descendants-hint'
+                    className='vui-checkbox'
                   />
-                  <div className='flex size-4 items-center justify-center rounded border-2 border-line-strong transition-colors peer-checked:border-primary peer-checked:bg-primary sm:size-5'>
-                    <CheckboxIcon checked={updateDescendantGenerations} />
-                  </div>
-                </div>
-                <div className='flex-1'>
-                  <span className='block text-sm font-medium text-ink transition-colors group-hover:text-primary'>
-                    {t('updateDescendant')}
-                  </span>
-                  <p className='mt-1 text-sm text-ink-muted'>
-                    {t('updateDescendantDescription')}
-                  </p>
-                </div>
-              </label>
+                  {t('updateDescendant')}
+                </label>
+                <p
+                  id='member-update-descendants-hint'
+                  className='vui-check-hint mt-1'>
+                  {t('updateDescendantDescription')}
+                </p>
+              </div>
             </m.div>
           )}
         </AnimatePresence>
       </div>
 
-      <div className='md:col-span-2'>
+      <div className='vui-field md:col-span-2'>
         <label
           id='member-birth-date-label'
           htmlFor='member-birth-day'
-          className='mb-1.5 block text-sm font-medium text-ink'>
+          className='vui-label'>
           {t('solarBirthDate')}
         </label>
         <div
@@ -256,7 +217,7 @@ export default function MemberGeneralFields({
             onChange={(e) =>
               onBirthDayChange(e.target.value ? Number(e.target.value) : '')
             }
-            className={inputClasses}
+            className='vui-input w-full'
           />
           <input
             type='number'
@@ -269,7 +230,7 @@ export default function MemberGeneralFields({
             onChange={(e) =>
               onBirthMonthChange(e.target.value ? Number(e.target.value) : '')
             }
-            className={inputClasses}
+            className='vui-input w-full'
           />
           <input
             type='number'
@@ -282,15 +243,13 @@ export default function MemberGeneralFields({
             onChange={(e) =>
               onBirthYearChange(e.target.value ? Number(e.target.value) : '')
             }
-            className={inputClasses}
+            className='vui-input w-full'
           />
         </div>
       </div>
 
-      <div className='md:col-span-2'>
-        <label
-          htmlFor='member-note'
-          className='mb-1.5 block text-sm font-medium text-ink'>
+      <div className='vui-field md:col-span-2'>
+        <label htmlFor='member-note' className='vui-label'>
           {t('note')}
         </label>
         <textarea
@@ -300,11 +259,13 @@ export default function MemberGeneralFields({
           value={note}
           onChange={(e) => onNoteChange(e.target.value)}
           placeholder={t('notePlaceholder')}
-          className={`${inputClasses} resize-none`}
+          className='vui-input w-full resize-none'
         />
-        <p className='mt-1 text-right text-sm text-ink-muted' aria-live='off'>
-          {note.length}/{MAX_NOTE}
-        </p>
+        <div className='vui-field-foot justify-end'>
+          <p className='vui-field-count' aria-live='off'>
+            {note.length}/{MAX_NOTE}
+          </p>
+        </div>
       </div>
     </>
   )

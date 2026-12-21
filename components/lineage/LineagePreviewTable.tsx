@@ -3,6 +3,7 @@
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { useState } from 'react'
 
+import { Seal } from '@/components/ui/seal'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { ComputedUpdate } from '@/utils/lineageCompute'
 
@@ -34,7 +35,7 @@ export default function LineagePreviewTable({
         <div className='overflow-x-auto'>
           <table className='w-full text-sm'>
             <thead>
-              <tr className='border-b border-line bg-canvas'>
+              <tr className='border-b border-line bg-sunken'>
                 <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-ink-muted'>
                   {t('name')}
                 </th>
@@ -58,22 +59,26 @@ export default function LineagePreviewTable({
                   key={u.id}
                   className={`border-b border-line transition-colors last:border-0 ${
                     u.changed ? 'bg-primary-soft/40' : ''
-                  } ${i % 2 === 0 && !u.changed ? 'bg-raised' : !u.changed ? 'bg-canvas/30' : ''}`}>
+                  } ${i % 2 === 0 && !u.changed ? 'bg-raised' : !u.changed ? 'bg-sunken/40' : ''}`}>
                   <td className='px-4 py-3 font-medium text-ink'>
                     {u.full_name}
                   </td>
                   <td className='px-4 py-3 text-center'>
-                    <span className='text-ink-muted'>
-                      {u.old_generation ?? '—'}
+                    <span className='inline-flex items-center justify-center'>
+                      {u.old_generation !== u.new_generation && (
+                        <>
+                          <span className='text-ink-muted'>
+                            {u.old_generation ?? '—'}
+                          </span>
+                          <span
+                            className='mx-2 text-line-strong'
+                            aria-hidden='true'>
+                            →
+                          </span>
+                        </>
+                      )}
+                      <GenerationSeal generation={u.new_generation} />
                     </span>
-                    {u.old_generation !== u.new_generation && (
-                      <>
-                        <span className='mx-2 text-line-strong'>→</span>
-                        <span className='font-medium text-primary'>
-                          {u.new_generation ?? '—'}
-                        </span>
-                      </>
-                    )}
                   </td>
                   <td className='px-4 py-3 text-center'>
                     <span className='text-ink-muted'>
@@ -81,7 +86,11 @@ export default function LineagePreviewTable({
                     </span>
                     {u.old_birth_order !== u.new_birth_order && (
                       <>
-                        <span className='mx-2 text-line-strong'>→</span>
+                        <span
+                          className='mx-2 text-line-strong'
+                          aria-hidden='true'>
+                          →
+                        </span>
                         <span className='font-medium text-primary'>
                           {u.new_birth_order ?? '—'}
                         </span>
@@ -103,7 +112,11 @@ export default function LineagePreviewTable({
                     </span>
                     {u.old_is_in_law !== u.new_is_in_law && (
                       <>
-                        <span className='mx-2 text-line-strong'>→</span>
+                        <span
+                          className='mx-2 text-line-strong'
+                          aria-hidden='true'>
+                          →
+                        </span>
                         <span className='font-medium text-primary'>
                           {u.new_is_in_law
                             ? u.gender === 'male'
@@ -116,13 +129,11 @@ export default function LineagePreviewTable({
                   </td>
                   <td className='px-4 py-3 text-center'>
                     {u.changed ? (
-                      <span className='inline-block rounded-full border border-primary/30 bg-primary-soft px-2 py-0.5 text-sm font-medium text-primary'>
+                      <span className='vui-tag' data-tone='primary'>
                         {t('updated')}
                       </span>
                     ) : (
-                      <span className='inline-block rounded-full border border-line bg-sunken px-2 py-0.5 text-sm font-medium text-ink-muted'>
-                        {t('unchanged')}
-                      </span>
+                      <span className='vui-tag'>{t('unchanged')}</span>
                     )}
                   </td>
                 </tr>
@@ -134,20 +145,35 @@ export default function LineagePreviewTable({
 
       {updates.length > 20 && (
         <button
+          type='button'
           onClick={() => setShowAll(!showAll)}
-          className='mx-auto mt-3 flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-primary'>
+          className='vui-btn mx-auto mt-3 flex'
+          data-variant='quiet'
+          data-size='sm'>
           {showAll ? (
             <>
-              <ChevronUp className='size-4' /> {t('collapse')}
+              <ChevronUp className='size-4' aria-hidden='true' />{' '}
+              {t('collapse')}
             </>
           ) : (
             <>
-              <ChevronDown className='size-4' />{' '}
+              <ChevronDown className='size-4' aria-hidden='true' />{' '}
               {t('showAllMembers', { count: updates.length })}
             </>
           )}
         </button>
       )}
     </div>
+  )
+}
+
+/** A generation number as a small seal; '—' when there is none. */
+function GenerationSeal({ generation }: { generation: number | null }) {
+  const { t } = useI18n()
+  if (generation == null) return <span className='text-ink-muted'>—</span>
+  return (
+    <Seal size='sm' label={t('generationLabel', { generation })}>
+      {generation}
+    </Seal>
   )
 }

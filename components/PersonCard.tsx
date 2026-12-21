@@ -19,7 +19,7 @@ interface PersonCardProps {
 
 function getGenderStyle(gender: string) {
   if (gender === 'male') return 'bg-info-soft text-info'
-  if (gender === 'female') return 'bg-danger-soft text-danger'
+  if (gender === 'female') return 'bg-highlight-soft text-highlight'
   return 'bg-sunken text-ink-muted'
 }
 
@@ -29,7 +29,7 @@ function PersonAvatar({ person }: { person: Person }) {
   return (
     <div className='relative'>
       <div
-        className={`flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-snow shadow-md ring-2 ring-raised transition-transform duration-300 group-hover:scale-105 sm:size-16 ${getAvatarBg(person.gender)}`}>
+        className={`flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-canvas ring-2 ring-raised sm:size-16 ${getAvatarBg(person.gender)}`}>
         {avatarUrl(person.avatar_url) ? (
           <Image
             unoptimized
@@ -44,7 +44,7 @@ function PersonAvatar({ person }: { person: Person }) {
         )}
       </div>
       <div
-        className={`absolute right-0 bottom-0 flex size-5 items-center justify-center rounded-full shadow-sm ring-2 ring-raised ${getGenderStyle(person.gender)}`}>
+        className={`absolute right-0 bottom-0 flex size-5 items-center justify-center rounded-full ring-2 ring-raised ${getGenderStyle(person.gender)}`}>
         {person.gender === 'male' ? (
           <MaleIcon className='size-5' label={t('male')} />
         ) : person.gender === 'female' ? (
@@ -77,13 +77,14 @@ export function PersonBadges({
     <div className='mt-2 flex shrink-0 flex-wrap items-center gap-1.5'>
       {person.is_in_law && (
         <span
-          className={`inline-flex items-center rounded-md border px-2 py-0.5 text-sm font-medium sm:text-sm ${
+          className='vui-tag'
+          data-tone={
             person.gender === 'male'
-              ? 'border-info/30 bg-info-soft text-info'
+              ? 'info'
               : person.gender === 'female'
-                ? 'border-danger/30 bg-danger-soft text-danger'
-                : 'border-line bg-canvas text-ink'
-          }`}>
+                ? 'highlight'
+                : undefined
+          }>
           {person.gender === 'male'
             ? t('inLawMale')
             : person.gender === 'female'
@@ -92,22 +93,18 @@ export function PersonBadges({
         </span>
       )}
       {person.birth_order != null && !person.is_in_law && (
-        <span className='inline-flex items-center rounded-md border border-primary/30 bg-primary-soft px-2 py-0.5 text-sm font-medium text-primary sm:text-sm'>
+        <span className='vui-tag'>
           {person.birth_order === 1
             ? t('firstChild')
             : t('nthChild', { count: person.birth_order })}
         </span>
       )}
       {person.generation != null && (
-        <span className='inline-flex items-center rounded-md border border-success/30 bg-success-soft px-2 py-0.5 text-sm font-medium text-success sm:text-sm'>
+        <span className='vui-tag' data-tone='primary'>
           {t('generationLabel', { generation: person.generation })}
         </span>
       )}
-      {isDeceased && (
-        <span className='inline-flex items-center rounded-md border border-line bg-sunken px-2 py-0.5 text-sm font-medium text-ink-muted sm:text-sm'>
-          {t('deceased')}
-        </span>
-      )}
+      {isDeceased && <span className='vui-tag'>{t('deceased')}</span>}
     </div>
   )
 }
@@ -121,22 +118,18 @@ function PersonCard({ person }: PersonCardProps) {
     <button
       type='button'
       onClick={() => setMemberModalId(person.id)}
-      className={`group border-border hover:border-tertiary hover:bg-surface/90 relative block overflow-hidden rounded-lg border bg-raised/60 p-2 transition duration-300 hover:-translate-y-1 sm:p-4 ${isDeceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
-      {/* Decorative gradient blob */}
-      {/* <div
-        className={`absolute -right-10 -top-10 w-32 h-32 rounded-full blur-[50px] opacity-20 transition duration-500 group-hover:opacity-40 group-hover:scale-125 ${person.gender === "male" ? "bg-info" : person.gender === "female" ? "bg-danger" : "bg-line-strong"}`}
-      /> */}
-
-      <div className='relative z-10 flex items-center space-x-4'>
+      className={`group relative block w-full overflow-hidden rounded-lg border border-line bg-raised p-2 transition-colors hover:border-line-strong hover:bg-sunken sm:p-4 ${isDeceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
+      <div className='flex items-center space-x-4'>
         <PersonAvatar person={person} />
 
         <div className='min-w-0 flex-1'>
-          <h3 className='mb-1.5 truncate text-left text-base font-semibold text-ink transition-colors group-hover:text-primary sm:text-lg'>
+          <h3 className='mb-1.5 truncate text-left text-base font-semibold text-ink transition-colors group-hover:text-primary'>
             {person.full_name}
           </h3>
-          <p className='flex items-center gap-1.5 truncate text-sm font-medium text-ink-muted'>
+          <p className='flex items-center gap-1.5 truncate text-sm text-ink-muted'>
             <svg
               className='size-4 shrink-0 text-ink-muted'
+              aria-hidden='true'
               fill='none'
               viewBox='0 0 24 24'
               stroke='currentColor'>

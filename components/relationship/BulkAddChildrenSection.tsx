@@ -124,20 +124,9 @@ export default function BulkAddChildrenSection({
       {error && (
         <div
           role='alert'
-          className='animate-in fade-in slide-in-from-top-1 mt-2 flex items-start gap-2 rounded-md border border-danger/30 bg-danger-soft p-3 text-sm text-danger'>
-          <svg
-            className='mt-0.5 h-4 w-4 shrink-0'
-            fill='none'
-            viewBox='0 0 24 24'
-            stroke='currentColor'>
-            <path
-              strokeLinecap='round'
-              strokeLinejoin='round'
-              strokeWidth={2}
-              d='M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
-            />
-          </svg>
-          <span className='whitespace-pre-line'>{error}</span>
+          className='vui-alert animate-in fade-in slide-in-from-top-1 mt-2'
+          data-tone='danger'>
+          <p className='vui-alert-text whitespace-pre-line'>{error}</p>
         </div>
       )}
       <BulkAddChildrenForm

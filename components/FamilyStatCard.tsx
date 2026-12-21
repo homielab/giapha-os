@@ -7,6 +7,7 @@ interface StatCardProps {
   value: number
   total: number
   icon: React.ReactNode
+  /** Fill of the progress bar: a chart or gender token, e.g. 'bg-chart-1'. */
   color: string
   delay?: number
 }
@@ -26,26 +27,17 @@ function StatCard({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
-      className='group relative overflow-hidden rounded-lg border border-line bg-raised/80 p-5 transition-colors hover:-translate-y-1'>
-      {/* Background glow */}
-      <div
-        className={`absolute -top-6 -right-6 size-24 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-30 ${color}`}
-      />
-
-      <div className='relative z-10 mb-3 flex items-start justify-between'>
-        <div className={`rounded-lg p-2.5 ${color} bg-opacity-10`}>{icon}</div>
-        <span className='rounded-full bg-sunken px-2 py-1 text-sm font-medium text-ink-muted'>
-          {pct}%
-        </span>
+      className='rounded-lg bg-raised p-5 shadow-sm'>
+      <div className='mb-3 flex items-start justify-between'>
+        <div className='rounded-md bg-sunken p-2.5'>{icon}</div>
+        <span className='vui-tag tabular-nums'>{pct}%</span>
       </div>
 
-      <p className='relative z-10 text-sm font-medium text-ink'>{value}</p>
-      <p className='relative z-10 mt-0.5 text-sm font-medium text-ink-muted'>
-        {label}
-      </p>
+      <p className='text-sm font-medium text-ink'>{value}</p>
+      <p className='mt-0.5 text-sm font-medium text-ink-muted'>{label}</p>
 
       {/* Progress bar */}
-      <div className='relative z-10 mt-3 h-1.5 overflow-hidden rounded-full bg-sunken'>
+      <div className='mt-3 h-1.5 overflow-hidden rounded-full bg-sunken'>
         <m.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}

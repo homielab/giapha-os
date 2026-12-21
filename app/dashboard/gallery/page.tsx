@@ -53,13 +53,9 @@ export default async function GalleryPage({
     const { t } = await getServerTranslations()
     return (
       <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>
-        <div
-          role='alert'
-          className='rounded-lg border border-danger/30 bg-danger-soft p-6 text-danger'>
-          <h1 className='mb-2 font-display text-xl font-semibold'>
-            {t('galleryLoadErrorTitle')}
-          </h1>
-          <p className='text-sm'>{t('galleryLoadErrorDescription')}</p>
+        <div role='alert' className='vui-alert' data-tone='danger'>
+          <h1 className='vui-alert-title'>{t('galleryLoadErrorTitle')}</h1>
+          <p className='vui-alert-text'>{t('galleryLoadErrorDescription')}</p>
         </div>
       </main>
     )

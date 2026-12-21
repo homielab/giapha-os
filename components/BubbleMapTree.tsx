@@ -31,6 +31,24 @@ const noSubscribe = () => () => {}
 const toolbarSlot = () => document.getElementById('tree-toolbar-portal')
 const noSlot = () => null
 
+// Theme colours of the map drawn by d3. CSS beats the SVG presentation
+// attributes the renderer sets, and resolves var() (attributes don't).
+const BUBBLE_STYLE = `
+.bubble-map .bubble-link { stroke: var(--vui-color-border-strong); }
+.bubble-map .bubble-link[data-highlighted] { stroke: var(--vui-color-primary-default); }
+.bubble-map .bubble-node rect {
+  fill: var(--vui-color-bg-raised);
+  stroke: var(--vui-color-highlight-default);
+  transition: fill 250ms ease, stroke 250ms ease;
+}
+.bubble-map .bubble-node[data-gender='male'] rect { stroke: var(--vui-color-info-default); }
+.bubble-map .bubble-node[aria-pressed='true'] rect {
+  fill: var(--vui-color-primary-soft);
+  stroke: var(--vui-color-primary-default);
+}
+.bubble-map .bubble-node text { fill: var(--vui-color-text-default); }
+`
+
 export interface BubbleMapTreeProps {
   personsMap: Map<string, Person>
   relationships: Relationship[]
@@ -174,60 +192,55 @@ export default function BubbleMapTree({
         highlightedNodeIds && !highlightedNodeIds.has(node.id) ? 0.16 : 1
       )
 
-    nodeSelection.attr('aria-pressed', (node) =>
-      effectiveSelectedNodeId === node.id ? 'true' : 'false'
-    )
+    // Colours come from BUBBLE_STYLE (theme tokens), keyed on these
+    // attributes; the renderer's own fill and stroke attributes lose to CSS.
+    nodeSelection
+      .attr('aria-pressed', (node) =>
+        effectiveSelectedNodeId === node.id ? 'true' : 'false'
+      )
+      .attr('data-gender', (node) => node.people[0].gender)
 
     nodeSelection
       .select<SVGRectElement>('rect')
       .transition()
       .duration(250)
-      .attr('fill', (node) =>
-        effectiveSelectedNodeId === node.id ? '#fffbeb' : 'white'
-      )
-      .attr('stroke', (node) => {
-        if (effectiveSelectedNodeId === node.id) return '#d97706'
-        return node.people[0].gender === 'male' ? '#3b82f6' : '#ec4899'
-      })
       .attr('stroke-width', (node) => {
         if (effectiveSelectedNodeId === node.id) return node.isRoot ? 6 : 4
         return node.isRoot ? 4 : 2
       })
+
+    const isLinkHighlighted = (link: GraphLink) => {
+      if (!highlightedNodeIds) return false
+      const sourceId = getNodeId(link.source as string | GraphNode)
+      const targetId = getNodeId(link.target as string | GraphNode)
+      return (
+        highlightedNodeIds.has(sourceId) && highlightedNodeIds.has(targetId)
+      )
+    }
+
+    linkSelection.attr('data-highlighted', (link) =>
+      isLinkHighlighted(link) ? '' : null
+    )
 
     linkSelection
       .transition()
       .duration(250)
       .attr('stroke-opacity', (link) => {
         if (!highlightedNodeIds) return 0.6
-
-        const sourceId = getNodeId(link.source as string | GraphNode)
-        const targetId = getNodeId(link.target as string | GraphNode)
-        const isHighlighted =
-          highlightedNodeIds.has(sourceId) && highlightedNodeIds.has(targetId)
-
-        return isHighlighted ? 0.9 : 0.08
+        return isLinkHighlighted(link) ? 0.9 : 0.08
       })
-      .attr('stroke', (link) => {
-        if (!highlightedNodeIds) return '#d6d3d1'
-
-        const sourceId = getNodeId(link.source as string | GraphNode)
-        const targetId = getNodeId(link.target as string | GraphNode)
-        const isHighlighted =
-          highlightedNodeIds.has(sourceId) && highlightedNodeIds.has(targetId)
-
-        return isHighlighted ? '#d97706' : '#d6d3d1'
-      })
-      .attr('stroke-width', (link) => {
-        if (!highlightedNodeIds) return 2
-
-        const sourceId = getNodeId(link.source as string | GraphNode)
-        const targetId = getNodeId(link.target as string | GraphNode)
-        const isHighlighted =
-          highlightedNodeIds.has(sourceId) && highlightedNodeIds.has(targetId)
-
-        return isHighlighted ? 3 : 2
-      })
-  }, [effectiveSelectedNodeId, highlightedNodeIds])
+      .attr('stroke-width', (link) => (isLinkHighlighted(link) ? 3 : 2))
+    // Runs again after every redraw of the map (same inputs as the renderer),
+    // so new nodes get their gender and selection attributes.
+  }, [
+    effectiveSelectedNodeId,
+    highlightedNodeIds,
+    nodes,
+    links,
+    isFullscreen,
+    avatarUrl,
+    getNodeLabel
+  ])
 
   const changeZoom = (nextLevel: number) => {
     if (!svgRef.current || !zoomRef.current) return
@@ -283,7 +296,7 @@ export default function BubbleMapTree({
   if (error) {
     return (
       <div className='absolute inset-0 flex items-center justify-center overflow-hidden rounded-lg border border-line bg-canvas p-4 text-center'>
-        <span className='text-ink-muted'>
+        <span className='text-sm text-ink-muted'>
           {t('unsupportedBrowser', { error: error.message })}
         </span>
       </div>
@@ -293,9 +306,10 @@ export default function BubbleMapTree({
   return (
     <div
       ref={fullscreenRef}
-      className={`absolute inset-0 overflow-hidden bg-canvas ${
+      className={`bubble-map absolute inset-0 overflow-hidden bg-canvas ${
         isFullscreen ? 'rounded-none border-0' : 'rounded-lg border border-line'
       }`}>
+      <style dangerouslySetInnerHTML={{ __html: BUBBLE_STYLE }} />
       {/* In the toolbar row like the other views; inside the canvas in
           full screen, where that row is hidden. */}
       {slot && !isFullscreen ? (

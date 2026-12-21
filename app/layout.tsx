@@ -48,12 +48,14 @@ export default async function RootLayout({
   return (
     // The inline script sets data-theme before paint, so the html attributes
     // differ from the server render on purpose.
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={`${beVietnamPro.variable} ${alegreya.variable}`}
+      suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body
-        className={`${beVietnamPro.variable} ${alegreya.variable} relative font-sans antialiased`}>
+      <body className='relative font-sans antialiased'>
         <MotionProvider>
           <I18nProvider initialLocale={locale} messages={getMessages(locale)}>
             {children}

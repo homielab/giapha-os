@@ -4,10 +4,7 @@ import { m } from 'framer-motion'
 import { Briefcase, Lock, MapPin, Phone } from 'lucide-react'
 
 import { DeceasedPhoneWarning } from '@/components/member/MemberDeathFields'
-import {
-  formSectionVariants,
-  inputClasses
-} from '@/components/member/memberFormStyles'
+import { formSectionVariants } from '@/components/member/memberFormStyles'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { MAX_PRIVATE } from '@/utils/limits'
 
@@ -40,32 +37,26 @@ export default function MemberPrivateFields({
       initial='hidden'
       animate='show'
       transition={{ delay: 0.1 }}
-      className='relative overflow-hidden rounded-lg border border-primary/30 bg-linear-to-br from-primary-soft/80 to-canvas/80 p-5 sm:p-8'>
-      {/* Decorative Background Icon */}
-      <Lock className='absolute -right-6 -bottom-6 h-32 w-32 rotate-12 text-primary' />
-
-      <h3 className='relative z-10 mb-6 flex items-center gap-2 border-b border-primary/30 pb-4 font-display text-lg font-semibold text-primary sm:text-xl'>
-        <span className='rounded-md bg-primary-soft/80 p-1.5 text-primary shadow-sm'>
-          <Lock className='size-4' />
-        </span>
+      className='rounded-lg border border-line bg-raised p-5 sm:p-8'>
+      <h3 className='mb-6 flex items-center gap-2 border-b border-line pb-4 font-display text-lg font-semibold text-ink sm:text-xl'>
+        <Lock className='size-5 text-primary' aria-hidden='true' />
         <span>{t('privateInfo')}</span>
-        <span className='ml-auto rounded-md border border-primary/30 bg-primary-soft/80 px-2.5 py-1 text-sm font-medium text-primary sm:ml-2'>
+        <span className='vui-tag ml-auto font-sans sm:ml-2' data-tone='primary'>
           {t('adminOnly')}
         </span>
       </h3>
       {locked && (
-        <p
-          role='alert'
-          className='relative z-10 mb-4 rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger'>
-          {t('privateLoadFailed')}
-        </p>
+        <div role='alert' className='vui-alert mb-4' data-tone='danger'>
+          <p className='vui-alert-text'>{t('privateLoadFailed')}</p>
+        </div>
       )}
-      <div className='relative z-10 grid grid-cols-1 gap-6 md:grid-cols-2'>
-        <div>
+      <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+        <div className='vui-field'>
           <label
             htmlFor='member-phone'
-            className='mb-1.5 flex items-center gap-1.5 text-sm font-medium text-primary'>
-            <Phone className='size-4' /> {t('phone')}
+            className='vui-label flex items-center gap-1.5'>
+            <Phone className='size-4 text-ink-muted' aria-hidden='true' />{' '}
+            {t('phone')}
           </label>
           <input
             id='member-phone'
@@ -75,16 +66,20 @@ export default function MemberPrivateFields({
             onChange={(e) => onPhoneNumberChange(e.target.value)}
             disabled={isDeceased || locked}
             placeholder={t('phonePlaceholder')}
-            className={`${inputClasses} disabled:cursor-not-allowed disabled:bg-sunken disabled:text-ink-muted`}
+            aria-describedby={
+              isDeceased && !locked ? 'member-phone-hint' : undefined
+            }
+            className='vui-input w-full'
           />
           {isDeceased && !locked && <DeceasedPhoneWarning />}
         </div>
 
-        <div>
+        <div className='vui-field'>
           <label
             htmlFor='member-occupation'
-            className='mb-1.5 flex items-center gap-1.5 text-sm font-medium text-primary'>
-            <Briefcase className='size-4' /> {t('occupation')}
+            className='vui-label flex items-center gap-1.5'>
+            <Briefcase className='size-4 text-ink-muted' aria-hidden='true' />{' '}
+            {t('occupation')}
           </label>
           <input
             id='member-occupation'
@@ -94,15 +89,16 @@ export default function MemberPrivateFields({
             onChange={(e) => onOccupationChange(e.target.value)}
             disabled={locked}
             placeholder={t('occupationPlaceholder')}
-            className={`${inputClasses} disabled:cursor-not-allowed disabled:bg-sunken disabled:text-ink-muted`}
+            className='vui-input w-full'
           />
         </div>
 
-        <div className='md:col-span-2'>
+        <div className='vui-field md:col-span-2'>
           <label
             htmlFor='member-residence'
-            className='mb-1.5 flex items-center gap-1.5 text-sm font-medium text-primary'>
-            <MapPin className='size-4' /> {t('residence')}
+            className='vui-label flex items-center gap-1.5'>
+            <MapPin className='size-4 text-ink-muted' aria-hidden='true' />{' '}
+            {t('residence')}
           </label>
           <input
             id='member-residence'
@@ -112,7 +108,7 @@ export default function MemberPrivateFields({
             onChange={(e) => onCurrentResidenceChange(e.target.value)}
             disabled={locked}
             placeholder={t('residencePlaceholder')}
-            className={`${inputClasses} disabled:cursor-not-allowed disabled:bg-sunken disabled:text-ink-muted`}
+            className='vui-input w-full'
           />
         </div>
       </div>

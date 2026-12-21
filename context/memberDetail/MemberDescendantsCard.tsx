@@ -19,9 +19,9 @@ export default function MemberDescendantsCard({
   return (
     <m.div
       variants={itemVariants}
-      className='rounded-lg border border-line bg-raised p-4 transition-colors hover:border-primary/30 sm:col-span-2 md:col-span-3'>
+      className='rounded-lg border border-line bg-raised p-4 sm:col-span-2 md:col-span-3'>
       <div className='mb-3 flex items-center gap-2'>
-        <span className='size-2 rounded-full bg-info shadow-[0_0_8px_rgba(96,165,250,0.5)]'></span>
+        <span className='size-2 rounded-full bg-info' aria-hidden='true'></span>
         <h3 className='text-base font-semibold text-ink-muted'>
           {t('descendants')}
         </h3>
@@ -29,16 +29,16 @@ export default function MemberDescendantsCard({
       <div className='grid grid-cols-1 gap-3 sm:grid-cols-3'>
         {/* Biological Children */}
         {relStats.biologicalChildren > 0 && (
-          <div className='group flex flex-col justify-between rounded-lg border border-line bg-canvas/80 p-3 transition-colors hover:bg-sunken/80'>
+          <div className='flex flex-col justify-between rounded-md bg-sunken p-3'>
             <div className='mb-2 flex items-center gap-3'>
-              <div className='rounded-md bg-info-soft/50 p-2 text-info transition-colors group-hover:bg-info-soft'>
-                <Users className='size-4' />
+              <div className='rounded-md bg-raised p-2 text-ink-muted'>
+                <Users className='size-4' aria-hidden='true' />
               </div>
               <div className='flex-1'>
                 <p className='text-sm leading-tight font-medium text-ink-muted'>
                   {t('biologicalChildren')}
                 </p>
-                <p className='mt-0.5 text-sm leading-none font-medium text-ink'>
+                <p className='mt-0.5 text-sm leading-tight font-medium text-ink'>
                   {relStats.biologicalChildren}
                 </p>
               </div>
@@ -46,14 +46,14 @@ export default function MemberDescendantsCard({
 
             <div className='mt-auto flex flex-wrap gap-1.5 border-t border-line pt-1'>
               {relStats.maleBiologicalChildren > 0 && (
-                <span className='flex items-center gap-1 rounded bg-info-soft/50 px-1.5 py-0.5 text-sm font-medium text-info'>
-                  <MaleIcon className='size-3 shrink-0' />{' '}
+                <span className='vui-tag gap-1' data-tone='info'>
+                  <MaleIcon className='size-3 shrink-0' label={t('male')} />{' '}
                   {relStats.maleBiologicalChildren}
                 </span>
               )}
               {relStats.femaleBiologicalChildren > 0 && (
-                <span className='flex items-center gap-1 rounded bg-danger-soft/50 px-1.5 py-0.5 text-sm font-medium text-danger'>
-                  <FemaleIcon className='size-3 shrink-0' />{' '}
+                <span className='vui-tag gap-1' data-tone='highlight'>
+                  <FemaleIcon className='size-3 shrink-0' label={t('female')} />{' '}
                   {relStats.femaleBiologicalChildren}
                 </span>
               )}
@@ -63,10 +63,10 @@ export default function MemberDescendantsCard({
 
         {/* In-Laws */}
         {(relStats.sonInLaw > 0 || relStats.daughterInLaw > 0) && (
-          <div className='group flex flex-col rounded-lg border border-line bg-canvas/80 p-3 transition-colors hover:bg-sunken/80'>
+          <div className='flex flex-col rounded-md bg-sunken p-3'>
             <div className='mb-2 flex items-center gap-3'>
-              <div className='rounded-md bg-line/50 p-2 text-ink-muted transition-colors group-hover:bg-line'>
-                <UserPlus className='size-4' />
+              <div className='rounded-md bg-raised p-2 text-ink-muted'>
+                <UserPlus className='size-4' aria-hidden='true' />
               </div>
               <p className='text-sm font-medium text-ink-muted'>
                 {t('inLaws')}
@@ -101,10 +101,10 @@ export default function MemberDescendantsCard({
         {/* Grandchildren */}
         {(relStats.paternalGrandchildren > 0 ||
           relStats.maternalGrandchildren > 0) && (
-          <div className='group flex flex-col rounded-lg border border-line bg-canvas/80 p-3 transition-colors hover:bg-sunken/80'>
+          <div className='flex flex-col rounded-md bg-sunken p-3'>
             <div className='mb-2 flex items-center gap-3'>
-              <div className='rounded-md bg-success-soft/50 p-2 text-success transition-colors group-hover:bg-success-soft'>
-                <Baby className='size-4' />
+              <div className='rounded-md bg-raised p-2 text-ink-muted'>
+                <Baby className='size-4' aria-hidden='true' />
               </div>
               <p className='text-sm font-medium text-ink-muted'>
                 {t('grandchildren')}

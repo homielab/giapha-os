@@ -73,7 +73,7 @@ export default function KinshipPersonSelector({
 
   return (
     <div className='relative w-full min-w-0 flex-1'>
-      <p className='mb-2 text-sm font-medium text-ink-muted'>{label}</p>
+      <p className='vui-label mb-2'>{label}</p>
       <button
         ref={buttonRef}
         type='button'
@@ -82,10 +82,8 @@ export default function KinshipPersonSelector({
         aria-controls={open ? listId : undefined}
         aria-label={`${label}: ${selected ? selected.full_name : t('selectMember')}`}
         onClick={() => (open ? close(false) : setOpen(true))}
-        className={`flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-left transition ${
-          selected
-            ? 'border-primary/30 bg-primary-soft text-ink'
-            : 'border-line bg-raised/80 text-ink-muted hover:border-primary/30'
+        className={`vui-input flex w-full items-center gap-3 py-2 text-left text-sm ${
+          selected ? '' : 'text-ink-muted'
         }`}>
         <PersonAvatar
           person={selected}
@@ -116,10 +114,13 @@ export default function KinshipPersonSelector({
               if (!e.currentTarget.parentElement?.contains(e.relatedTarget))
                 close(false)
             }}
-            className='absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-lg border border-line bg-raised'>
+            className='absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-lg bg-raised shadow-md'>
             <div className='border-b border-line p-3'>
               <div className='relative'>
-                <Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted' />
+                <Search
+                  className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted'
+                  aria-hidden='true'
+                />
                 <input
                   ref={inputRef}
                   type='text'
@@ -133,7 +134,7 @@ export default function KinshipPersonSelector({
                   aria-label={t('searchName')}
                   onKeyDown={onInputKeyDown}
                   placeholder={t('searchName')}
-                  className='w-full rounded-lg border border-line py-2 pr-4 pl-9 text-sm focus:border-primary focus:outline-none sm:text-sm'
+                  className='vui-input w-full pl-9 text-sm'
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value)
@@ -173,7 +174,7 @@ export default function KinshipPersonSelector({
                     </span>
                   )}
                   {p.generation != null && (
-                    <span className='shrink-0 rounded-md bg-success-soft px-1.5 py-0.5 text-sm text-success'>
+                    <span className='vui-tag shrink-0'>
                       {t('generationLabel', { generation: p.generation })}
                     </span>
                   )}

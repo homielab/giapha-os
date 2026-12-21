@@ -104,10 +104,9 @@ export default function LunarRecompute() {
       icon={<CalendarSync className='size-6' />}
       title={t('lunarRecomputeTitle')}
       description={t('lunarRecomputeDescription')}
-      accent='amber'>
-      <div className='mb-4 flex items-start gap-3 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm text-primary'>
-        <AlertTriangle className='mt-0.5 size-5 shrink-0' />
-        <div className='space-y-1'>
+      accent='primary'>
+      <div className='vui-alert mb-4' data-tone='accent'>
+        <div className='space-y-1 text-sm'>
           <p>{t('lunarRecomputeWarning')}</p>
           <p className='font-medium'>{t('lunarRecomputeBackupHint')}</p>
         </div>
@@ -144,7 +143,7 @@ export default function LunarRecompute() {
                 onClick={() => setShowConfirm(true)}
                 disabled={busy || selected.size === 0}
                 className='vui-btn w-full sm:w-auto'
-                data-variant='primary'>
+                data-variant='secondary'>
                 {t('lunarRecomputeApply', { count: selected.size })}
               </button>
             </>
@@ -168,44 +167,48 @@ export default function LunarRecompute() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className='absolute inset-0 cursor-pointer bg-scrim/40 backdrop-blur-sm'
+              className='absolute inset-0 cursor-pointer bg-scrim/60'
               onClick={() => !isApplying && setShowConfirm(false)}
             />
             <m.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className='relative z-10 w-full max-w-md rounded-lg border border-line bg-raised p-6'>
+              className='relative z-10 w-full max-w-md rounded-lg bg-raised p-6 shadow-md'>
               <div className='mb-5 flex items-start gap-4'>
-                <div className='mt-1 shrink-0 rounded-full bg-primary-soft/50 p-3 text-primary'>
-                  <AlertTriangle className='size-6' />
+                <div className='mt-1 shrink-0 rounded-full bg-accent-soft p-3 text-accent'>
+                  <AlertTriangle className='size-6' aria-hidden='true' />
                 </div>
                 <div>
                   <h3
                     id='lunar-recompute-confirm-title'
-                    className='text-lg font-semibold text-ink'>
+                    className='font-display text-lg font-semibold text-ink'>
                     {t('lunarRecomputeConfirmTitle')}
                   </h3>
                   <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
                     {t('lunarRecomputeConfirmText', { count: selected.size })}
                   </p>
-                  <p className='mt-2 text-sm font-medium text-primary'>
+                  <p className='mt-2 text-sm font-medium text-accent'>
                     {t('lunarRecomputeBackupHint')}
                   </p>
                 </div>
               </div>
               <div className='mt-6 flex justify-end gap-3'>
                 <button
+                  type='button'
                   onClick={() => setShowConfirm(false)}
                   disabled={isApplying}
                   data-autofocus
-                  className='rounded-lg bg-sunken px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-line hover:text-ink'>
+                  className='vui-btn'
+                  data-variant='secondary'>
                   {t('cancel')}
                 </button>
                 <button
+                  type='button'
                   onClick={handleApply}
                   disabled={isApplying}
-                  className='rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover disabled:opacity-50'>
+                  className='vui-btn'
+                  data-variant='primary'>
                   {isApplying
                     ? t('lunarRecomputeApplying')
                     : t('lunarRecomputeConfirmContinue')}

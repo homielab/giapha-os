@@ -148,28 +148,30 @@ export default function MergePersonsModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className='absolute inset-0 cursor-pointer bg-scrim/40 backdrop-blur-sm'
+          className='absolute inset-0 cursor-pointer bg-scrim/60'
           onClick={onCancel}
         />
         <m.div
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className='relative z-10 max-h-[90vh] w-full max-w-2xl overflow-auto rounded-lg border border-line bg-raised p-6'>
+          className='relative z-10 max-h-[90vh] w-full max-w-2xl overflow-auto rounded-lg bg-raised p-6 shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)]'>
           <h2 id={titleId} className='text-lg font-semibold text-ink'>
             {t('mergeTitle')}
           </h2>
           <p className='mt-1 text-sm text-ink-muted'>{t('mergeDescription')}</p>
 
-          <div className='mt-4 rounded-lg border border-primary/30 bg-primary-soft p-3 text-sm text-primary'>
-            {t('mergeBackupFirst')}{' '}
-            <Link href='/dashboard/data' className='font-medium underline'>
-              {t('mergeBackupLink')}
-            </Link>
+          <div className='vui-alert mt-4' data-tone='accent'>
+            <p className='vui-alert-text'>
+              {t('mergeBackupFirst')}{' '}
+              <Link href='/dashboard/data' className='font-medium underline'>
+                {t('mergeBackupLink')}
+              </Link>
+            </p>
           </div>
 
           <div className='mt-4 space-y-2'>
-            <p className='text-sm font-semibold text-ink-muted'>
+            <p className='text-sm font-semibold text-ink'>
               {t('mergeKeepTag')} / {t('mergeDropTag')}
             </p>
             {members.map((member) => (
@@ -191,18 +193,20 @@ export default function MergePersonsModal({
                     {years(member.birth_year, deathYearOf(member))}
                   </span>
                 </span>
-                <label className='flex cursor-pointer items-center gap-1.5'>
+                <label className='vui-check'>
                   <input
                     type='radio'
+                    className='vui-radio'
                     name='merge-keep'
                     checked={member.id === keepId}
                     onChange={() => pickMember('keep', member.id)}
                   />
                   {t('mergeKeepTag')}
                 </label>
-                <label className='flex cursor-pointer items-center gap-1.5'>
+                <label className='vui-check'>
                   <input
                     type='radio'
+                    className='vui-radio'
                     name='merge-drop'
                     checked={member.id === dropId}
                     onChange={() => pickMember('drop', member.id)}
@@ -218,6 +222,7 @@ export default function MergePersonsModal({
             <>
               {!preview && !previewError && (
                 <button
+                  type='button'
                   onClick={loadPreview}
                   disabled={isLoadingPreview}
                   className='vui-btn mt-4'
@@ -345,15 +350,15 @@ export default function MergePersonsModal({
               )}
 
               <div className='mt-4 space-y-2'>
-                <label className='block space-y-1.5'>
-                  <span className='text-sm font-semibold text-ink-muted'>
+                <label className='vui-field'>
+                  <span className='vui-label'>
                     {t('mergeConfirmLabel', { name: drop?.full_name ?? '' })}
                   </span>
                   <input
                     value={confirmText}
                     onChange={(e) => setConfirmText(e.target.value)}
                     disabled={!preview || needsAcknowledge}
-                    className='w-full rounded-lg border border-line-strong px-3.5 py-2.5 text-sm outline-none focus:border-ink disabled:cursor-not-allowed disabled:bg-sunken'
+                    className='vui-input w-full'
                   />
                 </label>
               </div>
@@ -368,6 +373,7 @@ export default function MergePersonsModal({
 
               <div className='mt-5 flex justify-end gap-2'>
                 <button
+                  type='button'
                   onClick={onCancel}
                   disabled={isMerging}
                   className='vui-btn'
@@ -376,9 +382,11 @@ export default function MergePersonsModal({
                   {t('cancel')}
                 </button>
                 <button
+                  type='button'
                   onClick={submit}
                   disabled={!canMerge || isMerging}
-                  className='inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-danger-soft px-4 py-4 text-sm font-medium text-danger transition duration-300 hover:-translate-y-1 hover:bg-danger-soft hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50'>
+                  className='vui-btn shrink-0'
+                  data-variant='danger'>
                   {isMerging ? t('mergeMerging') : t('mergeConfirmButton')}
                 </button>
               </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import { buttonProps } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function SsoButtons({
@@ -25,7 +26,9 @@ export default function SsoButtons({
           type='button'
           disabled={loading}
           onClick={() => onOAuth('google')}
-          className='flex w-full items-center justify-center gap-2.5 rounded-lg border border-line bg-raised py-3.5 text-sm font-medium text-ink transition duration-200 hover:bg-canvas hover:text-ink focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:outline-none disabled:cursor-wait disabled:opacity-60'>
+          {...buttonProps({ variant: 'secondary', size: 'lg' })}
+          className='vui-btn w-full'>
+          {/* Brand logos keep their own colours (provider brand rules) */}
           <svg aria-hidden='true' className='size-4' viewBox='0 0 24 24'>
             <path
               fill='#4285F4'
@@ -51,7 +54,8 @@ export default function SsoButtons({
           type='button'
           disabled={loading}
           onClick={() => onOAuth('facebook')}
-          className='flex w-full items-center justify-center gap-2.5 rounded-lg border border-line bg-raised py-3.5 text-sm font-medium text-ink transition duration-200 hover:bg-canvas hover:text-ink focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:outline-none disabled:cursor-wait disabled:opacity-60'>
+          {...buttonProps({ variant: 'secondary', size: 'lg' })}
+          className='vui-btn w-full'>
           <svg aria-hidden='true' className='size-4' viewBox='0 0 24 24'>
             <path
               fill='#1877F2'

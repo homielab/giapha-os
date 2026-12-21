@@ -6,7 +6,7 @@ interface DataCardProps {
   icon: ReactNode
   title: string
   description: ReactNode
-  accent: 'amber' | 'rose'
+  accent: 'primary' | 'danger'
   children: ReactNode
 }
 
@@ -18,22 +18,21 @@ export default function DataCard({
   children
 }: DataCardProps) {
   return (
-    <div className='group relative rounded-lg border border-line bg-raised/80 p-6 transition-shadow'>
-      {/* Background Decor */}
-      <div className='pointer-events-none absolute inset-0 overflow-hidden rounded-lg'>
+    <div className='rounded-lg border border-line bg-raised p-6'>
+      <div className='mb-4 flex items-start gap-4'>
         <div
-          className={`absolute top-0 right-0 -mt-16 -mr-16 h-32 w-32 rounded-full blur-2xl transition-colors ${
-            accent === 'amber'
-              ? 'bg-primary-soft/20 group-hover:bg-primary/30'
-              : 'bg-danger-soft/20 group-hover:bg-danger/30'
+          className={`rounded-lg p-3 ${
+            accent === 'primary'
+              ? 'bg-primary-soft text-primary'
+              : 'bg-danger-soft text-danger'
           }`}
-        />
-      </div>
-
-      <div className='relative z-10 mb-4 flex items-start gap-4'>
-        <div className='rounded-lg bg-sunken p-3 text-ink-muted'>{icon}</div>
+          aria-hidden='true'>
+          {icon}
+        </div>
         <div>
-          <h3 className='text-lg font-semibold text-ink'>{title}</h3>
+          <h3 className='font-display text-lg font-semibold text-ink'>
+            {title}
+          </h3>
           <p className='mt-1 text-sm text-ink-muted'>{description}</p>
         </div>
       </div>

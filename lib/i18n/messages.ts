@@ -487,6 +487,9 @@ export const messages = {
     processing: 'Đang xử lý...',
     back: 'Quay lại',
     footerBy: 'bởi',
+    footerUiKit: 'Giao diện dùng',
+    themeToDark: 'Chuyển sang giao diện tối',
+    themeToLight: 'Chuyển sang giao diện sáng',
     footerDisclaimer:
       'Nội dung có thể thiếu sót. Vui lòng đóng góp để gia phả chính xác hơn.',
     pendingTitle: 'Tài khoản chờ duyệt',
@@ -1902,6 +1905,9 @@ export const messages = {
     processing: 'Processing...',
     back: 'Back',
     footerBy: 'by',
+    footerUiKit: 'UI built with',
+    themeToDark: 'Switch to dark theme',
+    themeToLight: 'Switch to light theme',
     footerDisclaimer:
       'Content may contain omissions. Please contribute to make the family tree more accurate.',
     pendingTitle: 'Account pending approval',

@@ -175,6 +175,7 @@ export default function AdminUserList({
           data-variant='primary'>
           <svg
             className='size-4'
+            aria-hidden='true'
             fill='none'
             viewBox='0 0 24 24'
             stroke='currentColor'>
@@ -189,10 +190,10 @@ export default function AdminUserList({
         </button>
       </div>
 
-      <div className='overflow-hidden rounded-lg border border-line bg-raised/60 backdrop-blur-xl'>
+      <div className='overflow-hidden rounded-lg border border-line bg-raised'>
         <div className='custom-scrollbar overflow-x-auto'>
           <table className='w-full text-left text-sm whitespace-nowrap'>
-            <thead className='border-b border-line bg-canvas/50'>
+            <thead className='border-b border-line bg-sunken'>
               <tr>
                 <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
                   {t('adminEmail')}

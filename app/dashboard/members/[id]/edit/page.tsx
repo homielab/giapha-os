@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import MemberForm from '@/components/MemberForm'
+import { buttonProps } from '@/components/ui/vui'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { fetchPrivateDetails } from '@/utils/privateDetails'
 import { getProfile, getSupabase } from '@/utils/supabase/queries'
@@ -34,10 +35,12 @@ export default async function EditMemberPage({ params }: PageProps) {
     return (
       <div className='flex min-h-screen items-center justify-center bg-canvas'>
         <div className='text-center'>
-          <h1 className='text-2xl font-semibold text-ink'>
+          <h1 className='font-display text-title font-semibold text-ink'>
             {t('accessDenied')}
           </h1>
-          <p className='mt-2 text-ink-muted'>{t('noEditMemberPermission')}</p>
+          <p className='mt-2 text-sm text-ink-muted'>
+            {t('noEditMemberPermission')}
+          </p>
         </div>
       </div>
     )
@@ -66,18 +69,16 @@ export default async function EditMemberPage({ params }: PageProps) {
   const initialData = isAdmin ? { ...person, ...privateData } : { ...person }
 
   return (
-    <div className='relative flex w-full flex-1 flex-col pb-8'>
-      {/* Decorative background blurs */}
-      {/* <div className="absolute -top-[20%] -left-[10%] w-[500px] h-[500px] bg-primary-soft/20 rounded-full blur-[120px] pointer-events-none" /> */}
-      {/* <div className="absolute top-[40%] -right-[10%] w-[400px] h-[400px] bg-line/20 rounded-full blur-[100px] pointer-events-none" /> */}
-
-      <div className='relative z-20 mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8'>
+    <div className='flex w-full flex-1 flex-col pb-8'>
+      <div className='mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8'>
         <div className='flex items-center gap-3'>
           <Link
             href={`/dashboard/members/${id}`}
-            className='-ml-2 rounded-full p-2 text-ink-muted transition-colors hover:bg-sunken hover:text-ink-muted'
-            title={t('backToMembers')}>
-            <ArrowLeft className='size-5' />
+            {...buttonProps({ variant: 'quiet', iconOnly: true })}
+            className='vui-btn -ml-2'
+            title={t('backToMembers')}
+            aria-label={t('backToMembers')}>
+            <ArrowLeft className='size-5' aria-hidden='true' />
           </Link>
           <h1 className='font-display text-title font-semibold text-ink'>
             {t('editMember')}
@@ -85,7 +86,7 @@ export default async function EditMemberPage({ params }: PageProps) {
         </div>
       </div>
 
-      <main className='relative z-10 mx-auto w-full max-w-3xl flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8'>
+      <main className='mx-auto w-full max-w-3xl flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8'>
         <MemberForm
           initialData={initialData}
           isEditing={true}

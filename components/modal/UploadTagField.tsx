@@ -29,16 +29,17 @@ export default function UploadTagField({
   if (persons.length === 0) return null
 
   return (
-    <div role='group' aria-labelledby={labelId}>
-      <p id={labelId} className='mb-1.5 block text-sm font-medium text-ink'>
+    <div role='group' aria-labelledby={labelId} className='vui-field'>
+      <p id={labelId} className='vui-label'>
         {t('galleryTagMembers')}
       </p>
       {selected.length > 0 && (
-        <ul className='mb-2 flex flex-wrap gap-2'>
+        <ul className='mb-1 flex flex-wrap gap-2'>
           {selected.map((person) => (
             <li
               key={person.id}
-              className='inline-flex items-center gap-1 rounded-full bg-primary-soft py-1 pr-1 pl-3 text-sm font-medium text-primary'>
+              className='vui-tag gap-1 pr-0.5 text-sm'
+              data-tone='primary'>
               <span>{person.full_name}</span>
               <button
                 type='button'
@@ -46,7 +47,7 @@ export default function UploadTagField({
                   onChange(selectedIds.filter((id) => id !== person.id))
                 }
                 aria-label={t('galleryTagRemove', { name: person.full_name })}
-                className='flex size-6 items-center justify-center rounded-full text-primary transition-colors hover:bg-primary-soft'>
+                className='flex size-6 items-center justify-center rounded-sm transition-colors hover:bg-raised'>
                 <X className='size-3.5' aria-hidden='true' />
               </button>
             </li>

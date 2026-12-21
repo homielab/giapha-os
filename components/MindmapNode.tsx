@@ -55,7 +55,7 @@ function NodeAvatar({ person }: { person: Person }) {
   return (
     <div className='relative shrink-0'>
       <div
-        className={`flex size-10 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-snow shadow-md ring-2 ring-raised transition-transform duration-300 group-hover/card:scale-105 ${getAvatarBg(person.gender)}`}>
+        className={`flex size-10 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-canvas ring-2 ring-raised ${getAvatarBg(person.gender)}`}>
         {avatarUrl(person.avatar_url) ? (
           <Image
             unoptimized
@@ -80,13 +80,14 @@ function InLawBadge({ person }: { person: Person }) {
     <div className='mt-1.5 flex shrink-0 flex-wrap items-center gap-1'>
       {person.is_in_law && (
         <span
-          className={`inline-flex items-center rounded border px-1.5 py-0.5 text-sm font-medium ${
+          className='vui-tag'
+          data-tone={
             person.gender === 'male'
-              ? 'border-info/30 bg-info-soft text-info'
+              ? 'info'
               : person.gender === 'female'
-                ? 'border-danger/30 bg-danger-soft text-danger'
-                : 'border-line bg-canvas text-ink'
-          }`}>
+                ? 'highlight'
+                : undefined
+          }>
           {person.gender === 'male'
             ? t('inLawMale')
             : person.gender === 'female'
@@ -110,7 +111,7 @@ function NodeCard({
   const { t } = useI18n()
   return (
     <div
-      className={`group/card relative flex flex-wrap items-center gap-2 overflow-hidden rounded-lg border border-line bg-raised/60 p-2 transition duration-300 hover:border-primary/30 hover:bg-raised/90 sm:p-2.5 ${person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
+      className={`group/card relative flex flex-wrap items-center gap-2 overflow-hidden rounded-lg border border-line bg-raised p-2 transition-colors hover:border-primary sm:p-2.5 ${person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
       <button
         type='button'
         aria-label={person.full_name}
@@ -126,6 +127,7 @@ function NodeCard({
             </span>
             <span className='flex items-center gap-1 truncate text-sm font-medium text-ink-muted'>
               <svg
+                aria-hidden='true'
                 className='size-3 shrink-0 text-ink-muted'
                 fill='none'
                 viewBox='0 0 24 24'
@@ -162,7 +164,7 @@ function SpouseChips({
   const avatarUrl = useAvatarUrl()
   const { t } = useI18n()
   return (
-    <div className='relative z-30 ml-1 flex flex-wrap gap-1.5 pl-2 before:absolute before:top-1/2 before:left-0 before:h-[70%] before:w-px before:-translate-y-1/2 before:bg-line/80'>
+    <div className='relative z-30 ml-1 flex flex-wrap gap-1.5 pl-2 before:absolute before:top-1/2 before:left-0 before:h-[70%] before:w-px before:-translate-y-1/2 before:bg-line'>
       {spouses.map((spouseData) => {
         return (
           <button
@@ -172,7 +174,7 @@ function SpouseChips({
               e.stopPropagation()
               ctx.setMemberModalId(spouseData.person.id)
             }}
-            className={`group/spouse flex cursor-pointer flex-col items-center gap-1 rounded-lg border border-line bg-canvas/50 p-1.5 transition hover:border-primary/30 hover:bg-raised ${spouseData.person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}
+            className={`group/spouse flex cursor-pointer flex-col items-center gap-1 rounded-md border border-line bg-sunken p-1.5 transition-colors hover:border-primary ${spouseData.person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}
             title={
               spouseData.note ||
               (spouseData.person.gender === 'male'
@@ -181,7 +183,7 @@ function SpouseChips({
             }>
             {ctx.showAvatar && (
               <div
-                className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-snow shadow-sm ring-2 ring-raised transition-transform duration-300 group-hover/spouse:scale-105 ${getAvatarBg(spouseData.person.gender)}`}>
+                className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-canvas ring-2 ring-raised ${getAvatarBg(spouseData.person.gender)}`}>
                 {avatarUrl(spouseData.person.avatar_url) ? (
                   <Image
                     unoptimized
@@ -256,14 +258,22 @@ export function ExpandToggle({
       type='button'
       {...EXPORT_IGNORE_PROPS}
       // The visible box stays 20px; ::after widens the touch target to 40px
-      className="relative flex size-5 items-center justify-center rounded border border-line bg-raised text-ink-muted transition-colors after:absolute after:-inset-2.5 after:content-[''] hover:bg-primary-soft hover:text-primary"
+      className="relative flex size-5 items-center justify-center rounded-sm border border-line-strong bg-raised text-ink-muted transition-colors after:absolute after:-inset-2.5 after:content-[''] hover:bg-primary-soft hover:text-primary"
       title={isExpanded ? t('collapse') : t('expand')}
       aria-label={t('branchOf', { name })}
       aria-expanded={isExpanded}>
       {isExpanded ? (
-        <ChevronDown strokeWidth={2.5} className='h-3.5 w-3.5' />
+        <ChevronDown
+          strokeWidth={2.5}
+          className='size-3.5'
+          aria-hidden='true'
+        />
       ) : (
-        <ChevronRight strokeWidth={2.5} className='h-3.5 w-3.5' />
+        <ChevronRight
+          strokeWidth={2.5}
+          className='size-3.5'
+          aria-hidden='true'
+        />
       )}
     </button>
   )

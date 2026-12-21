@@ -36,7 +36,7 @@ export default function ViewToggle() {
   ] as const
 
   return (
-    <div className='relative z-10 mx-auto mt-4 mb-2 flex w-fit rounded-full border border-line bg-line/50 p-1.5 backdrop-blur-sm'>
+    <div className='relative z-10 mx-auto mt-4 mb-2 flex w-fit rounded-lg bg-sunken p-1.5'>
       {tabs.map((tab) => {
         const isActive = currentView === tab.id
         return (
@@ -45,13 +45,13 @@ export default function ViewToggle() {
             type='button'
             {...toggleButtonProps(tab.label, isActive)}
             onClick={() => setView(tab.id as ViewMode)}
-            className={`relative z-10 flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-300 ease-in-out sm:px-6 sm:py-2.5 ${
+            className={`relative z-10 flex items-center gap-2 rounded-md px-4 py-1.5 text-sm font-medium transition-colors duration-300 ease-in-out sm:px-6 sm:py-2.5 ${
               isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
             }`}>
             {isActive && (
               <m.div
                 layoutId='activeTab'
-                className='absolute inset-0 z-[-1] rounded-full border border-line bg-raised'
+                className='absolute inset-0 z-[-1] rounded-md bg-raised shadow-sm'
                 transition={{ type: 'spring', stiffness: 450, damping: 30 }}
               />
             )}

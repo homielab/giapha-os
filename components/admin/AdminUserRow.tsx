@@ -15,10 +15,9 @@ interface AdminUserRowProps {
   onDelete: (userId: string) => void
 }
 
-const ROLE_BADGE_CLASSES: Record<string, string> = {
-  admin: 'border border-primary/30 bg-primary-soft text-primary',
-  editor: 'border border-info/30 bg-info-soft text-info',
-  member: 'border border-line bg-sunken text-ink-muted'
+const ROLE_TONES: Partial<Record<UserRole, 'primary' | 'info'>> = {
+  admin: 'primary',
+  editor: 'info'
 }
 
 function RoleBadge({ role }: { role: UserRole }) {
@@ -30,8 +29,7 @@ function RoleBadge({ role }: { role: UserRole }) {
         ? t('adminEditorRole')
         : t('adminMemberRole')
   return (
-    <span
-      className={`inline-flex items-center rounded-md px-2 py-1 text-sm font-medium ${ROLE_BADGE_CLASSES[role] ?? ROLE_BADGE_CLASSES.member}`}>
+    <span className='vui-tag' data-tone={ROLE_TONES[role]}>
       {label}
     </span>
   )
@@ -48,16 +46,18 @@ function RoleSelect({
 }) {
   const { t } = useI18n()
   return (
-    <select
-      aria-label={`${t('adminRole')} — ${user.email}`}
-      value={user.role}
-      onChange={(e) => onRoleChange(user.id, e.target.value as UserRole)}
-      disabled={disabled}
-      className='rounded-md border border-line bg-canvas px-2 py-1 text-sm text-ink transition-colors outline-none hover:border-line-strong focus:border-primary focus:ring-focus disabled:opacity-50'>
-      <option value='admin'>{t('adminAdminRole')}</option>
-      <option value='editor'>{t('adminEditorRole')}</option>
-      <option value='member'>{t('adminMemberRole')}</option>
-    </select>
+    <div className='vui-select-wrap inline-grid'>
+      <select
+        aria-label={`${t('adminRole')} — ${user.email}`}
+        value={user.role}
+        onChange={(e) => onRoleChange(user.id, e.target.value as UserRole)}
+        disabled={disabled}
+        className='vui-select'>
+        <option value='admin'>{t('adminAdminRole')}</option>
+        <option value='editor'>{t('adminEditorRole')}</option>
+        <option value='member'>{t('adminMemberRole')}</option>
+      </select>
+    </div>
   )
 }
 
@@ -83,15 +83,12 @@ function StatusToggle({
       type='button'
       disabled={disabled}
       onClick={() => onStatusChange(user.id, !user.is_active)}
-      className={`inline-flex items-center rounded-md px-2 py-1 text-sm font-medium transition-colors ${
-        user.is_active
-          ? 'border border-success/30 bg-success-soft text-success'
-          : 'border border-line bg-sunken text-ink'
-      } ${
+      className={`vui-tag transition-opacity ${
         !isSelf
           ? 'cursor-pointer hover:opacity-80'
           : 'cursor-not-allowed opacity-50'
       } disabled:opacity-50`}
+      data-tone={user.is_active ? 'success' : 'accent'}
       title={title}>
       {user.is_active ? t('adminApproved') : t('adminPending')}
     </button>
@@ -121,7 +118,10 @@ function RowActions({
         title={t('adminDeleteUser')}
         disabled={disabled}
         onClick={onDelete}
-        className='rounded-md p-1.5 text-ink-muted transition-colors hover:bg-danger-soft hover:text-danger disabled:opacity-50'>
+        className='vui-btn'
+        data-variant='danger'
+        data-size='sm'
+        data-icon>
         <Trash className='size-4' aria-hidden='true' />
       </button>
     </div>
@@ -138,7 +138,7 @@ export default function AdminUserRow({
 }: AdminUserRowProps) {
   const isSelf = user.id === currentUserId
   return (
-    <tr className='transition-colors hover:bg-canvas/80'>
+    <tr className='transition-colors hover:bg-sunken'>
       <td className='px-6 py-4 font-medium text-ink'>{user.email}</td>
       <td className='px-6 py-4'>
         {isSelf ? (

@@ -28,4 +28,12 @@ describe('Footer credit', () => {
     expect(render('vi')).toContain('</a>bởi<a')
     expect(render('en')).toContain('</a>by<a')
   })
+
+  test('credits Vietnam UI with a link', () => {
+    for (const locale of ['vi', 'en'] as const) {
+      const html = render(locale)
+      expect(html).toContain(messages[locale].footerUiKit)
+      expect(html).toContain('href="https://vui.homielab.com"')
+    }
+  })
 })

@@ -36,10 +36,11 @@ export default function LogoutButton() {
   return (
     <>
       <button
+        type='button'
         onClick={handleLogout}
         disabled={isLoggingOut}
-        className='flex w-full items-center gap-2 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-danger-soft hover:text-danger'>
-        <LogOut className='size-4' />
+        className='flex w-full items-center gap-2 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-sunken disabled:text-ink-muted'>
+        <LogOut className='size-4' aria-hidden='true' />
         {isLoggingOut ? t('processing') : t('logout')}
       </button>
       {error && (

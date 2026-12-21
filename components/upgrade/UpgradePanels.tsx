@@ -1,12 +1,6 @@
 'use client'
 
-import {
-  AlertTriangle,
-  ArrowUpCircle,
-  CheckCircle2,
-  Loader2,
-  ServerCog
-} from 'lucide-react'
+import { ArrowUpCircle, Loader2 } from 'lucide-react'
 import Link from 'next/link'
 
 import type { MigrationStatus } from '@/app/actions/migrations'
@@ -26,13 +20,8 @@ export function StatusCard({
   children?: React.ReactNode
 }) {
   return (
-    <section
-      className={`rounded-lg border p-5 ${
-        ok
-          ? 'border-success/30 bg-success-soft/70'
-          : 'border-primary/30 bg-primary-soft/70'
-      }`}>
-      <div className='flex items-start gap-3'>
+    <section className='vui-alert' data-tone={ok ? 'success' : 'accent'}>
+      <div className='flex min-w-0 items-start gap-3'>
         {icon}
         <div className='min-w-0'>
           <p className='text-sm font-medium text-ink-muted'>{title}</p>
@@ -49,24 +38,21 @@ export function StatusCard({
 export function UnavailablePanel({ status }: { status: MigrationStatus }) {
   const { t } = useI18n()
   return (
-    <section className='rounded-lg border border-primary/30 bg-primary-soft/70 p-5 sm:p-6'>
-      <div className='flex items-start gap-3'>
-        <AlertTriangle className='mt-0.5 size-5 shrink-0 text-primary' />
-        <div>
-          <h2 className='text-base font-semibold text-ink'>
-            {t('migrationUnavailable')}
-          </h2>
-          <p className='mt-1 text-sm text-ink-muted'>
-            {status.error || t('migrationConfigureRetry')}
-          </p>
-          {!status.configured && (
-            <Link
-              href='/setup'
-              className='mt-3 inline-flex text-sm font-medium text-ink underline underline-offset-2 hover:text-primary'>
-              {t('databaseSetupGuide')}
-            </Link>
-          )}
-        </div>
+    <section className='vui-alert' data-tone='accent'>
+      <div>
+        <h2 className='text-base font-semibold text-ink'>
+          {t('migrationUnavailable')}
+        </h2>
+        <p className='mt-1 text-sm text-ink-muted'>
+          {status.error || t('migrationConfigureRetry')}
+        </p>
+        {!status.configured && (
+          <Link
+            href='/setup'
+            className='mt-3 inline-flex text-sm font-medium text-primary underline underline-offset-2'>
+            {t('databaseSetupGuide')}
+          </Link>
+        )}
       </div>
     </section>
   )
@@ -75,15 +61,12 @@ export function UnavailablePanel({ status }: { status: MigrationStatus }) {
 export function SystemUpdatedPanel() {
   const { t } = useI18n()
   return (
-    <section className='rounded-lg border border-success/30 bg-success-soft/70 p-5 sm:p-6'>
-      <div className='flex items-start gap-3'>
-        <CheckCircle2 className='mt-0.5 size-5 shrink-0 text-success' />
-        <div>
-          <h2 className='text-base font-semibold text-ink'>
-            {t('systemUpdated')}
-          </h2>
-          <p className='mt-1 text-sm text-ink-muted'>{t('systemSynced')}</p>
-        </div>
+    <section className='vui-alert' data-tone='success'>
+      <div>
+        <h2 className='text-base font-semibold text-ink'>
+          {t('systemUpdated')}
+        </h2>
+        <p className='mt-1 text-sm text-ink-muted'>{t('systemSynced')}</p>
       </div>
     </section>
   )
@@ -104,48 +87,36 @@ export function SourceStatusCard({
       ? t('sourceOutdated')
       : t('sourceUnknown')
   return (
-    <section
-      className={`rounded-lg border p-5 ${
-        isCurrent
-          ? 'border-success/30 bg-success-soft/70'
-          : 'border-primary/30 bg-primary-soft/70'
-      }`}>
-      <div className='flex items-start gap-3'>
-        {isCurrent ? (
-          <CheckCircle2 className='mt-0.5 size-5 shrink-0 text-success' />
-        ) : (
-          <AlertTriangle className='mt-0.5 size-5 shrink-0 text-primary' />
+    <section className='vui-alert' data-tone={isCurrent ? 'success' : 'accent'}>
+      <div className='min-w-0'>
+        <p className='text-sm font-medium text-ink-muted'>
+          {t('sourceCodeLabel')}
+        </p>
+        <h3 className='mt-1 text-base font-semibold text-ink'>
+          {sourceStatusLabel}
+        </h3>
+        <p className='mt-2 text-sm text-ink-muted'>
+          {t('runningVersion')}{' '}
+          <span className='font-mono text-ink'>
+            {status.source.currentVersion || t('unknownVersion')}
+          </span>{' '}
+          · {t('latestVersion')}{' '}
+          <span className='font-mono text-ink'>
+            {status.source.latestVersion || t('unknownVersion')}
+          </span>
+        </p>
+        {status.source.error && (
+          <p className='mt-2 text-sm text-ink-muted'>{status.source.error}</p>
         )}
-        <div className='min-w-0'>
-          <p className='text-sm font-medium text-ink-muted'>
-            {t('sourceCodeLabel')}
-          </p>
-          <h3 className='mt-1 text-base font-semibold text-ink'>
-            {sourceStatusLabel}
-          </h3>
-          <p className='mt-2 text-sm text-ink-muted'>
-            {t('runningVersion')}{' '}
-            <span className='font-mono text-ink'>
-              {status.source.currentVersion || t('unknownVersion')}
-            </span>{' '}
-            · {t('latestVersion')}{' '}
-            <span className='font-mono text-ink'>
-              {status.source.latestVersion || t('unknownVersion')}
-            </span>
-          </p>
-          {status.source.error && (
-            <p className='mt-2 text-sm text-ink-muted'>{status.source.error}</p>
-          )}
-          {sourceNeedsUpdate && (
-            <a
-              href={status.source.readmeUrl}
-              target='_blank'
-              rel='noreferrer'
-              className='mt-3 inline-flex text-sm font-medium text-ink underline underline-offset-2 hover:text-primary'>
-              {t('sourceUpdateGuide')}
-            </a>
-          )}
-        </div>
+        {sourceNeedsUpdate && (
+          <a
+            href={status.source.readmeUrl}
+            target='_blank'
+            rel='noreferrer'
+            className='mt-3 inline-flex text-sm font-medium text-primary underline underline-offset-2'>
+            {t('sourceUpdateGuide')}
+          </a>
+        )}
       </div>
     </section>
   )
@@ -155,32 +126,22 @@ export function DatabaseStatusCard({ status }: { status: MigrationStatus }) {
   const { t } = useI18n()
   return (
     <section
-      className={`rounded-lg border p-5 ${
-        status.databaseReachable
-          ? 'border-success/30 bg-success-soft/70'
-          : 'border-primary/30 bg-primary-soft/70'
-      }`}>
-      <div className='flex items-start gap-3'>
-        {status.databaseReachable ? (
-          <CheckCircle2 className='mt-0.5 size-5 shrink-0 text-success' />
-        ) : (
-          <ServerCog className='mt-0.5 size-5 shrink-0 text-primary' />
-        )}
-        <div>
-          <p className='text-sm font-medium text-ink-muted'>{t('database')}</p>
-          <h3 className='mt-1 text-base font-semibold text-ink'>
-            {status.databaseReachable
-              ? t('databaseConnected')
-              : t('databaseUnavailable')}
-          </h3>
-          <p className='mt-2 text-sm text-ink-muted'>
-            {status.databaseReachable
-              ? t('databaseCanUpdate')
-              : status.configured
-                ? t('databaseRetryConnection')
-                : t('databaseNeedsConfig')}
-          </p>
-        </div>
+      className='vui-alert'
+      data-tone={status.databaseReachable ? 'success' : 'accent'}>
+      <div className='min-w-0'>
+        <p className='text-sm font-medium text-ink-muted'>{t('database')}</p>
+        <h3 className='mt-1 text-base font-semibold text-ink'>
+          {status.databaseReachable
+            ? t('databaseConnected')
+            : t('databaseUnavailable')}
+        </h3>
+        <p className='mt-2 text-sm text-ink-muted'>
+          {status.databaseReachable
+            ? t('databaseCanUpdate')
+            : status.configured
+              ? t('databaseRetryConnection')
+              : t('databaseNeedsConfig')}
+        </p>
       </div>
     </section>
   )
@@ -201,10 +162,10 @@ export function PendingMigrationsPanel({
 }) {
   const { t } = useI18n()
   return (
-    <section className='rounded-lg border border-line bg-raised/70 p-5 backdrop-blur-xl sm:p-6'>
+    <section className='rounded-lg border border-line bg-raised p-5 sm:p-6'>
       <div className='flex items-start gap-3'>
         <div className='rounded-lg bg-primary-soft p-2.5 text-primary'>
-          <ArrowUpCircle className='size-5' />
+          <ArrowUpCircle className='size-5' aria-hidden='true' />
         </div>
         <div>
           <h2 className='text-base font-semibold text-ink'>
@@ -216,7 +177,7 @@ export function PendingMigrationsPanel({
         </div>
       </div>
 
-      <div className='mt-5 divide-y divide-line rounded-lg border border-line bg-raised/60'>
+      <div className='mt-5 divide-y divide-line rounded-lg border border-line'>
         {pendingMigrations.map((migration) => (
           <div
             key={migration.id}
@@ -224,7 +185,7 @@ export function PendingMigrationsPanel({
             <span className='min-w-0 truncate font-mono text-sm text-ink-muted'>
               {migration.file.split('/').pop()}
             </span>
-            <span className='shrink-0 text-sm font-medium text-primary'>
+            <span className='vui-tag shrink-0' data-tone='accent'>
               {t('notRun')}
             </span>
           </div>
@@ -232,7 +193,7 @@ export function PendingMigrationsPanel({
       </div>
 
       {sourceNeedsUpdate ? (
-        <p className='mt-4 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm text-primary'>
+        <p className='vui-alert mt-4 text-sm' data-tone='accent'>
           {t('updateSourceFirst')}
         </p>
       ) : (
@@ -243,9 +204,9 @@ export function PendingMigrationsPanel({
           className='vui-btn mt-5'
           data-variant='primary'>
           {isRunning ? (
-            <Loader2 className='size-4 animate-spin' />
+            <Loader2 className='size-4 animate-spin' aria-hidden='true' />
           ) : (
-            <ArrowUpCircle className='size-4' />
+            <ArrowUpCircle className='size-4' aria-hidden='true' />
           )}
           {isRunning ? t('upgrading') : t('applyChanges')}
         </button>

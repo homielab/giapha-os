@@ -5,7 +5,8 @@
 @import '@homielab/vui/tailwind.css';
 
 /* Vietnam UI (vui) is the design system: see DESIGN.md. Fonts come from
-   next/font in app/layout.tsx. */
+   next/font in app/layout.tsx, whose variables sit on <html> so :root can
+   read them. */
 :root {
   --vui-font-family-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
   --vui-font-family-display: var(--font-alegreya), 'Noto Serif', Georgia, serif;

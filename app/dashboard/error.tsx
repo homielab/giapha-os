@@ -23,7 +23,7 @@ export default function DashboardError({
     <main className='flex flex-1 flex-col items-center justify-center p-4'>
       <div className='w-full max-w-md rounded-lg border border-line bg-raised p-8 text-center'>
         <div className='mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-danger-soft text-danger'>
-          <AlertCircle className='size-7' />
+          <AlertCircle className='size-7' aria-hidden='true' />
         </div>
         <h2 className='mb-2 font-display text-xl font-semibold text-ink'>
           {t('pageErrorTitle')}
@@ -35,7 +35,7 @@ export default function DashboardError({
             onClick={reset}
             className='vui-btn'
             data-variant='primary'>
-            <RotateCcw className='size-4' />
+            <RotateCcw className='size-4' aria-hidden='true' />
             {t('tryAgain')}
           </button>
           <Link href='/dashboard' className='vui-btn' data-variant='secondary'>

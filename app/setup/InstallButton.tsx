@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import { installDatabase } from '@/app/actions/migrations'
+import { buttonProps } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function InstallButton() {
@@ -37,7 +38,9 @@ export default function InstallButton() {
         type='button'
         onClick={install}
         disabled={installing}
-        className='flex w-full items-center justify-center gap-2 rounded-lg bg-ink px-6 py-3 font-medium text-canvas transition-colors hover:bg-ink disabled:opacity-60'>
+        aria-busy={installing || undefined}
+        {...buttonProps()}
+        className='vui-btn w-full'>
         {installing ? (
           <Loader2 className='size-5 animate-spin' aria-hidden='true' />
         ) : (
@@ -46,11 +49,9 @@ export default function InstallButton() {
         {installing ? t('setupInstalling') : t('setupInstallButton')}
       </button>
       {error && (
-        <p
-          role='alert'
-          className='mt-2 rounded-md border border-danger/30 bg-danger-soft p-2 text-sm text-danger'>
-          {error}
-        </p>
+        <div role='alert' className='vui-alert mt-2' data-tone='danger'>
+          <p className='vui-alert-text'>{error}</p>
+        </div>
       )}
     </div>
   )

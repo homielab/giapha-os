@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { AlertTriangle, Download, Upload } from 'lucide-react'
+import { Download, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 
 import { appendImportData, exportData, importData } from '@/app/actions/data'
@@ -292,16 +292,13 @@ export default function DataImportExport({
               </span>
             </>
           }
-          accent='amber'>
+          accent='primary'>
           <div className='mb-4'>
             {personsError ? (
-              <div
-                role='alert'
-                className='flex items-center gap-2 rounded-md border border-danger/30 bg-danger-soft p-3 text-left text-sm text-danger'>
-                <AlertTriangle className='h-5 w-5 shrink-0 text-danger' />
-                <span>
+              <div role='alert' className='vui-alert' data-tone='danger'>
+                <p className='vui-alert-text text-sm'>
                   {t('exportPersonsLoadError', { error: personsError })}
-                </span>
+                </p>
               </div>
             ) : (
               <PersonSelector
@@ -328,11 +325,8 @@ export default function DataImportExport({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 className='mt-4'>
-                <div
-                  role='alert'
-                  className='flex items-center gap-2 rounded-md border border-danger/30 bg-danger-soft p-3 text-left text-sm text-danger'>
-                  <AlertTriangle className='h-5 w-5 shrink-0 text-danger' />
-                  <span>{exportError}</span>
+                <div role='alert' className='vui-alert' data-tone='danger'>
+                  <p className='vui-alert-text text-sm'>{exportError}</p>
                 </div>
               </m.div>
             )}
@@ -351,7 +345,7 @@ export default function DataImportExport({
               </span>
             </>
           }
-          accent='rose'>
+          accent='danger'>
           <input
             type='file'
             accept='.json,.ged,.zip,.csv'
@@ -400,8 +394,9 @@ export default function DataImportExport({
             <button
               type='button'
               onClick={() => requestDuplicateScan()}
-              className='vui-btn whitespace-nowrap'
-              data-variant='secondary'>
+              className='vui-btn'
+              data-variant='secondary'
+              data-size='sm'>
               {t('scanDuplicatesNow')}
             </button>
           ) : null

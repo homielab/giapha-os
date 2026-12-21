@@ -14,11 +14,15 @@ export default function AvatarToggle() {
   }
 
   return (
-    <button onClick={toggleAvatar} className='vui-btn' data-variant='secondary'>
+    <button
+      type='button'
+      onClick={toggleAvatar}
+      className='vui-btn'
+      data-variant='secondary'>
       {showAvatar ? (
-        <EyeOff className='size-4 shrink-0' />
+        <EyeOff className='size-4 shrink-0' aria-hidden='true' />
       ) : (
-        <Eye className='size-4 shrink-0' />
+        <Eye className='size-4 shrink-0' aria-hidden='true' />
       )}
       <span className='inline-block min-w-max'>
         {showAvatar ? t('hidePhoto') : t('showPhoto')}

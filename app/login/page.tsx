@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { ArrowLeft, Info, KeyRound, Mail, Shield } from 'lucide-react'
+import { ArrowLeft, Info, KeyRound, Mail } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState, useSyncExternalStore } from 'react'
@@ -10,7 +10,6 @@ import { notifyAdminIfAccountPending } from '@/app/actions/user'
 import config from '@/app/config'
 import {
   AuthAlerts,
-  AuthBackgroundDecor,
   AuthField,
   AuthModeToggle,
   AuthSubmitButton,
@@ -20,6 +19,9 @@ import {
 import SsoButtons from '@/components/auth/SsoButtons'
 import Footer from '@/components/Footer'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
+import { Seal } from '@/components/ui/seal'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
+import { buttonProps } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { authErrorKey } from '@/utils/authErrors'
 import { oauthRedirectTo, safeNextPath } from '@/utils/safeNextPath'
@@ -180,42 +182,46 @@ export default function LoginPage() {
 
   return (
     <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas select-none'>
-      <AuthBackgroundDecor />
-
       <header className='relative z-20 flex w-full items-center justify-between gap-3 px-4 pt-6 sm:px-6'>
         <Link
           href='/'
-          className='group flex shrink-0 items-center gap-2 rounded-full border border-line bg-raised/60 px-4 py-2.5 text-sm font-medium text-ink-muted transition-colors duration-300 hover:border-line-strong hover:text-ink sm:px-5'>
-          <ArrowLeft className='size-4 transition-transform group-hover:-translate-x-1' />
+          {...buttonProps({ variant: 'quiet' })}
+          className='vui-btn shrink-0'>
+          <ArrowLeft className='size-4' aria-hidden='true' />
           {t('home')}
         </Link>
 
         <div className='flex shrink-0 items-center gap-2 sm:gap-3'>
           <LanguageSwitcher />
+          <ThemeToggle
+            data-size={undefined}
+            toDarkLabel={t('themeToDark')}
+            toLightLabel={t('themeToLight')}
+          />
           <Link
             href='/about'
-            className='group flex items-center gap-2 rounded-full border border-line bg-raised/60 px-4 py-2.5 text-sm font-medium text-ink-muted transition-colors duration-300 hover:border-line-strong hover:text-ink sm:px-5'>
-            <Info className='size-4 transition-transform group-hover:scale-110' />
-            {t('about')}
+            {...buttonProps({ variant: 'quiet' })}
+            className='vui-btn'
+            aria-label={t('about')}>
+            <Info className='size-4' aria-hidden='true' />
+            <span className='hidden sm:inline'>{t('about')}</span>
           </Link>
         </div>
       </header>
 
       <div className='relative z-10 flex w-full flex-1 items-center justify-center px-4 py-12'>
         <m.div
-          className='relative w-full max-w-md overflow-hidden rounded-lg border border-raised bg-raised/70 p-8 backdrop-blur-xl sm:p-10'
+          className='w-full max-w-md rounded-lg bg-raised p-8 shadow-sm sm:p-10'
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}>
-          <div className='pointer-events-none absolute top-0 right-0 h-32 w-32 rounded-bl-[100px] bg-linear-to-br from-primary-soft/50 to-transparent'></div>
-
-          <div className='relative z-10 mb-8 text-center'>
-            <Link
-              href='/'
-              className='mb-5 inline-flex items-center justify-center rounded-lg bg-raised p-3.5 shadow-sm ring-1 ring-line transition duration-300 hover:scale-105 hover:shadow-md'>
-              <Shield className='size-8 text-primary' />
+          <div className='mb-8 text-center'>
+            <Link href='/' className='mb-5 inline-flex rounded-md'>
+              <Seal size='lg' label={config.siteName}>
+                {['Gia', 'Phả']}
+              </Seal>
             </Link>
-            <h1 className='font-display text-3xl font-semibold text-ink sm:text-4xl'>
+            <h1 className='font-display text-title font-semibold text-ink'>
               {isLogin ? t('login') : t('signUp')}
             </h1>
             <p className='mt-3 text-sm font-medium text-ink-muted'>
@@ -224,7 +230,7 @@ export default function LoginPage() {
             <DemoNotice show={isDemo} />
           </div>
 
-          <form className='relative z-10 space-y-5' onSubmit={handleSubmit}>
+          <form className='space-y-5' onSubmit={handleSubmit}>
             <div className='space-y-4'>
               <AuthField
                 id='email-address'
@@ -303,7 +309,7 @@ export default function LoginPage() {
         </m.div>
       </div>
 
-      <Footer className='relative z-10 mt-auto border-none bg-transparent' />
+      <Footer className='mt-auto' />
     </div>
   )
 }

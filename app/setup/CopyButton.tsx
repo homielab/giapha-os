@@ -3,6 +3,7 @@
 import { Check, ClipboardCopy } from 'lucide-react'
 import { useState } from 'react'
 
+import { buttonProps } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function CopyButton({ content }: { content: string }) {
@@ -25,29 +26,25 @@ export default function CopyButton({ content }: { content: string }) {
   return (
     <div className='w-full'>
       <button
+        type='button'
         onClick={handleCopy}
-        className={`flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 font-medium shadow-sm transition duration-300 ${
-          copied
-            ? 'bg-success text-canvas hover:bg-success'
-            : 'bg-info text-canvas hover:bg-info hover:shadow-md'
-        }`}>
+        {...buttonProps({ variant: 'secondary' })}
+        className='vui-btn w-full'>
         {copied ? (
           <>
-            <Check className='size-5' />
+            <Check className='size-5 text-success' aria-hidden='true' />
             {t('copySuccess')}
           </>
         ) : (
           <>
-            <ClipboardCopy className='size-5' />
+            <ClipboardCopy className='size-5' aria-hidden='true' />
             {t('copyAllSql')}
           </>
         )}
       </button>
       {error && (
-        <div
-          role='alert'
-          className='animate-in fade-in slide-in-from-top-1 mt-2 flex items-center justify-center gap-2 rounded-md border border-danger/30 bg-danger-soft p-2 text-sm text-danger'>
-          {error}
+        <div role='alert' className='vui-alert mt-2' data-tone='danger'>
+          <p className='vui-alert-text'>{error}</p>
         </div>
       )}
     </div>

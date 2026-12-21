@@ -1,7 +1,7 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { Briefcase, MapPin, Phone } from 'lucide-react'
+import { Briefcase, Lock, MapPin, Phone } from 'lucide-react'
 
 import { itemVariants } from '@/context/memberDetail/memberDetailShared'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -19,19 +19,18 @@ export default function MemberPrivateInfo({
   return (
     <m.div variants={itemVariants}>
       {isAdmin ? (
-        <div className='rounded-lg border border-line bg-canvas p-5 sm:p-6'>
-          <h3 className='mb-4 flex items-center gap-2 border-b border-line pb-3 text-base font-semibold text-ink sm:text-base'>
-            <span className='rounded-md border border-primary/30 bg-primary-soft/80 p-1.5 text-primary'>
-              🔒
-            </span>
+        <div className='rounded-lg border border-line bg-raised p-5 sm:p-6'>
+          <h3 className='mb-4 flex items-center gap-2 border-b border-line pb-3 text-base font-semibold text-ink'>
+            <Lock className='size-4 text-primary' aria-hidden='true' />
             {t('contactInfo')}
           </h3>
-          <dl className='space-y-4 text-sm sm:text-sm'>
+          <dl className='space-y-4 text-sm'>
             <div>
               <dt className='mb-1 flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
-                <Phone className='h-3.5 w-3.5' /> {t('phoneNumber')}
+                <Phone className='size-3.5' aria-hidden='true' />{' '}
+                {t('phoneNumber')}
               </dt>
-              <dd className='rounded-md border border-line bg-raised px-3 py-2 font-medium text-ink'>
+              <dd className='rounded-md bg-sunken px-3 py-2 font-medium text-ink'>
                 {(fullPerson.phone_number as string) || (
                   <span className='font-normal text-ink-muted'>
                     {t('notUpdated')}
@@ -41,9 +40,10 @@ export default function MemberPrivateInfo({
             </div>
             <div>
               <dt className='mb-1 flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
-                <Briefcase className='h-3.5 w-3.5' /> {t('occupation')}
+                <Briefcase className='size-3.5' aria-hidden='true' />{' '}
+                {t('occupation')}
               </dt>
-              <dd className='rounded-md border border-line bg-raised px-3 py-2 font-medium text-ink'>
+              <dd className='rounded-md bg-sunken px-3 py-2 font-medium text-ink'>
                 {(fullPerson.occupation as string) || (
                   <span className='font-normal text-ink-muted'>
                     {t('notUpdated')}
@@ -53,9 +53,10 @@ export default function MemberPrivateInfo({
             </div>
             <div>
               <dt className='mb-1 flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
-                <MapPin className='h-3.5 w-3.5' /> {t('currentResidence')}
+                <MapPin className='size-3.5' aria-hidden='true' />{' '}
+                {t('currentResidence')}
               </dt>
-              <dd className='rounded-md border border-line bg-raised px-3 py-2 font-medium text-ink'>
+              <dd className='rounded-md bg-sunken px-3 py-2 font-medium text-ink'>
                 {(fullPerson.current_residence as string) || (
                   <span className='font-normal text-ink-muted'>
                     {t('notUpdated')}
@@ -66,8 +67,8 @@ export default function MemberPrivateInfo({
           </dl>
         </div>
       ) : (
-        <div className='flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-canvas/50 p-5 text-center'>
-          <span className='text-sm opacity-50'>🔒</span>
+        <div className='flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-sunken p-5 text-center'>
+          <Lock className='size-4 text-ink-muted' aria-hidden='true' />
           <p className='text-sm font-medium text-ink-muted'>
             {t('contactAdminOnly')}
           </p>

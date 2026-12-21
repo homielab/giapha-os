@@ -2,9 +2,6 @@
 
 import { useI18n } from '@/lib/i18n/useI18n'
 
-const inputClasses =
-  'bg-raised text-ink placeholder-ink-muted block w-full rounded-lg border border-line-strong  focus:border-primary focus:ring-2 focus:ring-focus focus:bg-raised text-sm px-4 py-3 transition-colors outline-none!'
-
 interface UploadFormFieldsProps {
   title: string
   eventDate: string
@@ -25,11 +22,9 @@ export default function UploadFormFields({
   const { t } = useI18n()
   return (
     <div className='space-y-4'>
-      <div>
-        <label
-          htmlFor='upload-image-title'
-          className='mb-1.5 block text-sm font-medium text-ink'>
-          {t('imageTitle')} <span className='text-danger'>*</span>
+      <div className='vui-field'>
+        <label htmlFor='upload-image-title' className='vui-label'>
+          {t('imageTitle')} <span className='vui-required'>*</span>
         </label>
         <input
           id='upload-image-title'
@@ -37,15 +32,13 @@ export default function UploadFormFields({
           required
           value={title}
           onChange={(e) => onTitleChange(e.target.value)}
-          className={inputClasses}
+          className='vui-input w-full'
           placeholder={t('imageTitlePlaceholder')}
         />
       </div>
 
-      <div>
-        <label
-          htmlFor='upload-image-date'
-          className='mb-1.5 block text-sm font-medium text-ink'>
+      <div className='vui-field'>
+        <label htmlFor='upload-image-date' className='vui-label'>
           {t('eventDate')}
         </label>
         <input
@@ -53,14 +46,12 @@ export default function UploadFormFields({
           type='date'
           value={eventDate}
           onChange={(e) => onEventDateChange(e.target.value)}
-          className={inputClasses}
+          className='vui-input w-full'
         />
       </div>
 
-      <div>
-        <label
-          htmlFor='upload-image-description'
-          className='mb-1.5 block text-sm font-medium text-ink'>
+      <div className='vui-field'>
+        <label htmlFor='upload-image-description' className='vui-label'>
           {t('eventDescription')}
         </label>
         <textarea
@@ -68,7 +59,7 @@ export default function UploadFormFields({
           value={description}
           onChange={(e) => onDescriptionChange(e.target.value)}
           rows={3}
-          className={`${inputClasses} resize-none`}
+          className='vui-input w-full resize-none py-2'
           placeholder={t('descriptionPlaceholder')}
         />
       </div>

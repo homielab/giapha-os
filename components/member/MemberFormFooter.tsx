@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { AlertCircle, AlertTriangle, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { RefObject } from 'react'
 
 import { formSectionVariants } from '@/components/member/memberFormStyles'
@@ -49,17 +49,20 @@ export default function MemberFormFooter({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className='flex items-start gap-3 rounded-lg border border-danger/30 bg-danger-soft p-4 text-sm font-medium text-danger'>
-            <AlertCircle className='mt-0.5 size-5 shrink-0' />
-            <p className='min-w-0 flex-1'>{error}</p>
+            className='vui-alert'
+            data-tone='danger'>
+            <p className='vui-alert-text'>{error}</p>
             {onReload && (
-              <button
-                type='button'
-                onClick={onReload}
-                className='vui-btn'
-                data-variant='secondary'>
-                {t('reloadPage')}
-              </button>
+              <div className='vui-alert-actions'>
+                <button
+                  type='button'
+                  onClick={onReload}
+                  className='vui-btn'
+                  data-variant='secondary'
+                  data-size='sm'>
+                  {t('reloadPage')}
+                </button>
+              </div>
             )}
           </m.div>
         )}
@@ -71,16 +74,19 @@ export default function MemberFormFooter({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className='flex flex-wrap items-start gap-3 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm font-medium text-primary'>
-            <AlertTriangle className='mt-0.5 size-5 shrink-0' />
-            <p className='min-w-0 flex-1 whitespace-pre-line'>{confirmation}</p>
-            <button
-              type='button'
-              onClick={onConfirm}
-              className='vui-btn'
-              data-variant='secondary'>
-              {t('continueAction')}
-            </button>
+            className='vui-alert'
+            data-tone='accent'>
+            <p className='vui-alert-text whitespace-pre-line'>{confirmation}</p>
+            <div className='vui-alert-actions'>
+              <button
+                type='button'
+                onClick={onConfirm}
+                className='vui-btn'
+                data-variant='secondary'
+                data-size='sm'>
+                {t('continueAction')}
+              </button>
+            </div>
           </m.div>
         )}
         {warning && (
@@ -91,16 +97,19 @@ export default function MemberFormFooter({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className='flex flex-wrap items-start gap-3 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm font-medium text-primary'>
-            <AlertTriangle className='mt-0.5 size-5 shrink-0' />
-            <p className='min-w-0 flex-1'>{warning}</p>
-            <button
-              type='button'
-              onClick={onContinue}
-              className='vui-btn'
-              data-variant='secondary'>
-              {t('continueAction')}
-            </button>
+            className='vui-alert'
+            data-tone='accent'>
+            <p className='vui-alert-text'>{warning}</p>
+            <div className='vui-alert-actions'>
+              <button
+                type='button'
+                onClick={onContinue}
+                className='vui-btn'
+                data-variant='secondary'
+                data-size='sm'>
+                {t('continueAction')}
+              </button>
+            </div>
           </m.div>
         )}
       </AnimatePresence>
@@ -123,7 +132,9 @@ export default function MemberFormFooter({
           disabled={loading || processingAvatar}
           className='vui-btn'
           data-variant='primary'>
-          {loading && <Loader2 className='size-4 animate-spin' />}
+          {loading && (
+            <Loader2 className='size-4 animate-spin' aria-hidden='true' />
+          )}
           {loading
             ? t('saving')
             : isEditing

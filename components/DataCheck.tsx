@@ -124,7 +124,7 @@ export default function DataCheck() {
       icon={<ShieldCheck className='size-6' />}
       title={t('dataCheckTitle')}
       description={t('dataCheckDescription')}
-      accent='amber'>
+      accent='primary'>
       <button
         onClick={handleRun}
         disabled={isRunning}
@@ -156,7 +156,7 @@ export default function DataCheck() {
                     <section
                       key={kind}
                       className='overflow-hidden rounded-lg border border-line'>
-                      <h3 className='border-b border-line bg-canvas px-4 py-2 text-sm font-medium text-ink'>
+                      <h3 className='border-b border-line bg-sunken px-4 py-2 text-sm font-medium text-ink'>
                         {t(KIND_TITLES[kind])} ({result.counts[kind]})
                       </h3>
                       <ul className='divide-y divide-line text-sm'>

@@ -196,7 +196,6 @@ export function createBubbleTreeRenderer({
     .data(links)
     .join('line')
     .attr('class', 'bubble-link')
-    .attr('stroke', '#d6d3d1')
     .attr('stroke-width', 2)
 
   // Click, Enter and Space all select the node and centre it.
@@ -269,6 +268,10 @@ export function createBubbleTreeRenderer({
         }) as never
     )
 
+  // Colours come from the theme CSS in BubbleMapTree (vui tokens), keyed
+  // on data-gender; SVG attributes cannot read CSS variables.
+  nodeSelection.attr('data-gender', (d) => d.people[0].gender)
+
   // Pill shape for the Family Unit
   nodeSelection
     .append('rect')
@@ -278,10 +281,6 @@ export function createBubbleTreeRenderer({
     .attr('ry', (d) => d.radius)
     .attr('width', (d) => d.width)
     .attr('height', (d) => d.radius * 2)
-    .attr('fill', 'white')
-    .attr('stroke', (d) =>
-      d.people[0].gender === 'male' ? '#3b82f6' : '#ec4899'
-    )
     .attr('stroke-width', (d) => (d.isRoot ? 4 : 2))
     .attr('class', 'cursor-pointer')
 
@@ -326,7 +325,6 @@ export function createBubbleTreeRenderer({
     .append('text')
     .attr('dy', (d) => d.radius + 18)
     .attr('text-anchor', 'middle')
-    .attr('fill', '#44403c')
     .attr('font-size', '14px')
     .attr('font-weight', (d) => (d.isRoot ? 600 : 400))
     .style('pointer-events', 'none')

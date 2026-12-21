@@ -75,20 +75,20 @@ export default function ImportConfirmModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className='absolute inset-0 cursor-pointer bg-scrim/40 backdrop-blur-sm'
+          className='absolute inset-0 cursor-pointer bg-scrim/60'
           onClick={onCancel}
         />
         <m.div
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className='relative z-10 w-full max-w-md rounded-lg border border-line bg-raised p-6'>
+          className='relative z-10 w-full max-w-md rounded-lg bg-raised p-6 shadow-md'>
           <div className='mb-5 flex items-start gap-4'>
             <div
               className={`mt-1 shrink-0 rounded-full p-3 ${
                 append
-                  ? 'bg-primary-soft/50 text-primary'
-                  : 'bg-danger-soft/50 text-danger'
+                  ? 'bg-primary-soft text-primary'
+                  : 'bg-danger-soft text-danger'
               }`}>
               {append ? (
                 <UserPlus className='size-6' aria-hidden='true' />
@@ -97,7 +97,9 @@ export default function ImportConfirmModal({
               )}
             </div>
             <div>
-              <h3 id={titleId} className='text-lg font-semibold text-ink'>
+              <h3
+                id={titleId}
+                className='font-display text-lg font-semibold text-ink'>
                 {t(append ? 'appendConfirmTitle' : 'restoreConfirmTitle')}
               </h3>
               {onModeChange ? (
@@ -106,11 +108,10 @@ export default function ImportConfirmModal({
                     {t('importModeLegend')}
                   </legend>
                   {(['replace', 'append'] as const).map((value) => (
-                    <label
-                      key={value}
-                      className='mt-1 flex items-center gap-2 text-sm text-ink'>
+                    <label key={value} className='vui-check mt-1 flex text-sm'>
                       <input
                         type='radio'
+                        className='vui-radio'
                         name={`${titleId}-mode`}
                         checked={mode === value}
                         onChange={() => onModeChange(value)}
@@ -137,14 +138,15 @@ export default function ImportConfirmModal({
                 })}
               </p>
               {append && (
-                <p className='mt-3 rounded-md bg-sunken p-2 text-sm text-ink'>
-                  {t('appendNotes')}
-                </p>
+                <div className='vui-alert mt-3' data-tone='info'>
+                  <p className='vui-alert-text text-sm'>{t('appendNotes')}</p>
+                </div>
               )}
               {warning && (
                 <p
                   role='alert'
-                  className='mt-3 rounded-md bg-primary-soft p-2 text-sm text-primary'>
+                  className='vui-alert mt-3 text-sm'
+                  data-tone='accent'>
                   {t(
                     warning === 'ansel'
                       ? 'restoreEncodingAnsel'
@@ -155,7 +157,8 @@ export default function ImportConfirmModal({
               {truncated ? (
                 <p
                   role='alert'
-                  className='mt-3 rounded-md bg-primary-soft p-2 text-sm text-primary'>
+                  className='vui-alert mt-3 text-sm'
+                  data-tone='accent'>
                   {t('restoreTruncated', { count: truncated })}
                 </p>
               ) : null}
@@ -165,7 +168,8 @@ export default function ImportConfirmModal({
                 gedcom.droppedFamilyNotes > 0) ? (
                 <p
                   role='alert'
-                  className='mt-3 rounded-md bg-primary-soft p-2 text-sm text-primary'>
+                  className='vui-alert mt-3 text-sm'
+                  data-tone='accent'>
                   {t('restoreGedcomDropped', {
                     sources: gedcom.sources,
                     missingNotes: gedcom.missingNotes,
@@ -176,7 +180,8 @@ export default function ImportConfirmModal({
               {gedcom && gedcom.unnamed > 0 ? (
                 <p
                   role='alert'
-                  className='mt-3 rounded-md bg-primary-soft p-2 text-sm text-primary'>
+                  className='vui-alert mt-3 text-sm'
+                  data-tone='accent'>
                   {t('restoreGedcomUnnamed', {
                     count: gedcom.unnamed,
                     name: t('gedcomUnnamedPerson')
@@ -193,9 +198,10 @@ export default function ImportConfirmModal({
                   {[true, false].map((value) => (
                     <label
                       key={String(value)}
-                      className='mt-1 flex items-center gap-2 text-sm text-ink'>
+                      className='vui-check mt-1 flex text-sm'>
                       <input
                         type='radio'
+                        className='vui-radio'
                         name={`${titleId}-name-order`}
                         checked={surnameFirst === value}
                         onChange={() => onSurnameFirstChange(value)}
@@ -218,8 +224,10 @@ export default function ImportConfirmModal({
                 type='button'
                 onClick={onDownloadBackup}
                 disabled={isDownloading || isImporting}
-                className='mt-3 inline-flex items-center gap-2 rounded-lg bg-sunken px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-line disabled:opacity-50'>
-                <Download className='size-4' />
+                className='vui-btn mt-3'
+                data-variant='secondary'
+                data-size='sm'>
+                <Download className='size-4' aria-hidden='true' />
                 {isDownloading
                   ? t('processingData')
                   : t('restoreDownloadCurrent')}
@@ -239,20 +247,20 @@ export default function ImportConfirmModal({
 
           <div className='mt-6 flex justify-end gap-3'>
             <button
+              type='button'
               onClick={onCancel}
               data-autofocus
               disabled={isImporting}
-              className='rounded-lg bg-sunken px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-line hover:text-ink'>
+              className='vui-btn'
+              data-variant='secondary'>
               {t('restoreCancel')}
             </button>
             <button
+              type='button'
               onClick={onConfirm}
               disabled={isImporting || isReadingFile}
-              className={`rounded-lg px-4 py-2 text-sm font-medium text-on-primary shadow-sm transition-colors disabled:opacity-50 ${
-                append
-                  ? 'bg-primary hover:bg-primary-hover'
-                  : 'bg-danger hover:bg-danger'
-              }`}>
+              className='vui-btn'
+              data-variant={append ? 'primary' : 'danger'}>
               {append
                 ? t(isImporting ? 'appending' : 'appendConfirm')
                 : t(isImporting ? 'restoring' : 'restoreContinue')}

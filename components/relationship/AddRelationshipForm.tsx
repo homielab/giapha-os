@@ -86,16 +86,14 @@ export default function AddRelationshipForm({
   }
 
   return (
-    <div className='mt-4 rounded-lg border border-line bg-canvas/50 p-4 sm:p-5'>
+    <div className='mt-4 rounded-lg border border-line bg-sunken p-4 [--vui-focus-gap:var(--vui-color-bg-sunken)] sm:p-5'>
       <h4 className='mb-3 text-base font-semibold text-ink'>
         {t('relationshipAddTitle')}
       </h4>
 
       <div className='space-y-3'>
-        <div>
-          <label
-            htmlFor='rel-note'
-            className='mb-1 block text-sm font-medium text-ink-muted'>
+        <div className='vui-field'>
+          <label htmlFor='rel-note' className='vui-label'>
             {t('relationshipNote')}
           </label>
           <input
@@ -106,54 +104,56 @@ export default function AddRelationshipForm({
             maxLength={MAX_NOTE}
             value={newRelNote}
             onChange={(e) => onNoteChange(e.target.value)}
-            className='mb-3 block w-full rounded-md border border-line-strong bg-raised p-2 text-sm text-ink placeholder-ink-muted transition-colors focus:border-primary focus:ring-focus sm:p-2.5'
+            className='vui-input w-full'
           />
         </div>
 
-        <div>
-          <label
-            htmlFor='rel-direction'
-            className='mb-1 block text-sm font-medium text-ink-muted'>
+        <div className='vui-field'>
+          <label htmlFor='rel-direction' className='vui-label'>
             {t('relationshipType')}
           </label>
-          <select
-            id='rel-direction'
-            name='rel-direction'
-            value={newRelDirection}
-            onChange={(e) =>
-              onDirectionChange(e.target.value as 'parent' | 'child' | 'spouse')
-            }
-            className='block w-full max-w-full rounded-md border border-line-strong bg-raised p-2 text-sm text-ink transition-colors focus:border-primary focus:ring-focus sm:p-2.5'>
-            <option value='parent'>{t('relationParentOption')}</option>
-            <option value='spouse'>{t('relationSpouseOption')}</option>
-            <option value='child'>{t('relationChildOption')}</option>
-          </select>
+          <div className='vui-select-wrap'>
+            <select
+              id='rel-direction'
+              name='rel-direction'
+              value={newRelDirection}
+              onChange={(e) =>
+                onDirectionChange(
+                  e.target.value as 'parent' | 'child' | 'spouse'
+                )
+              }
+              className='vui-select w-full'>
+              <option value='parent'>{t('relationParentOption')}</option>
+              <option value='spouse'>{t('relationSpouseOption')}</option>
+              <option value='child'>{t('relationChildOption')}</option>
+            </select>
+          </div>
         </div>
 
         {/* Child Type Sub-selection */}
         {(newRelDirection === 'child' || newRelDirection === 'parent') && (
-          <div>
-            <label
-              htmlFor='rel-type'
-              className='mb-1 block text-sm font-medium text-ink-muted'>
+          <div className='vui-field'>
+            <label htmlFor='rel-type' className='vui-label'>
               {t('relationshipDetails')}
             </label>
-            <select
-              id='rel-type'
-              name='rel-type'
-              value={newRelType}
-              onChange={(e) => onTypeChange(e.target.value as RelationshipType)}
-              className='block w-full max-w-full rounded-md border border-line-strong bg-raised p-2 text-sm text-ink transition-colors focus:border-primary focus:ring-focus sm:p-2.5'>
-              <option value='biological_child'>{t('biologicalChild')}</option>
-              <option value='adopted_child'>{t('adoptedChild')}</option>
-            </select>
+            <div className='vui-select-wrap'>
+              <select
+                id='rel-type'
+                name='rel-type'
+                value={newRelType}
+                onChange={(e) =>
+                  onTypeChange(e.target.value as RelationshipType)
+                }
+                className='vui-select w-full'>
+                <option value='biological_child'>{t('biologicalChild')}</option>
+                <option value='adopted_child'>{t('adoptedChild')}</option>
+              </select>
+            </div>
           </div>
         )}
 
-        <div>
-          <label
-            htmlFor='rel-search'
-            className='mb-1 block text-sm font-medium text-ink-muted'>
+        <div className='vui-field'>
+          <label htmlFor='rel-search' className='vui-label'>
             {t('searchRelative')}
           </label>
           <input
@@ -174,7 +174,7 @@ export default function AddRelationshipForm({
               setActive(0)
               setDismissed(false)
             }}
-            className='block w-full rounded-md border border-line-strong bg-raised p-2 text-sm text-ink placeholder-ink-muted transition-colors focus:border-primary focus:ring-focus sm:p-2.5'
+            className='vui-input w-full'
           />
           {/* Search Results Dropdown */}
           {listOpen && (
@@ -208,8 +208,8 @@ export default function AddRelationshipForm({
                           p.gender === 'male'
                             ? 'bg-info'
                             : p.gender === 'female'
-                              ? 'bg-danger'
-                              : 'bg-line-strong'
+                              ? 'bg-highlight'
+                              : 'bg-ink-muted'
                         }`}>
                         {p.gender === 'male'
                           ? '♂'
@@ -246,14 +246,18 @@ export default function AddRelationshipForm({
 
         <div className='flex gap-2 pt-2'>
           <button
+            type='button'
             onClick={onSave}
             disabled={!selectedTargetId || processing}
-            className='flex-1 rounded-md bg-primary py-2 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover disabled:opacity-50 sm:rounded-md sm:py-2.5'>
+            className='vui-btn flex-1'
+            data-variant='primary'>
             {processing ? t('saving') : t('save')}
           </button>
           <button
+            type='button'
             onClick={onCancel}
-            className='rounded-md border border-line-strong bg-raised px-4 py-2 text-sm text-ink transition-colors hover:bg-canvas sm:rounded-md sm:py-2.5'>
+            className='vui-btn'
+            data-variant='secondary'>
             {t('cancel')}
           </button>
         </div>

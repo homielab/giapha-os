@@ -1,12 +1,12 @@
 // Placeholders with the size and place of the real member view, so nothing
 // moves when the data arrives. motion-safe: no pulsing for reduced motion.
 
-const BLOCK = 'rounded-md bg-line/70 motion-safe:animate-pulse'
+const BLOCK = 'rounded-md bg-line motion-safe:animate-pulse'
 
 /** The whole member view while the member loads (dialog). */
 export function MemberDetailSkeleton({ label }: { label: string }) {
   return (
-    <div role='status' className='flex-1 overflow-hidden bg-canvas/50'>
+    <div role='status' className='flex-1 overflow-hidden bg-canvas'>
       <span className='sr-only'>{label}</span>
       {/* Cover and avatar, as MemberDetailCover */}
       <div className='relative h-28 bg-sunken sm:h-36' aria-hidden='true'>
@@ -68,7 +68,7 @@ export function FamilySkeleton() {
     <div className='space-y-4' aria-hidden='true'>
       {[0, 1, 2].map((i) => (
         <div key={i} className='flex items-center gap-3'>
-          <div className='size-10 shrink-0 rounded-full bg-line/70 motion-safe:animate-pulse' />
+          <div className='size-10 shrink-0 rounded-full bg-line motion-safe:animate-pulse' />
           <div className='flex-1 space-y-2'>
             <div className={`h-4 w-40 max-w-full ${BLOCK}`} />
             <div className={`h-3.5 w-24 ${BLOCK}`} />

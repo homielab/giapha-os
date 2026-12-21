@@ -22,56 +22,56 @@ export default function StatCardsGrid({ stats }: { stats: FamilyStatsResult }) {
     {
       label: t('totalMembers'),
       value: stats.total,
-      icon: <Users className='size-5 text-ink-muted' />,
-      color: 'bg-line-strong'
+      icon: <Users className='size-5 text-ink-muted' aria-hidden='true' />,
+      color: 'bg-chart-8'
     },
     {
       label: t('male'),
       value: stats.male,
-      icon: <Mars className='size-5 text-info' />,
+      icon: <Mars className='size-5 text-info' aria-hidden='true' />,
       color: 'bg-info'
     },
     {
       label: t('female'),
       value: stats.female,
-      icon: <Venus className='size-5 text-highlight' />,
+      icon: <Venus className='size-5 text-highlight' aria-hidden='true' />,
       color: 'bg-highlight'
     },
     {
       label: t('daughterInLawChild'),
       value: stats.daughtersInLaw,
-      icon: <Flower2 className='size-5 text-danger' />,
-      color: 'bg-danger'
+      icon: <Flower2 className='size-5 text-highlight' aria-hidden='true' />,
+      color: 'bg-highlight'
     },
     {
       label: t('sonInLawChild'),
       value: stats.sonsInLaw,
-      icon: <Users className='size-5 text-info' />,
+      icon: <Users className='size-5 text-info' aria-hidden='true' />,
       color: 'bg-info'
     },
     {
       label: t('married'),
       value: stats.married,
-      icon: <Heart className='size-5 text-danger' />,
-      color: 'bg-danger'
+      icon: <Heart className='size-5 text-primary' aria-hidden='true' />,
+      color: 'bg-chart-2'
     },
     {
       label: t('unmarried'),
       value: stats.unmarried,
-      icon: <HeartOff className='size-5 text-ink-muted' />,
-      color: 'bg-line'
+      icon: <HeartOff className='size-5 text-ink-muted' aria-hidden='true' />,
+      color: 'bg-chart-5'
     },
     {
       label: t('deceased'),
       value: stats.deceased,
-      icon: <Skull className='size-5 text-ink-muted' />,
-      color: 'bg-line-strong'
+      icon: <Skull className='size-5 text-ink-muted' aria-hidden='true' />,
+      color: 'bg-chart-8'
     },
     {
       label: t('firstChild'),
       value: stats.firstBorn,
-      icon: <Crown className='size-5 text-primary' />,
-      color: 'bg-primary'
+      icon: <Crown className='size-5 text-accent' aria-hidden='true' />,
+      color: 'bg-chart-4'
     }
   ]
 

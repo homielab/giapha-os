@@ -1,6 +1,7 @@
 'use client'
 
 import PersonCard from '@/components/PersonCard'
+import { Seal } from '@/components/ui/seal'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { Person } from '@/types'
 import {
@@ -56,7 +57,8 @@ export default function MemberGenerationView({
             <div key={gen} className='space-y-6'>
               <div className='flex items-center gap-3'>
                 <div className='h-px flex-1 bg-line'></div>
-                <h3 className='rounded-full border border-primary/30 bg-primary-soft px-4 py-1.5 font-display text-lg font-semibold text-primary'>
+                <h3 className='flex items-center gap-3 font-display text-heading font-semibold text-ink'>
+                  {gen !== '0' && <Seal decorative>{gen}</Seal>}
                   {gen === '0'
                     ? t('unknownGeneration')
                     : t('generationOf', { generation: gen })}
@@ -71,7 +73,7 @@ export default function MemberGenerationView({
                   <div
                     key={idx}
                     className='pt-3 [contain-intrinsic-size:auto_480px] [content-visibility:auto]'>
-                    <div className='relative rounded-[2.5rem] border border-line-strong bg-raised p-5 sm:p-8'>
+                    <div className='relative rounded-lg border border-line bg-raised p-5 sm:p-8'>
                       <FamilyLabel
                         famPersons={famPersons}
                         familyIndex={idx}
@@ -103,9 +105,9 @@ export default function MemberGenerationView({
                                 {isCouple && (
                                   <>
                                     {/* Desktop & Tablet background */}
-                                    <div className='absolute -inset-3 z-0 hidden rounded-lg border border-primary/30 bg-primary-soft/70 md:block lg:-inset-4'></div>
+                                    <div className='absolute -inset-3 z-0 hidden rounded-lg bg-sunken md:block lg:-inset-4'></div>
                                     {/* Mobile background */}
-                                    <div className='absolute -inset-2 z-0 rounded-lg border border-primary/30 bg-primary-soft/70 md:hidden'></div>
+                                    <div className='absolute -inset-2 z-0 rounded-lg bg-sunken md:hidden'></div>
                                   </>
                                 )}
                                 <div
@@ -117,11 +119,11 @@ export default function MemberGenerationView({
                                       <PersonCard person={person} />
                                       {/* Visual link between spouses (desktop >= md) */}
                                       {isCouple && pIdx < group.length - 1 && (
-                                        <div className='absolute top-[50%] -right-3 z-10 hidden h-0.5 w-6 translate-x-1/2 bg-primary md:block'></div>
+                                        <div className='absolute top-[50%] -right-3 z-10 hidden h-0.5 w-6 translate-x-1/2 bg-line-strong md:block'></div>
                                       )}
                                       {/* Visual link between spouses (mobile < md) */}
                                       {isCouple && pIdx < group.length - 1 && (
-                                        <div className='absolute -bottom-6 left-1/2 z-10 h-6 w-0.5 -translate-x-1/2 bg-primary md:hidden'></div>
+                                        <div className='absolute -bottom-6 left-1/2 z-10 h-6 w-0.5 -translate-x-1/2 bg-line-strong md:hidden'></div>
                                       )}
                                     </div>
                                   ))}
@@ -174,7 +176,7 @@ function FamilyLabel({
   if (!label) return null
 
   return (
-    <div className='absolute -top-3 left-8 z-20 rounded-full border border-line-strong bg-sunken px-3 py-0.5 text-sm font-medium text-ink-muted'>
+    <div className='absolute -top-3 left-8 z-20 rounded-md border border-line bg-raised px-3 py-0.5 text-sm font-medium text-ink-muted'>
       {label}
     </div>
   )

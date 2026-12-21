@@ -55,7 +55,7 @@ export default function MemberDetailContent({
       variants={containerVariants}
       initial='hidden'
       animate='show'
-      className='bg-canvas/50'>
+      className='bg-canvas'>
       {/* Header / Cover */}
       <MemberDetailCover person={person} />
 
@@ -79,10 +79,10 @@ export default function MemberDetailContent({
 
             <m.section variants={itemVariants}>
               <h2 className='mb-4 flex items-center gap-2 text-base font-semibold text-ink sm:text-lg'>
-                <Users className='size-5 text-primary' />
+                <Users className='size-5 text-primary' aria-hidden='true' />
                 {t('family')}
               </h2>
-              <div className='relative z-0 rounded-lg border border-line bg-raised p-4 sm:p-6'>
+              <div className='rounded-lg border border-line bg-raised p-4 sm:p-6'>
                 <RelationshipManager
                   person={person}
                   isAdmin={isAdmin}

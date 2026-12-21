@@ -45,7 +45,7 @@ export default function GalleryLightbox({
   const hasPrev = !!onPrev && position > 1
   const hasNext = !!onNext && position < total
   const navButton =
-    'absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-scrim/40 p-3 text-snow transition-colors hover:bg-scrim/60 hover:text-snow disabled:cursor-not-allowed disabled:opacity-30'
+    'absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-scrim/40 p-3 text-snow transition-colors hover:bg-scrim/60 disabled:cursor-not-allowed disabled:opacity-30'
   return (
     <dialog
       ref={dialogRef}
@@ -60,17 +60,19 @@ export default function GalleryLightbox({
           onNext?.()
         }
       }}
-      className='animate-in fade-in items-center justify-center bg-scrim/90 p-4 backdrop-blur-sm duration-200 outline-none open:flex'>
+      className='animate-in fade-in items-center justify-center bg-scrim/90 p-4 duration-200 outline-none open:flex'>
       <button
+        type='button'
         onClick={onClose}
         aria-label={t('close')}
-        className='absolute top-4 right-4 z-10 rounded-full p-3 text-snow transition-colors hover:bg-raised/10 hover:text-snow sm:top-8 sm:right-8'>
-        <X className='size-6' />
+        title={t('close')}
+        className='absolute top-4 right-4 z-10 rounded-full bg-scrim/40 p-3 text-snow transition-colors hover:bg-scrim/60 sm:top-8 sm:right-8'>
+        <X className='size-6' aria-hidden='true' />
       </button>
 
-      <div className='flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-ink shadow-md lg:flex-row'>
+      <div className='flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-scrim shadow-md lg:flex-row'>
         {/* Image Section */}
-        <div className='relative flex min-h-[50vh] flex-1 items-center justify-center bg-scrim/50 p-4 lg:min-h-0'>
+        <div className='relative flex min-h-[50vh] flex-1 items-center justify-center bg-scrim p-4 lg:min-h-0'>
           <GalleryImage
             item={item}
             width={1200}
@@ -84,16 +86,18 @@ export default function GalleryLightbox({
                 onClick={onPrev}
                 disabled={!hasPrev}
                 aria-label={t('galleryPrevImage')}
+                title={t('galleryPrevImage')}
                 className={`${navButton} left-3`}>
-                <ChevronLeft className='size-6' />
+                <ChevronLeft className='size-6' aria-hidden='true' />
               </button>
               <button
                 type='button'
                 onClick={onNext}
                 disabled={!hasNext}
                 aria-label={t('galleryNextImage')}
+                title={t('galleryNextImage')}
                 className={`${navButton} right-3`}>
-                <ChevronRight className='size-6' />
+                <ChevronRight className='size-6' aria-hidden='true' />
               </button>
               <p
                 aria-live='polite'
@@ -109,13 +113,13 @@ export default function GalleryLightbox({
           <div className='flex-1 p-6 sm:p-8'>
             <h2
               id={titleId}
-              className='mb-4 text-2xl leading-tight font-semibold text-ink'>
+              className='mb-4 font-display text-2xl leading-tight font-semibold text-ink'>
               {item.title}
             </h2>
 
             {item.event_date && (
-              <div className='mb-6 flex items-center gap-2 border-b border-line pb-6 font-medium text-ink-muted'>
-                <CalendarDays className='size-4' />
+              <div className='mb-6 flex items-center gap-2 border-b border-line pb-6 text-sm font-medium text-ink-muted'>
+                <CalendarDays className='size-4' aria-hidden='true' />
                 <span>{dayjs(item.event_date).format('DD/MM/YYYY')}</span>
               </div>
             )}
@@ -130,7 +134,7 @@ export default function GalleryLightbox({
                     <li key={person.id}>
                       <Link
                         href={`/dashboard/members/${person.id}`}
-                        className='inline-block rounded-full bg-primary-soft px-3 py-1 text-sm font-medium text-primary transition-colors hover:bg-primary-soft'>
+                        className='inline-block rounded-full bg-primary-soft px-3 py-1 text-sm font-medium text-primary hover:underline'>
                         {person.name}
                       </Link>
                     </li>
@@ -140,17 +144,19 @@ export default function GalleryLightbox({
             )}
 
             {item.description ? (
-              <div className='prose prose-vui text-ink-muted'>
+              <div className='text-sm text-ink-muted'>
                 <p className='leading-relaxed whitespace-pre-wrap'>
                   {item.description}
                 </p>
               </div>
             ) : (
-              <p className='text-ink-muted italic'>{t('noDescription')}</p>
+              <p className='text-sm text-ink-muted italic'>
+                {t('noDescription')}
+              </p>
             )}
           </div>
 
-          <div className='flex items-center justify-between border-t border-line bg-canvas p-6 text-sm font-medium text-ink-muted'>
+          <div className='flex items-center justify-between border-t border-line bg-sunken p-6 text-sm font-medium text-ink-muted'>
             <span>
               {t('addedOn')} {dayjs(item.created_at).format('DD/MM/YYYY')}
             </span>
@@ -158,17 +164,23 @@ export default function GalleryLightbox({
             {isAdmin && (
               <div className='flex gap-2'>
                 <button
+                  type='button'
                   onClick={() => {
                     onClose()
                     if (onEdit) onEdit(item)
                   }}
-                  className='rounded-md bg-sunken/80 px-4 py-2 text-sm font-medium text-ink shadow-sm transition-colors hover:bg-line hover:text-ink'>
+                  className='vui-btn'
+                  data-variant='secondary'
+                  data-size='sm'>
                   {t('edit')}
                 </button>
                 <button
+                  type='button'
                   onClick={() => onDelete(item)}
                   disabled={isDeleting}
-                  className='rounded-md bg-danger-soft px-4 py-2 text-sm font-medium text-danger transition-colors hover:bg-danger-soft disabled:cursor-not-allowed disabled:opacity-50'>
+                  className='vui-btn'
+                  data-variant='danger'
+                  data-size='sm'>
                   {isDeleting ? t('deleting') : t('delete')}
                 </button>
               </div>

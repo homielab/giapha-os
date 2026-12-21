@@ -84,8 +84,9 @@ export default function DuplicateScan() {
       icon={<CopyCheck className='size-6' />}
       title={t('duplicateScanTitle')}
       description={t('duplicateScanDescription')}
-      accent='amber'>
+      accent='primary'>
       <button
+        type='button'
         ref={scanButtonRef}
         onClick={handleScan}
         disabled={isScanning}
@@ -129,20 +130,23 @@ export default function DuplicateScan() {
                   <div
                     key={group.members.map((m) => m.id).join('-')}
                     className='overflow-hidden rounded-lg border border-line'>
-                    <div className='flex items-center justify-between border-b border-line bg-canvas px-4 py-2'>
+                    <div className='flex items-center justify-between border-b border-line bg-sunken px-4 py-2'>
                       <span className='text-sm font-medium text-ink-muted'>
                         {t('duplicateScanGroup')}
                       </span>
                       <button
+                        type='button'
                         onClick={() =>
                           setMergingIds(group.members.map((m) => m.id))
                         }
-                        className='text-sm font-medium text-primary hover:underline'>
+                        className='vui-btn'
+                        data-variant='quiet'
+                        data-size='sm'>
                         {t('mergeButton')}
                       </button>
                     </div>
                     <table className='w-full text-sm'>
-                      <thead className='bg-canvas'>
+                      <thead className='bg-sunken'>
                         <tr className='border-b border-line'>
                           <th className='px-4 py-2 text-left font-medium text-ink-muted'>
                             {t('name')}

@@ -1,3 +1,4 @@
+import { Baby, HeartHandshake, Network } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -56,20 +57,20 @@ export default async function LineagePage() {
   const relationships = (relsData || []) as Relationship[]
 
   return (
-    <main className='relative flex w-full flex-1 flex-col overflow-auto bg-canvas/50 pt-8'>
-      <div className='relative z-10 mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6 lg:px-8'>
+    <main className='flex w-full flex-1 flex-col overflow-auto pt-8'>
+      <div className='mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6 lg:px-8'>
         {/* Header */}
         <div className='mb-8'>
           <h1 className='font-display text-title font-semibold text-ink'>
             {t('lineagePageTitle')}
           </h1>
-          <p className='mt-2 max-w-2xl text-sm text-ink-muted sm:text-sm'>
+          <p className='mt-2 max-w-2xl text-sm text-ink-muted'>
             {t('lineagePageDescription')}
           </p>
           <p className='mt-3 text-sm print:hidden'>
             <Link
               href='/dashboard/lineage/book'
-              className='font-medium text-primary hover:underline'>
+              className='vui-link font-medium'>
               {t('lineageBookOpen')} →
             </Link>
           </p>
@@ -77,9 +78,12 @@ export default async function LineagePage() {
 
         {/* Info cards */}
         <div className='mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2'>
-          <div className='rounded-lg border border-line bg-raised/80 p-5'>
+          <div className='rounded-lg border border-line bg-raised p-5'>
             <div className='flex items-start gap-3'>
-              <span className='text-sm'>🌳</span>
+              <Network
+                className='mt-0.5 size-4 shrink-0 text-primary'
+                aria-hidden='true'
+              />
               <div>
                 <h3 className='mb-1 text-base font-semibold text-ink'>
                   {t('lineageGenerationCardTitle')}
@@ -90,9 +94,12 @@ export default async function LineagePage() {
               </div>
             </div>
           </div>
-          <div className='flex flex-col gap-4 rounded-lg border border-line bg-raised/80 p-5'>
+          <div className='flex flex-col gap-4 rounded-lg border border-line bg-raised p-5'>
             <div className='flex items-start gap-3'>
-              <span className='text-sm'>👶</span>
+              <Baby
+                className='mt-0.5 size-4 shrink-0 text-primary'
+                aria-hidden='true'
+              />
               <div>
                 <h3 className='mb-1 text-base font-semibold text-ink'>
                   {t('lineageBirthOrderCardTitle')}
@@ -103,7 +110,10 @@ export default async function LineagePage() {
               </div>
             </div>
             <div className='flex items-start gap-3'>
-              <span className='text-sm'>💍</span>
+              <HeartHandshake
+                className='mt-0.5 size-4 shrink-0 text-primary'
+                aria-hidden='true'
+              />
               <div>
                 <h3 className='mb-1 text-base font-semibold text-ink'>
                   {t('lineageInLawCardTitle')}
@@ -117,7 +127,7 @@ export default async function LineagePage() {
         </div>
 
         {/* Manager */}
-        <div className='rounded-lg border border-line bg-raised/80 p-5 sm:p-8'>
+        <div className='rounded-lg border border-line bg-raised p-5 sm:p-8'>
           <LineageManager persons={persons} relationships={relationships} />
         </div>
       </div>

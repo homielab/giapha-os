@@ -10,9 +10,9 @@ export default async function NotFound() {
     <main className='flex min-h-screen flex-col items-center justify-center bg-canvas p-4'>
       <div className='w-full max-w-md rounded-lg border border-line bg-raised p-8 text-center'>
         <div className='mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-primary-soft text-primary'>
-          <FileQuestion className='size-7' />
+          <FileQuestion className='size-7' aria-hidden='true' />
         </div>
-        <h1 className='mb-2 font-display text-xl font-semibold text-ink'>
+        <h1 className='mb-2 font-display text-title font-semibold text-ink'>
           {t('notFoundTitle')}
         </h1>
         <p className='text-sm text-ink-muted'>{t('notFoundDescription')}</p>

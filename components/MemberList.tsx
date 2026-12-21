@@ -201,8 +201,8 @@ export default function MemberList({
                 type='button'
                 onClick={() => setShowCreateMember(true)}
                 className='vui-btn'
-                data-variant='primary'>
-                <Plus className='size-4' strokeWidth={2.5} />
+                data-variant='secondary'>
+                <Plus className='size-4' strokeWidth={2.5} aria-hidden='true' />
                 {t('addMember')}
               </button>
             )}

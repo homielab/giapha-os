@@ -50,14 +50,14 @@ export function TreeExpandToggle({
         e.preventDefault()
         onToggle(e.currentTarget)
       }}
-      className='absolute -bottom-3 left-1/2 z-100 flex size-6 -translate-x-1/2 items-center justify-center rounded-full border border-line bg-raised text-ink-muted transition-colors hover:border-primary/30 hover:text-primary'
+      className='absolute -bottom-3 left-1/2 z-100 flex size-6 -translate-x-1/2 items-center justify-center rounded-full border border-line-strong bg-raised text-ink-muted transition-colors hover:border-primary hover:text-primary'
       title={isCollapsed ? t('expand') : t('collapse')}
       aria-label={t('branchOf', { name })}
       aria-expanded={!isCollapsed}>
       {isCollapsed ? (
-        <Plus className='h-3.5 w-3.5' />
+        <Plus className='size-3.5' aria-hidden='true' />
       ) : (
-        <Minus className='h-3.5 w-3.5' />
+        <Minus className='size-3.5' aria-hidden='true' />
       )}
     </button>
   )

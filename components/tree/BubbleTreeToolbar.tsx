@@ -25,14 +25,14 @@ export default function BubbleTreeToolbar({
 }: BubbleTreeToolbarProps) {
   const { t } = useI18n()
   return (
-    <div className='flex h-10 items-center gap-1 rounded-full border border-line bg-raised/80 px-1'>
+    <div className='flex h-10 items-center gap-1 rounded-md border border-line-strong bg-raised px-1'>
       <button
         type='button'
         onClick={() => onZoomChange(Math.max(0.1, zoomLevel - 0.1))}
-        className='flex size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink focus:ring-2 focus:ring-focus focus:outline-none'
+        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-sunken hover:text-ink'
         aria-label={t('zoomOut')}
         title={t('zoomOut')}>
-        <Minus className='size-4' />
+        <Minus className='size-4' aria-hidden='true' />
       </button>
       <input
         type='range'
@@ -51,32 +51,32 @@ export default function BubbleTreeToolbar({
       <button
         type='button'
         onClick={() => onZoomChange(Math.min(4, zoomLevel + 0.1))}
-        className='flex size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink focus:ring-2 focus:ring-focus focus:outline-none'
+        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-sunken hover:text-ink'
         aria-label={t('zoomIn')}
         title={t('zoomIn')}>
-        <Plus className='size-4' />
+        <Plus className='size-4' aria-hidden='true' />
       </button>
       <div className='mx-0.5 h-5 w-px bg-line' aria-hidden='true' />
       <button
         type='button'
         onClick={onResetZoom}
-        className='flex size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink focus:ring-2 focus:ring-focus focus:outline-none'
+        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-sunken hover:text-ink'
         aria-label={t('resetZoomLevel')}
         title={t('resetZoomLevel')}>
-        <Scan className='size-4' />
+        <Scan className='size-4' aria-hidden='true' />
       </button>
       <div className='mx-0.5 h-5 w-px bg-line' aria-hidden='true' />
       <button
         type='button'
         onClick={onToggleFullscreen}
-        className='flex size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink focus:ring-2 focus:ring-focus focus:outline-none'
+        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-sunken hover:text-ink'
         aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
         aria-pressed={isFullscreen}
         title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>
         {isFullscreen ? (
-          <Minimize2 className='size-4' />
+          <Minimize2 className='size-4' aria-hidden='true' />
         ) : (
-          <Maximize2 className='size-4' />
+          <Maximize2 className='size-4' aria-hidden='true' />
         )}
       </button>
     </div>

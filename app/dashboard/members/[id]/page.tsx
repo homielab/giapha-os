@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import DeleteMemberButton from '@/components/DeleteMemberButton'
 import MemberPhotoStrip from '@/components/MemberPhotoStrip'
 import PrintButton from '@/components/PrintButton'
+import { buttonProps } from '@/components/ui/vui'
 import ViewOnTreeLink from '@/components/ViewOnTreeLink'
 import MemberDetailContent from '@/context/MemberDetailContent'
 import { getServerTranslations } from '@/lib/i18n/server'
@@ -66,18 +67,16 @@ export default async function MemberDetailPage({ params }: PageProps) {
   ])
 
   return (
-    <div className='relative flex w-full flex-1 flex-col pb-8'>
-      {/* Decorative background blurs */}
-      {/* <div className="absolute -top-[20%] left-0 w-[500px] h-[500px] bg-primary-soft/20 rounded-full blur-[120px] pointer-events-none" /> */}
-      {/* <div className="absolute top-[40%] right-0 w-[400px] h-[400px] bg-line/20 rounded-full blur-[100px] pointer-events-none" /> */}
-
-      <div className='relative z-20 mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 print:hidden'>
+    <div className='flex w-full flex-1 flex-col pb-8'>
+      <div className='mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 print:hidden'>
         <div className='flex items-center gap-3'>
           <Link
             href='/dashboard/members'
-            className='-ml-2 rounded-full p-2 text-ink-muted transition-colors hover:bg-sunken hover:text-ink-muted'
-            title={t('backToMembers')}>
-            <ArrowLeft className='size-5' />
+            {...buttonProps({ variant: 'quiet', iconOnly: true })}
+            className='vui-btn -ml-2'
+            title={t('backToMembers')}
+            aria-label={t('backToMembers')}>
+            <ArrowLeft className='size-5' aria-hidden='true' />
           </Link>
           <h1 className='font-display text-title font-semibold text-ink'>
             {t('memberDetails')}
@@ -95,7 +94,7 @@ export default async function MemberDetailPage({ params }: PageProps) {
               <Link
                 href={`/dashboard/members/${id}/edit`}
                 className='vui-btn w-full flex-1 sm:w-auto sm:flex-none'
-                data-variant='secondary'>
+                data-variant='primary'>
                 {t('editMember')}
               </Link>
               <DeleteMemberButton
@@ -107,8 +106,8 @@ export default async function MemberDetailPage({ params }: PageProps) {
         </div>
       </div>
 
-      <main className='relative z-10 mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8 print:max-w-none print:p-0'>
-        <div className='overflow-hidden rounded-lg border border-line bg-raised/60 transition-shadow duration-300 print:rounded-none print:border-0'>
+      <main className='mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8 print:max-w-none print:p-0'>
+        <div className='overflow-hidden rounded-lg border border-line bg-raised print:rounded-none print:border-0'>
           <MemberDetailContent
             person={person}
             privateData={privateData}

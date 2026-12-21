@@ -27,16 +27,18 @@ export default function DiscardChangesDialog({
       aria-describedby={bodyId}
       className='items-center justify-center p-4 outline-none open:flex'>
       <div
-        className='absolute inset-0 cursor-pointer bg-scrim/40 backdrop-blur-sm'
+        className='absolute inset-0 cursor-pointer bg-scrim/60'
         onClick={onKeepEditing}
       />
-      <div className='relative z-10 w-full max-w-md rounded-lg border border-line bg-raised p-6'>
+      <div className='relative z-10 w-full max-w-md rounded-lg bg-raised p-6 shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)]'>
         <div className='flex items-start gap-4'>
-          <div className='mt-1 shrink-0 rounded-full bg-primary-soft/60 p-3 text-primary'>
+          <div className='mt-1 shrink-0 rounded-full bg-accent-soft p-3 text-accent'>
             <AlertTriangle className='size-6' aria-hidden='true' />
           </div>
           <div>
-            <h3 id={titleId} className='text-lg font-semibold text-ink'>
+            <h3
+              id={titleId}
+              className='font-display text-lg font-semibold text-ink'>
               {t('discardChangesTitle')}
             </h3>
             <p id={bodyId} className='mt-2 text-sm text-ink-muted'>
@@ -49,7 +51,7 @@ export default function DiscardChangesDialog({
             type='button'
             onClick={onDiscard}
             className='vui-btn'
-            data-variant='secondary'>
+            data-variant='danger'>
             {t('discardChanges')}
           </button>
           <button

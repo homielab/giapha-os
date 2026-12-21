@@ -7,6 +7,7 @@ import DashboardHeader from '@/components/DashboardHeader'
 import Footer from '@/components/Footer'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import LogoutButton from '@/components/LogoutButton'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { UserProvider } from '@/components/UserProvider'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { getProfile, getUser } from '@/utils/supabase/queries'
@@ -26,8 +27,8 @@ export default async function DashboardLayout({
 
   if (!profile?.is_active) {
     return (
-      <div className='flex min-h-screen flex-col bg-canvas font-sans text-primary'>
-        <header className='sticky top-0 z-30 border-b border-line bg-raised/80 transition-colors duration-200'>
+      <div className='flex min-h-screen flex-col bg-canvas font-sans text-ink'>
+        <header className='sticky top-0 z-30 border-b border-line bg-raised'>
           <div className='mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8'>
             <div className='flex items-center gap-4'>
               <Link href='/' className='group flex items-center gap-2'>
@@ -38,6 +39,11 @@ export default async function DashboardLayout({
             </div>
             <div className='flex items-center gap-3'>
               <LanguageSwitcher />
+              <ThemeToggle
+                data-size={undefined}
+                toDarkLabel={t('themeToDark')}
+                toLightLabel={t('themeToLight')}
+              />
               <div className='w-32'>
                 <LogoutButton />
               </div>
@@ -46,8 +52,9 @@ export default async function DashboardLayout({
         </header>
         <main className='flex flex-1 flex-col items-center justify-center p-4'>
           <div className='w-full max-w-md rounded-lg bg-raised p-8 text-center shadow-sm'>
-            <div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft text-primary'>
+            <div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent'>
               <svg
+                aria-hidden='true'
                 className='size-8'
                 fill='none'
                 stroke='currentColor'
@@ -60,10 +67,10 @@ export default async function DashboardLayout({
                 />
               </svg>
             </div>
-            <h2 className='mb-2 font-display text-2xl font-semibold text-ink'>
+            <h2 className='mb-2 font-display text-title font-semibold text-ink'>
               {t('pendingTitle')}
             </h2>
-            <p className='text-ink-muted'>{t('pendingDescription')}</p>
+            <p className='text-sm text-ink-muted'>{t('pendingDescription')}</p>
             <p className='mt-4 text-sm text-ink-muted italic'>
               {t('pendingNote')}
             </p>
@@ -76,7 +83,7 @@ export default async function DashboardLayout({
 
   return (
     <UserProvider user={user} profile={profile}>
-      <div className='flex min-h-screen flex-col bg-canvas font-sans text-primary print:bg-raised'>
+      <div className='flex min-h-screen flex-col bg-canvas font-sans text-ink print:bg-raised'>
         <DashboardHeader />
         {children}
         <Footer

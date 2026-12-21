@@ -111,7 +111,7 @@ export default function GalleryClient({
               <h1 className='font-display text-title font-semibold text-ink'>
                 {t('galleryTitle')}
               </h1>
-              <p className='mt-2 text-sm text-ink-muted sm:text-sm'>
+              <p className='mt-2 text-sm text-ink-muted'>
                 {t('galleryDescription')}
               </p>
             </div>
@@ -135,10 +135,11 @@ export default function GalleryClient({
 
             {isAdmin && (
               <button
+                type='button'
                 onClick={() => setIsModalOpen(true)}
-                className='vui-btn whitespace-nowrap'
+                className='vui-btn'
                 data-variant='primary'>
-                <Plus className='size-5' />
+                <Plus className='size-4' aria-hidden='true' />
                 <span>{t('addImage')}</span>
               </button>
             )}
@@ -148,7 +149,7 @@ export default function GalleryClient({
         {viewMode && memberId && items.length === 0 ? (
           <p
             role='status'
-            className='rounded-lg border border-line bg-raised px-4 py-16 text-center text-ink-muted'>
+            className='rounded-lg border border-line bg-raised px-4 py-16 text-center text-sm text-ink-muted'>
             {t('galleryFilterEmpty', { name: member?.full_name ?? '' })}
           </p>
         ) : viewMode ? (
@@ -175,15 +176,19 @@ export default function GalleryClient({
                 href={galleryHref({ page: page - 1, member: memberId })}
                 className='vui-btn'
                 data-variant='secondary'
-                aria-label={t('previousPage')}>
-                <ChevronLeft className='size-4' />
+                data-icon
+                aria-label={t('previousPage')}
+                title={t('previousPage')}>
+                <ChevronLeft className='size-4' aria-hidden='true' />
               </Link>
             ) : (
               <span
                 aria-hidden='true'
-                className='vui-btn pointer-events-none opacity-40'
-                data-variant='secondary'>
-                <ChevronLeft className='size-4' />
+                aria-disabled='true'
+                className='vui-btn pointer-events-none'
+                data-variant='secondary'
+                data-icon>
+                <ChevronLeft className='size-4' aria-hidden='true' />
               </span>
             )}
             <span className='text-sm text-ink-muted'>
@@ -194,15 +199,19 @@ export default function GalleryClient({
                 href={galleryHref({ page: page + 1, member: memberId })}
                 className='vui-btn'
                 data-variant='secondary'
-                aria-label={t('nextPage')}>
-                <ChevronRight className='size-4' />
+                data-icon
+                aria-label={t('nextPage')}
+                title={t('nextPage')}>
+                <ChevronRight className='size-4' aria-hidden='true' />
               </Link>
             ) : (
               <span
                 aria-hidden='true'
-                className='vui-btn pointer-events-none opacity-40'
-                data-variant='secondary'>
-                <ChevronRight className='size-4' />
+                aria-disabled='true'
+                className='vui-btn pointer-events-none'
+                data-variant='secondary'
+                data-icon>
+                <ChevronRight className='size-4' aria-hidden='true' />
               </span>
             )}
           </nav>

@@ -32,16 +32,19 @@ export default function MemberListToolbar({
   const { setShowCreateMember } = useMemberListView()
 
   return (
-    <div className='relative mb-8'>
-      <div className='relative z-10 flex w-full flex-col items-start justify-between gap-4 rounded-lg border border-line bg-raised/60 p-4 backdrop-blur-xl transition-colors duration-300 sm:flex-row sm:items-center sm:p-5'>
+    <div className='mb-8'>
+      <div className='flex w-full flex-col items-start justify-between gap-4 rounded-lg border border-line bg-raised p-4 sm:flex-row sm:items-center sm:p-5'>
         <div className='flex w-full flex-1 flex-col gap-4 sm:w-auto sm:flex-row'>
           <div className='group relative max-w-sm flex-1'>
-            <Search className='absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-muted transition-colors group-focus-within:text-primary' />
+            <Search
+              className='pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-muted transition-colors group-focus-within:text-primary'
+              aria-hidden='true'
+            />
             <input
               type='search'
               placeholder={t('searchMembers')}
               aria-label={t('searchMembers')}
-              className='w-full rounded-lg border border-line bg-raised/90 py-2.5 pr-10 pl-10 text-sm text-ink placeholder-ink-muted transition-colors focus:border-primary focus:ring-2 focus:ring-focus focus:outline-none [&::-webkit-search-cancel-button]:appearance-none'
+              className='vui-input w-full pr-10 pl-10 [&::-webkit-search-cancel-button]:appearance-none'
               value={searchTerm}
               onChange={(e) => onSearchTermChange(e.target.value)}
               onKeyDown={(e) => {
@@ -53,19 +56,25 @@ export default function MemberListToolbar({
               <button
                 type='button'
                 onClick={() => onSearchTermChange('')}
-                className='absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sunken hover:text-ink'
+                className='vui-btn absolute top-1/2 right-1.5 -translate-y-1/2'
+                data-variant='quiet'
+                data-size='sm'
+                data-icon
                 aria-label={t('clearSearch')}
                 title={t('clearSearch')}>
-                <X className='size-4' />
+                <X className='size-4' aria-hidden='true' />
               </button>
             )}
           </div>
           <div className='flex w-full flex-col items-center gap-2 sm:w-auto sm:flex-row sm:gap-3'>
-            <div className='relative w-full sm:w-auto'>
-              <Filter className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted' />
+            <div className='vui-select-wrap w-full sm:w-auto'>
+              <Filter
+                className='pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-ink-muted'
+                aria-hidden='true'
+              />
               <select
                 aria-label={t('filterLabel')}
-                className='w-full appearance-none rounded-lg border border-line bg-raised/90 py-2.5 pr-8 pl-9 text-sm font-medium text-ink transition hover:border-primary/30 focus:border-primary focus:bg-raised focus:ring-2 focus:ring-focus focus:outline-none sm:w-40'
+                className='vui-select w-full pl-9 sm:w-40'
                 value={filterOption}
                 onChange={(e) => onFilterOptionChange(e.target.value)}>
                 <option value='all'>{t('all')}</option>
@@ -89,26 +98,16 @@ export default function MemberListToolbar({
                   </optgroup>
                 )}
               </select>
-              <div className='pointer-events-none absolute inset-y-0 right-0 flex items-center px-2'>
-                <svg
-                  className='size-4 text-ink-muted'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'>
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    d='M19 9l-7 7-7-7'></path>
-                </svg>
-              </div>
             </div>
 
-            <div className='relative w-full sm:w-auto'>
-              <ArrowUpDown className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted' />
+            <div className='vui-select-wrap w-full sm:w-auto'>
+              <ArrowUpDown
+                className='pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-ink-muted'
+                aria-hidden='true'
+              />
               <select
                 aria-label={t('sortLabel')}
-                className='w-full appearance-none rounded-lg border border-line bg-raised/90 py-2.5 pr-8 pl-9 text-sm font-medium text-ink transition hover:border-primary/30 focus:border-primary focus:bg-raised focus:ring-2 focus:ring-focus focus:outline-none sm:w-52'
+                className='vui-select w-full pl-9 sm:w-52'
                 value={sortOption}
                 onChange={(e) => onSortOptionChange(e.target.value)}>
                 <option value='birth_asc'>{t('birthAsc')}</option>
@@ -120,28 +119,16 @@ export default function MemberListToolbar({
                 <option value='generation_asc'>{t('generationAsc')}</option>
                 <option value='generation_desc'>{t('generationDesc')}</option>
               </select>
-              <div className='pointer-events-none absolute inset-y-0 right-0 flex items-center px-2'>
-                <svg
-                  className='size-4 text-ink-muted'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'>
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    d='M19 9l-7 7-7-7'></path>
-                </svg>
-              </div>
             </div>
           </div>
         </div>
         {canEdit && (
           <button
+            type='button'
             onClick={() => setShowCreateMember(true)}
             className='vui-btn'
             data-variant='primary'>
-            <Plus className='size-4' strokeWidth={2.5} />
+            <Plus className='size-4' strokeWidth={2.5} aria-hidden='true' />
             {t('addMember')}
           </button>
         )}

@@ -50,9 +50,12 @@ export function ModalHeaderActions({
       {isEditing ? (
         /* In edit mode — show back button */
         <button
+          type='button'
           onClick={onBack}
-          className='inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-line bg-sunken/80 px-3 py-2.5 text-sm font-medium text-ink transition-colors duration-300 hover:bg-line'>
-          <ArrowLeft className='size-4' />
+          className='vui-btn shrink-0'
+          data-variant='secondary'
+          aria-label={t('backToPrevious')}>
+          <ArrowLeft className='size-4' aria-hidden='true' />
           <span className='hidden sm:inline'>{t('backToPrevious')}</span>
         </button>
       ) : (
@@ -62,7 +65,7 @@ export function ModalHeaderActions({
             <ViewOnTreeLink
               personId={person.id}
               className='vui-btn'
-              data-variant='primary'
+              data-variant='secondary'
               compact
             />
             {canEdit && (
@@ -70,15 +73,18 @@ export function ModalHeaderActions({
                 <Link
                   href={`/dashboard/members/${person.id}`}
                   className='vui-btn'
-                  data-variant='primary'>
-                  <ExternalLink className='size-4' />
+                  data-variant='secondary'
+                  aria-label={t('view')}>
+                  <ExternalLink className='size-4' aria-hidden='true' />
                   <span className='hidden sm:inline'>{t('view')}</span>
                 </Link>
                 <button
+                  type='button'
                   onClick={onStartEdit}
                   className='vui-btn'
-                  data-variant='primary'>
-                  <Edit2 className='size-4' />
+                  data-variant='primary'
+                  aria-label={t('editMember')}>
+                  <Edit2 className='size-4' aria-hidden='true' />
                   <span className='hidden sm:inline'>{t('editMember')}</span>
                 </button>
               </>
@@ -87,10 +93,14 @@ export function ModalHeaderActions({
         )
       )}
       <button
+        type='button'
         onClick={onClose}
-        className='flex size-10 items-center justify-center rounded-full border border-line bg-sunken/80 text-ink-muted transition-colors hover:bg-line hover:text-ink'
+        className='vui-btn'
+        data-variant='secondary'
+        data-icon
+        title={t('close')}
         aria-label={t('close')}>
-        <X className='size-5' />
+        <X className='size-5' aria-hidden='true' />
       </button>
     </div>
   )
@@ -329,13 +339,15 @@ export default function MemberDetailModal() {
           transition={{ duration: 0.15, ease: 'easeOut' }}
           ref={dialogRef}
           aria-label={dialogLabel}
-          className='items-center justify-center bg-scrim/50 outline-none open:flex sm:p-6'>
+          className='items-center justify-center outline-none open:flex sm:p-6'>
+          {/* Backdrop scrim, also behind a form being edited */}
+          <div className='absolute inset-0 bg-scrim/60' aria-hidden='true' />
           {/* Click-away backdrop (disabled while editing/creating to avoid accidental close) */}
           {!isEditing && !showCreateMember && (
             <button
               type='button'
               aria-label={t('close')}
-              className='absolute inset-0 cursor-pointer'
+              className='absolute inset-0 cursor-pointer bg-transparent'
               onClick={closeModal}
             />
           )}
@@ -352,7 +364,7 @@ export default function MemberDetailModal() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.98, opacity: 0 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='relative flex h-full w-full max-w-4xl flex-col overflow-hidden bg-raised sm:h-[90dvh] sm:rounded-lg sm:border sm:border-line'>
+            className='relative flex h-full w-full max-w-4xl flex-col overflow-hidden bg-raised shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)] sm:h-[90dvh] sm:rounded-lg'>
             <ModalHeaderActions
               isEditing={isEditing}
               canEdit={canEdit}

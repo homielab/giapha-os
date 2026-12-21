@@ -44,8 +44,9 @@ export default function KinshipGuideSections() {
 
   return (
     <div className='space-y-4 border-t border-line pt-6'>
-      <div className='flex flex-wrap items-center gap-6'>
+      <div className='flex flex-wrap items-center gap-2'>
         <button
+          type='button'
           onClick={() => {
             setShowGuide((v) => !v)
             if (!showGuide) {
@@ -53,11 +54,13 @@ export default function KinshipGuideSections() {
               setShowRegional(false)
             }
           }}
-          className={`flex items-center gap-2 text-sm font-medium transition-colors ${showGuide ? 'text-primary' : 'text-ink-muted hover:text-primary'}`}>
-          <Info className='size-4' />
+          aria-pressed={showGuide}
+          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showGuide ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-sunken hover:text-ink'}`}>
+          <Info className='size-4' aria-hidden='true' />
           {t('usageGuide')}
         </button>
         <button
+          type='button'
           onClick={() => {
             setShowReference((v) => !v)
             if (!showReference) {
@@ -65,11 +68,13 @@ export default function KinshipGuideSections() {
               setShowRegional(false)
             }
           }}
-          className={`flex items-center gap-2 text-sm font-medium transition-colors ${showReference ? 'text-primary' : 'text-ink-muted hover:text-primary'}`}>
-          <BookOpen className='size-4' />
+          aria-pressed={showReference}
+          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showReference ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-sunken hover:text-ink'}`}>
+          <BookOpen className='size-4' aria-hidden='true' />
           {t('kinshipReference')}
         </button>
         <button
+          type='button'
           onClick={() => {
             setShowRegional((v) => !v)
             if (!showRegional) {
@@ -77,8 +82,9 @@ export default function KinshipGuideSections() {
               setShowReference(false)
             }
           }}
-          className={`flex items-center gap-2 text-sm font-medium transition-colors ${showRegional ? 'text-primary' : 'text-ink-muted hover:text-primary'}`}>
-          <ArrowLeftRight className='size-4' />
+          aria-pressed={showRegional}
+          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showRegional ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-sunken hover:text-ink'}`}>
+          <ArrowLeftRight className='size-4' aria-hidden='true' />
           {t('regionalTerms')}
         </button>
       </div>
@@ -94,12 +100,9 @@ export default function KinshipGuideSections() {
             className='overflow-hidden'>
             <div className='space-y-5 pb-2'>
               {/* How it works */}
-              <div className='rounded-lg border border-info/30 bg-info-soft/60 p-5'>
-                <p className='mb-3 flex items-center gap-2 text-sm font-medium text-info'>
-                  <Info className='size-4' />
-                  {t('howItWorks')}
-                </p>
-                <ol className='space-y-2 text-sm text-info'>
+              <div className='vui-alert' data-tone='info'>
+                <p className='vui-alert-title text-sm'>{t('howItWorks')}</p>
+                <ol className='vui-alert-text space-y-2 text-sm'>
                   <li className='flex gap-2'>
                     <span className='shrink-0 font-medium'>1.</span>
                     {t('guideStep1')}
@@ -124,22 +127,33 @@ export default function KinshipGuideSections() {
               </div>
 
               {/* Data requirements */}
-              <div className='rounded-lg border border-primary/30 bg-primary-soft/60 p-5'>
-                <p className='mb-2 flex items-center gap-2 text-sm font-medium text-primary'>
-                  <Info className='size-4' />
+              <div className='vui-alert' data-tone='accent'>
+                <p className='vui-alert-title text-sm'>
                   {t('dataRequirements')}
                 </p>
-                <ul className='space-y-1.5 text-sm text-primary'>
+                <ul className='vui-alert-text space-y-1.5 text-sm'>
                   <li className='flex gap-2'>
-                    <span className='shrink-0 text-primary'>•</span>
+                    <span
+                      className='shrink-0 text-ink-muted'
+                      aria-hidden='true'>
+                      •
+                    </span>
                     {t('dataRequirement1')}
                   </li>
                   <li className='flex gap-2'>
-                    <span className='shrink-0 text-primary'>•</span>
+                    <span
+                      className='shrink-0 text-ink-muted'
+                      aria-hidden='true'>
+                      •
+                    </span>
                     {t('dataRequirement2')}
                   </li>
                   <li className='flex gap-2'>
-                    <span className='shrink-0 text-primary'>•</span>
+                    <span
+                      className='shrink-0 text-ink-muted'
+                      aria-hidden='true'>
+                      •
+                    </span>
                     {t('dataRequirement3')}
                   </li>
                 </ul>
@@ -158,8 +172,8 @@ export default function KinshipGuideSections() {
             className='overflow-hidden'>
             <div className='space-y-5 pb-2'>
               {/* Reference table */}
-              <div className='overflow-hidden rounded-lg border border-line bg-raised/80'>
-                <div className='border-b border-line bg-canvas/50 px-5 py-3'>
+              <div className='overflow-hidden rounded-lg border border-line bg-raised'>
+                <div className='border-b border-line bg-sunken px-5 py-3'>
                   <p className='text-sm font-medium text-ink-muted'>
                     {t('referenceTableTitle')}
                   </p>
@@ -169,7 +183,7 @@ export default function KinshipGuideSections() {
                     <div
                       key={row[0]}
                       className='flex items-start gap-4 px-5 py-3'>
-                      <span className='w-48 shrink-0 text-sm font-medium text-primary'>
+                      <span className='w-48 shrink-0 text-sm font-medium text-ink'>
                         {t(row[0])}
                       </span>
                       <div className='min-w-0'>
@@ -196,20 +210,20 @@ export default function KinshipGuideSections() {
             className='overflow-hidden'>
             <div className='space-y-5 pb-2'>
               {/* Regional Reference table */}
-              <div className='overflow-hidden rounded-lg border border-line bg-raised/80'>
-                <div className='border-b border-line bg-canvas/50 px-5 py-3'>
+              <div className='overflow-hidden rounded-lg border border-line bg-raised'>
+                <div className='border-b border-line bg-sunken px-5 py-3'>
                   <p className='text-sm font-medium text-ink-muted'>
                     {t('regionalDescription')}
                   </p>
                 </div>
                 <div className='overflow-x-auto'>
                   <table className='w-full text-left text-sm'>
-                    <thead className='border-b border-line bg-canvas/30 text-sm text-ink-muted'>
+                    <thead className='border-b border-line bg-sunken text-sm text-ink-muted'>
                       <tr>
-                        <th className='w-1/2 border-r border-line px-5 py-3 font-medium text-success'>
+                        <th className='w-1/2 border-r border-line px-5 py-3 font-medium'>
                           {t('referenceColumn')}
                         </th>
-                        <th className='w-1/2 px-5 py-3 font-medium text-primary'>
+                        <th className='w-1/2 px-5 py-3 font-medium'>
                           {t('alternateNames')}
                         </th>
                       </tr>
@@ -218,7 +232,7 @@ export default function KinshipGuideSections() {
                       {REGIONAL_TERMS.map((row) => (
                         <tr
                           key={row[0]}
-                          className='transition-colors hover:bg-canvas/50'>
+                          className='transition-colors hover:bg-sunken'>
                           <td className='border-r border-line px-5 py-3 font-medium text-ink'>
                             {t(row[0])}
                           </td>
@@ -233,15 +247,12 @@ export default function KinshipGuideSections() {
               </div>
 
               {/* Fun facts */}
-              <div className='rounded-lg border border-info/30 bg-info-soft/60 p-5'>
-                <p className='mb-4 flex items-center gap-2 text-sm font-medium text-info'>
-                  <Info className='size-4' />
+              <div className='vui-alert' data-tone='info'>
+                <p className='vui-alert-title text-sm'>
                   {t('regionalFactsTitle')}
                 </p>
-                <div className='mt-5 border-t border-info/30 pt-4'>
-                  <p className='font-medium text-info'>
-                    {t('regionalFactsHeading')}
-                  </p>
+                <div className='vui-alert-text mt-2 border-t border-line pt-3 text-sm'>
+                  <p className='font-medium'>{t('regionalFactsHeading')}</p>
                   <p className='mt-2 leading-relaxed'>
                     {t('regionalFactsDescription')}
                   </p>

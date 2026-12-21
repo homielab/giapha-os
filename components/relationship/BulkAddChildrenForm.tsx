@@ -1,5 +1,7 @@
 'use client'
 
+import { X } from 'lucide-react'
+
 import {
   BulkChildRow,
   emptyBulkChildRow,
@@ -54,51 +56,54 @@ export default function BulkAddChildrenForm({
   }
 
   return (
-    <div className='mt-4 rounded-lg border border-info/30 bg-info-soft/50 p-4 sm:p-5'>
-      <h4 className='mb-3 text-base font-semibold text-info'>
+    <div className='mt-4 rounded-lg border border-line bg-sunken p-4 [--vui-focus-gap:var(--vui-color-bg-sunken)] sm:p-5'>
+      <h4 className='mb-3 text-base font-semibold text-ink'>
         {t('addBulkChildren')}
       </h4>
 
       <div className='space-y-4'>
-        <div>
-          <label
-            htmlFor='bulk-spouse'
-            className='mb-1 block text-sm font-medium text-ink-muted'>
+        <div className='vui-field'>
+          <label htmlFor='bulk-spouse' className='vui-label'>
             {t('otherParent')}
           </label>
-          <select
-            id='bulk-spouse'
-            name='bulk-spouse'
-            value={selectedSpouseId}
-            onChange={(e) => onSpouseChange(e.target.value)}
-            className='block w-full max-w-full rounded-md border border-line-strong bg-raised p-2 text-sm text-ink transition-colors focus:border-info focus:ring-focus sm:p-2.5'>
-            <option value='unknown'>{t('unknownOtherParent')}</option>
-            {spouseOptions.map((rel) => (
-              <option key={rel.id} value={rel.targetPerson.id}>
-                {rel.targetPerson.full_name} {rel.note ? `(${rel.note})` : ''}
-              </option>
-            ))}
-          </select>
+          <div className='vui-select-wrap'>
+            <select
+              id='bulk-spouse'
+              name='bulk-spouse'
+              value={selectedSpouseId}
+              onChange={(e) => onSpouseChange(e.target.value)}
+              className='vui-select w-full'>
+              <option value='unknown'>{t('unknownOtherParent')}</option>
+              {spouseOptions.map((rel) => (
+                <option key={rel.id} value={rel.targetPerson.id}>
+                  {rel.targetPerson.full_name} {rel.note ? `(${rel.note})` : ''}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div className='space-y-3'>
-          <span className='mb-1 block text-sm font-medium text-ink-muted'>
-            {t('childrenList')}
-          </span>
+          <span className='vui-label block'>{t('childrenList')}</span>
           {bulkChildren.map((child, index) => (
             <div
               key={child.id}
-              className='rounded-lg border border-line bg-raised p-3 sm:p-4'>
+              className='rounded-lg border border-line bg-raised p-3 [--vui-focus-gap:var(--vui-color-bg-raised)] sm:p-4'>
               {/* Header: number + remove */}
               <div className='mb-2.5 flex items-center justify-between'>
-                <span className='rounded-md bg-info-soft px-2 py-0.5 text-sm font-medium text-info'>
+                <span className='vui-tag' data-tone='info'>
                   {t('nthChild', { count: index + 1 })}
                 </span>
                 <button
+                  type='button'
                   onClick={() => removeRow(index)}
-                  className='rounded-md p-1.5 text-sm text-ink-muted transition-colors hover:bg-danger-soft hover:text-danger'
-                  title={t('remove')}>
-                  ✕
+                  className='vui-btn'
+                  data-variant='quiet'
+                  data-size='sm'
+                  data-icon
+                  title={t('remove')}
+                  aria-label={t('remove')}>
+                  <X className='size-4' aria-hidden='true' />
                 </button>
               </div>
               {/* Fields */}
@@ -114,7 +119,7 @@ export default function BulkAddChildrenForm({
                   onChange={(e) =>
                     updateRow(index, { birthOrder: e.target.value })
                   }
-                  className='w-14 shrink-0 rounded-md border border-line-strong bg-canvas px-1 py-2 text-center text-sm text-ink placeholder-ink-muted transition-colors focus:border-info focus:ring-focus'
+                  className='vui-input w-14 shrink-0 px-1 text-center'
                 />
                 <input
                   id={`child-name-${child.id}`}
@@ -125,23 +130,25 @@ export default function BulkAddChildrenForm({
                   maxLength={MAX_NAME}
                   value={child.name}
                   onChange={(e) => updateRow(index, { name: e.target.value })}
-                  className='w-[calc(100%-4rem)] min-w-0 rounded-md border border-line-strong bg-canvas px-3 py-2 text-sm text-ink placeholder-ink-muted transition-colors focus:border-info focus:ring-focus sm:w-auto sm:flex-1'
+                  className='vui-input w-[calc(100%-4rem)] min-w-0 sm:w-auto sm:flex-1'
                 />
-                <select
-                  id={`child-gender-${child.id}`}
-                  name={`child-gender-${child.id}`}
-                  aria-label={t('gender')}
-                  value={child.gender}
-                  onChange={(e) =>
-                    updateRow(index, {
-                      gender: e.target.value as 'male' | 'female' | 'other'
-                    })
-                  }
-                  className='w-[calc(50%-0.25rem)] shrink-0 rounded-md border border-line-strong bg-canvas px-2 py-2 text-sm text-ink transition-colors focus:border-info focus:ring-focus sm:w-24'>
-                  <option value='male'>{t('male')}</option>
-                  <option value='female'>{t('female')}</option>
-                  <option value='other'>{t('otherGender')}</option>
-                </select>
+                <div className='vui-select-wrap w-[calc(50%-0.25rem)] shrink-0 sm:w-28'>
+                  <select
+                    id={`child-gender-${child.id}`}
+                    name={`child-gender-${child.id}`}
+                    aria-label={t('gender')}
+                    value={child.gender}
+                    onChange={(e) =>
+                      updateRow(index, {
+                        gender: e.target.value as 'male' | 'female' | 'other'
+                      })
+                    }
+                    className='vui-select w-full'>
+                    <option value='male'>{t('male')}</option>
+                    <option value='female'>{t('female')}</option>
+                    <option value='other'>{t('otherGender')}</option>
+                  </select>
+                </div>
                 <input
                   id={`child-birth-year-${child.id}`}
                   name={`child-birth-year-${child.id}`}
@@ -152,31 +159,37 @@ export default function BulkAddChildrenForm({
                   onChange={(e) =>
                     updateRow(index, { birthYear: e.target.value })
                   }
-                  className='w-[calc(50%-0.25rem)] shrink-0 rounded-md border border-line-strong bg-canvas px-2 py-2 text-sm text-ink placeholder-ink-muted transition-colors focus:border-info focus:ring-focus sm:w-24'
+                  className='vui-input w-[calc(50%-0.25rem)] shrink-0 sm:w-24'
                 />
               </div>
             </div>
           ))}
 
           <button
+            type='button'
             onClick={addRow}
-            className='w-full rounded-lg border-2 border-dashed border-info/30 bg-info-soft/50 py-2.5 text-sm font-medium text-info transition-colors hover:border-info/30 hover:bg-info-soft'>
+            className='vui-btn w-full'
+            data-variant='secondary'>
             + {t('addRow')}
           </button>
         </div>
 
         <div className='flex gap-2 border-t border-line pt-4'>
           <button
+            type='button'
             onClick={onSave}
             disabled={
               processing || bulkChildren.every((c) => c.name.trim() === '')
             }
-            className='flex-1 rounded-md bg-info py-2 text-sm font-medium text-canvas transition-colors hover:bg-info disabled:opacity-50 sm:rounded-md sm:py-2.5'>
+            className='vui-btn flex-1'
+            data-variant='primary'>
             {processing ? t('saving') : t('saveAll')}
           </button>
           <button
+            type='button'
             onClick={onCancel}
-            className='rounded-md border border-line-strong bg-raised px-4 py-2 text-sm text-ink transition-colors hover:bg-canvas sm:rounded-md sm:py-2.5'>
+            className='vui-btn'
+            data-variant='secondary'>
             {t('cancel')}
           </button>
         </div>

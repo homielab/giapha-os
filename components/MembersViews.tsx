@@ -96,7 +96,7 @@ export default function MembersViews({
 
   return (
     <>
-      <main className='flex flex-1 flex-col overflow-auto bg-canvas/50'>
+      <main className='flex flex-1 flex-col overflow-auto bg-canvas'>
         {currentView !== 'list' && persons.length > 0 && activeRootId && (
           <div className='relative z-20 mx-auto flex w-full max-w-7xl flex-col flex-wrap items-center gap-4 px-4 pt-6 pb-2 sm:flex-row sm:justify-between sm:px-6 lg:px-8'>
             <RootSelector persons={persons} currentRootId={activeRootId} />

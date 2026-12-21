@@ -1,14 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import {
-  AlertCircle,
-  AlertTriangle,
-  CheckCircle2,
-  Loader2,
-  RefreshCw,
-  Sparkles
-} from 'lucide-react'
+import { Loader2, RefreshCw, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 
 import LineagePreviewTable from '@/components/lineage/LineagePreviewTable'
@@ -52,28 +45,30 @@ function LineageActionButtons({
   return (
     <div className='flex flex-col gap-3 sm:flex-row'>
       <button
+        type='button'
         onClick={onCompute}
         disabled={computing || applying}
         className='vui-btn'
         data-variant='secondary'>
         {computing ? (
-          <Loader2 className='size-4 animate-spin' />
+          <Loader2 className='size-4 animate-spin' aria-hidden='true' />
         ) : (
-          <Sparkles className='size-4' />
+          <Sparkles className='size-4' aria-hidden='true' />
         )}
         {computing ? t('calculating') : t('calculate')}
       </button>
 
       {hasChanges && (
         <button
+          type='button'
           onClick={onApply}
           disabled={applying}
           className='vui-btn'
           data-variant='primary'>
           {applying ? (
-            <Loader2 className='size-4 animate-spin' />
+            <Loader2 className='size-4 animate-spin' aria-hidden='true' />
           ) : (
-            <RefreshCw className='size-4' />
+            <RefreshCw className='size-4' aria-hidden='true' />
           )}
           {applying
             ? t('updating')
@@ -230,9 +225,9 @@ function LineageStatusBanners({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             role='alert'
-            className='flex items-start gap-3 rounded-lg border border-danger/30 bg-danger-soft p-4 text-sm font-medium text-danger'>
-            <AlertCircle className='mt-0.5 size-5 shrink-0' />
-            {error}
+            className='vui-alert'
+            data-tone='danger'>
+            <p className='vui-alert-text text-sm'>{error}</p>
           </m.div>
         )}
       </AnimatePresence>
@@ -246,9 +241,11 @@ function LineageStatusBanners({
             exit={{ opacity: 0 }}
             role='status'
             aria-live='polite'
-            className='flex items-center gap-3 rounded-lg border border-success/30 bg-success-soft p-4 text-sm font-medium text-success'>
-            <CheckCircle2 className='size-5 shrink-0' />
-            {t('lineageApplied', { count: changedCount })}
+            className='vui-alert'
+            data-tone='success'>
+            <p className='vui-alert-text text-sm'>
+              {t('lineageApplied', { count: changedCount })}
+            </p>
           </m.div>
         )}
       </AnimatePresence>
@@ -260,9 +257,9 @@ function LineageStatusBanners({
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className='flex items-start gap-3 rounded-lg border border-primary/30 bg-primary-soft p-4 text-sm font-medium text-primary'>
-            <AlertTriangle className='mt-0.5 size-5 shrink-0' />
-            {warning}
+            className='vui-alert'
+            data-tone='accent'>
+            <p className='vui-alert-text text-sm'>{warning}</p>
           </m.div>
         )}
       </AnimatePresence>

@@ -1,10 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { AlertCircle } from 'lucide-react'
 
-import { inputClasses } from '@/components/member/memberFormStyles'
-import { CheckboxIcon } from '@/components/member/MemberGeneralFields'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { MAX_NOTE } from '@/utils/limits'
 import { hasLeapMonth } from '@/utils/memberFormHelpers'
@@ -44,23 +41,16 @@ export default function MemberDeathFields({
 }: MemberDeathFieldsProps) {
   const { t } = useI18n()
   return (
-    <div className='rounded-lg border border-line bg-canvas/50 p-5 md:col-span-2'>
+    <div className='rounded-lg border border-line bg-sunken p-5 md:col-span-2'>
       <div className='flex flex-col gap-4'>
-        <label className='group flex items-center gap-3'>
-          <div className='relative flex items-center'>
-            <input
-              type='checkbox'
-              checked={isDeceased}
-              onChange={(e) => onDeceasedChange(e.target.checked)}
-              className='peer sr-only'
-            />
-            <div className='flex size-5 items-center justify-center rounded border-2 border-line-strong transition-colors peer-checked:border-ink peer-checked:bg-line-strong'>
-              <CheckboxIcon checked={isDeceased} />
-            </div>
-          </div>
-          <span className='text-sm font-medium text-ink transition-colors group-hover:text-ink'>
-            {t('deceasedStatus')}
-          </span>
+        <label className='vui-check text-sm font-medium'>
+          <input
+            type='checkbox'
+            checked={isDeceased}
+            onChange={(e) => onDeceasedChange(e.target.checked)}
+            className='vui-checkbox'
+          />
+          {t('deceasedStatus')}
         </label>
       </div>
 
@@ -71,17 +61,15 @@ export default function MemberDeathFields({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             className='mt-5 overflow-hidden'>
-            <p className='mb-4 text-sm text-ink-muted italic'>
-              {t('dateHint')}
-            </p>
+            <p className='vui-hint mb-4'>{t('dateHint')}</p>
 
             <div className='flex flex-col gap-5'>
               {/* Lunar Date */}
-              <div>
+              <div className='vui-field'>
                 <label
                   id='member-lunar-death-date-label'
                   htmlFor='member-lunar-death-day'
-                  className='mb-2 block text-sm font-medium text-ink'>
+                  className='vui-label'>
                   {t('lunarDeathDate')}
                 </label>
                 <div
@@ -98,7 +86,7 @@ export default function MemberDeathFields({
                     max='30'
                     value={deathLunarDay}
                     onChange={(e) => onLunarChange('day', e.target.value)}
-                    className={inputClasses}
+                    className='vui-input w-full'
                   />
                   <input
                     type='number'
@@ -109,7 +97,7 @@ export default function MemberDeathFields({
                     max='12'
                     value={deathLunarMonth}
                     onChange={(e) => onLunarChange('month', e.target.value)}
-                    className={inputClasses}
+                    className='vui-input w-full'
                   />
                   <input
                     type='number'
@@ -120,16 +108,16 @@ export default function MemberDeathFields({
                     placeholder={t('year')}
                     value={deathLunarYear}
                     onChange={(e) => onLunarChange('year', e.target.value)}
-                    className={inputClasses}
+                    className='vui-input w-full'
                   />
                 </div>
                 {hasLeapMonth(deathLunarMonth, deathLunarYear) && (
-                  <label className='mt-2 flex items-center gap-2 text-sm text-ink-muted'>
+                  <label className='vui-check mt-1 text-sm'>
                     <input
                       type='checkbox'
                       checked={deathLunarLeap}
                       onChange={(e) => onLunarLeapChange(e.target.checked)}
-                      className='size-4 rounded border-line-strong'
+                      className='vui-checkbox'
                     />
                     {t('lunarLeapMonth')}
                   </label>
@@ -137,11 +125,11 @@ export default function MemberDeathFields({
               </div>
 
               {/* Solar Date */}
-              <div>
+              <div className='vui-field'>
                 <label
                   id='member-death-date-label'
                   htmlFor='member-death-day'
-                  className='mb-2 block text-sm font-medium text-ink'>
+                  className='vui-label'>
                   {t('solarDeathDate')}
                 </label>
                 <div
@@ -158,7 +146,7 @@ export default function MemberDeathFields({
                     max='31'
                     value={deathDay}
                     onChange={(e) => onSolarChange('day', e.target.value)}
-                    className={inputClasses}
+                    className='vui-input w-full'
                   />
                   <input
                     type='number'
@@ -169,7 +157,7 @@ export default function MemberDeathFields({
                     max='12'
                     value={deathMonth}
                     onChange={(e) => onSolarChange('month', e.target.value)}
-                    className={inputClasses}
+                    className='vui-input w-full'
                   />
                   <input
                     type='number'
@@ -180,16 +168,14 @@ export default function MemberDeathFields({
                     placeholder={t('year')}
                     value={deathYear}
                     onChange={(e) => onSolarChange('year', e.target.value)}
-                    className={inputClasses}
+                    className='vui-input w-full'
                   />
                 </div>
               </div>
 
               {/* Burial place */}
-              <div>
-                <label
-                  htmlFor='member-burial-place'
-                  className='mb-2 block text-sm font-medium text-ink'>
+              <div className='vui-field'>
+                <label htmlFor='member-burial-place' className='vui-label'>
                   {t('burialPlace')}
                 </label>
                 <input
@@ -199,7 +185,7 @@ export default function MemberDeathFields({
                   maxLength={MAX_NOTE}
                   value={burialPlace}
                   onChange={(e) => onBurialPlaceChange(e.target.value)}
-                  className={inputClasses}
+                  className='vui-input w-full'
                 />
               </div>
             </div>
@@ -213,8 +199,7 @@ export default function MemberDeathFields({
 export function DeceasedPhoneWarning() {
   const { t } = useI18n()
   return (
-    <p className='mt-1.5 flex items-center gap-1 text-sm font-medium text-danger'>
-      <AlertCircle className='size-3' />
+    <p id='member-phone-hint' className='vui-hint'>
       {t('deceasedPhone')}
     </p>
   )
