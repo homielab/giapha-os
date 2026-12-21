@@ -5,7 +5,7 @@
     "": {
       "name": "giapha-os",
       "dependencies": {
-        "@homielab/vui": "0.4.0",
+        "@homielab/vui": "0.6.0",
         "@supabase/ssr": "^0.12.7",
         "@supabase/supabase-js": "^2.119.2",
         "d3-drag": "^3.0.1",
@@ -114,7 +114,7 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
-    "@homielab/vui": ["@homielab/vui@0.4.0", "", {}, "sha512-kq8iDJ8VSWAymOMxThIJPdbm77YxuQehUtiS8AgW1gTvf9gp3Z+cxgMm1EFaKxTOcjiSWz/hLttd14PpznWzng=="],
+    "@homielab/vui": ["@homielab/vui@0.6.0", "", {}, "sha512-QhWkmeTL18Ztkri6XM3OoD58LGoTZ6R7Q66jjTEMJ7JFRkj5bfSUScOARy1O566g502QzZxVQpERt577WQak4Q=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
