@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.9.1] - 2026-12-21
+
+### Fixed
+
+- Dark theme: fills inside cards (family groups, descendants, contact details, event chips, neutral labels, locked fields) are a soft tint instead of near-black wells, and names and small headings use the sans font, so the dark theme is easier to read.
+- Phones: the dashboard header shows the logo, search and account menu only; language and theme moved into the account menu. The user list shows one card per user instead of a table cut off at the side, and the data cards give their text the full width.
+- Member details: the note next to an in-law (for example "daughter-in-law, wife of …") is plain grey text instead of red italics.
+
 ## [2.9.0] - 2026-12-21
 
 ### Changed
