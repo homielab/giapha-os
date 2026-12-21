@@ -15,6 +15,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 
+import LanguageSwitcher from '@/components/LanguageSwitcher'
+import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -116,7 +118,7 @@ export default function HeaderMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-lg bg-raised py-2 shadow-md'>
+            className='absolute right-0 z-50 mt-2 max-h-[calc(100dvh-5rem)] w-64 overflow-y-auto rounded-lg bg-raised py-2 shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)]'>
             <div className='border-b border-line px-4 py-3'>
               <p className='mb-0.5 text-sm font-medium text-ink-muted'>
                 {t('account')}
@@ -124,6 +126,15 @@ export default function HeaderMenu() {
               <p className='truncate text-sm font-medium text-ink'>
                 {userEmail}
               </p>
+            </div>
+            {/* Phones: the header has no room for these */}
+            <div className='flex items-center gap-2 border-b border-line px-4 py-3 sm:hidden'>
+              <LanguageSwitcher />
+              <ThemeToggle
+                data-size={undefined}
+                toDarkLabel={t('themeToDark')}
+                toLightLabel={t('themeToLight')}
+              />
             </div>
             <div className='py-1'>
               {links.map(({ href, icon: Icon, label }) => (

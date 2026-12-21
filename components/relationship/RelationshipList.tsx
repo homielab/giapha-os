@@ -86,12 +86,12 @@ export default function RelationshipList({
                           {rel.targetPerson.full_name}
                         </span>
                         {rel.note && (
-                          <span className='mt-0.5 text-sm font-medium text-primary italic'>
+                          <span className='mt-0.5 text-sm text-ink-muted'>
                             ({rel.note})
                           </span>
                         )}
                         {rel.type === 'adopted_child' && (
-                          <span className='mt-0.5 text-sm text-ink-muted italic'>
+                          <span className='mt-0.5 text-sm text-ink-muted'>
                             ({t('adoptedChild')})
                           </span>
                         )}

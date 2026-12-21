@@ -192,8 +192,8 @@ export default function AdminUserList({
 
       <div className='overflow-hidden rounded-lg border border-line bg-raised'>
         <div className='custom-scrollbar overflow-x-auto'>
-          <table className='w-full text-left text-sm whitespace-nowrap'>
-            <thead className='border-b border-line bg-sunken'>
+          <table className='w-full text-left text-sm whitespace-nowrap max-md:block'>
+            <thead className='border-b border-line bg-sunken max-md:hidden'>
               <tr>
                 <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
                   {t('adminEmail')}
@@ -212,7 +212,7 @@ export default function AdminUserList({
                 </th>
               </tr>
             </thead>
-            <tbody className='divide-y divide-line'>
+            <tbody className='divide-y divide-line max-md:block'>
               {users.map((user) => (
                 <AdminUserRow
                   key={user.id}
@@ -227,7 +227,7 @@ export default function AdminUserList({
               {users.length === 0 && (
                 <tr>
                   <td
-                    colSpan={4}
+                    colSpan={5}
                     className='px-6 py-8 text-center text-ink-muted'>
                     {t('adminNoUsers')}
                   </td>
