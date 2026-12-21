@@ -34,7 +34,7 @@ Phù hợp với người Việt Nam.
 - **Phòng trưng bày ảnh**: lưu ảnh gia đình, gắn thẻ thành viên có trong ảnh.
 - **Sao lưu và phục hồi**: xuất/nhập JSON, CSV, GEDCOM; thay toàn bộ cây hoặc thêm một nhánh vào cây hiện có.
 - **Bảo mật**: phân quyền Admin, Editor, Member; dữ liệu được bảo vệ bằng Supabase.
-- **Đa thiết bị, hai ngôn ngữ**: dùng tốt trên máy tính và điện thoại, chuyển giữa tiếng Việt và tiếng Anh, thêm được vào màn hình chính.
+- **Đa thiết bị, hai ngôn ngữ, hai giao diện**: dùng tốt trên máy tính và điện thoại, chuyển giữa tiếng Việt và tiếng Anh, giao diện sáng (Men ngọc) và tối (Sơn mài), thêm được vào màn hình chính.
 
 Mô tả đầy đủ từng tính năng: [docs/vi/tinh-nang.md](docs/vi/tinh-nang.md).
 
@@ -49,6 +49,8 @@ Mô tả đầy đủ từng tính năng: [docs/vi/tinh-nang.md](docs/vi/tinh-na
 ![Sơ đồ cây](docs/screenshots/tree.png)
 
 ![Tìm danh xưng](docs/screenshots/kinship.png)
+
+![Giao diện tối](docs/screenshots/tree-dark.png)
 
 Xem thêm ảnh khác: [docs/screenshots/](docs/screenshots/)
 
@@ -83,6 +85,10 @@ Sau đó vào `/dashboard/upgrade` để chạy các migration database còn thi
 3. **Member (Thành viên):** xem sơ đồ gia phả và thống kê; thêm, sửa, xoá sự kiện do chính mình tạo.
 
 Tài khoản đăng ký sau người đầu tiên là **Member** và phải chờ admin duyệt. Xem [docs/vi/tai-khoan.md](docs/vi/tai-khoan.md).
+
+## Giao diện
+
+Giao diện dùng [Vietnam UI](https://vui.homielab.com) (`@homielab/vui`), bộ thiết kế lấy cảm hứng từ men ngọc, sơn mài và hoa sen. Quy tắc khi sửa giao diện: [DESIGN.md](DESIGN.md).
 
 ## Đóng góp
 

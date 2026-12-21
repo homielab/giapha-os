@@ -34,7 +34,7 @@ Designed primarily for Vietnamese families.
 - **Photo gallery**: keep family photos and tag the members in them.
 - **Backup and restore**: export and import JSON, CSV and GEDCOM; replace the whole tree or add a branch to the current one.
 - **Security**: Admin, Editor and Member roles, with data protected by Supabase.
-- **Responsive, bilingual**: works on desktop and mobile, switches between Vietnamese and English, and can be added to the home screen.
+- **Responsive, bilingual, light and dark**: works on desktop and mobile, switches between Vietnamese and English and between a light (Men ngọc) and a dark (Sơn mài) theme, and can be added to the home screen.
 
 Every feature in full: [docs/en/features.md](docs/en/features.md).
 
@@ -49,6 +49,8 @@ Every feature in full: [docs/en/features.md](docs/en/features.md).
 ![Family tree](docs/screenshots/tree.png)
 
 ![Kinship finder](docs/screenshots/kinship.png)
+
+![Dark theme](docs/screenshots/tree-dark.png)
 
 More screenshots: [docs/screenshots/](docs/screenshots/)
 
@@ -83,6 +85,10 @@ Then open `/dashboard/upgrade` to run any missing database migrations. Back up y
 3. **Member**: can view the family tree and statistics, and add, edit or delete the custom events they created.
 
 Accounts registered after the first one are **Members** and wait for admin approval. See [docs/en/accounts.md](docs/en/accounts.md).
+
+## Design
+
+The interface uses [Vietnam UI](https://vui.homielab.com) (`@homielab/vui`), a design system drawn from Vietnamese celadon, lacquer and the lotus. Rules for UI changes: [DESIGN.md](DESIGN.md).
 
 ## Contributing
 
