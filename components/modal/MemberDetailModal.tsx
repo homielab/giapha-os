@@ -82,7 +82,7 @@ export function ModalHeaderActions({
                   type='button'
                   onClick={onStartEdit}
                   className='vui-btn'
-                  data-variant='primary'
+                  data-variant='secondary'
                   aria-label={t('editMember')}>
                   <Edit2 className='size-4' aria-hidden='true' />
                   <span className='hidden sm:inline'>{t('editMember')}</span>

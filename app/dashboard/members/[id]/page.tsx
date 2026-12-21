@@ -94,7 +94,7 @@ export default async function MemberDetailPage({ params }: PageProps) {
               <Link
                 href={`/dashboard/members/${id}/edit`}
                 className='vui-btn w-full flex-1 sm:w-auto sm:flex-none'
-                data-variant='primary'>
+                data-variant='secondary'>
                 {t('editMember')}
               </Link>
               <DeleteMemberButton

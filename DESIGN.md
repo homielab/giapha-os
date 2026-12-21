@@ -33,7 +33,7 @@ Mobile first, content up to 1280px. Keep a heading closer to its text than to th
 
 Vui CSS components (markup in `node_modules/@homielab/vui/dist/components/*.css`) and the React parts in `components/ui/`:
 
-- **Buttons:** `<button className='vui-btn' data-variant='primary|secondary|quiet|accent|danger'>`, plus `data-size='sm|lg'` and `data-icon` (square, icon only). Links that look like buttons take the same attributes; `buttonProps()` in `components/ui/vui.ts` builds them. `danger` is for delete, behind a confirmation.
+- **Buttons:** `<button className='vui-btn' data-variant='primary|secondary|quiet|accent|danger'>`, plus `data-size='sm|lg'` and `data-icon` (square, icon only). A screen whose forms open in place (member detail: relationship forms) keeps its header actions secondary, so the open form's Save is the only primary. Links that look like buttons take the same attributes; `buttonProps()` in `components/ui/vui.ts` builds them. `danger` is for delete, behind a confirmation.
 - **Fields:** `vui-field` > `vui-label` + `vui-input` (also on `textarea`) + `vui-hint`; `vui-select-wrap` > `select.vui-select`; `input.vui-checkbox`. Errors: `data-invalid` on the field, `aria-invalid` and `aria-describedby` on the control.
 - **Messages:** `vui-alert` with `data-tone='info|success|accent|danger'` for messages that stay on the page; `vui-tag` with `data-tone` for short labels.
 - **Signature, one bold element per screen:** the seal (`components/ui/seal.tsx`) for the brand and generation numbers; the lotus (`components/ui/lotus.tsx`) large and bleeding off an edge, on the landing page only; motifs (`components/ui/motif.tsx`) at most one per screen, `quiet` behind text.
