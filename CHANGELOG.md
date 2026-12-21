@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-21
+
+### Changed
+
+- New look built on [Vietnam UI](https://vui.homielab.com): celadon light theme (Men ngọc) and black lacquer dark theme (Sơn mài), Be Vietnam Pro and Alegreya fonts, and the same buttons, fields, messages and labels on every screen. Women are shown in lotus pink and men in indigo; generations are marked with a red seal.
+- A theme button next to the language switch picks light or dark; until you choose, the app follows your device.
+- Image export keeps the theme on screen; PDF export always prints in the light theme.
+- The landing page shows a large lotus instead of colour blobs; the footer credits Vietnam UI.
+
 ## [2.8.0] - 2026-11-22
 
 ### Added
