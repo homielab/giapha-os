@@ -18,7 +18,7 @@ export default function Footer({
       className={`py-8 text-center text-sm text-ink-muted ${className} print:hidden`}>
       <div className='mx-auto max-w-7xl px-4'>
         {showDisclaimer && (
-          <p className='mb-4 inline-block rounded-md bg-sunken px-3 py-1 text-sm text-ink-muted'>
+          <p className='mb-4 inline-block rounded-md bg-ink/5 px-3 py-1 text-sm text-ink-muted'>
             {t('footerDisclaimer')}
           </p>
         )}

@@ -29,7 +29,7 @@ export default function LunarRecomputeTable({
     <div className='overflow-hidden rounded-lg border border-line'>
       <div className='max-h-96 overflow-auto'>
         <table className='w-full text-sm'>
-          <thead className='sticky top-0 bg-sunken'>
+          <thead className='sticky top-0 bg-raised'>
             <tr className='border-b border-line'>
               <th className='w-10 px-4 py-3 text-left'>
                 <input

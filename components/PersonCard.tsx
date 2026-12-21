@@ -20,7 +20,7 @@ interface PersonCardProps {
 function getGenderStyle(gender: string) {
   if (gender === 'male') return 'bg-info-soft text-info'
   if (gender === 'female') return 'bg-highlight-soft text-highlight'
-  return 'bg-sunken text-ink-muted'
+  return 'bg-ink/5 text-ink-muted'
 }
 
 function PersonAvatar({ person }: { person: Person }) {
@@ -118,7 +118,7 @@ function PersonCard({ person }: PersonCardProps) {
     <button
       type='button'
       onClick={() => setMemberModalId(person.id)}
-      className={`group relative block w-full overflow-hidden rounded-lg border border-line bg-raised p-2 transition-colors hover:border-line-strong hover:bg-sunken sm:p-4 ${isDeceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
+      className={`group relative block w-full overflow-hidden rounded-lg border border-line bg-raised p-2 transition-colors hover:border-line-strong hover:bg-ink/5 sm:p-4 ${isDeceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
       <div className='flex items-center space-x-4'>
         <PersonAvatar person={person} />
 

@@ -35,7 +35,7 @@ export default function LineagePreviewTable({
         <div className='overflow-x-auto'>
           <table className='w-full text-sm'>
             <thead>
-              <tr className='border-b border-line bg-sunken'>
+              <tr className='border-b border-line bg-ink/5'>
                 <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-ink-muted'>
                   {t('name')}
                 </th>
@@ -59,7 +59,7 @@ export default function LineagePreviewTable({
                   key={u.id}
                   className={`border-b border-line transition-colors last:border-0 ${
                     u.changed ? 'bg-primary-soft/40' : ''
-                  } ${i % 2 === 0 && !u.changed ? 'bg-raised' : !u.changed ? 'bg-sunken/40' : ''}`}>
+                  } ${i % 2 === 0 && !u.changed ? 'bg-raised' : !u.changed ? 'bg-ink/5' : ''}`}>
                   <td className='px-4 py-3 font-medium text-ink'>
                     {u.full_name}
                   </td>

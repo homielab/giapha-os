@@ -27,7 +27,7 @@ import { FamilyEvent } from '@/utils/eventHelpers'
 // occasion); today is the active item. Each card also has its own icon.
 const CARD_TONE_CLASSES: Record<string, string> = {
   today: 'border-primary bg-primary-soft',
-  past: 'border-line bg-sunken',
+  past: 'border-line bg-ink/5',
   birthday: 'border-line bg-raised hover:border-success',
   custom: 'border-line bg-raised hover:border-info',
   death: 'border-line bg-raised hover:border-highlight'
@@ -48,7 +48,7 @@ function getCardTone(
 
 const ICON_TONE_CLASSES: Record<string, string> = {
   today: 'bg-primary-soft text-primary',
-  past: 'bg-sunken text-ink-muted',
+  past: 'bg-ink/5 text-ink-muted',
   birthday: 'bg-success-soft text-success',
   custom: 'bg-info-soft text-info',
   death: 'bg-highlight-soft text-highlight'

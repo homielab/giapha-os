@@ -86,7 +86,7 @@ export default function AddRelationshipForm({
   }
 
   return (
-    <div className='mt-4 rounded-lg border border-line bg-sunken p-4 [--vui-focus-gap:var(--vui-color-bg-sunken)] sm:p-5'>
+    <div className='mt-4 rounded-lg border border-line bg-ink/5 p-4 [--vui-focus-gap:var(--vui-color-bg-raised)] sm:p-5'>
       <h4 className='mb-3 text-base font-semibold text-ink'>
         {t('relationshipAddTitle')}
       </h4>
@@ -181,7 +181,7 @@ export default function AddRelationshipForm({
             <div className='mt-2 max-h-62.5 overflow-y-auto rounded-md border border-line bg-raised'>
               <div
                 id={`${listId}-label`}
-                className='sticky top-0 z-10 border-b border-line bg-sunken px-3 py-1.5 text-sm font-medium text-ink-muted'>
+                className='sticky top-0 z-10 border-b border-line bg-raised px-3 py-1.5 text-sm font-medium text-ink-muted'>
                 {searchResults.length > 0
                   ? t('searchResults')
                   : t('recentMembers')}

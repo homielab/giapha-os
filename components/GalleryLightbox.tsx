@@ -156,7 +156,7 @@ export default function GalleryLightbox({
             )}
           </div>
 
-          <div className='flex items-center justify-between border-t border-line bg-sunken p-6 text-sm font-medium text-ink-muted'>
+          <div className='flex items-center justify-between border-t border-line bg-ink/5 p-6 text-sm font-medium text-ink-muted'>
             <span>
               {t('addedOn')} {dayjs(item.created_at).format('DD/MM/YYYY')}
             </span>

@@ -30,7 +30,7 @@ export default function MemberPrivateInfo({
                 <Phone className='size-3.5' aria-hidden='true' />{' '}
                 {t('phoneNumber')}
               </dt>
-              <dd className='rounded-md bg-sunken px-3 py-2 font-medium text-ink'>
+              <dd className='rounded-md bg-ink/5 px-3 py-2 font-medium text-ink'>
                 {(fullPerson.phone_number as string) || (
                   <span className='font-normal text-ink-muted'>
                     {t('notUpdated')}
@@ -43,7 +43,7 @@ export default function MemberPrivateInfo({
                 <Briefcase className='size-3.5' aria-hidden='true' />{' '}
                 {t('occupation')}
               </dt>
-              <dd className='rounded-md bg-sunken px-3 py-2 font-medium text-ink'>
+              <dd className='rounded-md bg-ink/5 px-3 py-2 font-medium text-ink'>
                 {(fullPerson.occupation as string) || (
                   <span className='font-normal text-ink-muted'>
                     {t('notUpdated')}
@@ -56,7 +56,7 @@ export default function MemberPrivateInfo({
                 <MapPin className='size-3.5' aria-hidden='true' />{' '}
                 {t('currentResidence')}
               </dt>
-              <dd className='rounded-md bg-sunken px-3 py-2 font-medium text-ink'>
+              <dd className='rounded-md bg-ink/5 px-3 py-2 font-medium text-ink'>
                 {(fullPerson.current_residence as string) || (
                   <span className='font-normal text-ink-muted'>
                     {t('notUpdated')}
@@ -67,7 +67,7 @@ export default function MemberPrivateInfo({
           </dl>
         </div>
       ) : (
-        <div className='flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-sunken p-5 text-center'>
+        <div className='flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-ink/5 p-5 text-center'>
           <Lock className='size-4 text-ink-muted' aria-hidden='true' />
           <p className='text-sm font-medium text-ink-muted'>
             {t('contactAdminOnly')}

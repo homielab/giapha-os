@@ -86,7 +86,7 @@ export default function MindmapTree({
   if (roots.length === 0) {
     return (
       <div className='p-12 text-center'>
-        <div className='mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-sunken'>
+        <div className='mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-ink/5'>
           <Share2 className='size-8 text-line-strong' aria-hidden='true' />
         </div>
         <p className='text-sm font-medium text-ink-muted'>

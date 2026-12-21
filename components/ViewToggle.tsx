@@ -36,7 +36,7 @@ export default function ViewToggle() {
   ] as const
 
   return (
-    <div className='relative z-10 mx-auto mt-4 mb-2 flex w-fit rounded-lg bg-sunken p-1.5'>
+    <div className='relative z-10 mx-auto mt-4 mb-2 flex w-fit rounded-lg bg-ink/5 p-1.5'>
       {tabs.map((tab) => {
         const isActive = currentView === tab.id
         return (

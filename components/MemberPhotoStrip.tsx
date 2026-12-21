@@ -43,7 +43,7 @@ export default function MemberPhotoStrip({
             <Link
               href={galleryHref({ member: personId, photo: item.id })}
               title={t('memberPhotoOpen', { title: item.title })}
-              className='block size-28 overflow-hidden rounded-lg bg-sunken ring-focus transition hover:opacity-90 focus-visible:ring-2 sm:size-32'>
+              className='block size-28 overflow-hidden rounded-lg bg-ink/5 ring-focus transition hover:opacity-90 focus-visible:ring-2 sm:size-32'>
               <GalleryImage
                 item={item}
                 width={256}

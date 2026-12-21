@@ -29,7 +29,7 @@ export default function MemberDescendantsCard({
       <div className='grid grid-cols-1 gap-3 sm:grid-cols-3'>
         {/* Biological Children */}
         {relStats.biologicalChildren > 0 && (
-          <div className='flex flex-col justify-between rounded-md bg-sunken p-3'>
+          <div className='flex flex-col justify-between rounded-md bg-ink/5 p-3'>
             <div className='mb-2 flex items-center gap-3'>
               <div className='rounded-md bg-raised p-2 text-ink-muted'>
                 <Users className='size-4' aria-hidden='true' />
@@ -63,7 +63,7 @@ export default function MemberDescendantsCard({
 
         {/* In-Laws */}
         {(relStats.sonInLaw > 0 || relStats.daughterInLaw > 0) && (
-          <div className='flex flex-col rounded-md bg-sunken p-3'>
+          <div className='flex flex-col rounded-md bg-ink/5 p-3'>
             <div className='mb-2 flex items-center gap-3'>
               <div className='rounded-md bg-raised p-2 text-ink-muted'>
                 <UserPlus className='size-4' aria-hidden='true' />
@@ -101,7 +101,7 @@ export default function MemberDescendantsCard({
         {/* Grandchildren */}
         {(relStats.paternalGrandchildren > 0 ||
           relStats.maternalGrandchildren > 0) && (
-          <div className='flex flex-col rounded-md bg-sunken p-3'>
+          <div className='flex flex-col rounded-md bg-ink/5 p-3'>
             <div className='mb-2 flex items-center gap-3'>
               <div className='rounded-md bg-raised p-2 text-ink-muted'>
                 <Baby className='size-4' aria-hidden='true' />

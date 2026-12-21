@@ -56,7 +56,7 @@ export default function BulkAddChildrenForm({
   }
 
   return (
-    <div className='mt-4 rounded-lg border border-line bg-sunken p-4 [--vui-focus-gap:var(--vui-color-bg-sunken)] sm:p-5'>
+    <div className='mt-4 rounded-lg border border-line bg-ink/5 p-4 [--vui-focus-gap:var(--vui-color-bg-raised)] sm:p-5'>
       <h4 className='mb-3 text-base font-semibold text-ink'>
         {t('addBulkChildren')}
       </h4>

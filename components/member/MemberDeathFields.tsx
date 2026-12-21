@@ -41,7 +41,7 @@ export default function MemberDeathFields({
 }: MemberDeathFieldsProps) {
   const { t } = useI18n()
   return (
-    <div className='rounded-lg border border-line bg-sunken p-5 md:col-span-2'>
+    <div className='rounded-lg border border-line bg-ink/5 p-5 md:col-span-2'>
       <div className='flex flex-col gap-4'>
         <label className='vui-check text-sm font-medium'>
           <input

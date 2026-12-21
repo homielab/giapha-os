@@ -12,7 +12,7 @@ import { Person } from '@/types'
 export default function MemberDetailCover({ person }: { person: Person }) {
   const avatarUrl = useAvatarUrl()
   return (
-    <div className='relative h-28 shrink-0 bg-sunken sm:h-36'>
+    <div className='relative h-28 shrink-0 bg-ink/5 sm:h-36'>
       <m.div
         variants={itemVariants}
         className='absolute -bottom-12 left-6 z-10 sm:-bottom-16 sm:left-8'>
@@ -22,7 +22,7 @@ export default function MemberDetailCover({ person }: { person: Person }) {
               ? 'bg-info text-canvas'
               : person.gender === 'female'
                 ? 'bg-highlight text-canvas'
-                : 'bg-sunken text-ink-muted'
+                : 'bg-ink/5 text-ink-muted'
           }`}>
           {avatarUrl(person.avatar_url) ? (
             <Image
@@ -44,7 +44,7 @@ export default function MemberDetailCover({ person }: { person: Person }) {
               ? 'bg-info-soft text-info'
               : person.gender === 'female'
                 ? 'bg-highlight-soft text-highlight'
-                : 'bg-sunken text-ink-muted'
+                : 'bg-ink/5 text-ink-muted'
           }`}>
           {person.gender === 'male' ? (
             <MaleIcon className='size-4 sm:size-5' />

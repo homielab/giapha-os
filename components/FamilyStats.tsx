@@ -30,7 +30,7 @@ function GenerationRow({
       <span className='w-20 shrink-0 text-sm font-medium whitespace-nowrap text-ink-muted'>
         {t('generationLabel', { generation: gen })}
       </span>
-      <div className='h-2 flex-1 overflow-hidden rounded-full bg-sunken'>
+      <div className='h-2 flex-1 overflow-hidden rounded-full bg-ink/5'>
         <m.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
@@ -120,7 +120,7 @@ function LifespanCard({ lifespan }: Pick<FamilyStatsResult, 'lifespan'>) {
                 <span className='w-20 shrink-0 text-sm font-medium whitespace-nowrap text-ink-muted'>
                   {t('lifespanDecade', { decade })}
                 </span>
-                <div className='h-2 flex-1 overflow-hidden rounded-full bg-sunken'>
+                <div className='h-2 flex-1 overflow-hidden rounded-full bg-ink/5'>
                   <div
                     style={{
                       width: `${maxAvg > 0 ? (average / maxAvg) * 100 : 0}%`
@@ -267,7 +267,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
                     <span className='w-24 shrink-0 text-sm font-medium text-ink-muted'>
                       {t(name)}
                     </span>
-                    <div className='h-2 flex-1 overflow-hidden rounded-full bg-sunken'>
+                    <div className='h-2 flex-1 overflow-hidden rounded-full bg-ink/5'>
                       <m.div
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}
@@ -312,7 +312,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
                     <span className='w-24 shrink-0 text-sm font-medium text-ink-muted'>
                       {t(name)}
                     </span>
-                    <div className='h-2 flex-1 overflow-hidden rounded-full bg-sunken'>
+                    <div className='h-2 flex-1 overflow-hidden rounded-full bg-ink/5'>
                       <m.div
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}

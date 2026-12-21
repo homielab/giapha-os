@@ -63,7 +63,7 @@ export default function MemberAvatarField({
       <label htmlFor='member-avatar' className='vui-label mb-2 block'>
         {t('avatar')}
       </label>
-      <div className='flex flex-col items-start gap-5 rounded-lg border border-line bg-sunken p-4 sm:flex-row sm:items-center'>
+      <div className='flex flex-col items-start gap-5 rounded-lg border border-line bg-ink/5 p-4 sm:flex-row sm:items-center'>
         <div
           className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-raised text-sm font-medium sm:h-24 sm:w-24 ${!avatarPreview ? (gender === 'male' ? 'bg-info text-canvas' : gender === 'female' ? 'bg-highlight text-canvas' : 'bg-raised text-ink-muted') : ''}`}>
           {avatarPreview ? (

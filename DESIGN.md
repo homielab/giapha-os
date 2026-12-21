@@ -8,7 +8,7 @@ Semantic Tailwind classes only. They switch with the theme; Tailwind palettes (`
 
 | Role                  | Classes                                                                                         | Use                                                                   |
 | --------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Surfaces              | `bg-canvas`, `bg-raised`, `bg-sunken`                                                           | page; cards, inputs, menus; grouped areas and hover                   |
+| Surfaces              | `bg-canvas`, `bg-raised`, `bg-ink/5`, `hover:bg-ink/5`                                          | page; cards, inputs, menus; fills and hover inside a card             |
 | Text                  | `text-ink`, `text-ink-muted`                                                                    | body and headings; secondary text, placeholders, icons                |
 | Lines                 | `border-line`, `border-line-strong`                                                             | hairlines; control borders                                            |
 | Primary (đỏ son)      | `bg-primary`, `text-on-primary`, `hover:bg-primary-hover`, `bg-primary-soft`, `text-primary`    | main action, active item, links. One filled primary button per screen |
@@ -19,7 +19,7 @@ Semantic Tailwind classes only. They switch with the theme; Tailwind palettes (`
 | Fixed                 | `text-snow`, `bg-scrim/60`                                                                      | text on photos; modal backdrops and photo overlays                    |
 | Focus                 | `ring-focus`                                                                                    | custom focus rings (the base CSS already draws `:focus-visible`)      |
 
-State is never colour alone: pair it with words or an icon. `gold` is ornament only (inlay rules), never text. In SVG drawn by code (d3) set colours with `.style('fill', 'var(--vui-color-…)')`: SVG attributes do not resolve `var()`.
+Fills inside a card (chips, grouped rows, read-only values, hover) use `bg-ink/5` (`/10` for hover on a filled row), never `bg-sunken`: sunken is darker than the canvas, so on the dark theme it cuts near-black holes into cards. Sticky headers use opaque `bg-raised`. State is never colour alone: pair it with words or an icon. `gold` is ornament only (inlay rules), never text. In SVG drawn by code (d3) set colours with `.style('fill', 'var(--vui-color-…)')`: SVG attributes do not resolve `var()`.
 
 ## Typography
 

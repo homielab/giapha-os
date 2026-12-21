@@ -66,7 +66,7 @@ export default async function SetupPage() {
           </div>
 
           {canInstall && (
-            <div className='mb-8 rounded-lg bg-sunken p-6'>
+            <div className='mb-8 rounded-lg bg-ink/5 p-6'>
               <p className='mb-4 text-sm text-ink-muted'>
                 {t('setupInstallHint')}
               </p>
@@ -118,7 +118,7 @@ export default async function SetupPage() {
               </div>
             </div>
 
-            <div className='col-span-1 flex h-[400px] flex-col overflow-hidden rounded-lg border border-line bg-sunken'>
+            <div className='col-span-1 flex h-[400px] flex-col overflow-hidden rounded-lg border border-line bg-ink/5'>
               <div className='flex items-center justify-between border-b border-line px-4 py-2'>
                 <span className='font-mono text-sm text-ink-muted'>
                   {t('sqlBundle')}

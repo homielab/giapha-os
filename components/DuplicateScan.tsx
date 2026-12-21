@@ -130,7 +130,7 @@ export default function DuplicateScan() {
                   <div
                     key={group.members.map((m) => m.id).join('-')}
                     className='overflow-hidden rounded-lg border border-line'>
-                    <div className='flex items-center justify-between border-b border-line bg-sunken px-4 py-2'>
+                    <div className='flex items-center justify-between border-b border-line bg-ink/5 px-4 py-2'>
                       <span className='text-sm font-medium text-ink-muted'>
                         {t('duplicateScanGroup')}
                       </span>
@@ -146,7 +146,7 @@ export default function DuplicateScan() {
                       </button>
                     </div>
                     <table className='w-full text-sm'>
-                      <thead className='bg-sunken'>
+                      <thead className='bg-ink/5'>
                         <tr className='border-b border-line'>
                           <th className='px-4 py-2 text-left font-medium text-ink-muted'>
                             {t('name')}

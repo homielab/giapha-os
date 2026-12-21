@@ -62,7 +62,7 @@ export default function RelationshipList({
                     <button
                       type='button'
                       onClick={() => onPersonClick(rel.targetPerson.id)}
-                      className='-mx-2.5 flex flex-1 items-center gap-3 rounded-lg p-2.5 text-left transition-colors duration-200 hover:bg-sunken'>
+                      className='-mx-2.5 flex flex-1 items-center gap-3 rounded-lg p-2.5 text-left transition-colors duration-200 hover:bg-ink/5'>
                       <div
                         className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm text-canvas ${getAvatarBg(rel.targetPerson.gender)}`}>
                         {avatarUrl(rel.targetPerson.avatar_url) ? (
