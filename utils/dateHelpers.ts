@@ -28,6 +28,44 @@ export function formatDisplayDate(
   return parts.join('/')
 }
 
+/**
+ * A lunar date in words, with the Can Chi year and its number: "27 tháng Chạp
+ * năm Kỷ Hợi (2019)"; English: "27/12/2019 (Kỷ Hợi)". Missing parts are left
+ * out; null when nothing can be shown.
+ */
+export function formatLunarDate(
+  lunar: {
+    day: number | null
+    month: number | null
+    year: number | null
+    leap?: boolean
+  },
+  t: Translate
+): string | null {
+  const { month, year } = lunar
+  // A day without its month says nothing.
+  const day = month ? lunar.day : null
+  if (!month && !year) return null
+  const leap = lunar.leap ? t('leapMonth') : ''
+  const monthName =
+    month === 1
+      ? t('lunarMonthFirst')
+      : month === 12
+        ? t('lunarMonthLast')
+        : String(month)
+  const date = !month
+    ? ''
+    : day
+      ? t(day <= 10 ? 'lunarDateEarly' : 'lunarDate', {
+          day,
+          month: monthName + leap
+        })
+      : t('lunarMonthOnly', { month: monthName + leap })
+  if (!year) return date
+  const values = { date, name: lunarYearName(year), year }
+  return date ? t('lunarDateYear', values) : t('lunarYearOnly', values)
+}
+
 export function getLunarDateString(
   year: number | null,
   month: number | null,
@@ -43,9 +81,7 @@ export function getLunarDateString(
   )
   if (!lunar) return null
 
-  const lDay = lunar.day.toString().padStart(2, '0')
-  const lMonth = lunar.month.toString().padStart(2, '0')
-  return `${lDay}/${lMonth}${lunar.leap ? t('leapMonth') : ''}/${lunar.year}`
+  return formatLunarDate(lunar, t)
 }
 
 export function getSolarDateString(

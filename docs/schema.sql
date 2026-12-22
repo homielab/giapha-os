@@ -646,6 +646,28 @@ CREATE POLICY "Admins can update gallery tags" ON public.gallery_item_persons FO
 DROP POLICY IF EXISTS "Admins can delete gallery tags" ON public.gallery_item_persons;
 CREATE POLICY "Admins can delete gallery tags" ON public.gallery_item_persons FOR DELETE TO authenticated USING (public.is_admin());
 
+-- One row of settings for the whole family: introduction and own kinship terms.
+CREATE TABLE IF NOT EXISTS public.family_settings (
+  id smallint PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  introduction text NOT NULL DEFAULT '' CHECK (char_length(introduction) <= 20000),
+  kinship_terms jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(kinship_terms) = 'object')
+);
+
+INSERT INTO public.family_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+
+ALTER TABLE public.family_settings ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Active users can view family settings" ON public.family_settings;
+CREATE POLICY "Active users can view family settings"
+ON public.family_settings FOR SELECT TO authenticated
+USING (public.is_active_user());
+
+DROP POLICY IF EXISTS "Admins can update family settings" ON public.family_settings;
+CREATE POLICY "Admins can update family settings"
+ON public.family_settings FOR UPDATE TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+
 -- ========================================================
 -- 10. STORAGE BUCKETS
 -- ========================================================
@@ -734,6 +756,10 @@ GRANT ALL ON public.gallery_items TO service_role;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.gallery_item_persons TO authenticated;
 GRANT ALL ON public.gallery_item_persons TO service_role;
+
+REVOKE ALL ON public.family_settings FROM anon, authenticated;
+GRANT SELECT, UPDATE ON public.family_settings TO authenticated;
+GRANT ALL ON public.family_settings TO service_role;
 
 -- Server-only table: the deny-by-default RLS policy keeps clients out, but
 -- the one-time approval links read and claim rows through service_role.

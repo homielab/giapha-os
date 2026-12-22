@@ -6,6 +6,7 @@ import {
   calculateAge,
   formatDisplayDate,
   formatIsoDay,
+  formatLunarDate,
   getLunarDateString,
   getSolarDateString,
   getTodayLunar,
@@ -50,13 +51,37 @@ describe('getLunarDateString', () => {
 
   test('converts a solar date', () => {
     // Tet 2024 fell on 10 February 2024.
-    expect(getLunarDateString(2024, 2, 10, en)).toBe('01/01/2024')
+    expect(getLunarDateString(2024, 2, 10, en)).toBe('1/1/2024 (Giáp Thìn)')
   })
 
   test('marks a leap month in the chosen language', () => {
     // 2023 has a leap lunar month 2; 22 Mar 2023 is its first day.
-    expect(getLunarDateString(2023, 3, 22, vi)).toBe('01/02 nhuận/2023')
-    expect(getLunarDateString(2023, 3, 22, en)).toBe('01/02 leap/2023')
+    expect(getLunarDateString(2023, 3, 22, vi)).toBe(
+      'Mùng 1 tháng 2 nhuận năm Quý Mão (2023)'
+    )
+    expect(getLunarDateString(2023, 3, 22, en)).toBe('1/2 leap/2023 (Quý Mão)')
+  })
+})
+
+describe('formatLunarDate', () => {
+  test('names the month and the Can Chi year', () => {
+    const date = { day: 27, month: 12, year: 2019 }
+    expect(formatLunarDate(date, vi)).toBe('27 tháng Chạp năm Kỷ Hợi (2019)')
+    expect(formatLunarDate(date, en)).toBe('27/12/2019 (Kỷ Hợi)')
+  })
+
+  test('leaves out the missing parts', () => {
+    const none = { day: null, month: null, year: null }
+    expect(formatLunarDate({ ...none, day: 5, month: 1 }, vi)).toBe(
+      'Mùng 5 tháng Giêng'
+    )
+    expect(formatLunarDate({ ...none, month: 3, year: 2019 }, vi)).toBe(
+      'Tháng 3 năm Kỷ Hợi (2019)'
+    )
+    expect(formatLunarDate({ ...none, day: 5, year: 2019 }, vi)).toBe(
+      'Năm Kỷ Hợi (2019)'
+    )
+    expect(formatLunarDate({ ...none, day: 5 }, vi)).toBeNull()
   })
 })
 

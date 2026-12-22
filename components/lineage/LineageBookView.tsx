@@ -24,11 +24,14 @@ interface Section {
  */
 export default function LineageBookView({
   book,
+  introduction,
   printedOn,
   isAdmin,
   t
 }: {
   book: LineageBook
+  /** The text about the family, printed before the contents. */
+  introduction: string
   printedOn: string
   isAdmin: boolean
   t: Translate
@@ -87,6 +90,21 @@ export default function LineageBookView({
           )}
         </div>
       </header>
+
+      {introduction && (
+        <section
+          aria-labelledby='book-introduction-title'
+          className='vui-card mb-4 p-5 sm:p-8 lg:mb-8 print:border-0 print:bg-transparent print:px-0 print:py-2'>
+          <h2
+            id='book-introduction-title'
+            className='font-display text-heading font-semibold text-ink'>
+            {t('familyIntroTitle')}
+          </h2>
+          <p className='mt-3 text-sm leading-relaxed break-words whitespace-pre-line text-ink'>
+            {introduction}
+          </p>
+        </section>
+      )}
 
       {total === 0 ? (
         <EmptyState

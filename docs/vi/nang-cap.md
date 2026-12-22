@@ -24,6 +24,8 @@ Admin có thể mở mục **Nâng cấp hệ thống** trong menu quản trị 
 
 **Gắn thẻ thành viên trên ảnh cần migration `20261112120000_add_gallery_item_persons.sql`.** Migration thêm bảng `gallery_item_persons` (ảnh – thành viên, xoá ảnh hay xoá người thì thẻ tự xoá; quyền xem như `gallery_items`, chỉ admin/biên tập viên ghi) và cập nhật hàm `restore_backup` và `merge_persons`. Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, thư viện hoạt động như cũ, chỉ chưa gắn thẻ được.
 
+**Giới thiệu dòng họ và cách gọi riêng cần migration `20261223120000_add_family_settings.sql`.** Migration thêm bảng `family_settings` (một dòng: lời giới thiệu và bảng cách gọi; thành viên đã duyệt xem được, chỉ admin sửa). Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, ứng dụng hoạt động như cũ, chỉ chưa viết được lời giới thiệu và chưa đổi được cách gọi.
+
 ## Hướng dẫn cập nhật source code
 
 Khi trang `/dashboard/upgrade` thông báo source code đang cũ, hãy cập nhật **toàn bộ source code** lên version mới nhất. Không chỉ sửa số `version` trong `package.json` để bỏ qua cảnh báo, vì migration có thể yêu cầu các thay đổi tương ứng trong code.

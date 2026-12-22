@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   ListOrdered,
   Network,
+  ScrollText,
   Users,
   type LucideIcon
 } from 'lucide-react'
@@ -25,6 +26,7 @@ export interface DashboardLink {
 export const MENU_LINKS: DashboardLink[] = [
   { href: '/dashboard', icon: LayoutDashboard, labelKey: 'dashboard' },
   { href: '/dashboard/members', icon: Network, labelKey: 'familyTree' },
+  { href: '/dashboard/family', icon: ScrollText, labelKey: 'familyIntroTitle' },
   {
     href: '/dashboard/lineage/book',
     icon: BookOpen,

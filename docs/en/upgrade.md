@@ -24,6 +24,8 @@ Administrators can open **System upgrade** from the administration menu to check
 
 **Member tags on photos need the migration `20261112120000_add_gallery_item_persons.sql`.** It adds the table `gallery_item_persons` (photo – member; deleting a photo or a member deletes its tags; read access like `gallery_items`, only admins/editors write) and updates the functions `restore_backup` and `merge_persons`. Additive, safe to run again, deletes no data. The **System upgrade** page lists this migration by itself. Until it runs, the gallery works as before, tags just cannot be set.
 
+**The family introduction and custom kinship terms need the migration `20261223120000_add_family_settings.sql`.** It adds the table `family_settings` (one row: the introduction and the custom terms; approved members read it, only admins edit it). Additive, safe to run again, deletes no data. The **System upgrade** page lists this migration by itself. Until it runs, the app works as before; the introduction and the terms just cannot be edited.
+
 ## Source code updates
 
 When `/dashboard/upgrade` reports that the source code is outdated, update the **entire source tree** to the latest version. Do not only change the `version` number in `package.json` to bypass the warning, because migrations may require corresponding code changes.

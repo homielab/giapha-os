@@ -90,6 +90,35 @@ const spouseLabel = (gender: Gender): SpouseLabel =>
 const byBirth = compareBirth
 
 /**
+ * Whether the stored lunar death date is in a leap month: read off the solar
+ * date, and only when both give the same lunar day and month (the database
+ * does not store the flag).
+ */
+export function isStoredLunarLeap(
+  person: Pick<
+    LineageBookPerson,
+    | 'death_year'
+    | 'death_month'
+    | 'death_day'
+    | 'death_lunar_month'
+    | 'death_lunar_day'
+  >
+): boolean {
+  if (!person.death_year || !person.death_month || !person.death_day)
+    return false
+  const solar = solarToLunar(
+    person.death_year,
+    person.death_month,
+    person.death_day
+  )
+  return (
+    solar?.leap === true &&
+    solar.month === person.death_lunar_month &&
+    solar.day === person.death_lunar_day
+  )
+}
+
+/**
  * The lunar death date shown in the book: the stored death_lunar_* wins;
  * otherwise it is derived from a complete solar death date (year, month and
  * day). A year alone gives null, so no day is made up. The leap flag is derived
@@ -105,15 +134,11 @@ export function deathLunarDate(
       ? solarToLunar(person.death_year, person.death_month, person.death_day)
       : null
   if (person.death_lunar_month != null && person.death_lunar_day != null) {
-    const leap =
-      solar?.leap === true &&
-      solar.month === person.death_lunar_month &&
-      solar.day === person.death_lunar_day
     return {
       day: person.death_lunar_day,
       month: person.death_lunar_month,
       year: person.death_lunar_year,
-      leap
+      leap: isStoredLunarLeap(person)
     }
   }
   if (solar) return { ...solar, leap: solar.leap === true }

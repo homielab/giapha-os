@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import type { TranslationValues } from '@/lib/i18n/interpolate'
 import type { TranslationKey } from '@/lib/i18n/messages'
+import { formatLunarDate } from '@/utils/dateHelpers'
 import { formatSolarDate, type BookEntry } from '@/utils/lineageBook'
 
 export type Translate = (
@@ -34,9 +35,7 @@ export default function BookPerson({
   const p = entry.person
   const born = formatSolarDate(p.birth_year, p.birth_month, p.birth_day)
   const died = formatSolarDate(p.death_year, p.death_month, p.death_day)
-  const lunar = entry.deathLunar
-    ? `${entry.deathLunar.day}/${entry.deathLunar.month}${entry.deathLunar.leap ? t('leapMonth') : ''}${t('lunarSuffix')}`
-    : null
+  const lunar = entry.deathLunar ? formatLunarDate(entry.deathLunar, t) : null
   const death = [
     died ? t('lineageBookDied', { date: died }) : null,
     lunar ? t('lineageBookDeathLunar', { date: lunar }) : null

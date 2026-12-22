@@ -12,6 +12,7 @@ import {
   Info,
   ListOrdered,
   Network,
+  ScrollText,
   Star,
   Users,
   type LucideIcon
@@ -99,6 +100,12 @@ export default async function DashboardLaunchpad() {
       description: t('familyTreeDescription'),
       icon: Network,
       href: '/dashboard/members'
+    },
+    {
+      title: t('familyIntroTitle'),
+      description: t('familyIntroDescriptionShort'),
+      icon: ScrollText,
+      href: '/dashboard/family'
     },
     {
       title: t('lineageBookTitle'),

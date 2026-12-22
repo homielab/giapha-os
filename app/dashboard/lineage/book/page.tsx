@@ -4,6 +4,7 @@ import LineageBookView from '@/components/lineage/LineageBookView'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { Relationship } from '@/types'
 import { vnToday } from '@/utils/dateHelpers'
+import { loadFamilySettings } from '@/utils/familySettings'
 import {
   BOOK_PERSON_COLUMNS,
   buildLineageBook,
@@ -26,24 +27,26 @@ export default async function LineageBookPage() {
     getIsAdmin()
   ])
 
-  const [{ data: personsData }, { data: relsData }] = await Promise.all([
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('persons')
-        .select(BOOK_PERSON_COLUMNS)
-        .order('birth_year', { ascending: true, nullsFirst: false })
-        .order('id')
-        .range(from, to)
-    ),
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('relationships')
-        .select(RELATIONSHIP_COLUMNS)
-        .order('created_at')
-        .order('id')
-        .range(from, to)
-    )
-  ])
+  const [{ data: personsData }, { data: relsData }, settings] =
+    await Promise.all([
+      fetchAllRowsOrThrow((from, to) =>
+        supabase
+          .from('persons')
+          .select(BOOK_PERSON_COLUMNS)
+          .order('birth_year', { ascending: true, nullsFirst: false })
+          .order('id')
+          .range(from, to)
+      ),
+      fetchAllRowsOrThrow((from, to) =>
+        supabase
+          .from('relationships')
+          .select(RELATIONSHIP_COLUMNS)
+          .order('created_at')
+          .order('id')
+          .range(from, to)
+      ),
+      loadFamilySettings(supabase)
+    ])
 
   // BOOK_PERSON_COLUMNS ('*') covers everything the book renders.
   const persons = (personsData || []) as unknown as LineageBookPerson[]
@@ -58,6 +61,7 @@ export default async function LineageBookPage() {
   return (
     <LineageBookView
       book={buildLineageBook(persons, relationships)}
+      introduction={settings.introduction}
       printedOn={printedOn}
       isAdmin={isAdmin}
       t={t}

@@ -1,10 +1,12 @@
 import { Suspense } from 'react'
 
+import KinshipTermsEditor from '@/components/kinship/KinshipTermsEditor'
 import KinshipFinder from '@/components/KinshipFinder'
 import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 import { signAvatarUrls } from '@/utils/avatarSigning'
+import { loadFamilySettings } from '@/utils/familySettings'
 import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
 import { getProfile, getSupabase } from '@/utils/supabase/queries'
 
@@ -20,26 +22,29 @@ export default async function KinshipPage() {
     getProfile()
   ])
 
-  const [{ data: persons }, { data: relationships }] = await Promise.all([
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('persons')
-        .select(
-          'id, full_name, gender, birth_year, birth_month, birth_day, birth_order, generation, is_in_law, avatar_url, updated_at'
-        )
-        .order('birth_year', { ascending: true, nullsFirst: false })
-        .order('id')
-        .range(from, to)
-    ),
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('relationships')
-        .select('type, person_a, person_b')
-        .order('id')
-        .range(from, to)
-    )
-  ])
+  const [{ data: persons }, { data: relationships }, settings] =
+    await Promise.all([
+      fetchAllRowsOrThrow((from, to) =>
+        supabase
+          .from('persons')
+          .select(
+            'id, full_name, gender, birth_year, birth_month, birth_day, birth_order, generation, is_in_law, avatar_url, updated_at'
+          )
+          .order('birth_year', { ascending: true, nullsFirst: false })
+          .order('id')
+          .range(from, to)
+      ),
+      fetchAllRowsOrThrow((from, to) =>
+        supabase
+          .from('relationships')
+          .select('type, person_a, person_b')
+          .order('id')
+          .range(from, to)
+      ),
+      loadFamilySettings(supabase)
+    ])
 
+  const isAdmin = profile?.is_active && profile.role === 'admin'
   const signedAvatarUrls = profile?.is_active
     ? await signAvatarUrls(supabase, persons ?? [])
     : NO_SIGNED_AVATAR_URLS
@@ -61,9 +66,25 @@ export default async function KinshipPage() {
             <KinshipFinder
               persons={persons ?? []}
               relationships={relationships ?? []}
+              customTerms={settings.kinshipTerms}
             />
           </AvatarUrlProvider>
         </Suspense>
+        {isAdmin && (
+          <div className='mt-6'>
+            {settings.status === 'ok' ? (
+              <KinshipTermsEditor terms={settings.kinshipTerms} />
+            ) : (
+              <p className='vui-alert text-sm' data-tone='accent'>
+                {t(
+                  settings.status === 'missing'
+                    ? 'familySettingsUpgrade'
+                    : 'familySettingsLoadFailed'
+                )}
+              </p>
+            )}
+          </div>
+        )}
       </main>
     </div>
   )

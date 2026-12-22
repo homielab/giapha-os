@@ -191,6 +191,38 @@ export const messages = {
     lineagePageTitle: 'Thứ tự gia phả',
     lineagePageDescription:
       'Tự động tính toán và cập nhật thế hệ, thứ tự sinh và trạng thái Dâu/Rể cho tất cả thành viên. Xem preview trước khi áp dụng.',
+    familyIntroTitle: 'Giới thiệu dòng họ',
+    familyIntroDescription: 'Nguồn gốc, lịch sử và truyền thống của dòng họ.',
+    familyIntroDescriptionShort: 'Nguồn gốc, lịch sử và truyền thống dòng họ',
+    familyIntroLabel: 'Nội dung giới thiệu',
+    familyIntroPlaceholder:
+      'Ví dụ: thuỷ tổ, quê gốc, nhà thờ họ, các chi, truyền thống của dòng họ...',
+    familyIntroHint:
+      'Mọi thành viên đã được duyệt đều đọc được. Nội dung cũng nằm ở đầu Phả ký khi xem và in.',
+    familyIntroWrite: 'Viết giới thiệu',
+    familyIntroEmpty: 'Chưa có lời giới thiệu về dòng họ.',
+    familyIntroTooLong: 'Nội dung giới thiệu dài quá {max} ký tự.',
+    familySettingsUpgrade:
+      'Tính năng này cần cập nhật database. Mở Dashboard → Nâng cấp hệ thống để chạy migration.',
+    familySettingsLoadFailed:
+      'Không tải được cài đặt của dòng họ. Vui lòng tải lại trang.',
+    familySettingsSaveFailed: 'Không lưu được. Vui lòng thử lại.',
+    kinshipTermsTitle: 'Tuỳ chỉnh cách gọi của dòng họ',
+    kinshipTermsDescription:
+      'Đổi cách gọi mặc định sang cách gọi ở địa phương bạn, ví dụ "Bố" thành "Ba". Nhập cách gọi mặc định đúng như trong kết quả tra cứu; áp dụng cho mọi thành viên.',
+    kinshipTermsDefault: 'Cách gọi mặc định',
+    kinshipTermsCustom: 'Cách gọi của dòng họ',
+    kinshipTermsAdd: 'Thêm cách gọi',
+    kinshipTermsSaved: 'Đã lưu cách gọi.',
+    kinshipTermsIncomplete: 'Mỗi dòng cần đủ cả hai cách gọi.',
+    kinshipTermsDuplicate: 'Có cách gọi mặc định bị lặp lại.',
+    lunarMonthFirst: 'Giêng',
+    lunarMonthLast: 'Chạp',
+    lunarDate: '{day} tháng {month}',
+    lunarDateEarly: 'Mùng {day} tháng {month}',
+    lunarMonthOnly: 'Tháng {month}',
+    lunarDateYear: '{date} năm {name} ({year})',
+    lunarYearOnly: 'Năm {name} ({year})',
     lineageBookTitle: 'Phả ký',
     lineageBookTitleSurname: 'Phả ký họ {surname}',
     lineageBookDescription:
@@ -803,7 +835,7 @@ export const messages = {
     backupDataDescription:
       'Tải xuống định dạng file JSON, GEDCOM hoặc CSV (Zip). Chọn một điểm gốc bên dưới để chỉ sao lưu nhánh gia đình đó, hoặc chọn "Toàn bộ" để xuất toàn bộ cây.',
     backupPhotosNote:
-      'Bản sao lưu JSON/CSV/GEDCOM không chứa ảnh đại diện và thư viện ảnh (cả tiêu đề, mô tả ảnh); tải riêng các bucket avatars và gallery từ Supabase Storage.',
+      'Bản sao lưu JSON/CSV/GEDCOM không chứa ảnh đại diện và thư viện ảnh (cả tiêu đề, mô tả ảnh); tải riêng các bucket avatars và gallery từ Supabase Storage. Lời giới thiệu dòng họ và cách gọi tuỳ chỉnh cũng không nằm trong bản sao lưu.',
     exportRoot: 'Điểm gốc (Root) để xuất dữ liệu',
     exportPersonsLoadError:
       'Không tải được danh sách thành viên để chọn điểm gốc: {error}. Tải lại trang để thử lại; có thể vẫn xuất toàn bộ dữ liệu.',
@@ -1617,6 +1649,40 @@ export const messages = {
     lineagePageTitle: 'Lineage order',
     lineagePageDescription:
       'Automatically calculate and update generations, birth order, and in-law status for all members. Preview the changes before applying them.',
+    familyIntroTitle: 'About our family',
+    familyIntroDescription:
+      'The origins, history and traditions of the family.',
+    familyIntroDescriptionShort:
+      'Origins, history and traditions of the family',
+    familyIntroLabel: 'Introduction',
+    familyIntroPlaceholder:
+      'For example: the founding ancestor, the home village, the ancestral hall, the branches, family traditions...',
+    familyIntroHint:
+      'Every approved member can read it. It also opens the family book, on screen and in print.',
+    familyIntroWrite: 'Write an introduction',
+    familyIntroEmpty: 'There is no introduction to the family yet.',
+    familyIntroTooLong: 'The introduction is longer than {max} characters.',
+    familySettingsUpgrade:
+      'This feature needs a database update. Open Dashboard → System upgrade to run the migration.',
+    familySettingsLoadFailed:
+      'The family settings could not be loaded. Please reload the page.',
+    familySettingsSaveFailed: 'Could not save. Please try again.',
+    kinshipTermsTitle: 'Customize the terms your family uses',
+    kinshipTermsDescription:
+      'Replace a default term with the one used in your region, for example "Bố" with "Ba". Type the default term exactly as the finder shows it; the change applies to every member.',
+    kinshipTermsDefault: 'Default term',
+    kinshipTermsCustom: 'Your family’s term',
+    kinshipTermsAdd: 'Add a term',
+    kinshipTermsSaved: 'Terms saved.',
+    kinshipTermsIncomplete: 'Each row needs both terms.',
+    kinshipTermsDuplicate: 'A default term appears more than once.',
+    lunarMonthFirst: '1',
+    lunarMonthLast: '12',
+    lunarDate: '{day}/{month}',
+    lunarDateEarly: '{day}/{month}',
+    lunarMonthOnly: 'Month {month}',
+    lunarDateYear: '{date}/{year} ({name})',
+    lunarYearOnly: '{year} ({name})',
     lineageBookTitle: 'Family book',
     lineageBookTitleSurname: 'Family book of the {surname} family',
     lineageBookDescription:
@@ -2231,7 +2297,7 @@ export const messages = {
     backupDataDescription:
       'Download JSON, GEDCOM, or CSV (Zip) files. Choose a root below to back up only that family branch, or choose "All data" to export the entire tree.',
     backupPhotosNote:
-      'JSON/CSV/GEDCOM backups do not include profile photos or the photo gallery (nor photo titles and descriptions); download the avatars and gallery buckets from Supabase Storage separately.',
+      'JSON/CSV/GEDCOM backups do not include profile photos or the photo gallery (nor photo titles and descriptions); download the avatars and gallery buckets from Supabase Storage separately. The family introduction and custom kinship terms are not included either.',
     exportRoot: 'Root for data export',
     exportPersonsLoadError:
       'Could not load the member list for choosing a root: {error}. Reload the page to retry; you can still export all data.',

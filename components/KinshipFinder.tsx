@@ -10,11 +10,17 @@ import KinshipResult from '@/components/kinship/KinshipResult'
 import { PersonNode, RelEdge } from '@/components/kinship/kinshipTypes'
 import { EmptyState } from '@/components/ui/empty-state'
 import { useI18n } from '@/lib/i18n/useI18n'
+import {
+  withCustomTerms,
+  type KinshipTermMap
+} from '@/utils/kinshipCustomTerms'
 import { computeKinship } from '@/utils/kinshipHelpers'
 
 interface Props {
   persons: PersonNode[]
   relationships: RelEdge[]
+  /** Default term → the term this family uses. */
+  customTerms: KinshipTermMap
 }
 
 const subscribeToNothing = () => () => {}
@@ -38,7 +44,11 @@ function writeSaved(key: string, value: string | null) {
 }
 
 // ── Main component ────────────────────────────────────────────────────────────
-export default function KinshipFinder({ persons, relationships }: Props) {
+export default function KinshipFinder({
+  persons,
+  relationships,
+  customTerms
+}: Props) {
   const { t } = useI18n()
   const router = useRouter()
   const pathname = usePathname()
@@ -101,8 +111,9 @@ export default function KinshipFinder({ persons, relationships }: Props) {
 
   const result = useMemo(() => {
     if (!personA || !personB) return null
-    return computeKinship(personA, personB, persons, relationships)
-  }, [personA, personB, persons, relationships])
+    const computed = computeKinship(personA, personB, persons, relationships)
+    return computed && withCustomTerms(computed, customTerms)
+  }, [personA, personB, persons, relationships, customTerms])
 
   const swap = () => {
     updateUrl(p2Id, p1Id)

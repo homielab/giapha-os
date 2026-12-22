@@ -14,11 +14,13 @@ import { Person } from '@/types'
 import {
   calculateAge,
   formatDisplayDate,
+  formatLunarDate,
   getLunarDateString,
   getSolarDateString,
   getZodiacAnimal,
   getZodiacSign
 } from '@/utils/dateHelpers'
+import { isStoredLunarLeap } from '@/utils/lineageBook'
 
 interface MemberInfoCardsProps {
   person: Person
@@ -129,12 +131,15 @@ function DeathCard({ person }: { person: Person }) {
             {person.death_lunar_day ||
             person.death_lunar_month ||
             person.death_lunar_year
-              ? formatDisplayDate(
-                  person.death_lunar_year,
-                  person.death_lunar_month,
-                  person.death_lunar_day,
+              ? formatLunarDate(
+                  {
+                    day: person.death_lunar_day,
+                    month: person.death_lunar_month,
+                    year: person.death_lunar_year,
+                    leap: isStoredLunarLeap(person)
+                  },
                   t
-                )
+                ) || t('unknownDate')
               : getLunarDateString(
                   person.death_year,
                   person.death_month,

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- "About our family" page: the administrator writes an introduction to the family (origins, history, traditions); every approved member can read it, and it opens the family book on screen and in print. Needs the migration `20261223120000_add_family_settings.sql`.
+- Kinship page: the administrator can replace default terms with the ones used in the family's region (for example "Bố" with "Ba"). Needs the same migration.
+
+### Changed
+
+- Full lunar dates on the member page and in the family book are written in words with the Can Chi year, for example "27 tháng Chạp năm Kỷ Hợi (2019)". The family book now shows the lunar year of death too.
+
 ## [2.11.0] - 2026-12-23
 
 ### Added
