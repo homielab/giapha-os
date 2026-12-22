@@ -6,6 +6,7 @@ import { useState } from 'react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
 import { memberSearchCache } from '@/utils/memberSearchCache'
+import { clearRecentMembers } from '@/utils/recentMembers'
 import { createClient } from '@/utils/supabase/client'
 
 export default function LogoutButton() {
@@ -24,6 +25,7 @@ export default function LogoutButton() {
       if (signOutError) throw signOutError
       // The next account on this browser must not see this tree's names.
       memberSearchCache.clear()
+      clearRecentMembers()
       router.push('/login')
       router.refresh() // Refresh to clear any cached Server Component data
     } catch (err) {

@@ -7,9 +7,11 @@ import { useI18n } from '@/lib/i18n/useI18n'
 interface PrintButtonProps {
   /** Document title while printing (browsers put it in the page header). */
   title?: string
+  /** Button text; the member profile's by default. */
+  label?: string
 }
 
-export default function PrintButton({ title }: PrintButtonProps) {
+export default function PrintButton({ title, label }: PrintButtonProps) {
   const { t } = useI18n()
 
   const handlePrint = () => {
@@ -32,7 +34,7 @@ export default function PrintButton({ title }: PrintButtonProps) {
       className='vui-btn flex-1 sm:flex-none print:hidden'
       data-variant='secondary'>
       <Printer className='size-4' aria-hidden='true' />
-      {t('printProfile')}
+      {label ?? t('printProfile')}
     </button>
   )
 }

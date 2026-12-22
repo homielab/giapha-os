@@ -1,40 +1,25 @@
 'use client'
 
+import { AnimatePresence } from 'framer-motion'
 import { Search } from 'lucide-react'
-import { useRouter } from 'next/navigation'
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 
-import { useModalA11y } from '@/hooks/useModalA11y'
+import MemberSearchDialog from '@/components/MemberSearchDialog'
 import { useI18n } from '@/lib/i18n/useI18n'
-import {
-  GLOBAL_SEARCH_COLUMNS,
-  rankMembers,
-  searchStatusKey,
-  type SearchableMember
-} from '@/utils/memberSearch'
-import { memberSearchCache } from '@/utils/memberSearchCache'
-import { isImeComposing } from '@/utils/pickerNavigation'
-import { createClient } from '@/utils/supabase/client'
-import { fetchAllRows } from '@/utils/supabase/fetchAll'
+
+const noSubscription = () => () => {}
+const readShortcut = () =>
+  /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
 
 export default function GlobalMemberSearch() {
   const { t } = useI18n()
-  const router = useRouter()
   const [open, setOpen] = useState(false)
-  const [query, setQuery] = useState('')
-  const [active, setActive] = useState(0)
-  const [members, setMembers] = useState<SearchableMember[] | null>(
-    memberSearchCache.get()
+  // Unknown on the server: the key appears once the page is interactive.
+  const shortcut = useSyncExternalStore(
+    noSubscription,
+    readShortcut,
+    () => null
   )
-  const [loadError, setLoadError] = useState<string | null>(null)
-  const [reloadKey, setReloadKey] = useState(0)
-  const listId = useId()
-  const close = () => {
-    setOpen(false)
-    setQuery('')
-    setActive(0)
-  }
-  const dialogRef = useModalA11y(close)
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -47,69 +32,6 @@ export default function GlobalMemberSearch() {
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  useEffect(() => {
-    if (!open) return
-    // Stale-while-revalidate: the list already on screen stays while it is
-    // reloaded in the background when older than the TTL (or cleared by an edit).
-    const cached = memberSearchCache.get()
-    if (cached && memberSearchCache.isFresh()) return
-    let cancelled = false
-    const supabase = createClient()
-    fetchAllRows<SearchableMember>((from, to) =>
-      supabase
-        .from('persons')
-        .select(GLOBAL_SEARCH_COLUMNS)
-        .order('full_name')
-        .order('id')
-        .range(from, to)
-    ).then(({ data, error }) => {
-      if (cancelled) return
-      if (error) {
-        // A failed background reload keeps the old list on screen.
-        if (!members) setLoadError(error.message)
-        return
-      }
-      memberSearchCache.set(data)
-      setMembers(data)
-    })
-    return () => {
-      cancelled = true
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- members only matters when an open starts
-  }, [open, reloadKey])
-
-  const results = useMemo(
-    () => (members && query.trim() ? rankMembers(query, members) : []),
-    [members, query]
-  )
-
-  const go = (id: string) => {
-    close()
-    router.push(`/dashboard/members/${id}`)
-  }
-
-  const onInputKeyDown = (e: React.KeyboardEvent) => {
-    if (isImeComposing(e)) return
-    if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      setActive((i) => Math.min(i + 1, results.length - 1))
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      setActive((i) => Math.max(i - 1, 0))
-    } else if (e.key === 'Enter' && results[active]) {
-      e.preventDefault()
-      go(results[active].member.id)
-    }
-  }
-
-  const optionId = (i: number) => `${listId}-opt-${i}`
-  const loading = !members && !loadError
-  let status: string | null = null
-  if (loading || query.trim()) {
-    const s = searchStatusKey(loading, results.length)
-    status = 'count' in s ? t(s.key, { count: s.count }) : t(s.key)
-  }
-
   return (
     <>
       <button
@@ -119,88 +41,19 @@ export default function GlobalMemberSearch() {
         aria-haspopup='dialog'
         aria-keyshortcuts='Control+K Meta+K'
         title={t('globalSearchOpen')}
-        className='vui-btn'
-        data-variant='secondary'
-        data-icon>
-        <Search className='size-4' aria-hidden='true' />
+        className='vui-btn px-3 lg:w-64 lg:justify-start lg:font-normal lg:text-ink-muted'
+        data-variant='secondary'>
+        <Search className='size-4 shrink-0' aria-hidden='true' />
+        <span className='hidden flex-1 text-left lg:inline'>
+          {t('globalSearchTitle')}
+        </span>
+        {shortcut && (
+          <kbd className='vui-kbd hidden lg:inline-block'>{shortcut}</kbd>
+        )}
       </button>
-      {open && (
-        <dialog
-          ref={dialogRef}
-          aria-label={t('globalSearchTitle')}
-          className='items-start justify-center bg-scrim/60 p-4 pt-[15vh] outline-none open:flex'
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) close()
-          }}>
-          <div className='vui-dialog vui-command flex max-h-[70vh] w-full max-w-lg flex-col'>
-            <div className='vui-command-search'>
-              <Search className='vui-command-icon size-4' aria-hidden='true' />
-              <input
-                data-autofocus
-                type='text'
-                role='combobox'
-                aria-expanded={results.length > 0}
-                aria-controls={listId}
-                aria-autocomplete='list'
-                aria-activedescendant={
-                  results.length > 0 ? optionId(active) : undefined
-                }
-                aria-label={t('globalSearchTitle')}
-                placeholder={t('globalSearchPlaceholder')}
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value)
-                  setActive(0)
-                }}
-                onKeyDown={onInputKeyDown}
-                className='vui-command-input'
-              />
-            </div>
-            <ul
-              id={listId}
-              role='listbox'
-              aria-label={t('globalSearchTitle')}
-              className='vui-command-list'>
-              {results.map(({ member, years }, i) => (
-                <li
-                  key={member.id}
-                  id={optionId(i)}
-                  role='option'
-                  aria-selected={i === active}
-                  onMouseEnter={() => setActive(i)}
-                  onClick={() => go(member.id)}
-                  data-highlighted={i === active || undefined}
-                  className='vui-menu-item vui-command-item'>
-                  <span className='truncate font-medium'>
-                    {member.full_name}
-                  </span>
-                  {years && (
-                    <span className='vui-menu-shortcut shrink-0'>{years}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <div role='status' aria-live='polite' className='px-4 py-3 text-sm'>
-              {loadError ? (
-                <span className='text-danger'>
-                  {t('globalSearchLoadError', { error: loadError })}{' '}
-                  <button
-                    type='button'
-                    className='vui-link'
-                    onClick={() => {
-                      setLoadError(null)
-                      setReloadKey((k) => k + 1)
-                    }}>
-                    {t('tryAgain')}
-                  </button>
-                </span>
-              ) : (
-                <span className='text-ink-muted'>{status}</span>
-              )}
-            </div>
-          </div>
-        </dialog>
-      )}
+      <AnimatePresence>
+        {open && <MemberSearchDialog onClose={() => setOpen(false)} />}
+      </AnimatePresence>
     </>
   )
 }

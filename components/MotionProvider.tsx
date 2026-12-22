@@ -1,6 +1,6 @@
 'use client'
 
-import { LazyMotion } from 'framer-motion'
+import { LazyMotion, MotionConfig } from 'framer-motion'
 import { ReactNode } from 'react'
 
 // ViewToggle uses `layoutId`, which needs the layout-projection features in
@@ -12,7 +12,8 @@ const loadFeatures = () => import('./motionFeatures').then((mod) => mod.default)
 export default function MotionProvider({ children }: { children: ReactNode }) {
   return (
     <LazyMotion features={loadFeatures} strict>
-      {children}
+      {/* Moves and scales are dropped for people who ask for less motion */}
+      <MotionConfig reducedMotion='user'>{children}</MotionConfig>
     </LazyMotion>
   )
 }

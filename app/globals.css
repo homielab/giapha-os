@@ -95,6 +95,42 @@ select {
   }
 }
 
+/* Entrances. CSS instead of framer-motion for server-rendered content: it
+   shows without waiting for JavaScript. `backwards` leaves no transform
+   behind, and print and reduced motion get the final state at once. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Opacity only: a transform would move fixed children (dialogs, toolbars) */
+  .page-enter {
+    animation: page-enter 220ms ease-out backwards;
+  }
+  .enter {
+    animation: enter-up 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(min(var(--enter-order, 0), 12) * 40ms);
+  }
+  /* Family book: each person rises in while scrolling into view */
+  @supports (animation-timeline: view()) {
+    .book-entry > * {
+      animation: enter-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+  html:has(.lineage-book) {
+    scroll-behavior: smooth;
+  }
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
 /* Family tree: a branch the user just expanded fades and slides in.
    Opacity and translate only, so nothing around it re-lays out. */
 .tree-branch-enter {

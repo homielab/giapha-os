@@ -1,8 +1,8 @@
 import { searchPersons } from '@/utils/search'
 
-/** Columns the global member search loads (name, birth and death year). */
+/** Columns the global member search loads (name, generation, birth and death year). */
 export const GLOBAL_SEARCH_COLUMNS =
-  'id, full_name, gender, birth_year, death_year, death_lunar_year, is_deceased, other_names'
+  'id, full_name, gender, birth_year, death_year, death_lunar_year, is_deceased, other_names, generation'
 
 /** The year fields a life span is shown from. */
 export interface LifeYearsPerson {
@@ -16,6 +16,8 @@ export interface SearchableMember extends LifeYearsPerson {
   id: string
   full_name: string
   other_names?: string | null
+  gender?: string
+  generation?: number | null
 }
 
 export interface MemberSearchResult<T extends SearchableMember> {

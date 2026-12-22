@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The dashboard has a card for the family book (Phả ký).
+- Search (Ctrl/⌘ + K): members you opened recently, shortcuts to every page, the matched letters marked, and each person's generation and years. On wide screens the header shows a search box instead of an icon.
+- Motion: screens fade in, dashboard cards and people in the family book rise into place, and the search opens and closes smoothly. Nothing moves for people who ask their device for less motion.
+
+### Changed
+
+- The family book is easier to read: a contents list that stays in view and marks the generation you are reading, one card per generation, parents and spouses that link to their own entry like children do, and names that open the member's page. It prints on a plain white page.
+- The language switch no longer has an icon beside it.
+
 ## [2.10.0] - 2026-12-23
 
 ### Changed

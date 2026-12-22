@@ -2,6 +2,7 @@ import {
   ArrowRight,
   ArrowUpCircle,
   BarChart2,
+  BookOpen,
   Cake,
   CalendarDays,
   Database,
@@ -17,6 +18,7 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 
 import { getServerTranslations } from '@/lib/i18n/server'
 import { getTodayLunar, vnToday } from '@/utils/dateHelpers'
@@ -99,6 +101,12 @@ export default async function DashboardLaunchpad() {
       href: '/dashboard/members'
     },
     {
+      title: t('lineageBookTitle'),
+      description: t('lineageBookDescriptionShort'),
+      icon: BookOpen,
+      href: '/dashboard/lineage/book'
+    },
+    {
       title: t('kinship'),
       description: t('kinshipDescription'),
       icon: GitMerge,
@@ -154,7 +162,7 @@ export default async function DashboardLaunchpad() {
   return (
     <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>
       {/* ── Today's Date & Upcoming Events ─────────────────── */}
-      <section className='group vui-card relative mb-10 block overflow-hidden transition-colors duration-300 focus-within:border-line-strong hover:border-line-strong'>
+      <section className='enter group vui-card relative mb-10 block overflow-hidden transition-colors duration-300 focus-within:border-line-strong hover:border-line-strong'>
         <div className='relative flex flex-col items-center gap-6 p-6 sm:gap-8 sm:p-8 md:flex-row'>
           {/* Date section */}
           <div className='flex w-full flex-col items-center gap-4 border-line text-center md:w-[35%] md:items-start md:border-r md:pr-8 md:text-left'>
@@ -263,8 +271,8 @@ export default async function DashboardLaunchpad() {
       <div className='space-y-10'>
         <section>
           <div className={FEATURE_GRID}>
-            {publicFeatures.map((feat) => (
-              <FeatureCard key={feat.href} feature={feat} />
+            {publicFeatures.map((feat, i) => (
+              <FeatureCard key={feat.href} feature={feat} order={i + 1} />
             ))}
           </div>
         </section>
@@ -275,8 +283,12 @@ export default async function DashboardLaunchpad() {
               {t('adminSection')}
             </h3>
             <div className={FEATURE_GRID}>
-              {adminFeatures.map((feat) => (
-                <FeatureCard key={feat.href} feature={feat} />
+              {adminFeatures.map((feat, i) => (
+                <FeatureCard
+                  key={feat.href}
+                  feature={feat}
+                  order={publicFeatures.length + i + 1}
+                />
               ))}
             </div>
           </section>
@@ -297,13 +309,21 @@ const FEATURE_GRID = 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'
 
 // One colour (primary) for every feature: the title and the icon tell them
 // apart, not a colour each.
-function FeatureCard({ feature }: { feature: Feature }) {
+function FeatureCard({
+  feature,
+  order
+}: {
+  feature: Feature
+  /** Place in the entrance sequence. */
+  order: number
+}) {
   const Icon = feature.icon
   return (
     <Link
       href={feature.href}
-      className='group vui-card flex items-center gap-4 p-4 transition-colors duration-200 hover:border-line-strong'>
-      <span className='flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary'>
+      style={{ '--enter-order': order } as CSSProperties}
+      className='enter group vui-card flex items-center gap-4 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-line-strong active:translate-y-0'>
+      <span className='flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary transition-transform duration-200 group-hover:scale-110'>
         <Icon className='size-5' aria-hidden='true' />
       </span>
       <span className='min-w-0'>

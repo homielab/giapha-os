@@ -1,20 +1,10 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import {
-  ArrowUpCircle,
-  BarChart2,
-  BookOpen,
-  ChevronDown,
-  Database,
-  GitMerge,
-  Info,
-  Network,
-  UserCircle,
-  Users
-} from 'lucide-react'
+import { ChevronDown, Info, UserCircle } from 'lucide-react'
 import Link from 'next/link'
 
+import { ADMIN_LINKS, MENU_LINKS } from '@/components/dashboardLinks'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
@@ -36,57 +26,6 @@ export default function HeaderMenu() {
     menuId,
     buttonProps
   } = usePopupMenu()
-
-  const links = [
-    {
-      href: '/dashboard',
-      icon: Network,
-      label: t('dashboard')
-    },
-    {
-      href: '/dashboard/members',
-      icon: Network,
-      label: t('familyTree')
-    },
-    {
-      href: '/dashboard/kinship',
-      icon: GitMerge,
-      label: t('kinship')
-    },
-    {
-      href: '/dashboard/lineage/book',
-      icon: BookOpen,
-      label: t('lineageBookTitle')
-    },
-    {
-      href: '/dashboard/stats',
-      icon: BarChart2,
-      label: t('statistics')
-    }
-  ]
-
-  const adminLinks = [
-    {
-      href: '/dashboard/users',
-      icon: Users,
-      label: t('manageUsers')
-    },
-    {
-      href: '/dashboard/lineage',
-      icon: Network,
-      label: t('lineageOrder')
-    },
-    {
-      href: '/dashboard/data',
-      icon: Database,
-      label: t('backupRestore')
-    },
-    {
-      href: '/dashboard/upgrade',
-      icon: ArrowUpCircle,
-      label: t('upgrade')
-    }
-  ]
 
   return (
     <div className='relative' ref={containerRef}>
@@ -138,28 +77,28 @@ export default function HeaderMenu() {
               />
             </div>
             <div className='pt-1'>
-              {links.map(({ href, icon: Icon, label }) => (
+              {MENU_LINKS.map(({ href, icon: Icon, labelKey }) => (
                 <Link
                   key={href}
                   href={href}
                   onClick={close}
                   className='vui-menu-item'>
                   <Icon className='size-4' aria-hidden='true' />
-                  {label}
+                  {t(labelKey)}
                 </Link>
               ))}
 
               {isAdmin && (
                 <>
                   <p className='vui-menu-label'>{t('admin')}</p>
-                  {adminLinks.map(({ href, icon: Icon, label }) => (
+                  {ADMIN_LINKS.map(({ href, icon: Icon, labelKey }) => (
                     <Link
                       key={href}
                       href={href}
                       onClick={close}
                       className='vui-menu-item'>
                       <Icon className='size-4' aria-hidden='true' />
-                      {label}
+                      {t(labelKey)}
                     </Link>
                   ))}
                 </>
