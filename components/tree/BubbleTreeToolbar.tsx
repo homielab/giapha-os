@@ -29,7 +29,7 @@ export default function BubbleTreeToolbar({
       <button
         type='button'
         onClick={() => onZoomChange(Math.max(0.1, zoomLevel - 0.1))}
-        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-ink/5 hover:text-ink'
+        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-fill hover:text-ink'
         aria-label={t('zoomOut')}
         title={t('zoomOut')}>
         <Minus className='size-4' aria-hidden='true' />
@@ -51,7 +51,7 @@ export default function BubbleTreeToolbar({
       <button
         type='button'
         onClick={() => onZoomChange(Math.min(4, zoomLevel + 0.1))}
-        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-ink/5 hover:text-ink'
+        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-fill hover:text-ink'
         aria-label={t('zoomIn')}
         title={t('zoomIn')}>
         <Plus className='size-4' aria-hidden='true' />
@@ -60,7 +60,7 @@ export default function BubbleTreeToolbar({
       <button
         type='button'
         onClick={onResetZoom}
-        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-ink/5 hover:text-ink'
+        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-fill hover:text-ink'
         aria-label={t('resetZoomLevel')}
         title={t('resetZoomLevel')}>
         <Scan className='size-4' aria-hidden='true' />
@@ -69,7 +69,7 @@ export default function BubbleTreeToolbar({
       <button
         type='button'
         onClick={onToggleFullscreen}
-        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-ink/5 hover:text-ink'
+        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-fill hover:text-ink'
         aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
         aria-pressed={isFullscreen}
         title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>

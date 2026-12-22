@@ -158,12 +158,12 @@ export default async function DashboardLaunchpad() {
         <div className='relative flex flex-col items-center gap-6 p-6 sm:gap-8 sm:p-8 md:flex-row'>
           {/* Date section */}
           <div className='flex w-full flex-col items-center gap-4 border-line text-center md:w-[35%] md:items-start md:border-r md:pr-8 md:text-left'>
-            <div className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-ink/5 text-ink-muted'>
+            <div className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-fill text-ink-muted'>
               <CalendarDays className='size-7' aria-hidden='true' />
             </div>
             <div className='mt-1'>
               <p className='text-sm font-medium text-ink'>{lunar.solarStr}</p>
-              <div className='mt-3 inline-flex items-center gap-2 rounded-md bg-ink/5 px-3 py-1.5'>
+              <div className='mt-3 inline-flex items-center gap-2 rounded-md bg-fill px-3 py-1.5'>
                 <span className='text-sm font-medium text-ink-muted'>
                   {t('dashboardTodayLunar')}
                 </span>
@@ -204,7 +204,7 @@ export default async function DashboardLaunchpad() {
                       <Link
                         key={`${evt.type}-${evt.personId}-${evt.nextOccurrence.getTime()}`}
                         href={eventHref(evt)}
-                        className='relative z-10 flex items-center gap-3.5 rounded-md bg-ink/5 p-3 transition-colors duration-200 hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none'>
+                        className='relative z-10 flex items-center gap-3.5 rounded-md bg-fill p-3 transition-colors duration-200 hover:bg-fill focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none'>
                         <div
                           className={`size-10 rounded-md ${cfg.bg} flex shrink-0 items-center justify-center`}>
                           <Icon
@@ -241,7 +241,7 @@ export default async function DashboardLaunchpad() {
               </div>
             ) : (
               <div className='flex h-full flex-col items-center justify-center gap-3 py-6'>
-                <div className='rounded-lg bg-ink/5 p-4 text-ink-muted'>
+                <div className='rounded-lg bg-fill p-4 text-ink-muted'>
                   <CalendarDays className='size-6' aria-hidden='true' />
                 </div>
                 <Link

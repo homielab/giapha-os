@@ -193,7 +193,7 @@ export default function AdminUserList({
       <div className='overflow-hidden rounded-lg border border-line bg-raised'>
         <div className='custom-scrollbar overflow-x-auto'>
           <table className='w-full text-left text-sm whitespace-nowrap max-md:block'>
-            <thead className='border-b border-line bg-ink/5 max-md:hidden'>
+            <thead className='border-b border-line bg-fill max-md:hidden'>
               <tr>
                 <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
                   {t('adminEmail')}

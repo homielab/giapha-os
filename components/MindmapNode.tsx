@@ -174,7 +174,7 @@ function SpouseChips({
               e.stopPropagation()
               ctx.setMemberModalId(spouseData.person.id)
             }}
-            className={`group/spouse flex cursor-pointer flex-col items-center gap-1 rounded-md border border-line bg-ink/5 p-1.5 transition-colors hover:border-primary ${spouseData.person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}
+            className={`group/spouse flex cursor-pointer flex-col items-center gap-1 rounded-md border border-line bg-fill p-1.5 transition-colors hover:border-primary ${spouseData.person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}
             title={
               spouseData.note ||
               (spouseData.person.gender === 'male'

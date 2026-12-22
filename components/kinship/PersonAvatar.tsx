@@ -11,7 +11,7 @@ import { useAvatarUrl } from '@/context/AvatarUrlContext'
 function genderBadgeStyle(gender: PersonNode['gender']) {
   if (gender === 'male') return 'bg-info-soft text-info'
   if (gender === 'female') return 'bg-highlight-soft text-highlight'
-  return 'bg-ink/5 text-ink-muted'
+  return 'bg-fill text-ink-muted'
 }
 
 const AVATAR_SIZE = {
@@ -64,7 +64,7 @@ export default function PersonAvatar({
   return (
     <div className='relative shrink-0'>
       <div
-        className={`flex ${size.box} items-center justify-center overflow-hidden rounded-full text-sm font-medium text-snow ${size.ring} ring-raised ${person ? bgClassName : 'bg-ink/5 text-ink-muted'}`}>
+        className={`flex ${size.box} items-center justify-center overflow-hidden rounded-full text-sm font-medium text-snow ${size.ring} ring-raised ${person ? bgClassName : 'bg-fill text-ink-muted'}`}>
         {url ? (
           <Image
             unoptimized

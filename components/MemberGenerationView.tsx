@@ -105,9 +105,9 @@ export default function MemberGenerationView({
                                 {isCouple && (
                                   <>
                                     {/* Desktop & Tablet background */}
-                                    <div className='absolute -inset-3 z-0 hidden rounded-lg bg-ink/5 md:block lg:-inset-4'></div>
+                                    <div className='absolute -inset-3 z-0 hidden rounded-lg bg-fill md:block lg:-inset-4'></div>
                                     {/* Mobile background */}
-                                    <div className='absolute -inset-2 z-0 rounded-lg bg-ink/5 md:hidden'></div>
+                                    <div className='absolute -inset-2 z-0 rounded-lg bg-fill md:hidden'></div>
                                   </>
                                 )}
                                 <div

@@ -26,11 +26,20 @@ export default async function HomePage() {
       <JsonLd
         data={websiteJsonLd({ description: t('landingDescription'), locale })}
       />
-      {/* The one bold element: a lotus bleeding off the top right corner,
-          beside the hero text, never under it. */}
+      {/* The one bold element: a lotus bleeding off an edge, never under the
+          hero text or the top controls. Phones: 120vw, cut to a band between
+          the top bar and the heading. Wider screens: off the right edge. */}
+      <div
+        aria-hidden='true'
+        className='pointer-events-none absolute inset-x-0 top-20 h-48 overflow-hidden md:hidden'>
+        <Lotus
+          animate
+          className='absolute top-1/2 left-1/2 w-[120vw] max-w-none -translate-x-1/2 -translate-y-1/2'
+        />
+      </div>
       <Lotus
         animate
-        className='pointer-events-none absolute top-0 right-0 w-[520px] max-w-none translate-x-[45%] -translate-y-[40%] lg:w-[820px] lg:translate-x-[35%] lg:-translate-y-[10%]'
+        className='pointer-events-none absolute top-0 right-0 hidden w-[520px] max-w-none translate-x-[45%] -translate-y-[40%] md:block lg:w-[820px] lg:translate-x-[35%] lg:-translate-y-[10%]'
       />
       <div className='absolute top-6 right-6 z-20 flex items-center gap-2'>
         <LanguageSwitcher />

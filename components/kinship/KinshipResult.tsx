@@ -102,7 +102,7 @@ export default function KinshipResult({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.25 }}
-              className='rounded-lg bg-ink/5 px-6 py-5'>
+              className='rounded-lg bg-fill px-6 py-5'>
               <div className='mb-4 flex items-center gap-2'>
                 <GitMerge
                   className='size-4 text-ink-muted'

@@ -27,7 +27,7 @@ export default function UploadDropzone({
   const { t } = useI18n()
   return (
     <div
-      className={`relative rounded-lg border-2 border-dashed p-8 text-center transition-colors ${preview ? 'border-line bg-ink/5' : 'border-line-strong hover:border-primary hover:bg-primary-soft'}`}
+      className={`relative rounded-lg border-2 border-dashed p-8 text-center transition-colors ${preview ? 'border-line bg-fill' : 'border-line-strong hover:border-primary hover:bg-primary-soft'}`}
       onDragOver={onDragOver}
       onDrop={onDrop}>
       {!preview && (
@@ -65,7 +65,7 @@ export default function UploadDropzone({
         </div>
       ) : (
         <div className='flex flex-col items-center justify-center space-y-3'>
-          <div className='rounded-full bg-ink/5 p-4 text-ink-muted'>
+          <div className='rounded-full bg-fill p-4 text-ink-muted'>
             <UploadCloud className='size-8' aria-hidden='true' />
           </div>
           <div>

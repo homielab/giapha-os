@@ -146,7 +146,7 @@ export default function GalleryGrid({
   if (!items || items.length === 0) {
     return (
       <div className='flex flex-col items-center justify-center rounded-lg border border-line bg-raised px-4 py-20 text-center'>
-        <div className='mb-4 flex size-20 items-center justify-center rounded-full bg-ink/5'>
+        <div className='mb-4 flex size-20 items-center justify-center rounded-full bg-fill'>
           <Maximize2 className='size-8 text-line-strong' aria-hidden='true' />
         </div>
         <h3 className='mb-2 font-display text-xl font-semibold text-ink'>
@@ -164,7 +164,7 @@ export default function GalleryGrid({
           {items.map((item) => (
             <div
               key={item.id}
-              className='group relative cursor-pointer break-inside-avoid overflow-hidden rounded-lg bg-ink/5 shadow-sm transition duration-500 hover:shadow-md'>
+              className='group relative cursor-pointer break-inside-avoid overflow-hidden rounded-lg bg-fill shadow-sm transition duration-500 hover:shadow-md'>
               {/* Image */}
               <GalleryImage
                 item={item}
@@ -233,7 +233,7 @@ export default function GalleryGrid({
                     key={item.id}
                     className='group relative flex cursor-pointer flex-col justify-between rounded-lg border border-line bg-raised p-3 transition-colors duration-200 hover:border-primary/30'>
                     <div>
-                      <div className='relative mb-3 aspect-16/10 overflow-hidden rounded-md bg-ink/5'>
+                      <div className='relative mb-3 aspect-16/10 overflow-hidden rounded-md bg-fill'>
                         <GalleryImage
                           item={item}
                           width={600}

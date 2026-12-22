@@ -12,44 +12,6 @@
   --vui-font-family-display: var(--font-alegreya), 'Noto Serif', Georgia, serif;
 }
 
-/* Links styled by their own classes (nav items, cards) keep their look; vui
-   underlines only plain links in running text. In vui.base, so vui
-   components (.vui-btn, .vui-link) still win. */
-@layer vui.base {
-  a[class] {
-    color: inherit;
-    text-decoration: none;
-  }
-  /* Display font for page and section titles only (h1, h2, font-display);
-     h3 and smaller headings name people and data, which read better in
-     the sans at small sizes, above all on the dark theme. */
-  :where(h3) {
-    font-family: var(--vui-font-family-sans);
-  }
-}
-
-/* Neutral tags and disabled or read-only fields sit on raised cards: tint
-   them from the text colour, like the app's other nested fills (bg-ink/5),
-   instead of the sunken surface, a near-black hole on the dark theme. */
-@layer components {
-  .vui-tag:not([data-tone]) {
-    background: color-mix(
-      in srgb,
-      var(--vui-color-text-default) 10%,
-      transparent
-    );
-  }
-  .vui-input:disabled,
-  .vui-input[readonly],
-  .vui-select:disabled {
-    background: color-mix(
-      in srgb,
-      var(--vui-color-text-default) 5%,
-      transparent
-    );
-  }
-}
-
 /* Fix iOS auto-zoom when focusing on inputs */
 @media screen and (max-width: 768px) {
   input,

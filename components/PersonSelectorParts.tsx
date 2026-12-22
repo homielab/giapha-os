@@ -22,7 +22,7 @@ import { getAvatarBg } from '@/utils/styleHelpers'
 const getGenderStyle = (gender: string) => {
   if (gender === 'male') return 'bg-info-soft text-info'
   if (gender === 'female') return 'bg-highlight-soft text-highlight'
-  return 'bg-ink/5 text-ink-muted'
+  return 'bg-fill text-ink-muted'
 }
 
 export function PersonAvatarBadge({
@@ -94,7 +94,7 @@ export function PersonOptionRow({
       className={`group/item flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
         isSelected
           ? 'bg-primary-soft text-primary'
-          : `text-ink hover:bg-ink/10 ${isActive ? 'bg-ink/5' : ''}`
+          : `text-ink hover:bg-ink/10 ${isActive ? 'bg-fill' : ''}`
       }`}>
       <PersonAvatarBadge
         person={person}
@@ -162,7 +162,7 @@ export function SelectorTrigger({
       aria-expanded={isOpen}
       aria-controls={isOpen ? listId : undefined}
       onClick={onToggle}
-      className={`group flex min-h-control-md w-full items-center gap-3 rounded-md border bg-raised px-3 py-1.5 text-sm transition-colors ${isOpen ? 'border-primary' : 'border-line-strong hover:bg-ink/5'}`}>
+      className={`group flex min-h-control-md w-full items-center gap-3 rounded-md border bg-raised px-3 py-1.5 text-sm transition-colors ${isOpen ? 'border-primary' : 'border-line-strong hover:bg-fill'}`}>
       {currentPerson ? (
         <PersonAvatarBadge
           person={currentPerson}
@@ -173,7 +173,7 @@ export function SelectorTrigger({
         <div className='relative shrink-0'>
           <div
             className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium ring-1 ring-line ${
-              isAllSelected ? 'bg-ink/5 text-ink' : 'bg-ink/5 text-ink-muted'
+              isAllSelected ? 'bg-fill text-ink' : 'bg-fill text-ink-muted'
             }`}>
             {isAllSelected ? (
               <AllIcon className='size-4' aria-hidden='true' />
@@ -313,10 +313,10 @@ export function SelectorDropdown({
             className={`group/item mb-1 flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
               selectedId === null
                 ? 'bg-primary-soft text-primary'
-                : `text-ink hover:bg-ink/10 ${active === 0 ? 'bg-ink/5' : ''}`
+                : `text-ink hover:bg-ink/10 ${active === 0 ? 'bg-fill' : ''}`
             }`}>
             <div className='relative shrink-0'>
-              <div className='flex size-8 items-center justify-center rounded-full bg-ink/5 text-ink ring-1 ring-line'>
+              <div className='flex size-8 items-center justify-center rounded-full bg-fill text-ink ring-1 ring-line'>
                 <AllIcon className='size-4' aria-hidden='true' />
               </div>
             </div>
@@ -351,7 +351,7 @@ export function SelectorDropdown({
           </div>
         ) : (
           <div className='flex flex-col items-center justify-center gap-2 px-4 py-8 text-center'>
-            <div className='mb-1 flex size-10 items-center justify-center rounded-full bg-ink/5'>
+            <div className='mb-1 flex size-10 items-center justify-center rounded-full bg-fill'>
               <Search className='size-5 text-line-strong' aria-hidden='true' />
             </div>
             <div className='text-sm font-medium text-ink-muted'>

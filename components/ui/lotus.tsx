@@ -18,7 +18,8 @@ const GROUND = 'var(--vui-lotus-ground)'
 
 /**
  * Hoa sen seen from above: the one bold element of a screen. Đỏ son on men
- * ngọc, gold leaf on sơn mài. Use it large (500px+), bleeding off an edge.
+ * ngọc, gold leaf on sơn mài. Use it large (500px+), bleeding off an edge;
+ * on phones about 120vw, below the top bar, with no control on it.
  * Set `--vui-lotus-ground` to the background it sits on (default: canvas).
  */
 export function Lotus({

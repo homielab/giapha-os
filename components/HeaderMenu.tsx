@@ -96,7 +96,7 @@ export default function HeaderMenu() {
         {...buttonProps}
         aria-label={t('account')}
         onClick={toggle}
-        className='flex items-center gap-2 rounded-full py-1.5 pr-3 pl-1.5 transition-colors duration-200 hover:bg-ink/5'>
+        className='flex items-center gap-2 rounded-full py-1.5 pr-3 pl-1.5 transition-colors duration-200 hover:bg-fill'>
         <div className='flex size-8 items-center justify-center rounded-full bg-primary-soft font-medium text-primary'>
           {userEmail ? (
             userEmail.charAt(0).toUpperCase()

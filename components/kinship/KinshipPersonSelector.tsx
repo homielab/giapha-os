@@ -89,7 +89,7 @@ export default function KinshipPersonSelector({
           person={selected}
           large
           bgClassName={
-            selected ? getAvatarBg(selected.gender) : 'bg-ink/5 text-ink-muted'
+            selected ? getAvatarBg(selected.gender) : 'bg-fill text-ink-muted'
           }
         />
 

@@ -195,13 +195,13 @@ export default function EventsList({
         animate={{ opacity: 1, y: 0 }}
         className='relative mb-8 flex flex-col justify-between gap-6 overflow-hidden rounded-lg border border-line bg-raised p-6 sm:flex-row sm:items-center sm:p-8'>
         <div className='relative flex items-center gap-4 sm:gap-6'>
-          <div className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-ink/5 text-ink-muted'>
+          <div className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-fill text-ink-muted'>
             <CalendarDays className='size-8' aria-hidden='true' />
           </div>
           <div>
             <p className='text-sm font-medium text-ink'>{todayDate.solar}</p>
             {todayDate.lunar && (
-              <div className='mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-md bg-ink/5 px-3 py-1'>
+              <div className='mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-md bg-fill px-3 py-1'>
                 <span className='text-sm font-medium text-ink-muted'>
                   {t('lunarCalendar')}
                 </span>
@@ -303,7 +303,7 @@ export default function EventsList({
               className={`rounded-md border px-4 py-2 text-sm font-medium transition-colors ${
                 filter === tab.key
                   ? 'border-primary bg-primary-soft text-primary'
-                  : 'border-line bg-raised text-ink-muted hover:bg-ink/5 hover:text-ink'
+                  : 'border-line bg-raised text-ink-muted hover:bg-fill hover:text-ink'
               }`}>
               {tab.label}
             </button>

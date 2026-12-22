@@ -20,7 +20,7 @@ export default function GalleryViewSwitcher({
     { view: 'grid' as const, label: t('gridView'), Icon: LayoutGrid }
   ]
   return (
-    <div className='flex items-center rounded-lg border border-line bg-ink/5 p-1'>
+    <div className='flex items-center rounded-lg border border-line bg-fill p-1'>
       {options.map(({ view, label, Icon }) => (
         <button
           key={view}

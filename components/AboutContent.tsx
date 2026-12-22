@@ -64,7 +64,7 @@ export default function AboutContent({ siteName }: AboutContentProps) {
                 </h2>
               </div>
 
-              <div className='rounded-lg bg-ink/5 p-6 text-sm leading-relaxed'>
+              <div className='rounded-lg bg-fill p-6 text-sm leading-relaxed'>
                 <p className='mb-4 inline-block rounded-md bg-raised px-3 py-2 font-medium text-ink'>
                   {t('sourceOnly')}
                 </p>

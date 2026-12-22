@@ -29,7 +29,7 @@ function StatCard({
       transition={{ duration: 0.4, delay }}
       className='rounded-lg bg-raised p-5 shadow-sm'>
       <div className='mb-3 flex items-start justify-between'>
-        <div className='rounded-md bg-ink/5 p-2.5'>{icon}</div>
+        <div className='rounded-md bg-fill p-2.5'>{icon}</div>
         <span className='vui-tag tabular-nums'>{pct}%</span>
       </div>
 
@@ -37,7 +37,7 @@ function StatCard({
       <p className='mt-0.5 text-sm font-medium text-ink-muted'>{label}</p>
 
       {/* Progress bar */}
-      <div className='mt-3 h-1.5 overflow-hidden rounded-full bg-ink/5'>
+      <div className='mt-3 h-1.5 overflow-hidden rounded-full bg-fill'>
         <m.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}

@@ -139,7 +139,7 @@ export default function AdminUserRow({
   const isSelf = user.id === currentUserId
   return (
     // Phones: each row is a card (email and actions, role and status, date)
-    <tr className='transition-colors hover:bg-ink/5 max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:gap-y-2 max-md:p-4'>
+    <tr className='transition-colors hover:bg-fill max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:gap-y-2 max-md:p-4'>
       <td className='px-6 py-4 font-medium text-ink max-md:grow max-md:basis-[calc(100%-3.5rem)] max-md:p-0 max-md:break-all max-md:whitespace-normal'>
         {user.email}
       </td>

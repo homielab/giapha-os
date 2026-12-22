@@ -55,7 +55,7 @@ export default function KinshipGuideSections() {
             }
           }}
           aria-pressed={showGuide}
-          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showGuide ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-ink/5 hover:text-ink'}`}>
+          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showGuide ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-fill hover:text-ink'}`}>
           <Info className='size-4' aria-hidden='true' />
           {t('usageGuide')}
         </button>
@@ -69,7 +69,7 @@ export default function KinshipGuideSections() {
             }
           }}
           aria-pressed={showReference}
-          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showReference ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-ink/5 hover:text-ink'}`}>
+          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showReference ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-fill hover:text-ink'}`}>
           <BookOpen className='size-4' aria-hidden='true' />
           {t('kinshipReference')}
         </button>
@@ -83,7 +83,7 @@ export default function KinshipGuideSections() {
             }
           }}
           aria-pressed={showRegional}
-          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showRegional ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-ink/5 hover:text-ink'}`}>
+          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showRegional ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-fill hover:text-ink'}`}>
           <ArrowLeftRight className='size-4' aria-hidden='true' />
           {t('regionalTerms')}
         </button>
@@ -173,7 +173,7 @@ export default function KinshipGuideSections() {
             <div className='space-y-5 pb-2'>
               {/* Reference table */}
               <div className='overflow-hidden rounded-lg border border-line bg-raised'>
-                <div className='border-b border-line bg-ink/5 px-5 py-3'>
+                <div className='border-b border-line bg-fill px-5 py-3'>
                   <p className='text-sm font-medium text-ink-muted'>
                     {t('referenceTableTitle')}
                   </p>
@@ -211,14 +211,14 @@ export default function KinshipGuideSections() {
             <div className='space-y-5 pb-2'>
               {/* Regional Reference table */}
               <div className='overflow-hidden rounded-lg border border-line bg-raised'>
-                <div className='border-b border-line bg-ink/5 px-5 py-3'>
+                <div className='border-b border-line bg-fill px-5 py-3'>
                   <p className='text-sm font-medium text-ink-muted'>
                     {t('regionalDescription')}
                   </p>
                 </div>
                 <div className='overflow-x-auto'>
                   <table className='w-full text-left text-sm'>
-                    <thead className='border-b border-line bg-ink/5 text-sm text-ink-muted'>
+                    <thead className='border-b border-line bg-fill text-sm text-ink-muted'>
                       <tr>
                         <th className='w-1/2 border-r border-line px-5 py-3 font-medium'>
                           {t('referenceColumn')}
@@ -232,7 +232,7 @@ export default function KinshipGuideSections() {
                       {REGIONAL_TERMS.map((row) => (
                         <tr
                           key={row[0]}
-                          className='transition-colors hover:bg-ink/5'>
+                          className='transition-colors hover:bg-fill'>
                           <td className='border-r border-line px-5 py-3 font-medium text-ink'>
                             {t(row[0])}
                           </td>

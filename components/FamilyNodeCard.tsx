@@ -105,7 +105,7 @@ function FamilyNodeCard({
 
   const content = (
     <div
-      className={`group relative flex h-full flex-col items-center justify-start rounded-lg px-1 py-2 transition-colors hover:bg-ink/5 ${isDeceased ? 'opacity-80 grayscale-[0.4]' : ''} ${showAvatar ? 'w-20 sm:w-24 md:w-28' : 'px-3'}`}>
+      className={`group relative flex h-full flex-col items-center justify-start rounded-lg px-1 py-2 transition-colors hover:bg-fill ${isDeceased ? 'opacity-80 grayscale-[0.4]' : ''} ${showAvatar ? 'w-20 sm:w-24 md:w-28' : 'px-3'}`}>
       {onClickCard && (
         <button
           type='button'
