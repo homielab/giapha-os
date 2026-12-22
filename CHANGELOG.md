@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-23
+
 ### Changed
 
 - Cards, tables, view and filter buttons, tree toolbars, menus, member pickers, dialogs, loading placeholders and empty screens now use the Vietnam UI 0.9.0 components, so they look the same on every screen.
