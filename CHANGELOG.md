@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.12.0] - 2026-12-23
+
 ### Added
 
 - "About our family" page: the administrator writes an introduction to the family (origins, history, traditions); every approved member can read it, and it opens the family book on screen and in print. Needs the migration `20261223120000_add_family_settings.sql`.
