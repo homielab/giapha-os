@@ -14,6 +14,8 @@ import AdminNotificationToast, {
   AdminNotification
 } from '@/components/admin/AdminNotificationToast'
 import AdminUserRow from '@/components/admin/AdminUserRow'
+import { EmptyState } from '@/components/ui/empty-state'
+import { Table, TableEmpty } from '@/components/ui/table'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { AdminUserData, UserRole } from '@/types'
 
@@ -190,53 +192,37 @@ export default function AdminUserList({
         </button>
       </div>
 
-      <div className='overflow-hidden rounded-lg border border-line bg-raised'>
-        <div className='custom-scrollbar overflow-x-auto'>
-          <table className='w-full text-left text-sm whitespace-nowrap max-md:block'>
-            <thead className='border-b border-line bg-fill max-md:hidden'>
-              <tr>
-                <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
-                  {t('adminEmail')}
-                </th>
-                <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
-                  {t('adminRole')}
-                </th>
-                <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
-                  {t('adminStatus')}
-                </th>
-                <th className='px-6 py-4 text-sm font-medium text-ink-muted'>
-                  {t('adminCreatedAt')}
-                </th>
-                <th className='px-6 py-4 text-right text-sm font-medium text-ink-muted'>
-                  {t('adminActions')}
-                </th>
-              </tr>
-            </thead>
-            <tbody className='divide-y divide-line max-md:block'>
-              {users.map((user) => (
-                <AdminUserRow
-                  key={user.id}
-                  user={user}
-                  currentUserId={currentUserId}
-                  loadingId={loadingId}
-                  onRoleChange={handleRoleChange}
-                  onStatusChange={handleStatusChange}
-                  onDelete={handleDelete}
-                />
-              ))}
-              {users.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={5}
-                    className='px-6 py-8 text-center text-ink-muted'>
-                    {t('adminNoUsers')}
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <Table label={t('manageUsers')} className='max-md:block'>
+        <thead className='max-md:hidden'>
+          <tr>
+            <th scope='col'>{t('adminEmail')}</th>
+            <th scope='col'>{t('adminRole')}</th>
+            <th scope='col'>{t('adminStatus')}</th>
+            <th scope='col'>{t('adminCreatedAt')}</th>
+            <th scope='col' data-align='end'>
+              {t('adminActions')}
+            </th>
+          </tr>
+        </thead>
+        <tbody className='max-md:block max-md:divide-y max-md:divide-line'>
+          {users.map((user) => (
+            <AdminUserRow
+              key={user.id}
+              user={user}
+              currentUserId={currentUserId}
+              loadingId={loadingId}
+              onRoleChange={handleRoleChange}
+              onStatusChange={handleStatusChange}
+              onDelete={handleDelete}
+            />
+          ))}
+          {users.length === 0 && (
+            <TableEmpty colSpan={5}>
+              <EmptyState title={t('adminNoUsers')} />
+            </TableEmpty>
+          )}
+        </tbody>
+      </Table>
 
       {isCreateModalOpen && (
         <AdminCreateUserModal

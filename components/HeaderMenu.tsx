@@ -96,14 +96,15 @@ export default function HeaderMenu() {
         {...buttonProps}
         aria-label={t('account')}
         onClick={toggle}
-        className='flex items-center gap-2 rounded-full py-1.5 pr-3 pl-1.5 transition-colors duration-200 hover:bg-fill'>
-        <div className='flex size-8 items-center justify-center rounded-full bg-primary-soft font-medium text-primary'>
+        className='vui-btn px-1.5'
+        data-variant='quiet'>
+        <span className='vui-avatar' data-size='sm' aria-hidden='true'>
           {userEmail ? (
             userEmail.charAt(0).toUpperCase()
           ) : (
             <UserCircle className='size-5' aria-hidden='true' />
           )}
-        </div>
+        </span>
         <ChevronDown
           aria-hidden='true'
           className={`size-4 text-ink-muted transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
@@ -118,8 +119,8 @@ export default function HeaderMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='absolute right-0 z-50 mt-2 max-h-[calc(100dvh-5rem)] w-64 overflow-y-auto rounded-lg bg-raised py-2 shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)]'>
-            <div className='border-b border-line px-4 py-3'>
+            className='vui-menu absolute right-0 z-50 mt-2 max-h-[calc(100dvh-5rem)] w-64 overflow-y-auto'>
+            <div className='border-b border-line px-3 py-3'>
               <p className='mb-0.5 text-sm font-medium text-ink-muted'>
                 {t('account')}
               </p>
@@ -128,7 +129,7 @@ export default function HeaderMenu() {
               </p>
             </div>
             {/* Phones: the header has no room for these */}
-            <div className='flex items-center gap-2 border-b border-line px-4 py-3 sm:hidden'>
+            <div className='flex items-center gap-2 border-b border-line px-3 py-3 sm:hidden'>
               <LanguageSwitcher />
               <ThemeToggle
                 data-size={undefined}
@@ -136,13 +137,13 @@ export default function HeaderMenu() {
                 toLightLabel={t('themeToLight')}
               />
             </div>
-            <div className='py-1'>
+            <div className='pt-1'>
               {links.map(({ href, icon: Icon, label }) => (
                 <Link
                   key={href}
                   href={href}
                   onClick={close}
-                  className='flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-primary-soft hover:text-primary'>
+                  className='vui-menu-item'>
                   <Icon className='size-4' aria-hidden='true' />
                   {label}
                 </Link>
@@ -150,17 +151,13 @@ export default function HeaderMenu() {
 
               {isAdmin && (
                 <>
-                  <div className='mt-1 px-4 py-2'>
-                    <p className='text-sm font-medium text-ink-muted'>
-                      {t('admin')}
-                    </p>
-                  </div>
+                  <p className='vui-menu-label'>{t('admin')}</p>
                   {adminLinks.map(({ href, icon: Icon, label }) => (
                     <Link
                       key={href}
                       href={href}
                       onClick={close}
-                      className='flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-primary-soft hover:text-primary'>
+                      className='vui-menu-item'>
                       <Icon className='size-4' aria-hidden='true' />
                       {label}
                     </Link>
@@ -168,11 +165,8 @@ export default function HeaderMenu() {
                 </>
               )}
 
-              <div className='mx-4 my-1 h-px bg-line' />
-              <Link
-                href='/about'
-                onClick={close}
-                className='flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-primary-soft hover:text-primary'>
+              <div className='vui-menu-separator' />
+              <Link href='/about' onClick={close} className='vui-menu-item'>
                 <Info className='size-4' aria-hidden='true' />
                 {t('about')}
               </Link>

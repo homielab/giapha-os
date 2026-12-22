@@ -29,9 +29,7 @@ interface MemberInfoCardsProps {
 function BirthCard({ person }: { person: Person }) {
   const { t } = useI18n()
   return (
-    <m.div
-      variants={itemVariants}
-      className='rounded-lg border border-line bg-raised p-4'>
+    <m.div variants={itemVariants} className='vui-card p-4'>
       <div className='mb-2 flex items-center justify-between'>
         <div className='flex items-center gap-2'>
           <span
@@ -97,9 +95,7 @@ function DeathCard({ person }: { person: Person }) {
   const { t } = useI18n()
   const burialPlace = person.burial_place?.trim()
   return (
-    <m.div
-      variants={itemVariants}
-      className='rounded-lg border border-line bg-raised p-4'>
+    <m.div variants={itemVariants} className='vui-card p-4'>
       <div className='mb-2 flex items-center gap-2'>
         <span
           className='size-2 rounded-full bg-line-strong'

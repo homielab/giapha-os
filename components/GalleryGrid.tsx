@@ -10,6 +10,7 @@ import {
 } from '@/components/galleryCardReveal'
 import GalleryImage from '@/components/GalleryImage'
 import GalleryLightbox from '@/components/GalleryLightbox'
+import { EmptyState } from '@/components/ui/empty-state'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { GalleryItem, Person } from '@/types'
 import { deleteGalleryItem, GalleryItemNotDeletedError } from '@/utils/gallery'
@@ -145,14 +146,8 @@ export default function GalleryGrid({
 
   if (!items || items.length === 0) {
     return (
-      <div className='flex flex-col items-center justify-center rounded-lg border border-line bg-raised px-4 py-20 text-center'>
-        <div className='mb-4 flex size-20 items-center justify-center rounded-full bg-fill'>
-          <Maximize2 className='size-8 text-line-strong' aria-hidden='true' />
-        </div>
-        <h3 className='mb-2 font-display text-xl font-semibold text-ink'>
-          {t('noImages')}
-        </h3>
-        <p className='max-w-sm text-sm text-ink-muted'>{t('noImagesHint')}</p>
+      <div className='vui-card'>
+        <EmptyState title={t('noImages')} description={t('noImagesHint')} />
       </div>
     )
   }
@@ -231,7 +226,7 @@ export default function GalleryGrid({
                 {group.items.map((item) => (
                   <div
                     key={item.id}
-                    className='group relative flex cursor-pointer flex-col justify-between rounded-lg border border-line bg-raised p-3 transition-colors duration-200 hover:border-primary/30'>
+                    className='group vui-card relative flex cursor-pointer flex-col justify-between p-3 transition-colors duration-200 hover:border-primary/30'>
                     <div>
                       <div className='relative mb-3 aspect-16/10 overflow-hidden rounded-md bg-fill'>
                         <GalleryImage

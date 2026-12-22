@@ -213,7 +213,7 @@ export default async function LineageBookPage() {
         {persons.length === 0 ? (
           <p className='text-sm text-ink-muted'>{t('lineageBookEmpty')}</p>
         ) : (
-          <div className='rounded-lg border border-line bg-raised p-6'>
+          <div className='vui-card p-6'>
             <p className='text-sm text-ink-muted'>{printedOn}</p>
             <nav aria-label={t('lineageBookToc')} className='mt-2'>
               <h2 className='text-sm font-semibold text-ink'>

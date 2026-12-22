@@ -63,7 +63,7 @@ export default function KinshipResult({
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1 }}
-              className='rounded-lg border border-line bg-raised p-5'>
+              className='vui-card p-5'>
               <p className='mb-3 text-sm font-medium text-ink-muted'>
                 {t('callsAs', {
                   name: personA.full_name,
@@ -81,7 +81,7 @@ export default function KinshipResult({
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.15 }}
-              className='rounded-lg border border-line bg-raised p-5'>
+              className='vui-card p-5'>
               <p className='mb-3 text-sm font-medium text-ink-muted'>
                 {t('callsAs', {
                   name: personB.full_name,

@@ -132,33 +132,35 @@ export default function GlobalMemberSearch() {
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) close()
           }}>
-          <div className='w-full max-w-lg rounded-lg bg-raised p-3 shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)]'>
-            <input
-              data-autofocus
-              type='text'
-              role='combobox'
-              aria-expanded={results.length > 0}
-              aria-controls={listId}
-              aria-autocomplete='list'
-              aria-activedescendant={
-                results.length > 0 ? optionId(active) : undefined
-              }
-              aria-label={t('globalSearchTitle')}
-              placeholder={t('globalSearchPlaceholder')}
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value)
-                setActive(0)
-              }}
-              onKeyDown={onInputKeyDown}
-              className='vui-input w-full'
-              data-size='lg'
-            />
+          <div className='vui-dialog vui-command flex max-h-[70vh] w-full max-w-lg flex-col'>
+            <div className='vui-command-search'>
+              <Search className='vui-command-icon size-4' aria-hidden='true' />
+              <input
+                data-autofocus
+                type='text'
+                role='combobox'
+                aria-expanded={results.length > 0}
+                aria-controls={listId}
+                aria-autocomplete='list'
+                aria-activedescendant={
+                  results.length > 0 ? optionId(active) : undefined
+                }
+                aria-label={t('globalSearchTitle')}
+                placeholder={t('globalSearchPlaceholder')}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setActive(0)
+                }}
+                onKeyDown={onInputKeyDown}
+                className='vui-command-input'
+              />
+            </div>
             <ul
               id={listId}
               role='listbox'
               aria-label={t('globalSearchTitle')}
-              className='mt-2 max-h-80 overflow-y-auto'>
+              className='vui-command-list'>
               {results.map(({ member, years }, i) => (
                 <li
                   key={member.id}
@@ -167,27 +169,24 @@ export default function GlobalMemberSearch() {
                   aria-selected={i === active}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => go(member.id)}
-                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-sm ${
-                    i === active ? 'bg-primary-soft text-primary' : 'text-ink'
-                  }`}>
+                  data-highlighted={i === active || undefined}
+                  className='vui-menu-item vui-command-item'>
                   <span className='truncate font-medium'>
                     {member.full_name}
                   </span>
                   {years && (
-                    <span className='shrink-0 text-sm text-ink-muted'>
-                      {years}
-                    </span>
+                    <span className='vui-menu-shortcut shrink-0'>{years}</span>
                   )}
                 </li>
               ))}
             </ul>
-            <div role='status' aria-live='polite' className='px-3 py-2 text-sm'>
+            <div role='status' aria-live='polite' className='px-4 py-3 text-sm'>
               {loadError ? (
                 <span className='text-danger'>
                   {t('globalSearchLoadError', { error: loadError })}{' '}
                   <button
                     type='button'
-                    className='underline'
+                    className='vui-link'
                     onClick={() => {
                       setLoadError(null)
                       setReloadKey((k) => k + 1)

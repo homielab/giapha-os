@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { EmptyState } from '@/components/ui/empty-state'
 import { useGalleryView } from '@/hooks/useGalleryView'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { GalleryItem, Person } from '@/types'
@@ -147,11 +148,12 @@ export default function GalleryClient({
         </div>
 
         {viewMode && memberId && items.length === 0 ? (
-          <p
-            role='status'
-            className='rounded-lg border border-line bg-raised px-4 py-16 text-center text-sm text-ink-muted'>
-            {t('galleryFilterEmpty', { name: member?.full_name ?? '' })}
-          </p>
+          <div role='status' className='vui-card'>
+            <EmptyState
+              headingLevel={2}
+              title={t('galleryFilterEmpty', { name: member?.full_name ?? '' })}
+            />
+          </div>
         ) : viewMode ? (
           <GalleryGrid
             items={items}

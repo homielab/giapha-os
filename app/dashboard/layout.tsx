@@ -51,7 +51,7 @@ export default async function DashboardLayout({
           </div>
         </header>
         <main className='flex flex-1 flex-col items-center justify-center p-4'>
-          <div className='w-full max-w-md rounded-lg bg-raised p-8 text-center shadow-sm'>
+          <div className='vui-card w-full max-w-md p-8 text-center'>
             <div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent'>
               <svg
                 aria-hidden='true'

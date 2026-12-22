@@ -118,7 +118,7 @@ function PersonCard({ person }: PersonCardProps) {
     <button
       type='button'
       onClick={() => setMemberModalId(person.id)}
-      className={`group relative block w-full overflow-hidden rounded-lg border border-line bg-raised p-2 transition-colors hover:border-line-strong hover:bg-fill sm:p-4 ${isDeceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
+      className={`group vui-card relative block w-full overflow-hidden p-2 transition-colors hover:border-line-strong hover:bg-fill sm:p-4 ${isDeceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
       <div className='flex items-center space-x-4'>
         <PersonAvatar person={person} />
 

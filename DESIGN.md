@@ -27,7 +27,7 @@ Be Vietnam Pro for UI text, Alegreya (`font-display`) for headings, both from `n
 
 ## Layout, shape and elevation
 
-Mobile first, content up to 1280px. Keep a heading closer to its text than to the next group. Radius: `rounded-md` (8px) for controls and chips, `rounded-lg` (16px) for cards and dialogs, `rounded-full` for avatars and dots. Shadows: `shadow-sm` for raised cards, `shadow-md` for menus and dialogs. A surface has a border or a shadow, not both. No gradient washes, blurred colour blobs or glass effects; plain surfaces, generous space.
+Mobile first, content up to 1280px. Keep a heading closer to its text than to the next group. Radius: `rounded-md` (8px) for controls and chips, `rounded-lg` (16px) for blocks inside a card, `rounded-full` for avatars and dots. Cards, menus and dialogs take shape, border and shadow from `vui-card`, `vui-menu` and `vui-dialog`; don't rebuild them from utilities. No gradient washes, blurred colour blobs or glass effects; plain surfaces, generous space.
 
 ## Components
 
@@ -36,7 +36,13 @@ Vui CSS components (markup in `node_modules/@homielab/vui/dist/components/*.css`
 - **Buttons:** `<button className='vui-btn' data-variant='primary|secondary|quiet|accent|danger'>`, plus `data-size='sm|lg'` and `data-icon` (square, icon only). A screen whose forms open in place (member detail: relationship forms) keeps its header actions secondary, so the open form's Save is the only primary. Links that look like buttons take the same attributes; `buttonProps()` in `components/ui/vui.ts` builds them. `danger` is for delete, behind a confirmation.
 - **Fields:** `vui-field` > `vui-label` + `vui-input` (also on `textarea`) + `vui-hint`; `vui-select-wrap` > `select.vui-select`; `input.vui-checkbox`. Errors: `data-invalid` on the field, `aria-invalid` and `aria-describedby` on the control.
 - **Messages:** `vui-alert` with `data-tone='info|success|accent|danger'` for messages that stay on the page; `vui-tag` with `data-tone` for short labels.
-- **Signature, one bold element per screen:** the seal (`components/ui/seal.tsx`) for the brand and generation numbers; the lotus (`components/ui/lotus.tsx`) large and bleeding off an edge, on the landing page only; motifs (`components/ui/motif.tsx`) at most one per screen, `quiet` behind text.
+- **Cards:** `vui-card` plus padding utilities. Tree nodes stay plain (`rounded-lg border bg-raised`): they are drawn by the hundred and exported.
+- **Tables:** `Table` (`components/ui/table.tsx`) with a `label` or `caption`; `th scope='row'` on the first cell, `data-align='end'`, `vui-table-muted`, `data-selected` on chosen rows.
+- **Choosing a view or filter:** `vui-toggle` buttons with `aria-pressed`, joined by `vui-join vui-toggle-group`; without the join when they must wrap. Related buttons (zoom) sit in a `vui-join`; a range input is `vui-slider`.
+- **Dialogs:** the panel inside the `<dialog>` is `vui-dialog` with `vui-dialog-title`, `vui-dialog-close` and `vui-dialog-actions`.
+- **Menus and pickers:** `vui-menu` with `vui-menu-item`; `data-highlighted` marks the option the arrow keys are on. Member search is `vui-command`.
+- **Waiting and empty:** `vui-spinner` (`data-size='sm'` in a button), `Skeleton` and `EmptyState` from `components/ui/`.
+- **Signature, one bold element per screen:** the seal (`components/ui/seal.tsx`) for the brand and generation numbers; the lotus (`components/ui/lotus.tsx`) large and bleeding off an edge on the landing page only, small in empty states; motifs (`components/ui/motif.tsx`) at most one per screen, `quiet` behind text.
 - **Theme toggle:** `components/ui/theme-toggle.tsx`. Check every screen in both themes.
 - **Popup menus:** A button that opens a menu (account, export) uses `hooks/usePopupMenu.ts`: a press outside or Esc closes it, Esc puts focus back on the button, and the button carries `aria-expanded` and `aria-controls` (no `aria-haspopup`: the panel is a Tab list, not an arrow-key menu). Dialogs are native `<dialog>` elements opened through `hooks/useModalA11y.ts` instead.
 - **Icon-only buttons:** Give the button `type='button'` and an `aria-label` with the same translated text as its `title`, and mark the icon `aria-hidden='true'`. Buttons whose text is hidden on small screens (`hidden sm:inline`) need the `aria-label` too. A button repeated per item (expand/collapse of a tree branch) names its item in the `aria-label` (`branchOf`: "Nhánh {name}") and carries the state in `aria-expanded`/`aria-pressed`, not in the label.

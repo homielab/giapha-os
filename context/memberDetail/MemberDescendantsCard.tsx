@@ -19,7 +19,7 @@ export default function MemberDescendantsCard({
   return (
     <m.div
       variants={itemVariants}
-      className='rounded-lg border border-line bg-raised p-4 sm:col-span-2 md:col-span-3'>
+      className='vui-card p-4 sm:col-span-2 md:col-span-3'>
       <div className='mb-3 flex items-center gap-2'>
         <span className='size-2 rounded-full bg-info' aria-hidden='true'></span>
         <h3 className='text-base font-semibold text-ink-muted'>

@@ -33,7 +33,7 @@ export default function MemberListToolbar({
 
   return (
     <div className='mb-8'>
-      <div className='flex w-full flex-col items-start justify-between gap-4 rounded-lg border border-line bg-raised p-4 sm:flex-row sm:items-center sm:p-5'>
+      <div className='vui-card flex w-full flex-col items-start justify-between gap-4 p-4 sm:flex-row sm:items-center sm:p-5'>
         <div className='flex w-full flex-1 flex-col gap-4 sm:w-auto sm:flex-row'>
           <div className='group relative max-w-sm flex-1'>
             <Search

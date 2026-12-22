@@ -37,7 +37,7 @@ export default function MemberPrivateFields({
       initial='hidden'
       animate='show'
       transition={{ delay: 0.1 }}
-      className='rounded-lg border border-line bg-raised p-5 sm:p-8'>
+      className='vui-card p-5 sm:p-8'>
       <h3 className='mb-6 flex items-center gap-2 border-b border-line pb-4 font-display text-lg font-semibold text-ink sm:text-xl'>
         <Lock className='size-5 text-primary' aria-hidden='true' />
         <span>{t('privateInfo')}</span>

@@ -15,6 +15,7 @@ import FamilyTreeNodeRenderer, {
   TreeRenderContext
 } from '@/components/FamilyTreeNodeRenderer'
 import TreeLinesStyle from '@/components/TreeLinesStyle'
+import { EmptyState } from '@/components/ui/empty-state'
 import { useMemberListView } from '@/context/useMemberListView'
 import { usePanZoom } from '@/hooks/usePanZoom'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -255,9 +256,7 @@ export default function FamilyTree({
   }, [hasTree])
 
   if (roots.length === 0)
-    return (
-      <div className='p-10 text-center text-ink-muted'>{t('noTreeData')}</div>
-    )
+    return <EmptyState headingLevel={2} title={t('noTreeData')} />
 
   return (
     <div className='relative h-full w-full'>

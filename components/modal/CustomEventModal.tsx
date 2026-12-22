@@ -241,16 +241,15 @@ export default function CustomEventModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
             transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-            className='relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg bg-raised shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)]'>
+            className='vui-dialog flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden p-0'>
             <EventHeaderActions onClose={requestClose} />
 
-            <div className='custom-scrollbar flex-1 overflow-y-auto px-4 pt-16 pb-8 sm:px-8'>
-              <h2
-                id={titleId}
-                className='mb-6 font-display text-title font-semibold text-ink'>
-                {eventToEdit ? t('editEvent') : t('addCustomEvent')}
-              </h2>
-
+            <h2
+              id={titleId}
+              className='vui-dialog-title mb-0 px-4 pt-8 pb-3 sm:px-8'>
+              {eventToEdit ? t('editEvent') : t('addCustomEvent')}
+            </h2>
+            <div className='custom-scrollbar flex-1 overflow-y-auto px-4 pt-3 pb-8 sm:px-8'>
               <EventErrorBanner error={error} />
 
               <form onSubmit={handleSubmit} className='space-y-6'>

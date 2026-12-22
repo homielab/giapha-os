@@ -2,7 +2,7 @@
 
 import type { ZoomBehavior } from 'd3-zoom'
 import { Maximize2, Minimize2, Minus, Plus, Scan } from 'lucide-react'
-import { RefObject } from 'react'
+import type { CSSProperties, RefObject } from 'react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -29,7 +29,10 @@ export default function BubbleTreeToolbar({
       <button
         type='button'
         onClick={() => onZoomChange(Math.max(0.1, zoomLevel - 0.1))}
-        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-fill hover:text-ink'
+        className='vui-btn'
+        data-variant='quiet'
+        data-size='sm'
+        data-icon
         aria-label={t('zoomOut')}
         title={t('zoomOut')}>
         <Minus className='size-4' aria-hidden='true' />
@@ -41,7 +44,12 @@ export default function BubbleTreeToolbar({
         step='0.1'
         value={zoomLevel}
         onChange={(event) => onZoomChange(Number(event.currentTarget.value))}
-        className='h-1.5 w-20 cursor-pointer accent-primary sm:w-28'
+        className='vui-slider w-20 sm:w-28'
+        style={
+          {
+            '--vui-slider-fill': `${((zoomLevel - 0.1) / 3.9) * 100}%`
+          } as CSSProperties
+        }
         aria-label={t('zoomLevel')}
         title={t('zoomLevel')}
       />
@@ -51,7 +59,10 @@ export default function BubbleTreeToolbar({
       <button
         type='button'
         onClick={() => onZoomChange(Math.min(4, zoomLevel + 0.1))}
-        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-fill hover:text-ink'
+        className='vui-btn'
+        data-variant='quiet'
+        data-size='sm'
+        data-icon
         aria-label={t('zoomIn')}
         title={t('zoomIn')}>
         <Plus className='size-4' aria-hidden='true' />
@@ -60,7 +71,10 @@ export default function BubbleTreeToolbar({
       <button
         type='button'
         onClick={onResetZoom}
-        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-fill hover:text-ink'
+        className='vui-btn'
+        data-variant='quiet'
+        data-size='sm'
+        data-icon
         aria-label={t('resetZoomLevel')}
         title={t('resetZoomLevel')}>
         <Scan className='size-4' aria-hidden='true' />
@@ -69,7 +83,10 @@ export default function BubbleTreeToolbar({
       <button
         type='button'
         onClick={onToggleFullscreen}
-        className='flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-fill hover:text-ink'
+        className='vui-btn'
+        data-variant='quiet'
+        data-size='sm'
+        data-icon
         aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
         aria-pressed={isFullscreen}
         title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>

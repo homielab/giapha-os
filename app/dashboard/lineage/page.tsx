@@ -78,7 +78,7 @@ export default async function LineagePage() {
 
         {/* Info cards */}
         <div className='mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2'>
-          <div className='rounded-lg border border-line bg-raised p-5'>
+          <div className='vui-card p-5'>
             <div className='flex items-start gap-3'>
               <Network
                 className='mt-0.5 size-4 shrink-0 text-primary'
@@ -94,7 +94,7 @@ export default async function LineagePage() {
               </div>
             </div>
           </div>
-          <div className='flex flex-col gap-4 rounded-lg border border-line bg-raised p-5'>
+          <div className='vui-card flex flex-col gap-4 p-5'>
             <div className='flex items-start gap-3'>
               <Baby
                 className='mt-0.5 size-4 shrink-0 text-primary'
@@ -127,7 +127,7 @@ export default async function LineagePage() {
         </div>
 
         {/* Manager */}
-        <div className='rounded-lg border border-line bg-raised p-5 sm:p-8'>
+        <div className='vui-card p-5 sm:p-8'>
           <LineageManager persons={persons} relationships={relationships} />
         </div>
       </div>

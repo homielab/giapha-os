@@ -107,7 +107,7 @@ export default async function MemberDetailPage({ params }: PageProps) {
       </div>
 
       <main className='mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8 print:max-w-none print:p-0'>
-        <div className='overflow-hidden rounded-lg border border-line bg-raised print:rounded-none print:border-0'>
+        <div className='vui-card overflow-hidden print:rounded-none print:border-0'>
           <MemberDetailContent
             person={person}
             privateData={privateData}

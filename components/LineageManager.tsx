@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { Loader2, RefreshCw, Sparkles } from 'lucide-react'
+import { RefreshCw, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 
 import LineagePreviewTable from '@/components/lineage/LineagePreviewTable'
@@ -51,7 +51,7 @@ function LineageActionButtons({
         className='vui-btn'
         data-variant='secondary'>
         {computing ? (
-          <Loader2 className='size-4 animate-spin' aria-hidden='true' />
+          <span className='vui-spinner' data-size='sm' aria-hidden='true' />
         ) : (
           <Sparkles className='size-4' aria-hidden='true' />
         )}
@@ -66,7 +66,7 @@ function LineageActionButtons({
           className='vui-btn'
           data-variant='primary'>
           {applying ? (
-            <Loader2 className='size-4 animate-spin' aria-hidden='true' />
+            <span className='vui-spinner' data-size='sm' aria-hidden='true' />
           ) : (
             <RefreshCw className='size-4' aria-hidden='true' />
           )}

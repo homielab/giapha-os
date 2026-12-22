@@ -21,7 +21,7 @@ export default function DashboardError({
 
   return (
     <main className='flex flex-1 flex-col items-center justify-center p-4'>
-      <div className='w-full max-w-md rounded-lg border border-line bg-raised p-8 text-center'>
+      <div className='vui-card w-full max-w-md p-8 text-center'>
         <div className='mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-danger-soft text-danger'>
           <AlertCircle className='size-7' aria-hidden='true' />
         </div>

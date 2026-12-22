@@ -52,7 +52,7 @@ export default async function SetupPage() {
   return (
     <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas select-none'>
       <div className='mx-auto flex w-full max-w-5xl flex-1 flex-col items-center px-4 pt-20 pb-12'>
-        <div className='mb-8 w-full rounded-lg bg-raised p-8 shadow-sm sm:p-10'>
+        <div className='vui-card mb-8 w-full p-8 sm:p-10'>
           <div className='mb-6 flex items-center gap-4'>
             <div className='rounded-md bg-info-soft p-4 text-info'>
               <Database className='size-8' aria-hidden='true' />

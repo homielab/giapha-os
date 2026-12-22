@@ -155,8 +155,8 @@ export default function MergePersonsModal({
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className='relative z-10 max-h-[90vh] w-full max-w-2xl overflow-auto rounded-lg bg-raised p-6 shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)]'>
-          <h2 id={titleId} className='text-lg font-semibold text-ink'>
+          className='vui-dialog z-10 w-full max-w-2xl'>
+          <h2 id={titleId} className='vui-dialog-title'>
             {t('mergeTitle')}
           </h2>
           <p className='mt-1 text-sm text-ink-muted'>{t('mergeDescription')}</p>
@@ -371,7 +371,7 @@ export default function MergePersonsModal({
                 </div>
               )}
 
-              <div className='mt-5 flex justify-end gap-2'>
+              <div className='vui-dialog-actions'>
                 <button
                   type='button'
                   onClick={onCancel}

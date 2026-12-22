@@ -1,8 +1,8 @@
 'use client'
 
-import { Share2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
+import { EmptyState } from '@/components/ui/empty-state'
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { Person, Relationship } from '@/types'
@@ -84,16 +84,7 @@ export default function MindmapTree({
   ])
 
   if (roots.length === 0) {
-    return (
-      <div className='p-12 text-center'>
-        <div className='mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-fill'>
-          <Share2 className='size-8 text-line-strong' aria-hidden='true' />
-        </div>
-        <p className='text-sm font-medium text-ink-muted'>
-          {t('emptyFamilyTree')}
-        </p>
-      </div>
-    )
+    return <EmptyState headingLevel={2} title={t('emptyFamilyTree')} />
   }
 
   return (

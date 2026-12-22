@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUpCircle, Loader2 } from 'lucide-react'
+import { ArrowUpCircle } from 'lucide-react'
 import Link from 'next/link'
 
 import type { MigrationStatus } from '@/app/actions/migrations'
@@ -162,7 +162,7 @@ export function PendingMigrationsPanel({
 }) {
   const { t } = useI18n()
   return (
-    <section className='rounded-lg border border-line bg-raised p-5 sm:p-6'>
+    <section className='vui-card p-5 sm:p-6'>
       <div className='flex items-start gap-3'>
         <div className='rounded-lg bg-primary-soft p-2.5 text-primary'>
           <ArrowUpCircle className='size-5' aria-hidden='true' />
@@ -204,7 +204,7 @@ export function PendingMigrationsPanel({
           className='vui-btn mt-5'
           data-variant='primary'>
           {isRunning ? (
-            <Loader2 className='size-4 animate-spin' aria-hidden='true' />
+            <span className='vui-spinner' data-size='sm' aria-hidden='true' />
           ) : (
             <ArrowUpCircle className='size-4' aria-hidden='true' />
           )}

@@ -64,7 +64,7 @@ export default function PersonAvatar({
   return (
     <div className='relative shrink-0'>
       <div
-        className={`flex ${size.box} items-center justify-center overflow-hidden rounded-full text-sm font-medium text-snow ${size.ring} ring-raised ${person ? bgClassName : 'bg-fill text-ink-muted'}`}>
+        className={`flex ${size.box} items-center justify-center overflow-hidden rounded-full text-sm font-medium ${size.ring} ring-raised ${person ? `text-snow ${bgClassName}` : 'bg-fill text-ink-muted'}`}>
         {url ? (
           <Image
             unoptimized

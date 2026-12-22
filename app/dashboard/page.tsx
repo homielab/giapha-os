@@ -154,7 +154,7 @@ export default async function DashboardLaunchpad() {
   return (
     <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>
       {/* ── Today's Date & Upcoming Events ─────────────────── */}
-      <section className='group relative mb-10 block overflow-hidden rounded-lg border border-line bg-raised transition-colors duration-300 focus-within:border-line-strong hover:border-line-strong'>
+      <section className='group vui-card relative mb-10 block overflow-hidden transition-colors duration-300 focus-within:border-line-strong hover:border-line-strong'>
         <div className='relative flex flex-col items-center gap-6 p-6 sm:gap-8 sm:p-8 md:flex-row'>
           {/* Date section */}
           <div className='flex w-full flex-col items-center gap-4 border-line text-center md:w-[35%] md:items-start md:border-r md:pr-8 md:text-left'>
@@ -302,7 +302,7 @@ function FeatureCard({ feature }: { feature: Feature }) {
   return (
     <Link
       href={feature.href}
-      className='group flex items-center gap-4 rounded-lg border border-line bg-raised p-4 transition-colors duration-200 hover:border-line-strong'>
+      className='group vui-card flex items-center gap-4 p-4 transition-colors duration-200 hover:border-line-strong'>
       <span className='flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary'>
         <Icon className='size-5' aria-hidden='true' />
       </span>

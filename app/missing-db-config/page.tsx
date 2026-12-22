@@ -26,7 +26,7 @@ export default function MissingDBConfigPage() {
 
       <div className='relative z-10 flex w-full flex-1 items-center justify-center px-4 py-12'>
         <m.div
-          className='w-full max-w-2xl rounded-lg bg-raised p-8 shadow-sm sm:p-10'
+          className='vui-card w-full max-w-2xl p-8 sm:p-10'
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.5 }}>

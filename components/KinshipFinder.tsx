@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowLeftRight, Users } from 'lucide-react'
+import { ArrowLeftRight } from 'lucide-react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 
@@ -8,6 +8,7 @@ import KinshipGuideSections from '@/components/kinship/KinshipGuideSections'
 import KinshipPersonSelector from '@/components/kinship/KinshipPersonSelector'
 import KinshipResult from '@/components/kinship/KinshipResult'
 import { PersonNode, RelEdge } from '@/components/kinship/kinshipTypes'
+import { EmptyState } from '@/components/ui/empty-state'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { computeKinship } from '@/utils/kinshipHelpers'
 
@@ -110,7 +111,7 @@ export default function KinshipFinder({ persons, relationships }: Props) {
   return (
     <div className='space-y-6'>
       {/* ── Selector row ── */}
-      <div className='rounded-lg border border-line bg-raised p-4 sm:p-6'>
+      <div className='vui-card p-4 sm:p-6'>
         <div className='flex flex-col items-center gap-3 sm:flex-row sm:items-end sm:gap-4'>
           <KinshipPersonSelector
             label={t('memberA')}
@@ -146,13 +147,7 @@ export default function KinshipFinder({ persons, relationships }: Props) {
       {personA && personB ? (
         <KinshipResult personA={personA} personB={personB} result={result} />
       ) : (
-        <div className='py-16 text-center text-ink-muted'>
-          <Users
-            className='mx-auto mb-3 size-12 text-line-strong'
-            aria-hidden='true'
-          />
-          <p className='text-sm font-medium'>{t('chooseTwoMembers')}</p>
-        </div>
+        <EmptyState headingLevel={2} title={t('chooseTwoMembers')} />
       )}
 
       {/* ── Guide & reference section ── */}

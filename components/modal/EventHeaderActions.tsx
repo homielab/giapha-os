@@ -13,17 +13,16 @@ export default function EventHeaderActions({
 }: EventHeaderActionsProps) {
   const { t } = useI18n()
   return (
-    <div className='absolute top-4 right-4 z-20 flex items-center gap-2 sm:top-5 sm:right-5'>
-      <button
-        type='button'
-        onClick={onClose}
-        className='vui-btn'
-        data-variant='secondary'
-        data-icon
-        title={t('close')}
-        aria-label={t('close')}>
-        <X className='size-5' aria-hidden='true' />
-      </button>
-    </div>
+    <button
+      type='button'
+      onClick={onClose}
+      className='vui-btn vui-dialog-close z-20'
+      data-variant='quiet'
+      data-size='sm'
+      data-icon
+      title={t('close')}
+      aria-label={t('close')}>
+      <X className='size-4' aria-hidden='true' />
+    </button>
   )
 }

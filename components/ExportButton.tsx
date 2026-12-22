@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { Download, FileImage, FileText, Loader2, X } from 'lucide-react'
+import { Download, FileImage, FileText, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import { usePopupMenu } from '@/hooks/usePopupMenu'
@@ -355,10 +355,7 @@ export default function ExportButton({
         className='vui-btn aria-expanded:bg-primary-soft aria-expanded:text-primary'
         data-variant='secondary'>
         {isExporting ? (
-          <Loader2
-            className='size-4 shrink-0 animate-spin'
-            aria-hidden='true'
-          />
+          <span className='vui-spinner' data-size='sm' aria-hidden='true' />
         ) : (
           <Download className='size-4 shrink-0' aria-hidden='true' />
         )}
@@ -375,11 +372,11 @@ export default function ExportButton({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='absolute top-full right-0 z-50 mt-2 w-64 overflow-hidden rounded-lg bg-raised py-2 shadow-md sm:right-auto sm:left-0'>
+            className='vui-menu absolute top-full right-0 z-50 mt-2 w-64 sm:right-auto sm:left-0'>
             <button
               type='button'
               onClick={() => handleExport('png')}
-              className='flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-primary-soft hover:text-primary'>
+              className='vui-menu-item'>
               <FileImage className='size-4' aria-hidden='true' />
               {t('saveAsImage')}
             </button>
@@ -388,9 +385,7 @@ export default function ExportButton({
                 type='button'
                 key={format}
                 onClick={() => handleExport(format)}
-                className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium transition-colors hover:bg-primary-soft hover:text-primary ${
-                  pdfFormat === format ? 'text-primary' : 'text-ink'
-                }`}>
+                className={`vui-menu-item ${pdfFormat === format ? 'text-primary' : ''}`}>
                 <FileText className='size-4 shrink-0' aria-hidden='true' />
                 {format === 'single'
                   ? t('saveAsPdf')

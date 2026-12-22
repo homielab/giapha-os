@@ -139,11 +139,11 @@ export default function AdminUserRow({
   const isSelf = user.id === currentUserId
   return (
     // Phones: each row is a card (email and actions, role and status, date)
-    <tr className='transition-colors hover:bg-fill max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:gap-y-2 max-md:p-4'>
-      <td className='px-6 py-4 font-medium text-ink max-md:grow max-md:basis-[calc(100%-3.5rem)] max-md:p-0 max-md:break-all max-md:whitespace-normal'>
+    <tr className='max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:gap-y-2 max-md:p-4'>
+      <td className='font-medium max-md:grow max-md:basis-[calc(100%-3.5rem)] max-md:border-0 max-md:p-0 max-md:break-all max-md:whitespace-normal'>
         {user.email}
       </td>
-      <td className='px-6 py-4 max-md:order-2 max-md:p-0'>
+      <td className='max-md:order-2 max-md:border-0 max-md:p-0'>
         {isSelf ? (
           <RoleBadge role={user.role} />
         ) : (
@@ -154,7 +154,7 @@ export default function AdminUserRow({
           />
         )}
       </td>
-      <td className='px-6 py-4 max-md:order-3 max-md:p-0'>
+      <td className='max-md:order-3 max-md:border-0 max-md:p-0'>
         <StatusToggle
           user={user}
           isSelf={isSelf}
@@ -162,10 +162,12 @@ export default function AdminUserRow({
           onStatusChange={onStatusChange}
         />
       </td>
-      <td className='px-6 py-4 text-ink-muted max-md:order-4 max-md:w-full max-md:p-0'>
+      <td className='vui-table-muted max-md:order-4 max-md:w-full max-md:border-0 max-md:p-0'>
         {dayjs(user.created_at).format('DD/MM/YYYY')}
       </td>
-      <td className='px-6 py-4 text-right max-md:order-1 max-md:ml-auto max-md:p-0'>
+      <td
+        data-align='end'
+        className='max-md:order-1 max-md:ml-auto max-md:border-0 max-md:p-0'>
         <RowActions
           isSelf={isSelf}
           disabled={loadingId === user.id}

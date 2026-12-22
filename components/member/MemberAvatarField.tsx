@@ -1,6 +1,6 @@
 'use client'
 
-import { Image as ImageIcon, Loader2, Trash2 } from 'lucide-react'
+import { Image as ImageIcon, Trash2 } from 'lucide-react'
 
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -97,7 +97,11 @@ export default function MemberAvatarField({
                 className='vui-btn'
                 data-variant='secondary'>
                 {processingAvatar ? (
-                  <Loader2 className='size-4 animate-spin' aria-hidden='true' />
+                  <span
+                    className='vui-spinner'
+                    data-size='sm'
+                    aria-hidden='true'
+                  />
                 ) : (
                   <ImageIcon className='size-4' aria-hidden='true' />
                 )}

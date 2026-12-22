@@ -30,15 +30,13 @@ export default function DiscardChangesDialog({
         className='absolute inset-0 cursor-pointer bg-scrim/60'
         onClick={onKeepEditing}
       />
-      <div className='relative z-10 w-full max-w-md rounded-lg bg-raised p-6 shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)]'>
+      <div className='vui-dialog z-10 w-full max-w-md'>
         <div className='flex items-start gap-4'>
           <div className='mt-1 shrink-0 rounded-full bg-accent-soft p-3 text-accent'>
             <AlertTriangle className='size-6' aria-hidden='true' />
           </div>
           <div>
-            <h3
-              id={titleId}
-              className='font-display text-lg font-semibold text-ink'>
+            <h3 id={titleId} className='vui-dialog-title'>
               {t('discardChangesTitle')}
             </h3>
             <p id={bodyId} className='mt-2 text-sm text-ink-muted'>
@@ -46,7 +44,7 @@ export default function DiscardChangesDialog({
             </p>
           </div>
         </div>
-        <div className='mt-6 flex justify-end gap-3'>
+        <div className='vui-dialog-actions'>
           <button
             type='button'
             onClick={onDiscard}

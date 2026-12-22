@@ -91,11 +91,8 @@ export function PersonOptionRow({
       onMouseEnter={onHover}
       onMouseDown={(e) => e.preventDefault()}
       onClick={() => onSelect(person.id)}
-      className={`group/item flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
-        isSelected
-          ? 'bg-primary-soft text-primary'
-          : `text-ink hover:bg-ink/10 ${isActive ? 'bg-fill' : ''}`
-      }`}>
+      data-highlighted={isActive || undefined}
+      className='vui-menu-item py-1.5 text-sm'>
       <PersonAvatarBadge
         person={person}
         bgClassName={getAvatarBg(person.gender)}
@@ -103,8 +100,7 @@ export function PersonOptionRow({
       />
 
       <div className='min-w-0 flex-1 text-left'>
-        <p
-          className={`truncate ${isSelected ? 'font-medium' : 'font-medium group-hover/item:text-ink'}`}>
+        <p className='truncate font-medium'>
           {person.full_name}{' '}
           {person.birth_year ? (
             <span className='font-normal text-ink-muted'>
@@ -162,7 +158,7 @@ export function SelectorTrigger({
       aria-expanded={isOpen}
       aria-controls={isOpen ? listId : undefined}
       onClick={onToggle}
-      className={`group flex min-h-control-md w-full items-center gap-3 rounded-md border bg-raised px-3 py-1.5 text-sm transition-colors ${isOpen ? 'border-primary' : 'border-line-strong hover:bg-fill'}`}>
+      className='vui-input flex w-full items-center gap-3 py-1.5 text-left text-sm'>
       {currentPerson ? (
         <PersonAvatarBadge
           person={currentPerson}
@@ -265,7 +261,7 @@ export function SelectorDropdown({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 8, scale: 0.98 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className='absolute z-50 mt-2 flex max-h-80 w-full flex-col overflow-hidden rounded-md bg-raised shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)]'>
+      className='vui-menu absolute z-50 mt-2 flex max-h-80 w-full flex-col overflow-hidden p-0'>
       <div className='sticky top-0 z-10 border-b border-line bg-raised p-2'>
         <div className='relative'>
           <Search
@@ -300,7 +296,7 @@ export function SelectorDropdown({
         id={listId}
         role='listbox'
         aria-label={t('searchMembers')}
-        className='custom-scrollbar flex-1 overflow-y-auto p-1.5'>
+        className='custom-scrollbar flex-1 overflow-y-auto p-1'>
         {showAll && (
           <button
             id={optionDomId(0)}
@@ -310,21 +306,15 @@ export function SelectorDropdown({
             onMouseEnter={() => setActive(0)}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => onSelect(null)}
-            className={`group/item mb-1 flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
-              selectedId === null
-                ? 'bg-primary-soft text-primary'
-                : `text-ink hover:bg-ink/10 ${active === 0 ? 'bg-fill' : ''}`
-            }`}>
+            data-highlighted={active === 0 || undefined}
+            className='vui-menu-item py-1.5 text-sm'>
             <div className='relative shrink-0'>
               <div className='flex size-8 items-center justify-center rounded-full bg-fill text-ink ring-1 ring-line'>
                 <AllIcon className='size-4' aria-hidden='true' />
               </div>
             </div>
             <div className='min-w-0 flex-1 text-left'>
-              <p
-                className={`truncate ${selectedId === null ? 'font-medium' : 'font-medium group-hover/item:text-ink'}`}>
-                {resolvedAllOptionLabel}
-              </p>
+              <p className='truncate font-medium'>{resolvedAllOptionLabel}</p>
             </div>
             {selectedId === null && (
               <Check

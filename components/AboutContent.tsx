@@ -40,7 +40,7 @@ export default function AboutContent({ siteName }: AboutContentProps) {
           initial={{ opacity: 0, scale: 0.98, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           className='w-full max-w-3xl'>
-          <div className='mt-6 mb-8 rounded-lg border border-line bg-raised p-8 sm:p-12'>
+          <div className='vui-card mt-6 mb-8 p-8 sm:p-12'>
             <div className='mb-6 flex items-center gap-3'>
               <div className='rounded-md bg-primary-soft p-3 text-primary'>
                 <Info className='size-6' aria-hidden='true' />

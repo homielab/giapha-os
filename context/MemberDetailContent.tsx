@@ -82,7 +82,7 @@ export default function MemberDetailContent({
                 <Users className='size-5 text-primary' aria-hidden='true' />
                 {t('family')}
               </h2>
-              <div className='rounded-lg border border-line bg-raised p-4 sm:p-6'>
+              <div className='vui-card p-4 sm:p-6'>
                 <RelationshipManager
                   person={person}
                   isAdmin={isAdmin}

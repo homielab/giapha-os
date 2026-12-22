@@ -7,6 +7,7 @@ import { useMemo, useState, useSyncExternalStore } from 'react'
 
 import EventCard from '@/components/events/EventCard'
 import CustomEventModal from '@/components/modal/CustomEventModal'
+import { EmptyState } from '@/components/ui/empty-state'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { toggleButtonProps } from '@/utils/a11y'
 import { canEditCustomEvent } from '@/utils/customEventMutations'
@@ -193,7 +194,7 @@ export default function EventsList({
       <m.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        className='relative mb-8 flex flex-col justify-between gap-6 overflow-hidden rounded-lg border border-line bg-raised p-6 sm:flex-row sm:items-center sm:p-8'>
+        className='vui-card relative mb-8 flex flex-col justify-between gap-6 overflow-hidden p-6 sm:flex-row sm:items-center sm:p-8'>
         <div className='relative flex items-center gap-4 sm:gap-6'>
           <div className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-fill text-ink-muted'>
             <CalendarDays className='size-8' aria-hidden='true' />
@@ -300,11 +301,7 @@ export default function EventsList({
                 setFilter(tab.key)
                 setShowCount(20)
               }}
-              className={`rounded-md border px-4 py-2 text-sm font-medium transition-colors ${
-                filter === tab.key
-                  ? 'border-primary bg-primary-soft text-primary'
-                  : 'border-line bg-raised text-ink-muted hover:bg-fill hover:text-ink'
-              }`}>
+              className='vui-toggle'>
               {tab.label}
             </button>
           ))}
@@ -335,14 +332,11 @@ export default function EventsList({
 
       {/* Event list */}
       {visible.length === 0 ? (
-        <div className='py-16 text-center text-ink-muted'>
-          <CalendarDays
-            className='mx-auto mb-3 size-10 text-line-strong'
-            aria-hidden='true'
-          />
-          <p className='text-sm font-medium'>{t('noEvents')}</p>
-          <p className='mt-1 text-sm'>{t('noEventsHint')}</p>
-        </div>
+        <EmptyState
+          headingLevel={2}
+          title={t('noEvents')}
+          description={t('noEventsHint')}
+        />
       ) : (
         <div className='space-y-2.5'>
           {visible.map((event, i) => (

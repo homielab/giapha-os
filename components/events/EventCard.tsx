@@ -129,7 +129,7 @@ export default function EventCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.04 }}
       {...clickableProps(isClickable ? handleClick : null)}
-      className={`group flex w-full ${isClickable ? 'cursor-pointer active:scale-[0.98]' : ''} items-start gap-3 rounded-lg border p-3.5 text-left transition sm:gap-4 sm:p-4 ${getCardTone(isToday, isPast, isBirthday, isCustom)}`}>
+      className={`group flex w-full ${isClickable ? 'cursor-pointer active:scale-[0.98]' : ''} vui-card items-start gap-3 border p-3.5 text-left transition sm:gap-4 sm:p-4 ${getCardTone(isToday, isPast, isBirthday, isCustom)}`}>
       {/* Icon */}
       <div
         className={`flex size-10 shrink-0 items-center justify-center rounded-md sm:size-11 ${getIconTone(isToday, isPast, isBirthday, isCustom)}`}>

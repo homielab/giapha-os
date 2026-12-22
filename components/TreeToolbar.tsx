@@ -35,11 +35,13 @@ export function TreeToolbarControls({
   return (
     <>
       {/* Zoom Controls */}
-      <div className='flex h-10 items-center overflow-hidden rounded-md border border-line-strong bg-raised'>
+      <div className='vui-join'>
         <button
           type='button'
           onClick={handleZoomOut}
-          className='h-full px-3 text-ink-muted transition-colors hover:bg-fill hover:text-ink disabled:cursor-not-allowed disabled:opacity-50'
+          className='vui-btn'
+          data-variant='secondary'
+          data-icon
           aria-label={t('zoomOut')}
           title={t('zoomOut')}
           disabled={scale <= 0.3}>
@@ -48,14 +50,17 @@ export function TreeToolbarControls({
         <button
           type='button'
           onClick={handleResetZoom}
-          className='h-full min-w-12.5 border-x border-line px-2 text-center text-sm font-medium text-ink-muted tabular-nums transition-colors hover:bg-fill hover:text-ink'
+          className='vui-btn min-w-16 px-2 tabular-nums'
+          data-variant='secondary'
           title={t('resetZoom')}>
           {Math.round(scale * 100)}%
         </button>
         <button
           type='button'
           onClick={handleZoomIn}
-          className='h-full px-3 text-ink-muted transition-colors hover:bg-fill hover:text-ink disabled:cursor-not-allowed disabled:opacity-50'
+          className='vui-btn'
+          data-variant='secondary'
+          data-icon
           aria-label={t('zoomIn')}
           title={t('zoomIn')}
           disabled={scale >= 2}>

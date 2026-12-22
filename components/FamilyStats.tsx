@@ -86,7 +86,7 @@ function LifespanCard({ lifespan }: Pick<FamilyStatsResult, 'lifespan'>) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.6 }}
-      className='rounded-lg bg-raised p-8 shadow-sm'>
+      className='vui-card p-8'>
       <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
         <Hourglass className='size-4 text-ink-muted' aria-hidden='true' />
         {t('lifespanTitle')}
@@ -158,7 +158,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.5 }}
-          className='rounded-lg bg-raised p-8 shadow-sm'>
+          className='vui-card p-8'>
           <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
             <Crown className='size-4 text-ink-muted' aria-hidden='true' />
             {t('generationDistribution')}
@@ -187,7 +187,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.65 }}
-        className='rounded-lg bg-raised p-8 shadow-sm'>
+        className='vui-card p-8'>
         <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
           <Users className='size-4 text-ink-muted' aria-hidden='true' />
           {t('genderRatio')}
@@ -254,7 +254,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.8 }}
-            className='rounded-lg bg-raised p-8 shadow-sm'>
+            className='vui-card p-8'>
             <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
               <Star className='size-4 text-ink-muted' aria-hidden='true' />
               {t('zodiacSigns')}
@@ -299,7 +299,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.95 }}
-            className='rounded-lg bg-raised p-8 shadow-sm'>
+            className='vui-card p-8'>
             <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
               <Moon className='size-4 text-ink-muted' aria-hidden='true' />
               {t('chineseZodiac')}

@@ -18,7 +18,7 @@ export default function DataCard({
   children
 }: DataCardProps) {
   return (
-    <div className='rounded-lg border border-line bg-raised p-4 sm:p-6'>
+    <div className='vui-card p-4 sm:p-6'>
       <div className='mb-4'>
         <div className='flex items-center gap-3'>
           <div

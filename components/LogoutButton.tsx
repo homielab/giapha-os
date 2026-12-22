@@ -39,12 +39,12 @@ export default function LogoutButton() {
         type='button'
         onClick={handleLogout}
         disabled={isLoggingOut}
-        className='flex w-full items-center gap-2 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-fill disabled:text-ink-muted'>
+        className='vui-menu-item'>
         <LogOut className='size-4' aria-hidden='true' />
         {isLoggingOut ? t('processing') : t('logout')}
       </button>
       {error && (
-        <p role='alert' className='px-4 pb-2 text-sm text-danger'>
+        <p role='alert' className='px-3 pb-2 text-sm text-danger'>
           {error}
         </p>
       )}

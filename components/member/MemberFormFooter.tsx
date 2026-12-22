@@ -1,7 +1,6 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { Loader2 } from 'lucide-react'
 import { RefObject } from 'react'
 
 import { formSectionVariants } from '@/components/member/memberFormStyles'
@@ -133,7 +132,7 @@ export default function MemberFormFooter({
           className='vui-btn'
           data-variant='primary'>
           {loading && (
-            <Loader2 className='size-4 animate-spin' aria-hidden='true' />
+            <span className='vui-spinner' data-size='sm' aria-hidden='true' />
           )}
           {loading
             ? t('saving')

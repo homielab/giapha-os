@@ -1,7 +1,5 @@
 'use client'
 
-import { Loader2 } from 'lucide-react'
-
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface UploadModalActionsProps {
@@ -36,7 +34,7 @@ export default function UploadModalActions({
         data-variant='primary'>
         {isUploading ? (
           <>
-            <Loader2 className='size-4 animate-spin' aria-hidden='true' />
+            <span className='vui-spinner' data-size='sm' aria-hidden='true' />
             {t('savingEvent')}
           </>
         ) : isEdit ? (

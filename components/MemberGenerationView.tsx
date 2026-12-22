@@ -73,7 +73,7 @@ export default function MemberGenerationView({
                   <div
                     key={idx}
                     className='pt-3 [contain-intrinsic-size:auto_480px] [content-visibility:auto]'>
-                    <div className='relative rounded-lg border border-line bg-raised p-5 sm:p-8'>
+                    <div className='vui-card relative p-5 sm:p-8'>
                       <FamilyLabel
                         famPersons={famPersons}
                         familyIndex={idx}

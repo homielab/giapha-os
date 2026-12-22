@@ -1,7 +1,6 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { Loader2 } from 'lucide-react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -54,7 +53,7 @@ export default function EventModalFooter({
           className='vui-btn w-full sm:w-auto'
           data-variant='primary'>
           {loading && (
-            <Loader2 className='size-4 animate-spin' aria-hidden='true' />
+            <span className='vui-spinner' data-size='sm' aria-hidden='true' />
           )}
           {loading ? t('savingEvent') : t('saveEvent')}
         </button>

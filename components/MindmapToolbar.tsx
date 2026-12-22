@@ -18,11 +18,12 @@ export function MindmapExpandControls({
   const expandLabel = `${t('expand')} ${t('all')}`
 
   return (
-    <div className='flex h-10 items-center overflow-hidden rounded-md border border-line-strong bg-raised'>
+    <div className='vui-join'>
       <button
         type='button'
         onClick={() => setExpandSignal({ type: 'collapse', ts: Date.now() })}
-        className='flex h-full items-center gap-1.5 px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-fill hover:text-ink md:px-4'
+        className='vui-btn'
+        data-variant='secondary'
         aria-label={collapseLabel}
         title={collapseLabel}>
         <ChevronsDownUp className='size-4' aria-hidden='true' />
@@ -31,7 +32,8 @@ export function MindmapExpandControls({
       <button
         type='button'
         onClick={() => setExpandSignal({ type: 'expand', ts: Date.now() })}
-        className='flex h-full items-center gap-1.5 border-l border-line px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-fill hover:text-ink md:px-4'
+        className='vui-btn'
+        data-variant='secondary'
         aria-label={expandLabel}
         title={expandLabel}>
         <ChevronsUpDown className='size-4' aria-hidden='true' />

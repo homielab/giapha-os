@@ -1,5 +1,6 @@
 'use client'
 
+import { X } from 'lucide-react'
 import { useId } from 'react'
 
 import { useModalA11y } from '@/hooks/useModalA11y'
@@ -24,38 +25,23 @@ export default function AdminCreateUserModal({
       ref={dialogRef}
       aria-labelledby={titleId}
       className='items-center justify-center bg-scrim/60 p-4 transition-opacity duration-300 outline-none open:flex'>
-      <div className='w-full max-w-md transform overflow-hidden rounded-lg bg-raised shadow-md transition-colors'>
-        <div className='flex items-center justify-between border-b border-line px-6 py-5'>
-          <h3
-            id={titleId}
-            className='font-display text-xl font-semibold text-ink'>
-            {t('adminCreateTitle')}
-          </h3>
-          <button
-            type='button'
-            onClick={onClose}
-            aria-label={t('close')}
-            title={t('close')}
-            className='vui-btn text-ink-muted'
-            data-variant='quiet'
-            data-icon>
-            <svg
-              className='size-5'
-              aria-hidden='true'
-              fill='none'
-              viewBox='0 0 24 24'
-              stroke='currentColor'>
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth={2}
-                d='M6 18L18 6M6 6l12 12'
-              />
-            </svg>
-          </button>
-        </div>
+      <div className='vui-dialog w-full max-w-md'>
+        <h3 id={titleId} className='vui-dialog-title'>
+          {t('adminCreateTitle')}
+        </h3>
+        <button
+          type='button'
+          onClick={onClose}
+          aria-label={t('close')}
+          title={t('close')}
+          className='vui-btn vui-dialog-close'
+          data-variant='quiet'
+          data-size='sm'
+          data-icon>
+          <X className='size-4' aria-hidden='true' />
+        </button>
 
-        <form onSubmit={onSubmit} className='p-6'>
+        <form onSubmit={onSubmit} className='vui-dialog-body'>
           <div className='space-y-4'>
             <div className='vui-field'>
               <label htmlFor='admin-create-email' className='vui-label'>
@@ -121,7 +107,7 @@ export default function AdminCreateUserModal({
             </div>
           </div>
 
-          <div className='mt-8 flex justify-end gap-3 pt-2'>
+          <div className='vui-dialog-actions'>
             <button
               type='button'
               onClick={onClose}

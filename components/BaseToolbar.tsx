@@ -113,7 +113,7 @@ export default function BaseToolbar({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.95 }}
               transition={{ duration: 0.15, ease: 'easeOut' }}
-              className='absolute top-full right-0 z-50 mt-2 flex w-56 flex-col gap-3 rounded-lg bg-raised p-4 shadow-md'>
+              className='vui-menu absolute top-full right-0 z-50 mt-2 flex w-56 flex-col gap-3 p-4'>
               <div className='text-sm font-medium text-ink-muted'>
                 {t('display')}
               </div>

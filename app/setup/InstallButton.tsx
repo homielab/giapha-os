@@ -1,6 +1,6 @@
 'use client'
 
-import { Database, Loader2 } from 'lucide-react'
+import { Database } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
@@ -42,7 +42,7 @@ export default function InstallButton() {
         {...buttonProps()}
         className='vui-btn w-full'>
         {installing ? (
-          <Loader2 className='size-5 animate-spin' aria-hidden='true' />
+          <span className='vui-spinner' data-size='sm' aria-hidden='true' />
         ) : (
           <Database className='size-5' aria-hidden='true' />
         )}

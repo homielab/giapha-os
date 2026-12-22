@@ -82,7 +82,7 @@ export default function ImportConfirmModal({
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className='relative z-10 w-full max-w-md rounded-lg bg-raised p-6 shadow-md'>
+          className='vui-dialog z-10 w-full max-w-md'>
           <div className='mb-5 flex items-start gap-4'>
             <div
               className={`mt-1 shrink-0 rounded-full p-3 ${
@@ -97,9 +97,7 @@ export default function ImportConfirmModal({
               )}
             </div>
             <div>
-              <h3
-                id={titleId}
-                className='font-display text-lg font-semibold text-ink'>
+              <h3 id={titleId} className='vui-dialog-title'>
                 {t(append ? 'appendConfirmTitle' : 'restoreConfirmTitle')}
               </h3>
               {onModeChange ? (
@@ -245,7 +243,7 @@ export default function ImportConfirmModal({
             </div>
           </div>
 
-          <div className='mt-6 flex justify-end gap-3'>
+          <div className='vui-dialog-actions'>
             <button
               type='button'
               onClick={onCancel}

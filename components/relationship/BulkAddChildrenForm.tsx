@@ -88,7 +88,7 @@ export default function BulkAddChildrenForm({
           {bulkChildren.map((child, index) => (
             <div
               key={child.id}
-              className='rounded-lg border border-line bg-raised p-3 [--vui-focus-gap:var(--vui-color-bg-raised)] sm:p-4'>
+              className='vui-card p-3 [--vui-focus-gap:var(--vui-color-bg-raised)] sm:p-4'>
               {/* Header: number + remove */}
               <div className='mb-2.5 flex items-center justify-between'>
                 <span className='vui-tag' data-tone='info'>

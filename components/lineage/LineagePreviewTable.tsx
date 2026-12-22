@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 import { useState } from 'react'
 
 import { Seal } from '@/components/ui/seal'
+import { Table } from '@/components/ui/table'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { ComputedUpdate } from '@/utils/lineageCompute'
 
@@ -31,117 +32,101 @@ export default function LineagePreviewTable({
         </p>
       </div>
 
-      <div className='overflow-hidden rounded-lg border border-line'>
-        <div className='overflow-x-auto'>
-          <table className='w-full text-sm'>
-            <thead>
-              <tr className='border-b border-line bg-fill'>
-                <th className='px-4 py-3 text-left font-medium whitespace-nowrap text-ink-muted'>
-                  {t('name')}
-                </th>
-                <th className='px-4 py-3 text-center font-medium whitespace-nowrap text-ink-muted'>
-                  {t('generationColumn')}
-                </th>
-                <th className='px-4 py-3 text-center font-medium whitespace-nowrap text-ink-muted'>
-                  {t('orderColumn')}
-                </th>
-                <th className='px-4 py-3 text-center font-medium whitespace-nowrap text-ink-muted'>
-                  {t('inLawColumn')}
-                </th>
-                <th className='px-4 py-3 text-center font-medium text-ink-muted'>
-                  {t('status')}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {displayedRows.map((u, i) => (
-                <tr
-                  key={u.id}
-                  className={`border-b border-line transition-colors last:border-0 ${
-                    u.changed ? 'bg-primary-soft/40' : ''
-                  } ${i % 2 === 0 && !u.changed ? 'bg-raised' : !u.changed ? 'bg-fill' : ''}`}>
-                  <td className='px-4 py-3 font-medium text-ink'>
-                    {u.full_name}
-                  </td>
-                  <td className='px-4 py-3 text-center'>
-                    <span className='inline-flex items-center justify-center'>
-                      {u.old_generation !== u.new_generation && (
-                        <>
-                          <span className='text-ink-muted'>
-                            {u.old_generation ?? '—'}
-                          </span>
-                          <span
-                            className='mx-2 text-line-strong'
-                            aria-hidden='true'>
-                            →
-                          </span>
-                        </>
-                      )}
-                      <GenerationSeal generation={u.new_generation} />
+      <Table label={t('lineageOrder')}>
+        <thead>
+          <tr>
+            <th scope='col'>{t('name')}</th>
+            <th scope='col' className='text-center'>
+              {t('generationColumn')}
+            </th>
+            <th scope='col' className='text-center'>
+              {t('orderColumn')}
+            </th>
+            <th scope='col' className='text-center'>
+              {t('inLawColumn')}
+            </th>
+            <th scope='col' className='text-center'>
+              {t('status')}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {displayedRows.map((u) => (
+            <tr
+              key={u.id}
+              className={u.changed ? 'bg-primary-soft/40' : undefined}>
+              <th scope='row'>{u.full_name}</th>
+              <td className='text-center'>
+                <span className='inline-flex items-center justify-center'>
+                  {u.old_generation !== u.new_generation && (
+                    <>
+                      <span className='text-ink-muted'>
+                        {u.old_generation ?? '—'}
+                      </span>
+                      <span
+                        className='mx-2 text-line-strong'
+                        aria-hidden='true'>
+                        →
+                      </span>
+                    </>
+                  )}
+                  <GenerationSeal generation={u.new_generation} />
+                </span>
+              </td>
+              <td className='text-center'>
+                <span className='text-ink-muted'>
+                  {u.old_birth_order ?? '—'}
+                </span>
+                {u.old_birth_order !== u.new_birth_order && (
+                  <>
+                    <span className='mx-2 text-line-strong' aria-hidden='true'>
+                      →
                     </span>
-                  </td>
-                  <td className='px-4 py-3 text-center'>
-                    <span className='text-ink-muted'>
-                      {u.old_birth_order ?? '—'}
+                    <span className='font-medium text-primary'>
+                      {u.new_birth_order ?? '—'}
                     </span>
-                    {u.old_birth_order !== u.new_birth_order && (
-                      <>
-                        <span
-                          className='mx-2 text-line-strong'
-                          aria-hidden='true'>
-                          →
-                        </span>
-                        <span className='font-medium text-primary'>
-                          {u.new_birth_order ?? '—'}
-                        </span>
-                      </>
-                    )}
-                  </td>
-                  <td className='px-4 py-3 text-center'>
-                    <span
-                      className={
-                        u.old_is_in_law !== u.new_is_in_law
-                          ? 'text-ink-muted'
-                          : ''
-                      }>
-                      {u.old_is_in_law
+                  </>
+                )}
+              </td>
+              <td className='text-center'>
+                <span
+                  className={
+                    u.old_is_in_law !== u.new_is_in_law ? 'text-ink-muted' : ''
+                  }>
+                  {u.old_is_in_law
+                    ? u.gender === 'male'
+                      ? t('inLawMale')
+                      : t('inLawFemale')
+                    : '—'}
+                </span>
+                {u.old_is_in_law !== u.new_is_in_law && (
+                  <>
+                    <span className='mx-2 text-line-strong' aria-hidden='true'>
+                      →
+                    </span>
+                    <span className='font-medium text-primary'>
+                      {u.new_is_in_law
                         ? u.gender === 'male'
                           ? t('inLawMale')
                           : t('inLawFemale')
-                        : '—'}
+                        : t('bloodline')}
                     </span>
-                    {u.old_is_in_law !== u.new_is_in_law && (
-                      <>
-                        <span
-                          className='mx-2 text-line-strong'
-                          aria-hidden='true'>
-                          →
-                        </span>
-                        <span className='font-medium text-primary'>
-                          {u.new_is_in_law
-                            ? u.gender === 'male'
-                              ? t('inLawMale')
-                              : t('inLawFemale')
-                            : t('bloodline')}
-                        </span>
-                      </>
-                    )}
-                  </td>
-                  <td className='px-4 py-3 text-center'>
-                    {u.changed ? (
-                      <span className='vui-tag' data-tone='primary'>
-                        {t('updated')}
-                      </span>
-                    ) : (
-                      <span className='vui-tag'>{t('unchanged')}</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+                  </>
+                )}
+              </td>
+              <td className='text-center'>
+                {u.changed ? (
+                  <span className='vui-tag' data-tone='primary'>
+                    {t('updated')}
+                  </span>
+                ) : (
+                  <span className='vui-tag'>{t('unchanged')}</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
 
       {updates.length > 20 && (
         <button

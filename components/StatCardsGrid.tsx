@@ -76,7 +76,7 @@ export default function StatCardsGrid({ stats }: { stats: FamilyStatsResult }) {
   ]
 
   return (
-    <div className='grid grid-cols-2 gap-4 sm:grid-cols-3'>
+    <dl className='grid grid-cols-2 gap-4 sm:grid-cols-3'>
       {cards.map((card, i) => (
         <StatCard
           key={card.label}
@@ -88,6 +88,6 @@ export default function StatCardsGrid({ stats }: { stats: FamilyStatsResult }) {
           delay={i * 0.06}
         />
       ))}
-    </div>
+    </dl>
   )
 }

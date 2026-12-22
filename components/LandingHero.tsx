@@ -86,7 +86,7 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
           <m.li
             key={feature.title}
             variants={fadeIn}
-            className='flex flex-col items-start gap-3 rounded-lg border border-line bg-raised p-6'>
+            className='vui-card flex flex-col items-start gap-3 p-6'>
             {feature.icon}
             <h2 className='font-display text-heading font-semibold text-ink'>
               {feature.title}

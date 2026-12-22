@@ -27,17 +27,19 @@ function StatCard({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
-      className='rounded-lg bg-raised p-5 shadow-sm'>
-      <div className='mb-3 flex items-start justify-between'>
-        <div className='rounded-md bg-fill p-2.5'>{icon}</div>
-        <span className='vui-tag tabular-nums'>{pct}%</span>
-      </div>
+      className='vui-stat vui-card'>
+      <dt className='vui-stat-label'>
+        <span className='vui-stat-icon bg-fill' aria-hidden='true'>
+          {icon}
+        </span>
+        {label}
+      </dt>
+      <dd className='vui-stat-value'>{value}</dd>
+      <dd className='vui-stat-desc tabular-nums'>{pct}%</dd>
 
-      <p className='text-sm font-medium text-ink'>{value}</p>
-      <p className='mt-0.5 text-sm font-medium text-ink-muted'>{label}</p>
-
-      {/* Progress bar */}
-      <div className='mt-3 h-1.5 overflow-hidden rounded-full bg-fill'>
+      <dd
+        aria-hidden='true'
+        className='mt-1 -mr-10 h-1.5 overflow-hidden rounded-full bg-fill'>
         <m.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
@@ -45,11 +47,9 @@ function StatCard({
           style={{ width: `${pct}%` }}
           className={`h-full origin-left rounded-full ${color}`}
         />
-      </div>
+      </dd>
     </m.div>
   )
 }
-
-// Generation breakdown row
 
 export default StatCard

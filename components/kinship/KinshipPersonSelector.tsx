@@ -114,7 +114,7 @@ export default function KinshipPersonSelector({
               if (!e.currentTarget.parentElement?.contains(e.relatedTarget))
                 close(false)
             }}
-            className='absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-lg bg-raised shadow-md'>
+            className='vui-menu absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden p-0'>
             <div className='border-b border-line p-3'>
               <div className='relative'>
                 <Search
@@ -147,7 +147,7 @@ export default function KinshipPersonSelector({
               id={listId}
               role='listbox'
               aria-label={label}
-              className='max-h-52 overflow-y-auto'>
+              className='max-h-52 overflow-y-auto p-1'>
               {filtered.map((p, i) => (
                 <li
                   key={p.id}
@@ -157,9 +157,8 @@ export default function KinshipPersonSelector({
                   onMouseEnter={() => setActive(i)}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => choose(p)}
-                  className={`flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left transition-colors ${
-                    i === active ? 'bg-primary-soft' : ''
-                  }`}>
+                  data-highlighted={i === active || undefined}
+                  className='vui-menu-item gap-3 py-1.5'>
                   <PersonAvatar
                     person={p}
                     bgClassName={getAvatarBg(p.gender)}

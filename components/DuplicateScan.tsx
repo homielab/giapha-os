@@ -12,6 +12,7 @@ import type { MergeSummary } from '@/app/actions/mergePersons'
 import DataCard from '@/components/DataCard'
 import ImportStatusMessage from '@/components/ImportStatusMessage'
 import MergePersonsModal from '@/components/MergePersonsModal'
+import { Table } from '@/components/ui/table'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { onDuplicateScanRequest } from '@/utils/duplicateScanTrigger'
 import { deathYearOf } from '@/utils/memberSearch'
@@ -145,48 +146,42 @@ export default function DuplicateScan() {
                         {t('mergeButton')}
                       </button>
                     </div>
-                    <table className='w-full text-sm'>
-                      <thead className='bg-fill'>
-                        <tr className='border-b border-line'>
-                          <th className='px-4 py-2 text-left font-medium text-ink-muted'>
-                            {t('name')}
-                          </th>
-                          <th className='px-4 py-2 text-left font-medium whitespace-nowrap text-ink-muted'>
-                            {t('duplicateScanYears')}
-                          </th>
-                          <th className='px-4 py-2 text-left font-medium whitespace-nowrap text-ink-muted'>
-                            {t('duplicateScanRelationships')}
-                          </th>
-                          <th className='px-4 py-2' />
+                    <Table
+                      label={t('duplicateScanGroup')}
+                      wrapClassName='rounded-none border-0'>
+                      <thead>
+                        <tr>
+                          <th scope='col'>{t('name')}</th>
+                          <th scope='col'>{t('duplicateScanYears')}</th>
+                          <th scope='col'>{t('duplicateScanRelationships')}</th>
+                          <td />
                         </tr>
                       </thead>
                       <tbody>
                         {group.members.map((member) => (
-                          <tr
-                            key={member.id}
-                            className='border-b border-line bg-raised last:border-0'>
-                            <td className='px-4 py-2 font-medium text-ink'>
+                          <tr key={member.id}>
+                            <th scope='row' data-wrap>
                               {member.full_name}
-                            </td>
-                            <td className='px-4 py-2 whitespace-nowrap text-ink-muted'>
+                            </th>
+                            <td className='vui-table-muted'>
                               {years(member.birth_year, deathYearOf(member))}
                             </td>
-                            <td className='px-4 py-2 text-ink-muted'>
+                            <td className='vui-table-muted'>
                               {member.relationshipCount}
                             </td>
-                            <td className='px-4 py-2 text-right whitespace-nowrap'>
+                            <td data-align='end'>
                               <Link
                                 href={`/dashboard/members/${member.id}`}
                                 target='_blank'
                                 rel='noopener'
-                                className='font-medium text-primary hover:underline'>
+                                className='vui-link'>
                                 {t('duplicateScanOpen')}
                               </Link>
                             </td>
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </Table>
                   </div>
                 ))}
               </div>

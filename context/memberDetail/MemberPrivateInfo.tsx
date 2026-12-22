@@ -19,7 +19,7 @@ export default function MemberPrivateInfo({
   return (
     <m.div variants={itemVariants}>
       {isAdmin ? (
-        <div className='rounded-lg border border-line bg-raised p-5 sm:p-6'>
+        <div className='vui-card p-5 sm:p-6'>
           <h3 className='mb-4 flex items-center gap-2 border-b border-line pb-3 text-base font-semibold text-ink'>
             <Lock className='size-4 text-primary' aria-hidden='true' />
             {t('contactInfo')}

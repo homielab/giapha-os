@@ -8,7 +8,7 @@ export default async function NotFound() {
 
   return (
     <main className='flex min-h-screen flex-col items-center justify-center bg-canvas p-4'>
-      <div className='w-full max-w-md rounded-lg border border-line bg-raised p-8 text-center'>
+      <div className='vui-card w-full max-w-md p-8 text-center'>
         <div className='mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-primary-soft text-primary'>
           <FileQuestion className='size-7' aria-hidden='true' />
         </div>

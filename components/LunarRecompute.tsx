@@ -174,7 +174,7 @@ export default function LunarRecompute() {
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className='relative z-10 w-full max-w-md rounded-lg bg-raised p-6 shadow-md'>
+              className='vui-dialog z-10 w-full max-w-md'>
               <div className='mb-5 flex items-start gap-4'>
                 <div className='mt-1 shrink-0 rounded-full bg-accent-soft p-3 text-accent'>
                   <AlertTriangle className='size-6' aria-hidden='true' />
@@ -182,7 +182,7 @@ export default function LunarRecompute() {
                 <div>
                   <h3
                     id='lunar-recompute-confirm-title'
-                    className='font-display text-lg font-semibold text-ink'>
+                    className='vui-dialog-title'>
                     {t('lunarRecomputeConfirmTitle')}
                   </h3>
                   <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
@@ -193,7 +193,7 @@ export default function LunarRecompute() {
                   </p>
                 </div>
               </div>
-              <div className='mt-6 flex justify-end gap-3'>
+              <div className='vui-dialog-actions'>
                 <button
                   type='button'
                   onClick={() => setShowConfirm(false)}

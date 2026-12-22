@@ -4,6 +4,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { ArrowLeftRight, BookOpen, Info } from 'lucide-react'
 import { useState } from 'react'
 
+import { Table } from '@/components/ui/table'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -55,7 +56,7 @@ export default function KinshipGuideSections() {
             }
           }}
           aria-pressed={showGuide}
-          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showGuide ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-fill hover:text-ink'}`}>
+          className='vui-toggle'>
           <Info className='size-4' aria-hidden='true' />
           {t('usageGuide')}
         </button>
@@ -69,7 +70,7 @@ export default function KinshipGuideSections() {
             }
           }}
           aria-pressed={showReference}
-          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showReference ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-fill hover:text-ink'}`}>
+          className='vui-toggle'>
           <BookOpen className='size-4' aria-hidden='true' />
           {t('kinshipReference')}
         </button>
@@ -83,7 +84,7 @@ export default function KinshipGuideSections() {
             }
           }}
           aria-pressed={showRegional}
-          className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${showRegional ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-fill hover:text-ink'}`}>
+          className='vui-toggle'>
           <ArrowLeftRight className='size-4' aria-hidden='true' />
           {t('regionalTerms')}
         </button>
@@ -172,7 +173,7 @@ export default function KinshipGuideSections() {
             className='overflow-hidden'>
             <div className='space-y-5 pb-2'>
               {/* Reference table */}
-              <div className='overflow-hidden rounded-lg border border-line bg-raised'>
+              <div className='vui-card overflow-hidden'>
                 <div className='border-b border-line bg-fill px-5 py-3'>
                   <p className='text-sm font-medium text-ink-muted'>
                     {t('referenceTableTitle')}
@@ -210,41 +211,30 @@ export default function KinshipGuideSections() {
             className='overflow-hidden'>
             <div className='space-y-5 pb-2'>
               {/* Regional Reference table */}
-              <div className='overflow-hidden rounded-lg border border-line bg-raised'>
-                <div className='border-b border-line bg-fill px-5 py-3'>
-                  <p className='text-sm font-medium text-ink-muted'>
-                    {t('regionalDescription')}
-                  </p>
-                </div>
-                <div className='overflow-x-auto'>
-                  <table className='w-full text-left text-sm'>
-                    <thead className='border-b border-line bg-fill text-sm text-ink-muted'>
-                      <tr>
-                        <th className='w-1/2 border-r border-line px-5 py-3 font-medium'>
-                          {t('referenceColumn')}
-                        </th>
-                        <th className='w-1/2 px-5 py-3 font-medium'>
-                          {t('alternateNames')}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className='divide-y divide-line'>
-                      {REGIONAL_TERMS.map((row) => (
-                        <tr
-                          key={row[0]}
-                          className='transition-colors hover:bg-fill'>
-                          <td className='border-r border-line px-5 py-3 font-medium text-ink'>
-                            {t(row[0])}
-                          </td>
-                          <td className='px-5 py-3 text-ink-muted'>
-                            {t(row[1])}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <Table caption={t('regionalDescription')}>
+                <thead>
+                  <tr>
+                    <th scope='col' className='w-1/2'>
+                      {t('referenceColumn')}
+                    </th>
+                    <th scope='col' className='w-1/2'>
+                      {t('alternateNames')}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {REGIONAL_TERMS.map((row) => (
+                    <tr key={row[0]}>
+                      <th scope='row' className='whitespace-normal'>
+                        {t(row[0])}
+                      </th>
+                      <td className='vui-table-muted whitespace-normal'>
+                        {t(row[1])}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
 
               {/* Fun facts */}
               <div className='vui-alert' data-tone='info'>

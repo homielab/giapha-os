@@ -24,7 +24,7 @@ export default function MemberPhotoStrip({
   return (
     <section
       aria-labelledby='member-photos-title'
-      className='mt-6 rounded-lg border border-line bg-raised p-4 sm:p-6 print:hidden'>
+      className='vui-card mt-6 p-4 sm:p-6 print:hidden'>
       <div className='mb-4 flex items-center justify-between gap-3'>
         <h2
           id='member-photos-title'

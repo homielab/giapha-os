@@ -18,7 +18,7 @@ export default function MemberNotesSection({ note }: { note: string }) {
         <Info className='size-5 text-primary' aria-hidden='true' />
         {t('notes')}
       </h2>
-      <div className='rounded-lg border border-line bg-raised p-5 sm:p-6'>
+      <div className='vui-card p-5 sm:p-6'>
         {note ? (
           <div className='flex flex-col'>
             <div
