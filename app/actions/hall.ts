@@ -23,6 +23,11 @@ import { cleanText, parseHallInput, type HallError } from '@/utils/hall/parse'
 import { hallFromRow } from '@/utils/hall/read'
 import { sceneOccasion } from '@/utils/hall/scene'
 import type { HallInput, IncenseOffering } from '@/utils/hall/types'
+import {
+  hasErrorCode,
+  INCENSE_DISABLED,
+  INCENSE_STILL_BURNING
+} from '@/utils/supabase/databaseRules'
 import { getIsAdmin, getSupabase, getUser } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 
@@ -134,15 +139,20 @@ export async function offerIncense(input: {
   const hall = hallFromRow(hallRow)
   if (!hall.incenseEnabled) return { error: t('hallOfferDisabled') }
 
-  const since = new Date(Date.now() - INCENSE_BURN_MS).toISOString()
-  const { data: burning, error: burningError } = await supabase
-    .from(OFFERINGS_TABLE)
-    .select('id, user_id, offered_by, occasion, lit_at')
-    .eq('hall_id', hall.id)
-    .eq('user_id', user.id)
-    .gte('lit_at', since)
-    .order('lit_at', { ascending: false })
-    .limit(1)
+  // The member's latest offering at this hall, lit at or after `since`.
+  const ownOffering = (since?: string) => {
+    const query = supabase
+      .from(OFFERINGS_TABLE)
+      .select('id, user_id, offered_by, occasion, lit_at')
+      .eq('hall_id', hall.id)
+      .eq('user_id', user.id)
+    return (since ? query.gte('lit_at', since) : query)
+      .order('lit_at', { ascending: false })
+      .limit(1)
+  }
+  const { data: burning, error: burningError } = await ownOffering(
+    new Date(Date.now() - INCENSE_BURN_MS).toISOString()
+  )
   if (burningError) return { error: t('hallOfferFailed') }
   if (burning?.length) return { offering: offeringFromRow(burning[0]) }
 
@@ -172,6 +182,14 @@ export async function offerIncense(input: {
       }
     ])
     .select('id, user_id, offered_by, occasion, lit_at')
+  // The database checks both rules again and sets the time itself; these
+  // answers come when something changed since the checks above.
+  if (hasErrorCode(error, INCENSE_DISABLED))
+    return { error: t('hallOfferDisabled') }
+  if (hasErrorCode(error, INCENSE_STILL_BURNING)) {
+    const { data: latest } = await ownOffering()
+    if (latest?.length) return { offering: offeringFromRow(latest[0]) }
+  }
   if (error || !data?.length) {
     if (error) console.error('Failed to record an offering:', error.message)
     return { error: t('hallOfferFailed') }

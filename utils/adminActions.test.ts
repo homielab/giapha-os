@@ -792,6 +792,23 @@ describe('ancestral hall actions', () => {
     ])
   })
 
+  test('the database turning an offering down is answered like the app does', async () => {
+    currentUser = { id: USER }
+    let code = 'GP002'
+    respond = (call) => {
+      if (call.table === 'ancestral_halls') return { data: hallRow() }
+      if (call.op === 'insert') return { error: { message: 'refused', code } }
+      // Nothing burning before the insert, the other request's offering after.
+      return calls.some((earlier) => earlier.op === 'insert')
+        ? { data: [offered('o-first')] }
+        : { data: [] }
+    }
+    const input = { hallId: HALL, name: 'Minh' }
+    expect(await offerIncense(input)).toEqual({ error: vi.hallOfferDisabled })
+    code = 'GP003'
+    expect((await offerIncense(input)).offering?.id).toBe('o-first')
+  })
+
   test('incense still burning is kept: no second offering', async () => {
     currentUser = { id: USER }
     respond = (call) => {

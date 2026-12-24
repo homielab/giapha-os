@@ -26,6 +26,8 @@ Administrators can open **System upgrade** from the administration menu to check
 
 **The ancestral hall page and online incense need the migration `20261224120000_add_ancestral_halls.sql`.** It adds three tables (`ancestral_halls`, `hall_incense_offerings`, `hall_incense_prayers`) and the column `gallery_items.hall_id`. Additive, safe to run again, deletes no data. Until it runs, the app works as before; the Ancestral hall page says an upgrade is needed.
 
+**Two rules are checked in the database itself by the migration `20261224180000_enforce_rules_in_database.sql`.** It adds two triggers: an incense offering is refused when the hall has incense turned off or while that member's incense at that hall is still burning (one hour), and the time it was lit is always the database's clock; a member who still has relationships cannot be deleted (before, only the app checked). Restoring a backup and merging profiles are not affected. It also adds the function `schema_version()`, which returns the name of the newest migration the database has, for signed-in accounts. Additive, safe to run again, changes no table and deletes no data. The **System upgrade** page lists it. Until it runs, the app works as before.
+
 **The family introduction and custom kinship terms need the migration `20261223120000_add_family_settings.sql`.** It adds the table `family_settings` (one row: the introduction and the custom terms; approved members read it, only admins edit it). Additive, safe to run again, deletes no data. The **System upgrade** page lists this migration by itself. Until it runs, the app works as before; the introduction and the terms just cannot be edited.
 
 ## Source code updates

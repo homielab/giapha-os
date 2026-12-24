@@ -10,6 +10,10 @@ import {
   buildDescendantGenerationUpdates,
   collectDescendants
 } from '@/utils/generationUpdates'
+import {
+  hasErrorCode,
+  MEMBER_HAS_RELATIONSHIPS
+} from '@/utils/supabase/databaseRules'
 import { fetchAllRows, fetchInChunks } from '@/utils/supabase/fetchAll'
 import { getProfile, getSupabase, getUser } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
@@ -61,6 +65,10 @@ export async function deleteMemberProfile(memberId: string) {
   } catch (err) {
     if (err instanceof PersonNotDeletedError) {
       return { error: t('memberDeleteAccessDenied') }
+    }
+    // The database refuses it too: a relationship added since the check.
+    if (hasErrorCode(err, MEMBER_HAS_RELATIONSHIPS)) {
+      return { error: t('memberHasRelationships') }
     }
     console.error('Error deleting person:', err)
     return { error: t('memberDeleteError') }

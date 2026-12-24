@@ -108,6 +108,8 @@ CREATE TABLE IF NOT EXISTS public.person_details_private (
 );
 
 -- RELATIONSHIPS (Links between persons)
+-- A member's own request cannot delete a person who still has relationships:
+-- see the trigger in migrations/20261224180000_enforce_rules_in_database.sql.
 CREATE TABLE IF NOT EXISTS public.relationships (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   type public.relationship_type_enum NOT NULL,
@@ -728,6 +730,9 @@ USING (public.is_admin());
 -- Incense offered at a hall. `offered_by` is the name the member typed
 -- (accounts carry no name); `occasion` is the ceremony or death anniversary of
 -- that day, if any.
+-- The trigger that checks an offering (incense turned on, one per member
+-- and hall an hour, `lit_at` from the database's clock) is in
+-- migrations/20261224180000_enforce_rules_in_database.sql.
 CREATE TABLE IF NOT EXISTS public.hall_incense_offerings (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   hall_id uuid NOT NULL REFERENCES public.ancestral_halls(id) ON DELETE CASCADE,

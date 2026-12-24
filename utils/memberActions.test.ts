@@ -149,6 +149,17 @@ describe('deleteMemberProfile', () => {
     expect(redirect).not.toHaveBeenCalled()
   })
 
+  test('keeps a member the database refuses for their relationships', async () => {
+    respond = (call) =>
+      call.op === 'delete'
+        ? { error: { message: 'still has relationships', code: 'GP001' } }
+        : { data: [] }
+    expect(await deleteMemberProfile(MEMBER_ID)).toEqual({
+      error: vi.memberHasRelationships
+    })
+    expect(redirect).not.toHaveBeenCalled()
+  })
+
   test('reports a failed delete', async () => {
     respond = (call) =>
       call.op === 'delete' ? { error: { message: 'boom' } } : { data: [] }
