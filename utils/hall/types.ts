@@ -1,0 +1,102 @@
+export const HALL_KINDS = ['main', 'branch', 'family'] as const
+export type HallKind = (typeof HALL_KINDS)[number]
+
+/** A year the hall was built or restored. */
+export interface HallMilestone {
+  year: number | null
+  title: string
+  text: string
+}
+
+/**
+ * Someone worshipped in the hall. `personId` points at a member of the tree
+ * when there is one; `name` is always kept, so a member deleted later still
+ * has a name here.
+ */
+export interface HallWorshipped {
+  personId: string | null
+  name: string
+  title: string
+}
+
+/**
+ * A board over the altar (hoành phi, one line) or a pair of parallel
+ * sentences on the columns (câu đối, two lines). `han` is optional.
+ */
+export interface HallInscription {
+  kind: 'board' | 'couplet'
+  han: string[]
+  reading: string[]
+  meaning: string
+  place: string
+}
+
+/** A ceremony held at the hall every year, on a lunar or a solar day. */
+export interface HallCeremony {
+  id: string
+  name: string
+  calendar: 'lunar' | 'solar'
+  month: number
+  day: number
+  note: string
+}
+
+export interface Hall {
+  id: string
+  name: string
+  formalName: string
+  hanName: string
+  kind: HallKind
+  address: string
+  mapUrl: string
+  builtYear: number | null
+  facing: string
+  architecture: string
+  introduction: string
+  headPersonId: string | null
+  headName: string
+  keeperPersonId: string | null
+  keeperName: string
+  keeperContact: string
+  incenseEnabled: boolean
+  milestones: HallMilestone[]
+  worshipped: HallWorshipped[]
+  inscriptions: HallInscription[]
+  ceremonies: HallCeremony[]
+}
+
+/** What the edit form sends: a hall without an id is a new one. */
+export type HallInput = Omit<Hall, 'id'> & { id?: string | null }
+
+/** A row of `ancestral_halls` as the app writes it. */
+export interface HallRow {
+  name: string
+  formal_name: string
+  han_name: string
+  kind: HallKind
+  address: string
+  map_url: string
+  built_year: number | null
+  facing: string
+  architecture: string
+  introduction: string
+  head_person_id: string | null
+  head_name: string
+  keeper_person_id: string | null
+  keeper_name: string
+  keeper_contact: string
+  incense_enabled: boolean
+  milestones: HallMilestone[]
+  worshipped: HallWorshipped[]
+  inscriptions: HallInscription[]
+  ceremonies: HallCeremony[]
+}
+
+export interface IncenseOffering {
+  id: string
+  userId: string
+  offeredBy: string
+  occasion: string
+  /** ISO time the incense was lit. */
+  litAt: string
+}

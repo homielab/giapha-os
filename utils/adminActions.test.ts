@@ -20,6 +20,7 @@ import {
 const vi = getMessages('vi')
 
 let isAdmin = false
+let currentUser: { id: string } | null = null
 let respond: (call: FakeCall) => FakeResult = () => ({ data: [] })
 let calls: FakeCall[] = []
 const getSupabase = mock(async () => {
@@ -65,7 +66,7 @@ const postgres = mock((url: string, options: unknown) => {
 mock.module('@/utils/supabase/queries', () => ({
   getIsAdmin: async () => isAdmin,
   // Not used here; mock.module outlives the file, so keep every export.
-  getUser: async () => null,
+  getUser: async () => currentUser,
   getProfile: async () => null,
   getPersonById: async () => ({ person: null, error: null }),
   getSupabase
@@ -85,6 +86,7 @@ mock.module('postgres', () => ({ default: postgres }))
 
 const { appendImportData, exportData, importData } =
   await import('@/app/actions/data')
+const { offerIncense, saveHall } = await import('@/app/actions/hall')
 const { checkTreeData } = await import('@/app/actions/dataCheck')
 const { scanPossibleDuplicates } = await import('@/app/actions/duplicateScan')
 const { applyLunarRecompute, previewLunarRecompute } =
@@ -127,6 +129,7 @@ const fetchMock = mock(async (url: unknown) => {
 
 beforeEach(() => {
   isAdmin = false
+  currentUser = null
   respond = () => ({ data: [] })
   calls = []
   migrationSqlFails = false
@@ -383,7 +386,7 @@ describe('gallery tags in backups', () => {
     }
     const exported = await exportData()
     if ('error' in exported) throw new Error(exported.error)
-    expect(exported.version).toBe(6)
+    expect(exported.version).toBe(7)
     // B is not in the file: its tag is not exported.
     expect(exported.gallery_item_persons).toEqual([tags[0]])
 
@@ -428,7 +431,7 @@ describe('gallery tags in backups', () => {
       return { data: [] }
     }
     const exported = await exportData()
-    expect(exported).toMatchObject({ version: 6, gallery_item_persons: [] })
+    expect(exported).toMatchObject({ version: 7, gallery_item_persons: [] })
   })
 })
 
@@ -691,5 +694,118 @@ describe('mergePersons avatar cleanup', () => {
     expect(await mergePersons(A, B)).toEqual({ summary })
     expect(removals()).toHaveLength(0)
     expect(logged).toHaveLength(1)
+  })
+})
+
+describe('ancestral hall actions', () => {
+  const HALL = '55555555-5555-4555-8555-555555555555'
+  const USER = '77777777-7777-4777-8777-777777777777'
+  const hallInput = { name: 'Nhà thờ họ Vạn' } as Parameters<typeof saveHall>[0]
+  const hallRow = (patch: Record<string, unknown> = {}) => ({
+    id: HALL,
+    name: 'Nhà thờ họ Vạn',
+    incense_enabled: true,
+    ...patch
+  })
+  const offered = (id: string) => ({
+    id,
+    user_id: USER,
+    offered_by: 'Vạn Trí Minh',
+    occasion: '',
+    lit_at: new Date().toISOString()
+  })
+
+  test('only an admin saves the hall', async () => {
+    expect(await saveHall(hallInput)).toEqual({ error: vi.dataAccessDenied })
+    expect(getSupabase).not.toHaveBeenCalled()
+  })
+
+  test('a new hall is inserted, an existing one updated by id', async () => {
+    isAdmin = true
+    respond = () => ({ data: [{ id: HALL }] })
+    expect(await saveHall(hallInput)).toEqual({ id: HALL })
+    expect(calls[0]).toMatchObject({ table: 'ancestral_halls', op: 'insert' })
+
+    expect(await saveHall({ ...hallInput, id: HALL })).toEqual({ id: HALL })
+    expect(calls[0]).toMatchObject({ table: 'ancestral_halls', op: 'update' })
+    expect(calls[0].filters).toContainEqual(['eq', 'id', HALL])
+    expect(revalidatePath).toHaveBeenCalledWith('/dashboard/hall')
+  })
+
+  test('a hall that is not valid, or a write that changes no row, is an error', async () => {
+    isAdmin = true
+    expect(await saveHall({ ...hallInput, name: ' ' })).toEqual({
+      error: vi.hallErrNameRequired
+    })
+    expect(getSupabase).not.toHaveBeenCalled()
+    respond = () => ({ data: [] })
+    expect(await saveHall({ ...hallInput, id: HALL })).toEqual({
+      error: vi.hallSaveFailed
+    })
+  })
+
+  test('offering incense needs a signed-in member and a name', async () => {
+    const input = { hallId: HALL, name: 'Vạn Trí Minh' }
+    expect(await offerIncense(input)).toEqual({ error: vi.hallOfferFailed })
+    currentUser = { id: USER }
+    expect(await offerIncense({ ...input, name: '  ' })).toEqual({
+      error: vi.hallOfferNameRequired
+    })
+    expect(calls.filter((call) => call.op !== 'select')).toEqual([])
+  })
+
+  test('no offering when the family turned incense off', async () => {
+    currentUser = { id: USER }
+    respond = (call) =>
+      call.table === 'ancestral_halls'
+        ? { data: hallRow({ incense_enabled: false }) }
+        : { data: [] }
+    expect(await offerIncense({ hallId: HALL, name: 'Minh' })).toEqual({
+      error: vi.hallOfferDisabled
+    })
+    expect(calls.some((call) => call.op === 'insert')).toBe(false)
+  })
+
+  test('records the offering in the name given, and the prayer apart', async () => {
+    currentUser = { id: USER }
+    respond = (call) => {
+      if (call.table === 'ancestral_halls') return { data: hallRow() }
+      if (call.op === 'insert') return { data: [offered('o-1')] }
+      return { data: [] }
+    }
+    const result = await offerIncense({
+      hallId: HALL,
+      name: ' Vạn  Trí Minh ',
+      prayer: 'Cầu cho cả nhà bình an'
+    })
+    expect(result.offering).toMatchObject({ id: 'o-1', userId: USER })
+    const inserts = calls.filter((call) => call.op === 'insert')
+    expect(inserts.map((call) => call.table)).toEqual([
+      'hall_incense_offerings',
+      'hall_incense_prayers'
+    ])
+    expect(inserts[0].payload).toEqual([
+      { hall_id: HALL, user_id: USER, offered_by: 'Vạn Trí Minh', occasion: '' }
+    ])
+    expect(inserts[1].payload).toEqual([
+      { offering_id: 'o-1', user_id: USER, prayer: 'Cầu cho cả nhà bình an' }
+    ])
+  })
+
+  test('incense still burning is kept: no second offering', async () => {
+    currentUser = { id: USER }
+    respond = (call) => {
+      if (call.table === 'ancestral_halls') return { data: hallRow() }
+      if (call.table === 'hall_incense_offerings')
+        return { data: [offered('o-burning')] }
+      return { data: [] }
+    }
+    const result = await offerIncense({
+      hallId: HALL,
+      name: 'Minh',
+      prayer: 'x'
+    })
+    expect(result.offering?.id).toBe('o-burning')
+    expect(calls.some((call) => call.op === 'insert')).toBe(false)
   })
 })

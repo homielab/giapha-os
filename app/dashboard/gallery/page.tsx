@@ -11,6 +11,7 @@ import {
   parseGalleryMember,
   parseGalleryPhoto
 } from '@/utils/galleryTags'
+import { loadHalls } from '@/utils/hall/load'
 import { PERSON_PICKER_COLUMNS } from '@/utils/personColumns'
 import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
 import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
@@ -61,7 +62,7 @@ export default async function GalleryPage({
     )
   }
   const { page, pageCount, total } = gallery
-  const [items, { data: persons }] = await Promise.all([
+  const [items, { data: persons }, { halls }] = await Promise.all([
     attachGalleryTags(supabase, gallery.items),
     // Names for the member filter, the tags and the tag picker.
     fetchAllRowsOrThrow<Person>(
@@ -75,7 +76,8 @@ export default async function GalleryPage({
           data: Person[] | null
           error: { message: string } | null
         }>
-    )
+    ),
+    loadHalls(supabase)
   ])
 
   return (
@@ -87,6 +89,7 @@ export default async function GalleryPage({
         total={total}
         isAdmin={isAdmin}
         persons={persons}
+        hallId={halls[0]?.id ?? null}
         memberId={memberId}
         photoId={photoId}
       />

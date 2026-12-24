@@ -1,4 +1,5 @@
 import { globalErrorMessages } from './globalErrorMessages'
+import { hallMessages } from './hallMessages'
 import {
   interpolate,
   translateWith,
@@ -12,6 +13,7 @@ export type { Locale, TranslationValues }
 export const messages = {
   vi: {
     ...globalErrorMessages.vi,
+    ...hallMessages.vi,
     language: 'Ngôn ngữ',
     vietnamese: 'Tiếng Việt',
     english: 'English',
@@ -1466,6 +1468,7 @@ export const messages = {
   },
   en: {
     ...globalErrorMessages.en,
+    ...hallMessages.en,
     language: 'Language',
     vietnamese: 'Tiếng Việt',
     english: 'English',

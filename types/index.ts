@@ -82,6 +82,8 @@ export interface GalleryItem {
   storage_path?: string
   // True when no signed URL could be made for the image (it is not shown).
   image_error?: boolean
+  // The ancestral hall the photo shows; missing on databases not upgraded yet.
+  hall_id?: string | null
   // Ids of the members tagged in the photo (filled by attachGalleryTags).
   person_ids?: string[]
 }

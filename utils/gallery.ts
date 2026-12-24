@@ -95,6 +95,46 @@ function fetchPage(supabase: SupabaseClient, page: number, personId?: string) {
     .range(from, to)
 }
 
+/**
+ * Signs the image URLs of gallery rows in one storage request. A row whose
+ * URL could not be signed comes back with `image_error` set.
+ */
+export async function signGalleryRows(
+  supabase: SupabaseClient,
+  rows: GalleryItem[]
+): Promise<GalleryItem[]> {
+  const paths = rows.map((item) => getGalleryStoragePath(item.image_url))
+  const signedUrls = new Map<string, string>()
+
+  const toSign = [...new Set(paths.filter(Boolean))]
+  if (toSign.length > 0) {
+    const { data: signed, error: signError } = await supabase.storage
+      .from(GALLERY_BUCKET)
+      .createSignedUrls(toSign, SIGNED_URL_TTL_SECONDS)
+    if (signError) {
+      console.error('Cannot sign gallery URLs:', signError.message)
+      throw new GallerySigningError(signError.message)
+    }
+    for (const entry of signed ?? []) {
+      if (entry.path && entry.signedUrl && !entry.error) {
+        signedUrls.set(entry.path, entry.signedUrl)
+      } else if (entry.error) {
+        console.error('Cannot sign gallery URL:', entry.path, entry.error)
+      }
+    }
+  }
+
+  return rows.map((item, index) => {
+    const signedUrl = signedUrls.get(paths[index])
+    return {
+      ...item,
+      image_url: signedUrl ?? '',
+      image_error: !signedUrl,
+      storage_path: paths[index]
+    }
+  })
+}
+
 // Loads one page of the gallery and signs all of its image URLs in a single
 // storage request. A page past the end falls back to the last page.
 export async function loadGalleryPage(
@@ -133,37 +173,9 @@ export async function loadGalleryPage(
     return item as GalleryItem
   })
   const total = count ?? rows.length
-  const paths = rows.map((item) => getGalleryStoragePath(item.image_url))
-  const signedUrls = new Map<string, string>()
-
-  const toSign = [...new Set(paths.filter(Boolean))]
-  if (toSign.length > 0) {
-    const { data: signed, error: signError } = await supabase.storage
-      .from(GALLERY_BUCKET)
-      .createSignedUrls(toSign, SIGNED_URL_TTL_SECONDS)
-    if (signError) {
-      console.error('Cannot sign gallery URLs:', signError.message)
-      throw new GallerySigningError(signError.message)
-    }
-    for (const entry of signed ?? []) {
-      if (entry.path && entry.signedUrl && !entry.error) {
-        signedUrls.set(entry.path, entry.signedUrl)
-      } else if (entry.error) {
-        console.error('Cannot sign gallery URL:', entry.path, entry.error)
-      }
-    }
-  }
 
   return {
-    items: rows.map((item, index) => {
-      const signedUrl = signedUrls.get(paths[index])
-      return {
-        ...item,
-        image_url: signedUrl ?? '',
-        image_error: !signedUrl,
-        storage_path: paths[index]
-      }
-    }),
+    items: await signGalleryRows(supabase, rows),
     page,
     pageCount: getGalleryPageCount(total),
     total

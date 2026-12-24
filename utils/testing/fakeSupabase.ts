@@ -96,6 +96,10 @@ export function fakeSupabase(
         call.filters.push(['like', column, value])
         return builder
       },
+      gte: (column: string, value: unknown) => {
+        call.filters.push(['gte', column, value])
+        return builder
+      },
       neq: (column: string, value: unknown) => {
         call.filters.push(['neq', column, value])
         return builder

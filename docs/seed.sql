@@ -344,6 +344,43 @@ INSERT INTO public.custom_events (name, content, event_date, location, created_b
   NULL
 );
 
+-- ============================================================
+-- NHÀ THỜ HỌ (trang Nhà thờ họ) — cần migration
+-- 20261224120000_add_ancestral_halls.sql
+-- ============================================================
+DELETE FROM public.ancestral_halls;
+INSERT INTO public.ancestral_halls (
+  id, name, formal_name, han_name, kind, address, built_year, facing, architecture,
+  introduction, head_person_id, head_name, keeper_person_id, keeper_name,
+  milestones, worshipped, inscriptions, ceremonies
+) VALUES (
+  '50000000-0000-0000-0000-000000000001',
+  'Nhà thờ họ Vạn', 'Vạn tộc từ đường', '萬族祠堂', 'main',
+  'Hà Đông, Hà Nội', 1978, 'Nam', 'Ba gian hai chái, mái ngói mũi hài',
+  E'Nhà thờ họ Vạn được con cháu dựng năm 1978, ba năm sau ngày cụ tổ Vạn Công Gốc qua đời, trên chính mảnh đất cụ khai phá khi về lập nghiệp.\n\nGian giữa đặt ban thờ cụ tổ, hai bên thờ các cụ đời thứ hai. Hằng năm con cháu hai miền về đây vào ngày giỗ tổ và lễ chạp họ tháng Chạp. [Nội dung hư cấu]',
+  '30000000-0000-0000-0000-000000000001', 'Vạn Công Trí',
+  '40000000-0000-0000-0000-000000000001', 'Vạn Trí Minh',
+  '[
+    {"year": 1978, "title": "Dựng nhà thờ", "text": "Ông Vạn Công Thuận đứng ra lo liệu, con cháu góp công, góp gỗ."},
+    {"year": 1996, "title": "Trùng tu lần thứ nhất", "text": "Đảo ngói, thay hai cột hiên, làm lại sân gạch."},
+    {"year": 2019, "title": "Đại trùng tu", "text": "Làm mới hoành phi, câu đối; dựng bia ghi công đức."}
+  ]'::jsonb,
+  '[
+    {"personId": "10000000-0000-0000-0000-000000000001", "name": "Vạn Công Gốc", "title": "Thủy tổ"},
+    {"personId": "10000000-0000-0000-0000-000000000002", "name": "Bình Thị Mộc", "title": "Tổ bà"},
+    {"personId": "20000000-0000-0000-0000-000000000001", "name": "Vạn Công Thuận", "title": "Trưởng nhánh Bắc"}
+  ]'::jsonb,
+  '[
+    {"kind": "board", "han": ["飲水思源"], "reading": ["Ẩm thủy tư nguyên"], "meaning": "Uống nước nhớ nguồn.", "place": "Gian giữa"},
+    {"kind": "couplet", "han": ["木出千枝由有本", "水流萬派溯從源"], "reading": ["Mộc xuất thiên chi do hữu bản", "Thủy lưu vạn phái tố tòng nguyên"], "meaning": "Cây chung nghìn nhánh sinh từ gốc\nNước chảy muôn dòng phát tại nguồn.", "place": "Hai cột gian giữa"}
+  ]'::jsonb,
+  '[
+    {"id": "50000000-0000-0000-0000-0000000000c1", "name": "Giỗ tổ", "calendar": "lunar", "month": 7, "day": 16, "note": "Ngày lễ lớn nhất trong năm: đọc văn tế, khuyến học cho các cháu."},
+    {"id": "50000000-0000-0000-0000-0000000000c2", "name": "Chạp họ", "calendar": "lunar", "month": 12, "day": 12, "note": "Sáng tảo mộ tổ, trưa dâng lễ tại nhà thờ, họp họ cuối năm."},
+    {"id": "50000000-0000-0000-0000-0000000000c3", "name": "Lễ xuân, rằm tháng Giêng", "calendar": "lunar", "month": 1, "day": 15, "note": "Dâng hương đầu năm, mừng thọ các cụ."}
+  ]'::jsonb
+);
+
 COMMIT;
 
 -- ============================================================
@@ -356,11 +393,13 @@ SELECT 'relationships', COUNT(*), 43 FROM public.relationships
 UNION ALL
 SELECT 'person_details_private', COUNT(*), 10 FROM public.person_details_private
 UNION ALL
-SELECT 'custom_events', COUNT(*), 3 FROM public.custom_events;
+SELECT 'custom_events', COUNT(*), 3 FROM public.custom_events
+UNION ALL
+SELECT 'ancestral_halls', COUNT(*), 1 FROM public.ancestral_halls;
 
 -- ============================================================
 -- END OF SEED
--- Dòng họ Vạn (hư cấu): 4 đời, 27 thành viên, 43 quan hệ, 3 sự kiện
+-- Dòng họ Vạn (hư cấu): 4 đời, 27 thành viên, 43 quan hệ, 3 sự kiện, 1 nhà thờ họ
 -- Nhánh Bắc (Hà Nội) + Nhánh Nam (TP.HCM)
 -- Tất cả nhân vật, tên, số điện thoại đều là HƯ CẤU
 -- ============================================================

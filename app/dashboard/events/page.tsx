@@ -5,6 +5,7 @@ import MemberDetailModal from '@/components/modal/MemberDetailModal'
 import { MemberListProvider } from '@/context/MemberListContext'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { EVENT_PERSON_COLUMNS, EVENT_PERSON_FILTER } from '@/utils/eventPersons'
+import { loadCeremonyEvents } from '@/utils/hall/load'
 import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
 import { getIsAdmin, getSupabase, getUser } from '@/utils/supabase/queries'
 
@@ -21,7 +22,7 @@ export default async function EventsPage() {
     getIsAdmin()
   ])
 
-  const [personsRes, customEventsRes] = await Promise.all([
+  const [personsRes, customEventsRes, ceremonyEvents] = await Promise.all([
     fetchAllRowsOrThrow((from, to) =>
       supabase
         .from('persons')
@@ -37,11 +38,13 @@ export default async function EventsPage() {
         .select('*')
         .order('id')
         .range(from, to)
-    )
+    ),
+    // The yearly ceremonies of the ancestral hall.
+    loadCeremonyEvents(supabase)
   ])
 
   const persons = personsRes.data || []
-  const customEvents = customEventsRes.data || []
+  const customEvents = [...(customEventsRes.data || []), ...ceremonyEvents]
 
   return (
     <Suspense fallback={null}>

@@ -1,0 +1,288 @@
+'use client'
+
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useState, type ReactNode } from 'react'
+
+import { saveHall } from '@/app/actions/hall'
+import {
+  CeremonyEditor,
+  Field,
+  InscriptionEditor,
+  MilestoneEditor,
+  PersonPick,
+  toNumber,
+  WorshippedEditor
+} from '@/components/hall/HallEditLists'
+import { useI18n } from '@/lib/i18n/useI18n'
+import type { Person } from '@/types'
+import { HALL_LIMITS } from '@/utils/hall/parse'
+import { HALL_KINDS, type HallInput, type HallKind } from '@/utils/hall/types'
+
+function Section({
+  title,
+  hint,
+  children
+}: {
+  title: string
+  hint?: string
+  children: ReactNode
+}) {
+  return (
+    <section className='vui-card p-4 sm:p-6'>
+      <h2 className='font-display text-xl font-semibold text-ink'>{title}</h2>
+      {hint && <p className='mt-1 text-sm text-ink-muted'>{hint}</p>}
+      <div className='mt-4'>{children}</div>
+    </section>
+  )
+}
+
+/** The whole hall in one form, saved at once. Admins only (checked on save). */
+export default function HallEditForm({
+  initial,
+  persons
+}: {
+  initial: HallInput
+  persons: Person[]
+}) {
+  const { t } = useI18n()
+  const router = useRouter()
+  const [hall, setHall] = useState(initial)
+  const [isSaving, setIsSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const set = (patch: Partial<HallInput>) =>
+    setHall((current) => ({ ...current, ...patch }))
+
+  const save = async () => {
+    setIsSaving(true)
+    setError(null)
+    try {
+      const result = await saveHall(hall)
+      if (result.error) {
+        setError(result.error)
+        return
+      }
+      router.push('/dashboard/hall')
+      router.refresh()
+    } catch {
+      setError(t('hallSaveFailed'))
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  return (
+    <form
+      className='space-y-4'
+      onSubmit={(e) => {
+        e.preventDefault()
+        void save()
+      }}>
+      <Section title={t('hallInfoHeading')}>
+        <div className='grid gap-3 sm:grid-cols-2'>
+          <Field
+            className='sm:col-span-2'
+            label={t('hallName')}
+            value={hall.name}
+            required
+            maxLength={HALL_LIMITS.name}
+            placeholder={t('hallNamePlaceholder')}
+            onChange={(name) => set({ name })}
+          />
+          <Field
+            label={t('hallFormalName')}
+            value={hall.formalName}
+            maxLength={HALL_LIMITS.name}
+            onChange={(formalName) => set({ formalName })}
+          />
+          <Field
+            label={t('hallHanName')}
+            value={hall.hanName}
+            maxLength={HALL_LIMITS.hanName}
+            lang='zh-Hant'
+            onChange={(hanName) => set({ hanName })}
+          />
+          <label className='vui-field'>
+            <span className='vui-label'>{t('hallFieldKind')}</span>
+            <span className='vui-select-wrap'>
+              <select
+                className='vui-select'
+                value={hall.kind}
+                onChange={(e) => set({ kind: e.target.value as HallKind })}>
+                {HALL_KINDS.map((kind) => (
+                  <option key={kind} value={kind}>
+                    {t(`hallKind_${kind}`)}
+                  </option>
+                ))}
+              </select>
+            </span>
+          </label>
+          <Field
+            label={t('hallFieldBuiltYear')}
+            value={hall.builtYear === null ? '' : String(hall.builtYear)}
+            inputMode='numeric'
+            maxLength={4}
+            onChange={(value) =>
+              set({ builtYear: toNumber(value) as number | null })
+            }
+          />
+          <Field
+            className='sm:col-span-2'
+            label={t('hallFieldAddress')}
+            value={hall.address}
+            maxLength={HALL_LIMITS.address}
+            onChange={(address) => set({ address })}
+          />
+          <Field
+            className='sm:col-span-2'
+            label={t('hallMapUrl')}
+            value={hall.mapUrl}
+            maxLength={HALL_LIMITS.mapUrl}
+            hint={t('hallMapUrlHint')}
+            onChange={(mapUrl) => set({ mapUrl })}
+          />
+          <Field
+            label={t('hallFieldFacing')}
+            value={hall.facing}
+            maxLength={HALL_LIMITS.short}
+            onChange={(facing) => set({ facing })}
+          />
+          <Field
+            label={t('hallFieldArchitecture')}
+            value={hall.architecture}
+            maxLength={HALL_LIMITS.text}
+            onChange={(architecture) => set({ architecture })}
+          />
+
+          <fieldset className='space-y-2 sm:col-span-2'>
+            <legend className='vui-label'>{t('hallHead')}</legend>
+            <div className='grid gap-3 sm:grid-cols-2'>
+              <PersonPick
+                persons={persons}
+                selectedId={hall.headPersonId}
+                onSelect={(person) =>
+                  set({
+                    headPersonId: person?.id ?? null,
+                    headName: person?.full_name ?? hall.headName
+                  })
+                }
+              />
+              <Field
+                label={t('hallPersonName')}
+                value={hall.headName}
+                maxLength={HALL_LIMITS.name}
+                onChange={(headName) => set({ headName })}
+              />
+            </div>
+          </fieldset>
+          <fieldset className='space-y-2 sm:col-span-2'>
+            <legend className='vui-label'>{t('hallKeeper')}</legend>
+            <div className='grid gap-3 sm:grid-cols-2'>
+              <PersonPick
+                persons={persons}
+                selectedId={hall.keeperPersonId}
+                onSelect={(person) =>
+                  set({
+                    keeperPersonId: person?.id ?? null,
+                    keeperName: person?.full_name ?? hall.keeperName
+                  })
+                }
+              />
+              <Field
+                label={t('hallPersonName')}
+                value={hall.keeperName}
+                maxLength={HALL_LIMITS.name}
+                onChange={(keeperName) => set({ keeperName })}
+              />
+              <Field
+                className='sm:col-span-2'
+                label={t('hallKeeperContact')}
+                value={hall.keeperContact}
+                maxLength={HALL_LIMITS.name}
+                onChange={(keeperContact) => set({ keeperContact })}
+              />
+            </div>
+          </fieldset>
+
+          <Field
+            className='sm:col-span-2'
+            label={t('hallIntroductionLabel')}
+            value={hall.introduction}
+            area
+            maxLength={HALL_LIMITS.introduction}
+            onChange={(introduction) => set({ introduction })}
+          />
+          <label className='flex items-start gap-2.5 sm:col-span-2'>
+            <input
+              type='checkbox'
+              className='vui-checkbox mt-0.5'
+              checked={hall.incenseEnabled}
+              onChange={(e) => set({ incenseEnabled: e.target.checked })}
+            />
+            <span>
+              <span className='block text-sm font-medium text-ink'>
+                {t('hallIncenseToggle')}
+              </span>
+              <span className='block text-sm text-ink-muted'>
+                {t('hallIncenseToggleHint')}
+              </span>
+            </span>
+          </label>
+        </div>
+      </Section>
+
+      <Section
+        title={t('hallSectionWorshipped')}
+        hint={t('hallWorshippedOrderHint')}>
+        <WorshippedEditor
+          items={hall.worshipped}
+          persons={persons}
+          onChange={(worshipped) => set({ worshipped })}
+        />
+      </Section>
+      <Section
+        title={t('hallSectionInscriptions')}
+        hint={t('hallInscriptionsHint')}>
+        <InscriptionEditor
+          items={hall.inscriptions}
+          onChange={(inscriptions) => set({ inscriptions })}
+        />
+      </Section>
+      <Section
+        title={t('hallSectionCeremonies')}
+        hint={t('hallCeremoniesIntro')}>
+        <CeremonyEditor
+          items={hall.ceremonies}
+          onChange={(ceremonies) => set({ ceremonies })}
+        />
+      </Section>
+      <Section title={t('hallSectionMilestones')}>
+        <MilestoneEditor
+          items={hall.milestones}
+          onChange={(milestones) => set({ milestones })}
+        />
+      </Section>
+
+      {error && (
+        <p role='alert' className='vui-alert text-sm' data-tone='danger'>
+          {error}
+        </p>
+      )}
+      <div className='flex justify-end gap-2'>
+        <Link
+          href='/dashboard/hall'
+          className='vui-btn'
+          data-variant='secondary'>
+          {t('cancel')}
+        </Link>
+        <button
+          type='submit'
+          className='vui-btn'
+          data-variant='primary'
+          disabled={isSaving}>
+          {isSaving ? t('saving') : t('save')}
+        </button>
+      </div>
+    </form>
+  )
+}

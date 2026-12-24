@@ -34,6 +34,8 @@ interface UploadModalProps {
   initialData?: GalleryItem | null
   /** Members that can be tagged in the photo. */
   persons?: Person[]
+  /** The ancestral hall, when there is one: adds "photo of the hall". */
+  hallId?: string | null
 }
 
 export default function UploadModal({
@@ -41,7 +43,8 @@ export default function UploadModal({
   onClose,
   onSuccess,
   initialData,
-  persons = []
+  persons = [],
+  hallId = null
 }: UploadModalProps) {
   const { t } = useI18n()
   const { file, previewUrl: preview, setFile } = useFilePreview()
@@ -52,6 +55,8 @@ export default function UploadModal({
   const [description, setDescription] = useState(initial.description)
   const [eventDate, setEventDate] = useState(initial.eventDate)
   const [personIds, setPersonIds] = useState<string[]>(initial.personIds ?? [])
+  const wasOfHall = Boolean(hallId) && initialData?.hall_id === hallId
+  const [isOfHall, setIsOfHall] = useState(wasOfHall)
   // The current photo shows until a new one is chosen or it is cleared;
   // clearing it without choosing another keeps the saved photo.
   const [showCurrent, setShowCurrent] = useState(Boolean(initialData))
@@ -162,6 +167,20 @@ export default function UploadModal({
         }
       }
 
+      // 4. The hall: its own step for the same reason, and so a database
+      // without the column yet only fails when the box is used.
+      if (hallId && savedId && isOfHall !== wasOfHall) {
+        const { data: marked, error: hallError } = await supabase
+          .from('gallery_items')
+          .update({ hall_id: isOfHall ? hallId : null })
+          .eq('id', savedId)
+          .select('id')
+        if (hallError || !marked?.length) {
+          console.error('Hall photo mark not saved', hallError)
+          alert(t('hallPhotoNotSaved'))
+        }
+      }
+
       // Success
       resetForm()
       onSuccess()
@@ -184,6 +203,7 @@ export default function UploadModal({
     setDescription(initial.description)
     setEventDate(initial.eventDate)
     setPersonIds(initial.personIds ?? [])
+    setIsOfHall(wasOfHall)
     setShowCurrent(Boolean(initialData))
     setError(null)
     if (fileInputRef.current) {
@@ -202,6 +222,7 @@ export default function UploadModal({
   const requestClose = () => {
     if (isUploading) return
     if (
+      isOfHall !== wasOfHall ||
       isUploadFormDirty(
         {
           hasFile: Boolean(file),
@@ -308,6 +329,19 @@ export default function UploadModal({
                   selectedIds={personIds}
                   onChange={setPersonIds}
                 />
+
+                {hallId && (
+                  <label className='flex items-center gap-2.5 text-sm font-medium text-ink'>
+                    <input
+                      type='checkbox'
+                      className='vui-checkbox'
+                      checked={isOfHall}
+                      disabled={isUploading}
+                      onChange={(e) => setIsOfHall(e.target.checked)}
+                    />
+                    {t('hallPhotoCheckbox')}
+                  </label>
+                )}
 
                 <UploadModalActions
                   isUploading={isUploading}

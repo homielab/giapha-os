@@ -26,6 +26,7 @@ export default function GalleryClient({
   total,
   isAdmin,
   persons,
+  hallId = null,
   memberId,
   photoId
 }: {
@@ -35,6 +36,8 @@ export default function GalleryClient({
   total: number
   isAdmin: boolean
   persons: Person[]
+  /** The ancestral hall photos can be marked as showing, if there is one. */
+  hallId?: string | null
   /** Member the gallery is filtered by (`?member=`), if any. */
   memberId: string | null
   /** Photo to open at first (`?photo=`), if any. */
@@ -226,6 +229,7 @@ export default function GalleryClient({
           onSuccess={handleUploadSuccess}
           initialData={editingItem}
           persons={persons}
+          hallId={hallId}
         />
       </>
     </GalleryImageErrorContext.Provider>

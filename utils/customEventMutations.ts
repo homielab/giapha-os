@@ -4,14 +4,19 @@ import type {
   CustomEventRecord,
   CustomEventRecurrence
 } from '@/utils/eventHelpers'
+import { isHallEventId } from '@/utils/hall/ceremonies'
 import { checkTextLength, MAX_NAME, MAX_NOTE } from '@/utils/limits'
 
-/** The row-level policy lets only the creator or an admin change an event. */
+/**
+ * The row-level policy lets only the creator or an admin change an event.
+ * A ceremony of the ancestral hall is edited with the hall, never here.
+ */
 export function canEditCustomEvent(
-  event: Pick<CustomEventRecord, 'created_by'>,
+  event: Pick<CustomEventRecord, 'created_by'> & { id?: string },
   userId: string | null | undefined,
   isAdmin: boolean
 ): boolean {
+  if (isHallEventId(event.id)) return false
   if (isAdmin) return true
   return Boolean(userId) && event.created_by === userId
 }

@@ -154,3 +154,235 @@ select {
     }
   }
 }
+
+/* The ancestral hall scene (components/hall/HallScene.tsx): a fixed-colour
+   picture, so nothing here follows the theme. */
+.hall-han {
+  font-family:
+    'Noto Serif CJK TC', 'Songti TC', 'STSong', 'Source Han Serif TC', 'SimSun',
+    serif;
+}
+.hall-spot {
+  cursor: pointer;
+  outline: none;
+  transition: filter 0.2s;
+}
+.hall-spot:hover,
+.hall-spot[aria-pressed='true'] {
+  filter: drop-shadow(0 0 7px rgb(255 220 140 / 0.75));
+}
+.hall-spot:focus-visible {
+  filter: drop-shadow(0 0 3px #fff3c4) drop-shadow(0 0 8px #ffe9a8);
+}
+.hall-spot:focus-visible .hall-ring,
+.hall-spot[aria-pressed='true'] .hall-ring {
+  stroke: #fff3c4;
+  stroke-width: 2.5;
+  stroke-opacity: 1;
+}
+.hall-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: hall-flame 1.7s ease-in-out infinite;
+}
+.hall-flame.hall-late {
+  animation-duration: 2.1s;
+  animation-delay: -0.6s;
+}
+.hall-flick {
+  animation: hall-flick 2.3s ease-in-out infinite;
+}
+.hall-flick.hall-late {
+  animation-duration: 2.9s;
+  animation-delay: -1s;
+}
+.hall-ember {
+  animation: hall-ember 1.3s ease-in-out infinite;
+}
+.hall-bowl-glow {
+  transition: opacity 2s;
+}
+/* A gilt frame around the picture */
+.hall-scene {
+  border: 1px solid #8a6524;
+  box-shadow:
+    inset 0 0 0 1px rgb(246 226 164 / 0.25),
+    0 10px 30px -12px rgb(0 0 0 / 0.55);
+}
+/* Depth: far layers shift against the altar with the pointer (HallScene) */
+.hall-layer {
+  transform-origin: 500px 380px;
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hall-far {
+  scale: 1.012;
+  translate: calc(var(--hall-x, 0) * -5px) calc(var(--hall-y, 0) * -2.5px);
+}
+.hall-mid {
+  translate: calc(var(--hall-x, 0) * -2.6px) calc(var(--hall-y, 0) * -1.3px);
+}
+.hall-near {
+  translate: calc(var(--hall-x, 0) * -1.2px) calc(var(--hall-y, 0) * -0.6px);
+}
+.hall-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: hall-sway 7s ease-in-out infinite;
+}
+.hall-sway.hall-late {
+  animation-delay: -2.6s;
+}
+.hall-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: hall-glint 9s ease-in-out infinite;
+}
+.hall-mote {
+  opacity: 0;
+  animation: hall-mote 16s linear infinite;
+}
+.hall-hint {
+  fill: none;
+  stroke: #fff3c4;
+  stroke-width: 1.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hall-hint 2.6s ease-out infinite;
+}
+/* The sticks rise into the bowl when incense is lit */
+.hall-sticks {
+  opacity: 0;
+  transform: translateY(46px);
+  transition:
+    opacity 0.5s,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hall-sticks-in {
+  opacity: 1;
+  transform: none;
+}
+@keyframes hall-flame {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0);
+  }
+  25% {
+    transform: scale(0.94, 1.08) skewX(-3deg);
+  }
+  50% {
+    transform: scale(1.05, 0.95) skewX(2deg);
+  }
+  75% {
+    transform: scale(0.97, 1.05) skewX(4deg);
+  }
+}
+@keyframes hall-flick {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  30% {
+    opacity: 0.78;
+  }
+  55% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.85;
+  }
+}
+@keyframes hall-ember {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* Controls laid over the picture: always on a dark ground, whatever the theme */
+.hall-pill {
+  background: rgb(20 8 5 / 0.62);
+  border: 1px solid rgb(246 226 164 / 0.35);
+}
+.hall-offer {
+  box-shadow:
+    0 0 0 1px rgb(246 226 164 / 0.45),
+    0 8px 22px -6px rgb(0 0 0 / 0.7);
+}
+/* "… offers incense", shown over the scene for a few seconds */
+.hall-caption {
+  text-shadow:
+    0 1px 8px #000,
+    0 0 2px #000;
+  animation: hall-caption 6s ease-in-out both;
+}
+@keyframes hall-caption {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  80% {
+    opacity: 1;
+  }
+}
+@keyframes hall-sway {
+  0%,
+  100% {
+    rotate: -1.2deg;
+  }
+  50% {
+    rotate: 1.2deg;
+  }
+}
+@keyframes hall-glint {
+  0%,
+  78%,
+  100% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  86% {
+    opacity: 0.95;
+    scale: 1;
+  }
+}
+@keyframes hall-mote {
+  0% {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  20%,
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    translate: 14px -70px;
+  }
+}
+@keyframes hall-hint {
+  0% {
+    opacity: 0.9;
+    scale: 0.5;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+/* With reduced motion the rings stay still and visible */
+@media (prefers-reduced-motion: reduce) {
+  .hall-hint {
+    opacity: 0.7;
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hall-layer {
+    translate: none;
+  }
+}

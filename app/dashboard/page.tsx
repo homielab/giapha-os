@@ -10,6 +10,7 @@ import {
   GitMerge,
   Image as ImageIcon,
   Info,
+  Landmark,
   ListOrdered,
   Network,
   ScrollText,
@@ -31,6 +32,8 @@ import {
   formatLunarDateLabel
 } from '@/utils/eventHelpers'
 import { EVENT_PERSON_COLUMNS, EVENT_PERSON_FILTER } from '@/utils/eventPersons'
+import { ceremonyEvents } from '@/utils/hall/ceremonies'
+import { loadHalls } from '@/utils/hall/load'
 import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
 import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
 
@@ -67,29 +70,43 @@ export default async function DashboardLaunchpad() {
   ])
 
   /* ── Fetch events data ────────────────────────────────────────── */
-  const [{ data: persons }, { data: customEvents }] = await Promise.all([
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('persons')
-        .select(EVENT_PERSON_COLUMNS)
-        .or(EVENT_PERSON_FILTER)
-        .order('id')
-        .range(from, to)
-    ),
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('custom_events')
-        // '*' includes recurrence once the database has the column.
-        .select('*')
-        .order('id')
-        .range(from, to)
-    )
-  ])
+  const [{ data: persons }, { data: customEvents }, { halls }] =
+    await Promise.all([
+      fetchAllRowsOrThrow((from, to) =>
+        supabase
+          .from('persons')
+          .select(EVENT_PERSON_COLUMNS)
+          .or(EVENT_PERSON_FILTER)
+          .order('id')
+          .range(from, to)
+      ),
+      fetchAllRowsOrThrow((from, to) =>
+        supabase
+          .from('custom_events')
+          // '*' includes recurrence once the database has the column.
+          .select('*')
+          .order('id')
+          .range(from, to)
+      ),
+      loadHalls(supabase)
+    ])
 
-  const allEvents = computeEvents(persons ?? [], customEvents ?? [], vnToday())
+  const allEvents = computeEvents(
+    persons ?? [],
+    // The yearly ceremonies of the ancestral hall are events too.
+    [...(customEvents ?? []), ...ceremonyEvents(halls)],
+    vnToday()
+  )
   const upcomingEvents = filterVisibleEvents(allEvents).filter(
     (e) => e.daysUntil >= 0 && e.daysUntil <= 30
   )
+
+  // On a death anniversary, the way to the hall to offer incense.
+  const offerAtHall = halls[0]?.incenseEnabled
+    ? upcomingEvents.filter(
+        (e) => e.type === 'death_anniversary' && e.daysUntil === 0 && e.personId
+      )
+    : []
 
   const lunar = getTodayLunar(t)
 
@@ -106,6 +123,12 @@ export default async function DashboardLaunchpad() {
       description: t('familyIntroDescriptionShort'),
       icon: ScrollText,
       href: '/dashboard/family'
+    },
+    {
+      title: t('hallTitle'),
+      description: t('hallDescriptionShort'),
+      icon: Landmark,
+      href: '/dashboard/hall'
     },
     {
       title: t('lineageBookTitle'),
@@ -246,6 +269,20 @@ export default async function DashboardLaunchpad() {
                     )
                   })}
                 </div>
+                {offerAtHall.length > 0 && (
+                  <ul className='relative z-10 space-y-1'>
+                    {offerAtHall.map((evt) => (
+                      <li key={evt.personId}>
+                        <Link
+                          href={`/dashboard/hall?gio=${evt.personId}`}
+                          className='inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline'>
+                          <Landmark className='size-4' aria-hidden='true' />
+                          {eventTitle(evt, t)} · {t('hallOfferFromEvent')}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {upcomingEvents.length > 4 && (
                   <p className='mt-2 text-center text-sm font-medium text-ink-muted sm:text-left'>
                     {t('moreEvents', {

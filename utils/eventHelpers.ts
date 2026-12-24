@@ -428,10 +428,16 @@ export function formatLunarDateLabel(
   )
 }
 
-/** Where an event card links: the member's profile, or the events page for custom events. */
+/**
+ * Where an event card links: the member's profile, the hall for one of its
+ * ceremonies (their ids start with `hall-`, see utils/hall/ceremonies.ts),
+ * or the events page for other custom events.
+ */
 export function eventHref(
   event: Pick<FamilyEvent, 'type' | 'personId'>
 ): string {
+  if (event.type === 'custom_event' && event.personId?.startsWith('hall-'))
+    return '/dashboard/hall'
   if (event.type === 'custom_event' || !event.personId)
     return '/dashboard/events'
   return `/dashboard/members/${event.personId}`

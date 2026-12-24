@@ -705,7 +705,7 @@ describe('gallery tags in backups', () => {
     ({ ...validPayload(), gallery_item_persons: tags }) as ImportPayload
 
   test('the backup version counts photo tags', () => {
-    expect(BACKUP_VERSION).toBe(6)
+    expect(BACKUP_VERSION).toBe(7)
   })
 
   test('accepts files with and without tags', () => {

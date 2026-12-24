@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { remapImportIds } from '@/utils/appendImport'
+import { loadBackupExtras, restoreBackupExtras } from '@/utils/backupExtras'
 import {
   BACKUP_VERSION,
   buildRestorePayload,
@@ -139,7 +140,9 @@ export async function exportData(
     relationships: exportRels,
     person_details_private: exportPrivateDetails,
     custom_events: exportCustomEvents,
-    gallery_item_persons: exportGalleryTags
+    gallery_item_persons: exportGalleryTags,
+    // The halls and the family settings, whatever branch is exported.
+    ...(await loadBackupExtras(supabase))
   }
 }
 
@@ -185,9 +188,21 @@ export async function importData(importPayload: ImportPayload) {
     return { error: t('restoreTransactionError', { error: error.message }) }
   }
 
+  // Halls and settings are separate from the tree: a failure there leaves the
+  // restored tree in place and is reported as a warning.
+  if (
+    !(await restoreBackupExtras(
+      supabase,
+      importPayload as unknown as Record<string, unknown>
+    ))
+  )
+    warning = [warning, t('backupExtrasNotRestored')].filter(Boolean).join(' ')
+
   revalidatePath('/dashboard')
   revalidatePath('/dashboard/members')
   revalidatePath('/dashboard/data')
+  revalidatePath('/dashboard/hall')
+  revalidatePath('/dashboard/family')
 
   return { success: true, imported, warning }
 }

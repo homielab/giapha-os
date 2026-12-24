@@ -1,4 +1,9 @@
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
+import {
+  areValidExtras,
+  type FamilySettingsExport,
+  type HallExport
+} from '@/utils/backupExtras'
 import { toRecurrence, type CustomEventRecurrence } from '@/utils/eventHelpers'
 import { MAX_NAME, MAX_NOTE, MAX_PRIVATE } from '@/utils/limits'
 import { isValidSolarDate } from '@/utils/lunarCalendar'
@@ -84,6 +89,9 @@ export interface BackupPayload {
   custom_events?: CustomEventExport[]
   /** Missing in backups made before photo tags (= none in the file). */
   gallery_item_persons?: GalleryTagExport[]
+  /** Since v7; missing when the database had no such table. */
+  ancestral_halls?: HallExport[]
+  family_settings?: FamilySettingsExport
 }
 
 export interface ImportPayload {
@@ -94,6 +102,9 @@ export interface ImportPayload {
   person_details_private?: PersonDetailsPrivateExport[]
   custom_events?: CustomEventExport[]
   gallery_item_persons?: GalleryTagExport[]
+  /** Restored after the tree, outside its transaction (utils/backupExtras.ts). */
+  ancestral_halls?: unknown[]
+  family_settings?: unknown
 }
 
 export type SanitizedPerson = Omit<
@@ -142,10 +153,11 @@ export const RESTORE_PAYLOAD_VERSION = 1
  * Version written into JSON backups. v2 added birth order and generation, v3
  * lunar death dates, private details, relationship notes and custom events, v4
  * the recurrence of custom events, v5 the burial place, v6 the members tagged
- * in gallery photos. Raise it when the backup format changes;
+ * in gallery photos, v7 the ancestral halls and the family settings
+ * (introduction, own kinship terms). Raise it when the backup format changes;
  * files with a higher version are refused.
  */
-export const BACKUP_VERSION = 6
+export const BACKUP_VERSION = 7
 
 // Keep in sync with private.restore_backup in docs/migrations.
 export const MAX_PERSONS = 10000
@@ -389,6 +401,8 @@ export function validateImportPayload(
         return t('invalidGalleryTag')
     }
   }
+
+  if (!areValidExtras(payload)) return t('invalidDataStructure')
 
   return checkRelationshipIssues(
     persons as PersonExport[],

@@ -24,6 +24,8 @@ Admin có thể mở mục **Nâng cấp hệ thống** trong menu quản trị 
 
 **Gắn thẻ thành viên trên ảnh cần migration `20261112120000_add_gallery_item_persons.sql`.** Migration thêm bảng `gallery_item_persons` (ảnh – thành viên, xoá ảnh hay xoá người thì thẻ tự xoá; quyền xem như `gallery_items`, chỉ admin/biên tập viên ghi) và cập nhật hàm `restore_backup` và `merge_persons`. Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, thư viện hoạt động như cũ, chỉ chưa gắn thẻ được.
 
+**Trang Nhà thờ họ và dâng hương trực tuyến cần migration `20261224120000_add_ancestral_halls.sql`.** Migration thêm ba bảng (`ancestral_halls`, `hall_incense_offerings`, `hall_incense_prayers`) và cột `gallery_items.hall_id`. Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Khi chưa chạy, ứng dụng hoạt động như cũ; trang Nhà thờ họ báo cần nâng cấp.
+
 **Giới thiệu dòng họ và cách gọi riêng cần migration `20261223120000_add_family_settings.sql`.** Migration thêm bảng `family_settings` (một dòng: lời giới thiệu và bảng cách gọi; thành viên đã duyệt xem được, chỉ admin sửa). Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, ứng dụng hoạt động như cũ, chỉ chưa viết được lời giới thiệu và chưa đổi được cách gọi.
 
 ## Hướng dẫn cập nhật source code

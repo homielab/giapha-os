@@ -6,6 +6,7 @@ import {
   Database,
   GitMerge,
   Image as ImageIcon,
+  Landmark,
   LayoutDashboard,
   ListOrdered,
   Network,
@@ -27,6 +28,7 @@ export const MENU_LINKS: DashboardLink[] = [
   { href: '/dashboard', icon: LayoutDashboard, labelKey: 'dashboard' },
   { href: '/dashboard/members', icon: Network, labelKey: 'familyTree' },
   { href: '/dashboard/family', icon: ScrollText, labelKey: 'familyIntroTitle' },
+  { href: '/dashboard/hall', icon: Landmark, labelKey: 'hallTitle' },
   {
     href: '/dashboard/lineage/book',
     icon: BookOpen,
