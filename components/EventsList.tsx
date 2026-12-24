@@ -2,7 +2,6 @@
 
 import { m } from 'framer-motion'
 import { CalendarDays, CalendarPlus, Plus } from 'lucide-react'
-import { useRouter } from 'next/navigation'
 import { useMemo, useState, useSyncExternalStore } from 'react'
 
 import EventCard from '@/components/events/EventCard'
@@ -59,7 +58,6 @@ export default function EventsList({
   currentUserId = null,
   isAdmin = false
 }: EventsListProps) {
-  const router = useRouter()
   const { t } = useI18n()
   const [filter, setFilter] = useState<
     'all' | 'birthday' | 'death_anniversary' | 'custom_event' | 'past'
@@ -118,10 +116,6 @@ export default function EventsList({
     a.click()
     document.body.removeChild(a)
     URL.revokeObjectURL(url)
-  }
-
-  const handleModalSuccess = () => {
-    router.refresh()
   }
 
   const [todayDate] = useState(() => {
@@ -367,7 +361,6 @@ export default function EventsList({
       <CustomEventModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        onSuccess={handleModalSuccess}
         eventToEdit={editingCustomEvent}
       />
     </div>

@@ -24,6 +24,7 @@ export {
 } from './query'
 export type {
   All,
+  Capabilities,
   Condition,
   Connector,
   FileStore,

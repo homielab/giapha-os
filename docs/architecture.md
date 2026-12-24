@@ -79,10 +79,30 @@ In a server component or a server action of the web version, `getGateway()` and 
 - An operation of several steps undoes what it can when a later step fails (a new person whose link failed is removed again) and says so when it can't.
 - Members and relationships are written by `services/members/` and `services/relationships/`; custom events, family settings, ancestral halls with their incense offerings, and gallery tags are read and written by `services/events/`, `services/settings/`, `services/hall/` and `services/gallery/`. Their tests run on a real SQLite database: `openSqlite()` in `connectors/testing/sqlite.ts` gives a connector with an empty migrated database, and `intercept()` makes chosen calls fail or change nothing.
 
+## Data in the browser
+
+Screens load their data in the browser, through the connector, so the same screen works on Supabase and on the device's database. `lib/data/` holds the three pieces:
+
+- `ConnectorProvider` gives the screens below their data source; whoever starts the app chooses it (the web mounts `CloudConnectorProvider` in the dashboard layout). `useConnector()` returns it. `connector.capabilities` says at run time what this data source can do (`accounts`: sign-in, roles and approval), never the build or an environment variable.
+- A **resource** (`lib/data/resources.ts`) is a constant: a `key`, the `tables` it reads and `load(connector)`, which calls a service. `useData(resource)` returns `{ data, error, loading }`: no `data` yet, show the loading state; an `error` without `data`, throw it so the route's `error.tsx` shows (its "try again" loads afresh). A screen that is opened again shows what it had while it loads the new state.
+- **Refreshing after a write needs no code.** The provider's connector reports every `insert`, `update`, `remove` and `upsert`: the resources that read that table load again if a screen shows them, and are forgotten otherwise; a procedure refreshes all of them. So write through `useConnector()`, and never call `router.refresh()` or `revalidatePath` for a screen that loads with `useData`. Only a write the connector cannot see (a server action) says what it changed: `useInvalidate()('custom_events')`.
+- `AppConfigProvider` / `useAppConfig()` carry what the server knows when it serves the page: `siteName`, `shortName` (read from the environment at request time, so a Docker image keeps the names of its installation), `locale` and the `session` (user id, admin, editor).
+
+The events page is the reference: `app/dashboard/events/page.tsx` keeps the title and metadata, `components/events/EventsView.tsx` loads the list, `components/modal/CustomEventModal.tsx` writes. Pages not converted yet still load on the server.
+
+```tsx
+const { data, error } = useData(eventSources)
+if (!data) {
+  if (error !== undefined) throw error
+  return <LoadingComponent />
+}
+```
+
 ## Where does my code go?
 
 - **A pure function** (format a date, compute a kinship term, validate a form value): `core/`, with its test next to it. If it needs data, it takes the data as an argument.
 - **A new query** (read or write rows): a function in the area's module in `repositories/`, using the connector it is given. If the connector interface can't express it, extend the interface, implement it in both `connectors/cloud` and `connectors/local`, and add a scenario to `connectors/contract`.
+- **Data a screen shows**: a resource in `lib/data/resources.ts` that calls a service, read with `useData`.
 - **A business rule or an operation of several steps** (check, then write to two tables): `services/`. The check itself, when it is pure, lives in `core/`. A rule that must hold even when someone calls the database directly also belongs in the database (`docs/migrations/`).
 - **Something only one data source can do** (sign-in by email, sharing with relatives): behind a capability the connector reports at run time; the screen asks the capability, never which connector it is.
 - **A screen**: `app/` and `components/`, as before.
@@ -101,4 +121,4 @@ Gateway (`connectors/types.ts`) là giao diện chung của hai nguồn dữ li�
 
 Quy tắc: `repositories/` và `services/` không import `@supabase/*`, `connectors/cloud` hay `connectors/local`; `app/` và `components/` không import `@supabase/*`. `bun run lint` báo lỗi khi vi phạm. Danh sách miễn `SUPABASE_IMPORT_ALLOWLIST` trong `eslint.config.mjs` chỉ được rút ngắn, không thêm mới.
 
-Thêm mã mới: hàm thuần vào `core/`; truy vấn mới vào `repositories/`; quy tắc nghiệp vụ hoặc thao tác nhiều bước vào `services/`; màn hình vào `app/` và `components/`.
+Thêm mã mới: hàm thuần vào `core/`; truy vấn mới vào `repositories/`; quy tắc nghiệp vụ hoặc thao tác nhiều bước vào `services/`; màn hình vào `app/` và `components/`. Dữ liệu màn hình hiển thị: khai một resource trong `lib/data/resources.ts`, đọc bằng `useData`; ghi qua `useConnector()` thì danh sách tự tải lại, không gọi `router.refresh()` hay `revalidatePath`.

@@ -39,7 +39,8 @@ function hallErrorMessage(error: HallError, t: Translate): string {
   }
 }
 
-const HALL_PATHS = ['/dashboard/hall', '/dashboard/events', '/dashboard']
+// The events page loads the halls in the browser, each time it is opened.
+const HALL_PATHS = ['/dashboard/hall', '/dashboard']
 
 /** Creates the hall, or saves it when `input.id` is given. Admins only. */
 export async function saveHall(

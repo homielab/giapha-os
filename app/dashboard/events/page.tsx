@@ -1,34 +1,18 @@
 import { Suspense } from 'react'
 
-import EventsList from '@/components/EventsList'
+import EventsView from '@/components/events/EventsView'
 import MemberDetailModal from '@/components/modal/MemberDetailModal'
 import { MemberListProvider } from '@/context/MemberListContext'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { loadEventSources } from '@/services/events'
-import { ceremonyEvents } from '@/utils/hall'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin, getUser } from '@/utils/supabase/queries'
 
 export async function generateMetadata() {
   const { t } = await getServerTranslations()
   return { title: t('eventsTitle') }
 }
 
+// The page loads its data in the browser (components/events/EventsView.tsx).
 export default async function EventsPage() {
-  const [{ t }, gateway, user, isAdmin] = await Promise.all([
-    getServerTranslations(),
-    getGateway(),
-    getUser(),
-    getIsAdmin()
-  ])
-
-  const sources = await loadEventSources(gateway)
-  const persons = sources.persons
-  const customEvents = [
-    ...sources.customEvents,
-    // The yearly ceremonies of the ancestral hall.
-    ...ceremonyEvents(sources.halls.halls)
-  ]
+  const { t } = await getServerTranslations()
 
   return (
     <Suspense fallback={null}>
@@ -43,14 +27,7 @@ export default async function EventsPage() {
             </p>
           </div>
 
-          <main className='mx-auto w-full max-w-3xl flex-1 px-4 sm:px-6 lg:px-8'>
-            <EventsList
-              persons={persons}
-              customEvents={customEvents}
-              currentUserId={user?.id ?? null}
-              isAdmin={Boolean(isAdmin)}
-            />
-          </main>
+          <EventsView />
         </div>
 
         {/* Modal for member details when clicking an event card */}

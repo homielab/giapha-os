@@ -37,6 +37,8 @@ export async function openSqlite(
       },
       ...procedures
     },
+    // The app on a device: one user, no accounts.
+    capabilities: { accounts: false },
     stored,
     close: () => driver.close()
   }

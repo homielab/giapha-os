@@ -13,6 +13,7 @@ export function createCloudConnector(client: SupabaseClient): Connector {
   return {
     gateway: createCloudGateway(client),
     files: createCloudFiles(client),
-    procedures: createCloudProcedures(client)
+    procedures: createCloudProcedures(client),
+    capabilities: { accounts: true }
   }
 }

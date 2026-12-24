@@ -147,9 +147,19 @@ export interface FileStore {
   remove(bucket: string, paths: readonly string[]): Promise<void>
 }
 
+/**
+ * What a data source can do beyond its tables, known only at run time: screens ask the
+ * connector, never an environment variable or the build.
+ */
+export interface Capabilities {
+  /** Several people sign in, each with a role, and new accounts wait for approval. */
+  accounts: boolean
+}
+
 /** Everything one data source offers. */
 export interface Connector {
   gateway: Gateway
   files: FileStore
   procedures: Procedures
+  capabilities: Capabilities
 }

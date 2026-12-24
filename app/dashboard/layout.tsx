@@ -9,7 +9,9 @@ import LanguageSwitcher from '@/components/LanguageSwitcher'
 import LogoutButton from '@/components/LogoutButton'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { UserProvider } from '@/components/UserProvider'
+import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { CloudConnectorProvider } from '@/utils/supabase/CloudConnectorProvider'
 import { getProfile, getUser } from '@/utils/supabase/queries'
 
 export default async function DashboardLayout({
@@ -17,7 +19,10 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode
 }) {
-  const [{ t }, user] = await Promise.all([getServerTranslations(), getUser()])
+  const [{ t, locale }, user] = await Promise.all([
+    getServerTranslations(),
+    getUser()
+  ])
 
   if (!user) {
     redirect('/login')
@@ -81,16 +86,32 @@ export default async function DashboardLayout({
     )
   }
 
+  const isAdmin = profile.role === 'admin'
   return (
-    <UserProvider user={user} profile={profile}>
-      <div className='flex min-h-screen flex-col bg-canvas font-sans text-ink print:bg-transparent'>
-        <DashboardHeader />
-        {children}
-        <Footer
-          className='mt-auto border-t border-line bg-raised'
-          showDisclaimer={true}
-        />
-      </div>
-    </UserProvider>
+    // Read here, when the page is served: a Docker image is built without these names.
+    <AppConfigProvider
+      value={{
+        siteName: config.siteName,
+        shortName: config.shortName,
+        locale,
+        session: {
+          userId: user.id,
+          isAdmin,
+          isEditor: isAdmin || profile.role === 'editor'
+        }
+      }}>
+      <CloudConnectorProvider>
+        <UserProvider user={user} profile={profile}>
+          <div className='flex min-h-screen flex-col bg-canvas font-sans text-ink print:bg-transparent'>
+            <DashboardHeader />
+            {children}
+            <Footer
+              className='mt-auto border-t border-line bg-raised'
+              showDisclaimer={true}
+            />
+          </div>
+        </UserProvider>
+      </CloudConnectorProvider>
+    </AppConfigProvider>
   )
 }

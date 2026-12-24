@@ -81,7 +81,6 @@ export async function applyLunarRecompute(
   if (updated > 0) {
     revalidatePath('/dashboard')
     revalidatePath('/dashboard/members')
-    revalidatePath('/dashboard/events')
   }
 
   return { updated, failed, skipped: validIds.length - updated - failed }

@@ -13,6 +13,7 @@ import EventRecurrenceField from '@/components/modal/EventRecurrenceField'
 import EventTextFields from '@/components/modal/EventTextFields'
 import { ConnectorError } from '@/connectors'
 import { useModalA11y } from '@/hooks/useModalA11y'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
   CustomEventNotAllowedError,
@@ -28,22 +29,21 @@ import {
 } from '@/utils/eventHelpers'
 import { isCustomEventFormDirty } from '@/utils/formDirty'
 import { TextTooLongError } from '@/utils/limits'
-import { browserConnector } from '@/utils/supabase/browserConnector'
 
 interface CustomEventModalProps {
   isOpen: boolean
   onClose: () => void
-  onSuccess: () => void
   eventToEdit?: CustomEventRecord | null
 }
 
 export default function CustomEventModal({
   isOpen,
   onClose,
-  onSuccess,
   eventToEdit
 }: CustomEventModalProps) {
   const { t } = useI18n()
+  // Its writes load the events list again: nothing to refresh by hand.
+  const { gateway } = useConnector()
   const titleId = useId()
   const [loading, setLoading] = useState(false)
   const [askDiscard, setAskDiscard] = useState(false)
@@ -149,7 +149,6 @@ export default function CustomEventModal({
     setError(null)
 
     try {
-      const { gateway } = browserConnector()
       const payload = {
         name,
         event_date: date,
@@ -164,7 +163,6 @@ export default function CustomEventModal({
 
       await saveCustomEvent(gateway, payload, eventToEdit?.id)
 
-      onSuccess()
       onClose()
     } catch (err) {
       console.error(err)
@@ -189,9 +187,8 @@ export default function CustomEventModal({
     setLoading(true)
     setError(null)
     try {
-      await deleteCustomEvent(browserConnector().gateway, eventToEdit.id)
+      await deleteCustomEvent(gateway, eventToEdit.id)
 
-      onSuccess()
       onClose()
     } catch (err) {
       console.error(err)
