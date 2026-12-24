@@ -39,7 +39,13 @@ bun run test          # bun test
 - Put a test next to the file it covers (`utils/csv.ts` → `utils/csv.test.ts`).
 - Code that calls Supabase is tested with the fake client `utils/testing/fakeSupabase.ts` (it returns `{ data, error }` per call). Server actions (`app/actions/`) are tested by mocking `@/utils/supabase/queries`, `@/lib/i18n/server` and `next/cache` with `mock.module` (see `utils/adminActions.test.ts`, `utils/memberActions.test.ts`). `mock.module` applies across test files, so a mock of `queries` must provide every export.
 - Pages that only show numbers (such as `/dashboard/stats`) compute them on the server and `select` only the columns they need (see `STATS_PERSON_COLUMNS` in `utils/familyStats.ts`), never the whole `persons` table.
-- Database changes: add a new file `docs/migrations/<timestamp>_<name>.sql`; the setup and upgrade pages pick it up.
+- Database changes are written twice, because the web version runs on Postgres and the app on SQLite:
+  1. Postgres: a new file `docs/migrations/<timestamp>_<name>.sql`; the setup and upgrade pages pick it up.
+  2. SQLite: a new file `connectors/local/migrations/<number>_<name>.ts`, appended to the list in `connectors/local/migrations/index.ts`. Never edit a migration that was released.
+  3. The same tables and columns in `core/schema.ts`.
+
+  `connectors/contract/schemaParity.test.ts` builds both databases and fails, naming the table and column, when the three disagree. A table only the web version has (accounts) goes in its `CLOUD_ONLY` list.
+
 - UI changes follow [DESIGN.md](DESIGN.md): use its tokens, don't invent new ones.
 
 ## Languages (i18n)
@@ -59,6 +65,7 @@ Client components read strings through `useI18n()`: the root layout passes only 
 - Cài đặt: `bun install`, tạo `.env.local` từ `.env.example`, chạy `bun run dev`.
 - Trước khi gửi pull request chạy: `bun run lint`, `bun run format:check`, `bun run typecheck`, `bun run test` (giống CI).
 - Kiến trúc: mã chia tầng `core/`, `connectors/`, `repositories/`, `services/`; `bun run lint` kiểm chiều phụ thuộc. Đọc [docs/architecture.md](docs/architecture.md) trước khi thêm truy vấn, quy tắc nghiệp vụ hoặc hàm thuần.
+- Thay đổi database phải viết ở cả ba nơi: migration Postgres (`docs/migrations/`), migration SQLite (`connectors/local/migrations/`) và `core/schema.ts`; test `connectors/contract/schemaParity.test.ts` báo bảng và cột bị lệch.
 - Chuỗi giao diện thêm vào `lib/i18n/messages.ts` cho cả `vi` và `en`.
 - Commit theo Conventional Commits; thay đổi người dùng thấy được ghi vào `CHANGELOG.md`, mục `## [Unreleased]`.
 - Lỗi bảo mật: báo riêng theo [SECURITY.md](SECURITY.md), không mở issue công khai.

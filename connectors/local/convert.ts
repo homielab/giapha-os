@@ -24,6 +24,15 @@ function instant(value: unknown): number {
   return Date.parse(`${date}T${clock}${offset}`)
 }
 
+/** A real calendar day written `YYYY-MM-DD`, the one spelling Postgres answers with. */
+function isDay(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false
+  }
+  const time = Date.parse(`${value}T00:00:00Z`)
+  return !Number.isNaN(time) && new Date(time).toISOString().startsWith(value)
+}
+
 const invalid = (name: string, value: unknown, expected: string) =>
   new ConnectorError(
     'invalid_value',
@@ -57,6 +66,9 @@ export function toSql(name: string, column: Column, value: unknown): SqlValue {
       // One format (UTC, milliseconds), so timestamps compare and sort as text.
       return new Date(time).toISOString()
     }
+    case 'date':
+      if (!isDay(value)) throw invalid(name, value, 'a date (YYYY-MM-DD)')
+      return value
     case 'text':
       if (typeof value !== 'string') throw invalid(name, value, 'text')
       if (column.values && !column.values.includes(value)) {

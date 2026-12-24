@@ -18,6 +18,11 @@ export function bunSqliteDriver(
         statement.finalize()
       }
     },
+    async batch(statements) {
+      db.transaction(() => {
+        for (const { sql, params = [] } of statements) db.run(sql, [...params])
+      })()
+    },
     close: () => db.close()
   }
 }

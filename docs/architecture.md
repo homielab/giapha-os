@@ -55,7 +55,8 @@ gateway.select('relationships', {
 })
 ```
 
-- `core/schema.ts` describes each table once. The row types come from it, and `connectors/local` builds its SQL and converts values from it (SQLite has no boolean, JSON, UUID or timestamp type). A table the gateway should reach is added there first, with the same columns as `docs/schema.sql`.
+- `core/schema.ts` describes every table of the family tree. The row types come from it, and `connectors/local` builds its queries and converts values from it (SQLite has no boolean, JSON, UUID, date or timestamp type).
+- The databases themselves are written by hand, twice: Postgres in `docs/schema.sql` and `docs/migrations/`, SQLite in `connectors/local/migrations/` (numbered; `migrate()` in `connectors/local/migrate.ts` runs the ones a database has not seen, each in one transaction, and keeps the count in `PRAGMA user_version`). `connectors/contract/schemaParity.test.ts` loads the Postgres files into [PGlite](https://pglite.dev) and the SQLite migrations into `bun:sqlite`, and fails when either differs from `core/schema.ts` in a table, a column, its type, the primary key or a reference. Accounts and sign-up approval exist only on the web version (`CLOUD_ONLY` in that test): the app has one user, `LOCAL_USER_ID`.
 - `connectors/cloud` reads every row of a list, past PostgREST's 1,000-row page. `connectors/local` runs on a small `SqlDriver` (`connectors/local/driver.ts`).
 - Things the two databases do differently are settled in the gateway, and written down in `connectors/types.ts`: where empty values sort, `LIKE` escaping and case, empty `in` lists, the format of timestamps. Text is ordered by each database's own collation, so order names in code.
 - `connectors/contract/scenarios.ts` is the one set of scenarios both gateways must pass. `bun run test` runs it on SQLite. Before a release, run it on a Supabase project made for tests (it writes and deletes its own rows, with the service role key):
@@ -87,7 +88,7 @@ Gia Phả OS là một bộ mã cho hai sản phẩm: bản **web** tự host (N
 - `services/`: nghiệp vụ nhiều bước, viết một lần.
 - `app/`, `components/`: giao diện, gọi service và repository.
 
-Gateway (`connectors/types.ts`) là giao diện chung của hai nguồn dữ liệu: đọc ghi từng bảng với bộ lọc có cấu trúc, không có chuỗi SQL hay PostgREST đi qua. `core/schema.ts` mô tả bảng một lần; `connectors/contract` là bộ kịch bản mà cả hai gateway phải qua (`bun run test` chạy trên SQLite; trước khi phát hành chạy thêm trên Supabase thử nghiệm, lệnh ở phần tiếng Anh).
+Gateway (`connectors/types.ts`) là giao diện chung của hai nguồn dữ liệu: đọc ghi từng bảng với bộ lọc có cấu trúc, không có chuỗi SQL hay PostgREST đi qua. `core/schema.ts` mô tả mọi bảng; database viết tay hai lần (Postgres ở `docs/`, SQLite ở `connectors/local/migrations/`) và test `connectors/contract/schemaParity.test.ts` báo lỗi khi ba nơi lệch nhau; `connectors/contract` là bộ kịch bản mà cả hai gateway phải qua (`bun run test` chạy trên SQLite; trước khi phát hành chạy thêm trên Supabase thử nghiệm, lệnh ở phần tiếng Anh).
 
 Quy tắc: `repositories/` và `services/` không import `@supabase/*`, `connectors/cloud` hay `connectors/local`; `app/` và `components/` không import `@supabase/*`. `bun run lint` báo lỗi khi vi phạm. Danh sách miễn `SUPABASE_IMPORT_ALLOWLIST` trong `eslint.config.mjs` chỉ được rút ngắn, không thêm mới.
 

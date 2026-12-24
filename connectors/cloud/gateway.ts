@@ -150,7 +150,7 @@ export function createCloudGateway(client: SupabaseClient): Gateway {
 
   const returned = (tableName: string, options: LooseWrite | undefined) => {
     const table = requireTable(tableName)
-    const columns = options?.returning ?? [table.primaryKey]
+    const columns = options?.returning ?? table.primaryKey
     requireColumns(tableName, table, columns)
     return columns.join(', ')
   }

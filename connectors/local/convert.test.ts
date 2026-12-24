@@ -4,9 +4,8 @@ import { json, SCHEMA } from '@/core'
 
 import { ConnectorError } from '../errors'
 import { fromSql, toSql } from './convert'
-import { createTableSql } from './ddl'
 
-const { persons, relationships } = SCHEMA
+const { persons, custom_events: events } = SCHEMA
 const store = (column: keyof typeof persons.columns, value: unknown) =>
   toSql(column, persons.columns[column], value)
 
@@ -67,20 +66,21 @@ describe('toSql', () => {
   })
 })
 
-describe('createTableSql', () => {
-  test('carries the keys, required columns and row rules of the schema', () => {
-    const sql = createTableSql('relationships', relationships)
-    expect(sql).toContain('"id" TEXT PRIMARY KEY NOT NULL')
-    expect(sql).toContain(
-      '"person_a" TEXT NOT NULL REFERENCES "persons" ON DELETE CASCADE'
-    )
-    expect(sql).toContain('UNIQUE ("person_a", "person_b", "type")')
-    expect(sql).toContain('CHECK (person_a <> person_b)')
-    expect(sql).toContain(
-      `IN ('marriage', 'biological_child', 'adopted_child')`
-    )
-    expect(createTableSql('persons', persons)).toContain(
-      '"is_deceased" INTEGER NOT NULL CHECK ("is_deceased" IN (0, 1))'
-    )
+describe('dates', () => {
+  const day = (value: unknown) =>
+    toSql('event_date', events.columns.event_date, value)
+
+  test('a day is stored as written', () => {
+    expect(day('2026-02-28')).toBe('2026-02-28')
+  })
+
+  test.each([
+    '2026-02-30',
+    '2026-2-3',
+    '28/02/2026',
+    '2026-02-28T00:00:00Z',
+    20260228
+  ])('rejects %p', (value) => {
+    expect(() => day(value)).toThrow(ConnectorError)
   })
 })

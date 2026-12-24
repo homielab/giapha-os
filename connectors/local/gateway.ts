@@ -1,4 +1,4 @@
-import type { Table } from '@/core'
+import { LOCAL_USER_ID, type Table } from '@/core'
 
 import { ConnectorError } from '../errors'
 import {
@@ -12,11 +12,12 @@ import {
 } from '../query'
 import type { Condition, Filter, Gateway, Order } from '../types'
 import { fromSql, toSql } from './convert'
-import { quote } from './ddl'
 import type { SqlDriver, SqlValue } from './driver'
 import { toConnectorError } from './errors'
 
 type Rows = Record<string, unknown>[]
+
+const quote = (name: string) => `"${name.replace(/"/g, '""')}"`
 
 /** SQLite allows 32,766 parameters in one statement; stay well below. */
 const MAX_PARAMS = 20_000
@@ -106,7 +107,7 @@ export function createLocalGateway(driver: SqlDriver): Gateway {
     table: Table,
     options: LooseWrite | undefined
   ) => {
-    const columns = options?.returning ?? [table.primaryKey]
+    const columns = options?.returning ?? table.primaryKey
     requireColumns(tableName, table, columns)
     return ` RETURNING ${names(columns)}`
   }
@@ -116,6 +117,7 @@ export function createLocalGateway(driver: SqlDriver): Gateway {
     if (!value) return null
     if (value.kind === 'uuid') return crypto.randomUUID()
     if (value.kind === 'now') return now
+    if (value.kind === 'user') return LOCAL_USER_ID
     return value.value
   }
 

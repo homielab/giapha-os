@@ -129,12 +129,10 @@ export function resolveOrder(
       nullsFirst: o.nulls ? o.nulls === 'first' : descending
     }
   })
-  if (!order.some((o) => o.column === table.primaryKey)) {
-    order.push({
-      column: table.primaryKey,
-      descending: false,
-      nullsFirst: false
-    })
+  for (const column of table.primaryKey) {
+    if (!order.some((o) => o.column === column)) {
+      order.push({ column, descending: false, nullsFirst: false })
+    }
   }
   return order
 }

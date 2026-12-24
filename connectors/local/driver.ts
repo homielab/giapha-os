@@ -15,4 +15,16 @@ export interface SqlDriver {
     sql: string,
     params: readonly SqlValue[]
   ): Promise<Record<string, SqlValue>[]>
+
+  /**
+   * Runs the statements in order inside one transaction: all of them, or none when one
+   * fails. There is no transaction across calls, so work that must not be half done is one
+   * batch.
+   */
+  batch(statements: readonly SqlStatement[]): Promise<void>
+}
+
+export interface SqlStatement {
+  sql: string
+  params?: readonly SqlValue[]
 }
