@@ -305,17 +305,7 @@ export function canConfirmMerge(input: {
   return confirmText.trim() === dropName.trim()
 }
 
-/**
- * Columns the merge preview reads from `persons`: the whole row, because the
- * RPC may change or move almost every column, and '*' still works on a
- * database without the burial_place column yet.
- */
-export const MERGE_PERSON_COLUMNS = '*'
-
-/**
- * Checks the two ids before they go into a PostgREST filter string: both must
- * be UUIDs (anything else could change the filter) and differ.
- */
+/** Checks the two ids before the database is asked: both must be UUIDs and differ. */
 export function mergeIdsProblem(
   keepId: string,
   dropId: string

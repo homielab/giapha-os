@@ -11,6 +11,9 @@ const CODES: Record<string, ConnectorErrorCode> = {
   '22007': 'invalid_value',
   '22008': 'invalid_value',
   '22003': 'invalid_value',
+  // Raised by the database functions: a payload they refuse, and rows that are gone.
+  '22023': 'invalid_value',
+  P0002: 'conflict',
   '42P01': 'missing_table',
   PGRST205: 'missing_table',
   '42703': 'missing_column',

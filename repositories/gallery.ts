@@ -60,6 +60,11 @@ export function galleryRepository(gateway: Gateway) {
       })
     },
 
+    /** Every tag, ordered by photo then member. */
+    listAllTags(): Promise<GalleryTagRow[]> {
+      return gateway.select('gallery_item_persons')
+    },
+
     /** The ids of the members tagged in one photo. */
     async listTagged(itemId: string): Promise<string[]> {
       const rows = await gateway.select('gallery_item_persons', {

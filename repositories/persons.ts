@@ -39,6 +39,14 @@ export function personsRepository(gateway: Gateway) {
       return gateway.select('persons', { columns })
     },
 
+    /** Everyone, in the order they were added. */
+    listByCreation<K extends Column = Column>(columns?: readonly K[]) {
+      return gateway.select('persons', {
+        columns,
+        orderBy: [{ column: 'created_at' }]
+      })
+    },
+
     /** Everyone, eldest first; members without a birth year come last. */
     listByBirthYear<K extends Column = Column>(columns?: readonly K[]) {
       return gateway.select('persons', {
@@ -158,6 +166,16 @@ export function personsRepository(gateway: Gateway) {
         limit: 1
       })
       return rows.length > 0
+    },
+
+    /** Adds the members, all or none. */
+    async createMany(rows: readonly NewRow<'persons'>[]) {
+      await gateway.insert('persons', rows)
+    },
+
+    /** Deletes every member. */
+    async removeAll() {
+      await gateway.remove('persons', [notNull('id')])
     },
 
     /** Deletes one member; false when no row was deleted. */

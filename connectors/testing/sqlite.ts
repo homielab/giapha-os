@@ -6,8 +6,8 @@ import { memoryFileDriver } from '../local/memoryFileDriver'
 import { migrate } from '../local/migrate'
 
 // The data source of the tests of repositories and services: the local connector on a real
-// SQLite database in memory with the app's schema, files kept in memory, and no procedures
-// (as on a database older than the app) unless the test gives some. Tests only.
+// SQLite database in memory with the app's schema, files kept in memory. A test may
+// replace procedures, such as by ones that fail like a database older than the app. Tests only.
 
 export interface TestConnector extends Connector {
   /** Stored files, as `bucket/path` → content. */

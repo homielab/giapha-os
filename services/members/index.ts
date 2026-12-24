@@ -7,6 +7,7 @@ export {
   type ApplyGenerationUpdatesResult
 } from './generations'
 export { applyLunarRecompute, listLunarMismatches } from './lunarRecompute'
+export { loadMergePreview, mergeMembers } from './merge'
 export { loadSavedRelatives, type SavedRelatives } from './relatives'
 export {
   saveMember,

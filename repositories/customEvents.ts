@@ -1,4 +1,4 @@
-import { eq, type Gateway } from '@/connectors'
+import { eq, notNull, type Gateway } from '@/connectors'
 import type { NewRow, Row } from '@/core'
 
 export type CustomEventRow = Row<'custom_events'>
@@ -9,6 +9,23 @@ export function customEventsRepository(gateway: Gateway) {
     /** Every event with every column the database has, in a stable order (by id). */
     list(): Promise<CustomEventRow[]> {
       return gateway.select('custom_events')
+    },
+
+    /** Every event with every column the database has, earliest first. */
+    listByDate(): Promise<CustomEventRow[]> {
+      return gateway.select('custom_events', {
+        orderBy: [{ column: 'event_date' }]
+      })
+    },
+
+    /** Adds the events, all or none. */
+    async createMany(rows: readonly NewRow<'custom_events'>[]) {
+      await gateway.insert('custom_events', rows)
+    },
+
+    /** Deletes every event. */
+    async removeAll() {
+      await gateway.remove('custom_events', [notNull('id')])
     },
 
     async create(row: NewRow<'custom_events'>) {

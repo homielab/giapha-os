@@ -1,4 +1,4 @@
-import { eq, gte, type Gateway } from '@/connectors'
+import { eq, gte, notIn, notNull, type Gateway } from '@/connectors'
 import type { NewRow, Row } from '@/core'
 
 export type HallRow = Row<'ancestral_halls'>
@@ -46,6 +46,31 @@ export function hallsRepository(gateway: Gateway) {
         eq('id', id)
       ])
       return rows.length > 0
+    },
+
+    /**
+     * Makes the halls exactly these: each is added or overwritten by id (a hall that keeps
+     * its id keeps its offerings), every other hall is deleted. Not one transaction: when a
+     * hall was not written, nothing is deleted and the answer is `false`.
+     */
+    async replaceAll(
+      rows: readonly (NewRow<'ancestral_halls'> & { id: string })[]
+    ) {
+      if (rows.length > 0) {
+        const written = await gateway.upsert('ancestral_halls', rows, {
+          onConflict: ['id']
+        })
+        if (written.length !== rows.length) return false
+      }
+      await gateway.remove('ancestral_halls', [
+        rows.length > 0
+          ? notIn(
+              'id',
+              rows.map((row) => row.id)
+            )
+          : notNull('id')
+      ])
+      return true
     },
 
     /** The newest offerings of a hall. */

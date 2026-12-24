@@ -11,7 +11,6 @@ import {
   findRelationshipIssues,
   type RelationshipLink
 } from '@/utils/relationshipValidation'
-import { isMissingDatabaseFunction } from '@/utils/supabase/missingFunction'
 import { isUuid } from '@/utils/uuid'
 
 /**
@@ -102,7 +101,7 @@ export interface ImportPayload {
   person_details_private?: PersonDetailsPrivateExport[]
   custom_events?: CustomEventExport[]
   gallery_item_persons?: GalleryTagExport[]
-  /** Restored after the tree, outside its transaction (utils/backupExtras.ts). */
+  /** Restored with the tree, or right after it (services/backup). */
   ancestral_halls?: unknown[]
   family_settings?: unknown
 }
@@ -591,14 +590,4 @@ export function buildRestorePayload(input: ImportPayload): RestorePayload {
     custom_events: customEvents,
     ...(galleryTags ? { gallery_item_persons: galleryTags } : {})
   }
-}
-
-/**
- * True when the database does not have `restore_backup` yet (migration not
- * run): PostgREST answers PGRST202, Postgres itself 42883.
- */
-export function isMissingRestoreFunction(
-  error: { code?: string | null; message?: string | null } | null
-) {
-  return isMissingDatabaseFunction(error)
 }

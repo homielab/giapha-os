@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite'
 
-import type { SqlDriver, SqlValue } from './driver'
+import { BatchChangesError, type SqlDriver, type SqlValue } from './driver'
 
 /** The driver on bun:sqlite, for tests and scripts run with bun; never part of the app bundle. */
 export function bunSqliteDriver(
@@ -20,7 +20,12 @@ export function bunSqliteDriver(
     },
     async batch(statements) {
       db.transaction(() => {
-        for (const { sql, params = [] } of statements) db.run(sql, [...params])
+        statements.forEach(({ sql, params = [], changes }, index) => {
+          const done = db.run(sql, [...params])
+          if (changes !== undefined && done.changes !== changes) {
+            throw new BatchChangesError(index, changes, done.changes)
+          }
+        })
       })()
     },
     close: () => db.close()

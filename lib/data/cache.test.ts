@@ -201,9 +201,12 @@ describe('the data cache', () => {
   test('a procedure refreshes everything, also when it fails', async () => {
     const { resource, pending } = manual(['gallery_items'])
     const stop = cache.watch(resource, () => {})
+    // No such member: the procedure changes nothing and fails.
     await expect(
-      cache.connector.procedures.updateGenerations([])
-    ).rejects.toMatchObject({ code: 'missing_procedure' })
+      cache.connector.procedures.updateGenerations([
+        { id: '99999999-9999-4999-8999-999999999999', generation: 1 }
+      ])
+    ).rejects.toMatchObject({ code: 'conflict' })
     expect(pending).toHaveLength(2)
     stop()
   })

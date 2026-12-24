@@ -1,9 +1,6 @@
-import type { SupabaseClient } from '@supabase/supabase-js'
-
 import { MAX_INTRODUCTION } from '@/utils/familySettings'
 import { parseHallInput } from '@/utils/hall/parse'
 import { hallFromRow } from '@/utils/hall/read'
-import { HALLS_TABLE } from '@/utils/hall/tables'
 import type { HallRow } from '@/utils/hall/types'
 import {
   parseKinshipTerms,
@@ -49,7 +46,8 @@ export function toHallExport(value: unknown): HallExport | null {
   }
 }
 
-function toSettingsExport(value: unknown): FamilySettingsExport | null {
+/** A stored or imported settings row as an export row; null when it is not one. */
+export function toSettingsExport(value: unknown): FamilySettingsExport | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null
   const row = value as Record<string, unknown>
   const introduction = row.introduction ?? ''
@@ -75,90 +73,4 @@ export function areValidExtras(payload: Record<string, unknown>): boolean {
   }
   const settings = payload.family_settings
   return settings === undefined || toSettingsExport(settings) !== null
-}
-
-/**
- * Halls and settings for a backup. A table that cannot be read (a database
- * not upgraded yet) leaves its key out; it never fails the export.
- */
-export async function loadBackupExtras(
-  supabase: SupabaseClient
-): Promise<BackupExtras> {
-  const extras: BackupExtras = {}
-  const halls = await supabase
-    .from(HALLS_TABLE)
-    .select('*')
-    .order('sort_order')
-    .order('id')
-  if (halls.error) console.error('Halls not exported:', halls.error.message)
-  else
-    extras.ancestral_halls = (halls.data ?? []).flatMap((row) => {
-      const hall = toHallExport(row)
-      return hall ? [hall] : []
-    })
-
-  const settings = await supabase
-    .from('family_settings')
-    .select('introduction, kinship_terms')
-    .eq('id', 1)
-    .maybeSingle()
-  if (settings.error)
-    console.error('Family settings not exported:', settings.error.message)
-  else {
-    const row = toSettingsExport(settings.data)
-    if (row) extras.family_settings = row
-  }
-  return extras
-}
-
-/**
- * Puts back the halls and settings of a backup, after the tree itself was
- * restored. With `ancestral_halls` in the file the halls become exactly
- * those (a hall that keeps its id keeps its incense offerings); without the
- * key they are left alone. Returns false when something was not restored.
- */
-export async function restoreBackupExtras(
-  supabase: SupabaseClient,
-  payload: Record<string, unknown>
-): Promise<boolean> {
-  let ok = true
-  const fail = (what: string, error: { message: string } | null) => {
-    console.error(`${what} not restored:`, error?.message ?? 'no row changed')
-    ok = false
-  }
-
-  if (Array.isArray(payload.ancestral_halls)) {
-    const halls = payload.ancestral_halls.flatMap((hall) => {
-      const row = toHallExport(hall)
-      return row ? [row] : []
-    })
-    if (halls.length > 0) {
-      const { data, error } = await supabase
-        .from(HALLS_TABLE)
-        .upsert(halls, { onConflict: 'id' })
-        .select('id')
-      if (error || data?.length !== halls.length) fail('Halls', error)
-    }
-    if (ok) {
-      const stale = supabase.from(HALLS_TABLE).delete()
-      const { error } = await (halls.length > 0
-        ? stale.not('id', 'in', `(${halls.map((hall) => hall.id).join(',')})`)
-        : stale.not('id', 'is', null))
-      if (error) fail('Removed halls', error)
-    }
-  }
-
-  const settings =
-    payload.family_settings === undefined
-      ? null
-      : toSettingsExport(payload.family_settings)
-  if (settings) {
-    const { data, error } = await supabase
-      .from('family_settings')
-      .update(settings)
-      .eq('id', 1)
-      .select('id')
-    if (error || !data?.length) fail('Family settings', error)
-  }
-  return ok
 }

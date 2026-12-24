@@ -1,4 +1,4 @@
-import { eq, isIn, or, type Gateway } from '@/connectors'
+import { eq, isIn, notNull, or, type Gateway } from '@/connectors'
 import type { NewRow, RelationshipRow } from '@/core'
 
 type Column = keyof RelationshipRow
@@ -96,6 +96,17 @@ export function relationshipsRepository(gateway: Gateway) {
       })
     },
 
+    /** The links with at least one end among `ids` (a few ids). */
+    listOf<K extends Column = Column>(
+      ids: readonly string[],
+      columns?: readonly K[]
+    ) {
+      return gateway.select('relationships', {
+        columns,
+        where: [or(isIn('person_a', ids), isIn('person_b', ids))]
+      })
+    },
+
     /** True when the member is part of at least one link. */
     async existsFor(personId: string) {
       const rows = await gateway.select('relationships', {
@@ -109,6 +120,11 @@ export function relationshipsRepository(gateway: Gateway) {
     /** Adds the links, all or none. */
     create(rows: readonly NewRow<'relationships'>[]) {
       return gateway.insert('relationships', rows)
+    },
+
+    /** Deletes every link. */
+    async removeAll() {
+      await gateway.remove('relationships', [notNull('id')])
     },
 
     /** Deletes one link; false when no row was deleted. */

@@ -19,6 +19,8 @@ export type ConnectorErrorCode =
   | 'missing_column'
   /** A database procedure does not exist: the database is older than the app. */
   | 'missing_procedure'
+  /** The rows are not what the request counted on (gone, or changed meanwhile): nothing was written. */
+  | 'conflict'
   /** The signed-in user may not do this. */
   | 'permission'
   /** A business rule enforced by the database refused it; `rule` names it (`GP001`…). */

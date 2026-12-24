@@ -1,4 +1,4 @@
-import { eq, type Gateway } from '@/connectors'
+import { eq, isIn, notNull, type Gateway } from '@/connectors'
 import type { NewRow, Row } from '@/core'
 
 export type PrivateDetailsRow = Row<'person_details_private'>
@@ -17,6 +17,28 @@ export function privateDetailsRepository(gateway: Gateway) {
         limit: 1
       })
       return rows[0] ?? null
+    },
+
+    /** The details of every member that has some, in a stable order (by member). */
+    list(): Promise<PrivateDetailsRow[]> {
+      return gateway.select('person_details_private')
+    },
+
+    /** The details of these members (a few ids). */
+    listOf(personIds: readonly string[]): Promise<PrivateDetailsRow[]> {
+      return gateway.select('person_details_private', {
+        where: [isIn('person_id', personIds)]
+      })
+    },
+
+    /** Adds the details, all or none. */
+    async createMany(rows: readonly NewRow<'person_details_private'>[]) {
+      await gateway.insert('person_details_private', rows)
+    },
+
+    /** Deletes the details of every member. */
+    async removeAll() {
+      await gateway.remove('person_details_private', [notNull('person_id')])
     },
 
     /** Stores the details, replacing the ones the member already has. */

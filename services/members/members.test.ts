@@ -177,7 +177,15 @@ describe('loadSavedRelatives', () => {
 describe('applyGenerationUpdates', () => {
   const withProcedure = (
     updateGenerations: (updates: readonly GenerationUpdate[]) => Promise<number>
-  ) => ({ gateway: db.gateway, procedures: { updateGenerations } })
+  ) => ({
+    gateway: db.gateway,
+    procedures: { ...db.procedures, updateGenerations }
+  })
+  // A database older than the app.
+  const withoutProcedure = () =>
+    withProcedure(async () => {
+      throw new ConnectorError('missing_procedure', 'update_generations')
+    })
 
   test('sends every row to the procedure in one call', async () => {
     const seen: (readonly GenerationUpdate[])[] = []
@@ -230,7 +238,7 @@ describe('applyGenerationUpdates', () => {
       )
     )
     const result = await applyGenerationUpdates(
-      db,
+      withoutProcedure(),
       ids.map((id) => ({ id, generation: 2, is_in_law: true }))
     )
     expect(result).toEqual({ ok: true, count: 12, legacy: true })
@@ -248,7 +256,7 @@ describe('applyGenerationUpdates', () => {
     const kept = await person({ generation: 1 })
     const gone = await person()
     await persons().remove(gone)
-    const missing = await applyGenerationUpdates(db, [
+    const missing = await applyGenerationUpdates(withoutProcedure(), [
       { id: kept, generation: 2 },
       { id: gone, generation: 2 }
     ])
@@ -264,7 +272,7 @@ describe('applyGenerationUpdates', () => {
       op === 'update' ? 'fail' : undefined
     )
     const failed = await applyGenerationUpdates(
-      { gateway, procedures: db.procedures },
+      { ...withoutProcedure(), gateway },
       [{ id: kept, generation: 3 }]
     )
     expect(failed).toMatchObject({

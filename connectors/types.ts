@@ -142,6 +142,73 @@ export interface GenerationUpdate {
 export interface Procedures {
   /** Changes every listed member or none; resolves to how many were changed. */
   updateGenerations(updates: readonly GenerationUpdate[]): Promise<number>
+
+  /**
+   * Replaces every member, relationship, private detail and custom event by those of the
+   * payload. Photo tags: those of the payload, or without the key the ones stored now, for
+   * the members and photos that exist afterwards.
+   */
+  restoreBackup(
+    payload: RestorePayload,
+    extras?: RestoreExtras
+  ): Promise<RestoreResult>
+
+  /** Adds the rows of the payload to what is stored; an id that exists already fails it all. */
+  appendImport(payload: RestorePayload): Promise<RestoreCounts>
+
+  /**
+   * Merges one member into another: relationships and photo tags move to the kept member,
+   * its empty fields take the other's values, the other member is deleted.
+   */
+  mergePersons(keepId: string, dropId: string): Promise<MergeSummary>
+}
+
+/** Rows written per section by `restoreBackup` and `appendImport`. */
+export interface RestoreCounts {
+  persons: number
+  relationships: number
+  person_details_private: number
+  custom_events: number
+}
+
+/**
+ * What `restoreBackup` and `appendImport` write (built by utils/backupPayload.ts). `version`
+ * is the version of this contract; `counts` must equal the length of each section, so a
+ * payload that lost rows on the way is refused.
+ */
+export interface RestorePayload {
+  version: number
+  counts: RestoreCounts
+  persons: readonly object[]
+  relationships: readonly object[]
+  person_details_private: readonly object[]
+  custom_events: readonly object[]
+  /** Not part of `counts`: a tag whose photo or member is missing is skipped. */
+  gallery_item_persons?: readonly object[] | null
+}
+
+/** What a backup holds besides the tree. A key left out leaves what is stored alone. */
+export interface RestoreExtras {
+  /** The halls become exactly these; a hall that keeps its id keeps its incense offerings. */
+  halls?: readonly ({ id: string } & object)[]
+  settings?: { introduction: string; kinship_terms: object }
+}
+
+export interface RestoreResult {
+  counts: RestoreCounts
+  /**
+   * True when the extras were written in the same transaction. False: this data source
+   * restores the tree only, and the caller writes the extras afterwards.
+   */
+  extrasRestored: boolean
+}
+
+/** What `mergePersons` did, in rows and fields. */
+export interface MergeSummary {
+  relationships_moved: number
+  relationships_dropped: number
+  details_fields_filled: number
+  person_fields_filled: number
 }
 
 /** A stored file, and optionally something that changes when its content does (`updated_at`). */

@@ -106,3 +106,46 @@ export async function openPostgres(): Promise<PGlite> {
   }
   return db
 }
+
+/**
+ * A signed-up account with its profile, as the sign-up trigger makes it, then given `role`
+ * and approved or not. Resolves to its id.
+ */
+export async function createAccount(
+  db: PGlite,
+  role: 'admin' | 'editor' | 'member',
+  active = true
+): Promise<string> {
+  const { rows } = await db.query<{ id: string }>(
+    `INSERT INTO auth.users (email) VALUES (gen_random_uuid() || '@example.test') RETURNING id`
+  )
+  const id = rows[0].id
+  await db.query(
+    'UPDATE public.profiles SET role = $1::public.user_role_enum, is_active = $2 WHERE id = $3',
+    [role, active, id]
+  )
+  return id
+}
+
+/**
+ * Runs `sql` the way a request of the signed-in `userId` does: as the `authenticated` role
+ * with the user in the request claims, never as the superuser the tests connect with (row
+ * policies and admin checks would not apply).
+ */
+export async function queryAs<T>(
+  db: PGlite,
+  userId: string,
+  sql: string,
+  params: unknown[] = []
+): Promise<T[]> {
+  await db.query(`SELECT set_config('request.jwt.claim.sub', $1, false)`, [
+    userId
+  ])
+  await db.exec('SET ROLE authenticated')
+  try {
+    return (await db.query<T>(sql, params)).rows
+  } finally {
+    await db.exec('RESET ROLE')
+    await db.query(`SELECT set_config('request.jwt.claim.sub', '', false)`)
+  }
+}

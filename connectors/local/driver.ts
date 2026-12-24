@@ -19,7 +19,9 @@ export interface SqlDriver {
   /**
    * Runs the statements in order inside one transaction: all of them, or none when one
    * fails. There is no transaction across calls, so work that must not be half done is one
-   * batch.
+   * batch. A statement with `changes` must change exactly that many rows (rows changed by
+   * triggers and cascades do not count); otherwise the batch fails with a
+   * `BatchChangesError` and changes nothing.
    */
   batch(statements: readonly SqlStatement[]): Promise<void>
 }
@@ -27,4 +29,21 @@ export interface SqlDriver {
 export interface SqlStatement {
   sql: string
   params?: readonly SqlValue[]
+  /** How many rows the statement must change for the batch to go through. */
+  changes?: number
+}
+
+/** A statement of a batch changed another number of rows than it had to: nothing was written. */
+export class BatchChangesError extends Error {
+  constructor(
+    /** Position of the statement in the batch. */
+    readonly index: number,
+    readonly expected: number,
+    readonly actual: number
+  ) {
+    super(
+      `statement ${index} of the batch changed ${actual} rows instead of ${expected}`
+    )
+    this.name = 'BatchChangesError'
+  }
 }

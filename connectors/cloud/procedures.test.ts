@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { fakeSupabase, type FakeResult } from '@/utils/testing/fakeSupabase'
 
-import { ConnectorError } from '../errors'
+import { ConnectorError, type ConnectorErrorCode } from '../errors'
 import { createCloudFiles } from './files'
 import { createCloudProcedures } from './procedures'
 
@@ -54,6 +54,73 @@ describe('cloud procedures', () => {
     expect(
       await codeOf(run({ error: { message: 'x', code: '42501' } }).done)
     ).toBe('permission')
+  })
+})
+
+describe('cloud restore, import and merge', () => {
+  const payload = {
+    version: 1,
+    counts: {
+      persons: 0,
+      relationships: 0,
+      person_details_private: 0,
+      custom_events: 0
+    },
+    persons: [],
+    relationships: [],
+    person_details_private: [],
+    custom_events: []
+  }
+  const on = (result: FakeResult) => {
+    const { client, calls } = fakeSupabase(() => result)
+    return { calls, procedures: createCloudProcedures(client) }
+  }
+
+  test('restoreBackup sends the tree and leaves the halls and settings to the caller', async () => {
+    const { calls, procedures } = on({ data: payload.counts })
+    const extras = { settings: { introduction: 'x', kinship_terms: {} } }
+    expect(await procedures.restoreBackup(payload, extras)).toEqual({
+      counts: payload.counts,
+      extrasRestored: false
+    })
+    expect(calls).toHaveLength(1)
+    expect(calls[0].table).toBe('rpc:restore_backup')
+    expect(calls[0].payload).toEqual({ payload })
+  })
+
+  test('appendImport and mergePersons call their functions', async () => {
+    const append = on({ data: payload.counts })
+    expect(await append.procedures.appendImport(payload)).toEqual(
+      payload.counts
+    )
+    expect(append.calls[0].table).toBe('rpc:append_import')
+
+    const summary = {
+      relationships_moved: 1,
+      relationships_dropped: 0,
+      details_fields_filled: 0,
+      person_fields_filled: 2
+    }
+    const merge = on({ data: summary })
+    expect(await merge.procedures.mergePersons(A, 'b')).toEqual(summary)
+    expect(merge.calls[0].table).toBe('rpc:merge_persons')
+    expect(merge.calls[0].payload).toEqual({ keep_id: A, drop_id: 'b' })
+  })
+
+  test('what the functions refuse keeps its meaning', async () => {
+    const refusals: Record<string, ConnectorErrorCode> = {
+      PGRST202: 'missing_procedure',
+      '42501': 'permission',
+      '22023': 'invalid_value',
+      P0002: 'conflict',
+      '23503': 'foreign_key'
+    }
+    for (const [code, expected] of Object.entries(refusals)) {
+      const { procedures } = on({ error: { message: 'x', code } })
+      expect(await codeOf(procedures.restoreBackup(payload))).toBe(expected)
+      expect(await codeOf(procedures.appendImport(payload))).toBe(expected)
+      expect(await codeOf(procedures.mergePersons(A, 'b'))).toBe(expected)
+    }
   })
 })
 

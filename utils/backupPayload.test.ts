@@ -3,7 +3,6 @@ import { describe, expect, test } from 'bun:test'
 import {
   BACKUP_VERSION,
   buildRestorePayload,
-  isMissingRestoreFunction,
   legacyCustomEventRows,
   legacyPersonRows,
   MAX_PERSONS,
@@ -329,19 +328,6 @@ describe('buildRestorePayload', () => {
     expect(payload.person_details_private).toEqual([])
     expect(payload.custom_events).toEqual([])
     expect(payload.counts.custom_events).toBe(0)
-  })
-})
-
-describe('isMissingRestoreFunction', () => {
-  test('detects a database without the restore function', () => {
-    expect(isMissingRestoreFunction({ code: 'PGRST202' })).toBe(true)
-    expect(isMissingRestoreFunction({ code: '42883' })).toBe(true)
-  })
-
-  test('does not treat other errors as a missing function', () => {
-    expect(isMissingRestoreFunction(null)).toBe(false)
-    expect(isMissingRestoreFunction({ code: '23505' })).toBe(false)
-    expect(isMissingRestoreFunction({ code: '42501' })).toBe(false)
   })
 })
 

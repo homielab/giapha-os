@@ -501,7 +501,7 @@ describe('mergePersons', () => {
     respond = (call) =>
       call.op === 'rpc'
         ? { error: { message: 'none', code: 'PGRST202' } }
-        : { data: { avatar_url: null } }
+        : { data: [{ avatar_url: null }] }
     expect(await mergePersons(A, B)).toEqual({ error: vi.mergeUpgradeDatabase })
     expect(revalidatePath).not.toHaveBeenCalled()
   })
@@ -510,7 +510,7 @@ describe('mergePersons', () => {
     respond = (call) =>
       call.op === 'rpc'
         ? { error: { message: 'boom', code: 'XX000' } }
-        : { data: { avatar_url: 'a.jpg' } }
+        : { data: [{ avatar_url: 'a.jpg' }] }
     expect(await mergePersons(A, B)).toEqual({ error: vi.mergeFailed })
     expect(revalidatePath).not.toHaveBeenCalled()
     expect(calls.map((c) => c.op)).toEqual(['select', 'rpc'])
@@ -530,7 +530,7 @@ describe('mergePersons', () => {
       person_fields_filled: 2
     }
     respond = (call) =>
-      call.op === 'rpc' ? { data: summary } : { data: { avatar_url: null } }
+      call.op === 'rpc' ? { data: summary } : { data: [{ avatar_url: null }] }
     expect(await mergePersons(A, B)).toEqual({ summary })
     expect(calls.map((c) => c.op)).toEqual(['select', 'rpc'])
     expect(calls[0].filters).toEqual([['eq', 'id', B]])
@@ -629,7 +629,7 @@ describe('mergePersons avatar cleanup', () => {
         return options.lookupError
           ? { error: { message: 'timeout' } }
           : { data: options.stillReferenced ? [{ id: A }] : [] }
-      return { data: { avatar_url: options.dropAvatar } }
+      return { data: [{ avatar_url: options.dropAvatar }] }
     }
   }
   const removals = () => calls.filter((c) => c.op === 'remove')
