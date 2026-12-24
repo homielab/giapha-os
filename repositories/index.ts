@@ -3,4 +3,8 @@
 // A repository receives its connector as an argument; it does not import connectors/cloud
 // or connectors/local.
 // See docs/architecture.md.
-export {}
+export { personsRepository, type PersonsRepository } from './persons'
+export {
+  relationshipsRepository,
+  type RelationshipsRepository
+} from './relationships'

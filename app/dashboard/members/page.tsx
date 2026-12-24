@@ -7,14 +7,12 @@ import ViewToggle from '@/components/ViewToggle'
 import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
 import { MemberListProvider } from '@/context/MemberListContext'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { personsRepository, relationshipsRepository } from '@/repositories'
 import { Person, Relationship } from '@/types'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 import { signAvatarUrls } from '@/utils/avatarSigning'
-import {
-  PERSON_LIST_COLUMNS,
-  RELATIONSHIP_COLUMNS
-} from '@/utils/personColumns'
-import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
+import { PERSON_LIST_FIELDS, RELATIONSHIP_FIELDS } from '@/utils/personColumns'
+import { getGateway } from '@/utils/supabase/gateway'
 import { getProfile, getSupabase } from '@/utils/supabase/queries'
 import { pickDefaultRootId } from '@/utils/treeRoot'
 import { parseViewMode } from '@/utils/viewMode'
@@ -42,31 +40,17 @@ export default async function FamilyTreePage({ searchParams }: PageProps) {
   // We fetch persons for all views to pass down as a prop if we want, or let components fetch.
   // Actually, to make transitions fast and avoid duplicate fetching across components,
   // we will fetch data here and pass it down as props.
-  const supabase = await getSupabase()
+  const [supabase, gateway] = await Promise.all([getSupabase(), getGateway()])
 
-  const [personsRes, relsRes] = await Promise.all([
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('persons')
-        .select(PERSON_LIST_COLUMNS)
-        .order('birth_year', { ascending: true, nullsFirst: false })
-        .order('id')
-        .range(from, to)
-    ),
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('relationships')
-        .select(RELATIONSHIP_COLUMNS)
-        .order('created_at')
-        .order('id')
-        .range(from, to)
-    )
+  const [personRows, relationshipRows] = await Promise.all([
+    personsRepository(gateway).listByBirthYear(PERSON_LIST_FIELDS),
+    relationshipsRepository(gateway).listByCreation(RELATIONSHIP_FIELDS)
   ])
 
-  // PERSON_LIST_COLUMNS leaves out note/created_at; no view reads them.
-  const persons = (personsRes.data || []) as Person[]
-  // RELATIONSHIP_COLUMNS leaves out note/updated_at; no view reads them.
-  const relationships = (relsRes.data || []) as Relationship[]
+  // PERSON_LIST_FIELDS leaves out note/created_at; no view reads them.
+  const persons = personRows as Person[]
+  // RELATIONSHIP_FIELDS leaves out note/updated_at; no view reads them.
+  const relationships = relationshipRows as Relationship[]
 
   // One storage request signs every avatar of the tree/list/mindmap instead
   // of one /api/avatar round trip per member. Storage RLS only lets active

@@ -1,6 +1,7 @@
 'use server'
 
 import { getServerTranslations } from '@/lib/i18n/server'
+import { personsRepository, relationshipsRepository } from '@/repositories'
 import {
   DATA_CHECK_KINDS,
   DATA_CHECK_PERSON_COLUMNS,
@@ -10,9 +11,9 @@ import {
   type DataCheckPerson,
   type DataCheckRelationship
 } from '@/utils/dataChecks'
-import { RELATIONSHIP_COLUMNS } from '@/utils/personColumns'
-import { fetchAllRows } from '@/utils/supabase/fetchAll'
-import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
+import { RELATIONSHIP_FIELDS } from '@/utils/personColumns'
+import { getGateway } from '@/utils/supabase/gateway'
+import { getIsAdmin } from '@/utils/supabase/queries'
 
 /** Findings of one kind returned to the page; the rest are only counted. */
 const MAX_FINDINGS_PER_KIND = 200
@@ -37,35 +38,19 @@ export async function checkTreeData(): Promise<
   ])
   if (!isAdmin) return { error: t('dataAccessDenied') }
 
-  const supabase = await getSupabase()
-  const [persons, relationships] = await Promise.all([
-    fetchAllRows<DataCheckPerson>(
-      (from, to) =>
-        supabase
-          .from('persons')
-          .select(DATA_CHECK_PERSON_COLUMNS)
-          .order('id')
-          .range(from, to) as unknown as PromiseLike<{
-          data: DataCheckPerson[] | null
-          error: { message: string } | null
-        }>
-    ),
-    fetchAllRows<DataCheckRelationship>(
-      (from, to) =>
-        supabase
-          .from('relationships')
-          .select(RELATIONSHIP_COLUMNS)
-          .order('id')
-          .range(from, to) as unknown as PromiseLike<{
-          data: DataCheckRelationship[] | null
-          error: { message: string } | null
-        }>
-    )
-  ])
-  if (persons.error) return { error: persons.error.message }
-  if (relationships.error) return { error: relationships.error.message }
+  let persons: DataCheckPerson[]
+  let relationships: DataCheckRelationship[]
+  try {
+    const gateway = await getGateway()
+    ;[persons, relationships] = await Promise.all([
+      personsRepository(gateway).list(DATA_CHECK_PERSON_COLUMNS),
+      relationshipsRepository(gateway).list(RELATIONSHIP_FIELDS)
+    ])
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : String(err) }
+  }
 
-  const all = runDataChecks(persons.data, relationships.data)
+  const all = runDataChecks(persons, relationships)
   const counts = Object.fromEntries(
     DATA_CHECK_KINDS.map((kind) => [kind, 0])
   ) as Record<DataCheckKind, number>

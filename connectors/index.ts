@@ -3,4 +3,27 @@
 // and mobile app. Both implement the same interface, and the one in use is chosen at run time.
 // Nothing outside connectors/ imports a database client.
 // See docs/architecture.md.
-export {}
+export { ConnectorError, type ConnectorErrorCode } from './errors'
+export {
+  eq,
+  escapeLike,
+  gte,
+  isIn,
+  isNull,
+  like,
+  neq,
+  notIn,
+  notNull,
+  or
+} from './query'
+export type {
+  Condition,
+  Filter,
+  Gateway,
+  Order,
+  Scalar,
+  SelectQuery,
+  UpsertOptions,
+  Where,
+  WriteOptions
+} from './types'

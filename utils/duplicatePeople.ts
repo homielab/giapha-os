@@ -1,5 +1,6 @@
 import { SupabaseClient } from '@supabase/supabase-js'
 
+import type { PersonRow } from '@/core'
 import { normalizeSearchText } from '@/utils/search'
 import { fetchAllRows } from '@/utils/supabase/fetchAll'
 
@@ -63,8 +64,13 @@ export interface DuplicateGroup {
 }
 
 /** Columns the whole-tree duplicate scan reads. */
-export const DUPLICATE_SCAN_PERSON_COLUMNS =
-  'id, full_name, birth_year, death_year, death_lunar_year'
+export const DUPLICATE_SCAN_PERSON_COLUMNS = [
+  'id',
+  'full_name',
+  'birth_year',
+  'death_year',
+  'death_lunar_year'
+] as const satisfies readonly (keyof PersonRow)[]
 
 const PARENT_CHILD_TYPES = new Set(['biological_child', 'adopted_child'])
 

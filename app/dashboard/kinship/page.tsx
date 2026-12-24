@@ -4,10 +4,11 @@ import KinshipTermsEditor from '@/components/kinship/KinshipTermsEditor'
 import KinshipFinder from '@/components/KinshipFinder'
 import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { personsRepository, relationshipsRepository } from '@/repositories'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 import { signAvatarUrls } from '@/utils/avatarSigning'
 import { loadFamilySettings } from '@/utils/familySettings'
-import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
+import { getGateway } from '@/utils/supabase/gateway'
 import { getProfile, getSupabase } from '@/utils/supabase/queries'
 
 export async function generateMetadata() {
@@ -16,37 +17,34 @@ export async function generateMetadata() {
 }
 
 export default async function KinshipPage() {
-  const [{ t }, supabase, profile] = await Promise.all([
+  const [{ t }, supabase, gateway, profile] = await Promise.all([
     getServerTranslations(),
     getSupabase(),
+    getGateway(),
     getProfile()
   ])
 
-  const [{ data: persons }, { data: relationships }, settings] =
-    await Promise.all([
-      fetchAllRowsOrThrow((from, to) =>
-        supabase
-          .from('persons')
-          .select(
-            'id, full_name, gender, birth_year, birth_month, birth_day, birth_order, generation, is_in_law, avatar_url, updated_at'
-          )
-          .order('birth_year', { ascending: true, nullsFirst: false })
-          .order('id')
-          .range(from, to)
-      ),
-      fetchAllRowsOrThrow((from, to) =>
-        supabase
-          .from('relationships')
-          .select('type, person_a, person_b')
-          .order('id')
-          .range(from, to)
-      ),
-      loadFamilySettings(supabase)
-    ])
+  const [persons, relationships, settings] = await Promise.all([
+    personsRepository(gateway).listByBirthYear([
+      'id',
+      'full_name',
+      'gender',
+      'birth_year',
+      'birth_month',
+      'birth_day',
+      'birth_order',
+      'generation',
+      'is_in_law',
+      'avatar_url',
+      'updated_at'
+    ]),
+    relationshipsRepository(gateway).list(['type', 'person_a', 'person_b']),
+    loadFamilySettings(supabase)
+  ])
 
   const isAdmin = profile?.is_active && profile.role === 'admin'
   const signedAvatarUrls = profile?.is_active
-    ? await signAvatarUrls(supabase, persons ?? [])
+    ? await signAvatarUrls(supabase, persons)
     : NO_SIGNED_AVATAR_URLS
 
   return (
@@ -64,8 +62,8 @@ export default async function KinshipPage() {
         <Suspense fallback={null}>
           <AvatarUrlProvider signedUrls={signedAvatarUrls}>
             <KinshipFinder
-              persons={persons ?? []}
-              relationships={relationships ?? []}
+              persons={persons}
+              relationships={relationships}
               customTerms={settings.kinshipTerms}
             />
           </AvatarUrlProvider>

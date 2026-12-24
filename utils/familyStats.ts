@@ -1,3 +1,4 @@
+import type { PersonRow, RelationshipRow } from '@/core'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { Person, Relationship } from '@/types'
 import {
@@ -8,11 +9,28 @@ import {
 } from '@/utils/dateHelpers'
 
 /** Person columns the stats need; select only these to keep the query small. */
-export const STATS_PERSON_COLUMNS =
-  'id, gender, is_in_law, is_deceased, birth_order, generation, birth_year, birth_month, birth_day, death_year, death_month, death_day, full_name'
+export const STATS_PERSON_COLUMNS = [
+  'id',
+  'gender',
+  'is_in_law',
+  'is_deceased',
+  'birth_order',
+  'generation',
+  'birth_year',
+  'birth_month',
+  'birth_day',
+  'death_year',
+  'death_month',
+  'death_day',
+  'full_name'
+] as const satisfies readonly (keyof PersonRow)[]
 
 /** Relationship columns the stats need (only marriages are counted). */
-export const STATS_RELATIONSHIP_COLUMNS = 'type, person_a, person_b'
+export const STATS_RELATIONSHIP_COLUMNS = [
+  'type',
+  'person_a',
+  'person_b'
+] as const satisfies readonly (keyof RelationshipRow)[]
 
 export type StatsPerson = Pick<
   Person,

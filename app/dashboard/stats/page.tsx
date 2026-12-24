@@ -1,14 +1,12 @@
 import FamilyStats from '@/components/FamilyStats'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { personsRepository, relationshipsRepository } from '@/repositories'
 import {
   computeFamilyStats,
   STATS_PERSON_COLUMNS,
-  STATS_RELATIONSHIP_COLUMNS,
-  type StatsPerson,
-  type StatsRelationship
+  STATS_RELATIONSHIP_COLUMNS
 } from '@/utils/familyStats'
-import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
-import { getSupabase } from '@/utils/supabase/queries'
+import { getGateway } from '@/utils/supabase/gateway'
 
 export async function generateMetadata() {
   const { t } = await getServerTranslations()
@@ -17,32 +15,21 @@ export async function generateMetadata() {
 }
 
 export default async function StatsPage() {
-  const [{ t }, supabase] = await Promise.all([
+  const [{ t }, gateway] = await Promise.all([
     getServerTranslations(),
-    getSupabase()
+    getGateway()
   ])
 
   // Only the columns the counts need, and only marriages; the totals are
   // computed here so the browser receives the numbers, not the whole family.
-  const [{ data: persons }, { data: relationships }] = await Promise.all([
-    fetchAllRowsOrThrow<StatsPerson>((from, to) =>
-      supabase
-        .from('persons')
-        .select(STATS_PERSON_COLUMNS)
-        .order('id')
-        .range(from, to)
-    ),
-    fetchAllRowsOrThrow<StatsRelationship>((from, to) =>
-      supabase
-        .from('relationships')
-        .select(STATS_RELATIONSHIP_COLUMNS)
-        .eq('type', 'marriage')
-        .order('id')
-        .range(from, to)
-    )
+  const [persons, relationships] = await Promise.all([
+    personsRepository(gateway).list(STATS_PERSON_COLUMNS),
+    relationshipsRepository(gateway).list(STATS_RELATIONSHIP_COLUMNS, {
+      type: 'marriage'
+    })
   ])
 
-  const stats = computeFamilyStats(persons ?? [], relationships ?? [])
+  const stats = computeFamilyStats(persons, relationships)
 
   return (
     <div className='relative flex w-full flex-1 flex-col pb-12'>

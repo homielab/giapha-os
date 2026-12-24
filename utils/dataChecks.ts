@@ -1,3 +1,4 @@
+import type { PersonRow } from '@/core'
 import { vnToday } from '@/utils/dateHelpers'
 import { comparePartialDates } from '@/utils/memberFormHelpers'
 import {
@@ -8,8 +9,24 @@ import {
 } from '@/utils/relationshipValidation'
 
 /** Columns the whole-tree data check reads. */
-export const DATA_CHECK_PERSON_COLUMNS =
-  'id, full_name, gender, is_deceased, birth_year, birth_month, birth_day, death_year, death_month, death_day, death_lunar_year, death_lunar_month, death_lunar_day, is_in_law, birth_order, generation'
+export const DATA_CHECK_PERSON_COLUMNS = [
+  'id',
+  'full_name',
+  'gender',
+  'is_deceased',
+  'birth_year',
+  'birth_month',
+  'birth_day',
+  'death_year',
+  'death_month',
+  'death_day',
+  'death_lunar_year',
+  'death_lunar_month',
+  'death_lunar_day',
+  'is_in_law',
+  'birth_order',
+  'generation'
+] as const satisfies readonly (keyof PersonRow)[]
 
 export interface DataCheckPerson {
   id: string

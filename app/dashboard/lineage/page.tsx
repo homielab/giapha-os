@@ -5,13 +5,11 @@ import { redirect } from 'next/navigation'
 
 import LineageManager from '@/components/LineageManager'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { personsRepository, relationshipsRepository } from '@/repositories'
 import { Person, Relationship } from '@/types'
-import {
-  PERSON_LIST_COLUMNS,
-  RELATIONSHIP_COLUMNS
-} from '@/utils/personColumns'
-import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
-import { getProfile, getSupabase } from '@/utils/supabase/queries'
+import { PERSON_LIST_FIELDS, RELATIONSHIP_FIELDS } from '@/utils/personColumns'
+import { getGateway } from '@/utils/supabase/gateway'
+import { getProfile } from '@/utils/supabase/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()
@@ -29,32 +27,17 @@ export default async function LineagePage() {
     redirect('/dashboard')
   }
 
-  const supabase = await getSupabase()
+  const gateway = await getGateway()
 
-  const [{ data: personsData }, { data: relsData }] = await Promise.all([
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('persons')
-        .select(PERSON_LIST_COLUMNS)
-        .order('birth_year', { ascending: true, nullsFirst: false })
-        .order('id')
-        .range(from, to)
-    ),
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('relationships')
-        .select(RELATIONSHIP_COLUMNS)
-        .order('created_at')
-        .order('id')
-        .range(from, to)
-    )
+  const [personRows, relationshipRows] = await Promise.all([
+    personsRepository(gateway).listByBirthYear(PERSON_LIST_FIELDS),
+    relationshipsRepository(gateway).listByCreation(RELATIONSHIP_FIELDS)
   ])
 
-  // Identify "roots" - people with no parents
-  // PERSON_LIST_COLUMNS leaves out note/created_at; no view reads them.
-  const persons = (personsData || []) as Person[]
-  // RELATIONSHIP_COLUMNS leaves out note/updated_at; no view reads them.
-  const relationships = (relsData || []) as Relationship[]
+  // PERSON_LIST_FIELDS leaves out note/created_at; no view reads them.
+  const persons = personRows as Person[]
+  // RELATIONSHIP_FIELDS leaves out note/updated_at; no view reads them.
+  const relationships = relationshipRows as Relationship[]
 
   return (
     <main className='flex w-full flex-1 flex-col overflow-auto pt-8'>

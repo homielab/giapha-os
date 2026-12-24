@@ -2,7 +2,7 @@
 
 Gia Phả OS is one codebase for two products: the **web** version a family hosts itself (Next.js + Supabase), and the desktop and mobile **app** that keeps the data on the user's own device (SQLite). To keep one codebase from splitting in two, the code is cut into layers with one dependency rule, and ESLint enforces it.
 
-The layers are being filled step by step: today most logic still lives in `utils/` and `app/actions/`. New code follows this page; existing code moves over time.
+The layers are being filled step by step: today most logic still lives in `utils/` and `app/actions/`. New code follows this page; existing code moves over time. The members and relationships lists of the tree, lineage, family book, statistics and kinship pages and of the data checks are the first to read through a repository.
 
 ## Layers
 
@@ -41,10 +41,38 @@ Arrows point down only, and only `connectors/` knows which database is in use:
 
 `bun run lint` fails when a file breaks one of these (`no-restricted-imports` in `eslint.config.mjs`; `eslint.config.test.ts` tests the rules). Files that broke rule 3 before it existed are listed in `SUPABASE_IMPORT_ALLOWLIST` in `eslint.config.mjs`. That list only shrinks: don't add to it.
 
+## The gateway
+
+`connectors/types.ts` is the interface both data sources implement: `select`, `count`, `insert`, `update`, `remove` and `upsert` on one table, with structured filters (`eq`, `neq`, `gte`, `like`, `isIn`, `notIn`, `isNull`, `notNull`, `or`), an order and a limit. No SQL and no PostgREST filter string crosses it. Failures are a `ConnectorError` with a `code` (`unique`, `foreign_key`, `permission`…) that means the same on both.
+
+```ts
+import { eq } from '@/connectors'
+
+// repositories/relationships.ts
+gateway.select('relationships', {
+  columns: ['person_a', 'person_b'], // the result is typed { person_a, person_b }[]
+  where: [eq('type', 'marriage')]
+})
+```
+
+- `core/schema.ts` describes each table once. The row types come from it, and `connectors/local` builds its SQL and converts values from it (SQLite has no boolean, JSON, UUID or timestamp type). A table the gateway should reach is added there first, with the same columns as `docs/schema.sql`.
+- `connectors/cloud` reads every row of a list, past PostgREST's 1,000-row page. `connectors/local` runs on a small `SqlDriver` (`connectors/local/driver.ts`).
+- Things the two databases do differently are settled in the gateway, and written down in `connectors/types.ts`: where empty values sort, `LIKE` escaping and case, empty `in` lists, the format of timestamps. Text is ordered by each database's own collation, so order names in code.
+- `connectors/contract/scenarios.ts` is the one set of scenarios both gateways must pass. `bun run test` runs it on SQLite. Before a release, run it on a Supabase project made for tests (it writes and deletes its own rows, with the service role key):
+
+  ```bash
+  CONTRACT_SUPABASE_URL=https://<project>.supabase.co CONTRACT_SUPABASE_KEY=<key> \
+    bun test connectors/contract/cloud.test.ts
+  ```
+
+  A change to the gateway or to a scenario must pass on both.
+
+In a server component or a server action of the web version, `getGateway()` (`utils/supabase/gateway.ts`) gives the gateway of the signed-in user.
+
 ## Where does my code go?
 
 - **A pure function** (format a date, compute a kinship term, validate a form value): `core/`, with its test next to it. If it needs data, it takes the data as an argument.
-- **A new query** (read or write rows): a function in the area's module in `repositories/`, using the connector it is given. If the connector interface can't express it, extend the interface and implement it in both `connectors/cloud` and `connectors/local`.
+- **A new query** (read or write rows): a function in the area's module in `repositories/`, using the connector it is given. If the connector interface can't express it, extend the interface, implement it in both `connectors/cloud` and `connectors/local`, and add a scenario to `connectors/contract`.
 - **A business rule or an operation of several steps** (check, then write to two tables): `services/`. The check itself, when it is pure, lives in `core/`. A rule that must hold even when someone calls the database directly also belongs in the database (`docs/migrations/`).
 - **Something only one data source can do** (sign-in by email, sharing with relatives): behind a capability the connector reports at run time; the screen asks the capability, never which connector it is.
 - **A screen**: `app/` and `components/`, as before.
@@ -58,6 +86,8 @@ Gia Phả OS là một bộ mã cho hai sản phẩm: bản **web** tự host (N
 - `repositories/`: truy vấn theo từng mảng, viết một lần, dùng connector được truyền vào.
 - `services/`: nghiệp vụ nhiều bước, viết một lần.
 - `app/`, `components/`: giao diện, gọi service và repository.
+
+Gateway (`connectors/types.ts`) là giao diện chung của hai nguồn dữ liệu: đọc ghi từng bảng với bộ lọc có cấu trúc, không có chuỗi SQL hay PostgREST đi qua. `core/schema.ts` mô tả bảng một lần; `connectors/contract` là bộ kịch bản mà cả hai gateway phải qua (`bun run test` chạy trên SQLite; trước khi phát hành chạy thêm trên Supabase thử nghiệm, lệnh ở phần tiếng Anh).
 
 Quy tắc: `repositories/` và `services/` không import `@supabase/*`, `connectors/cloud` hay `connectors/local`; `app/` và `components/` không import `@supabase/*`. `bun run lint` báo lỗi khi vi phạm. Danh sách miễn `SUPABASE_IMPORT_ALLOWLIST` trong `eslint.config.mjs` chỉ được rút ngắn, không thêm mới.
 

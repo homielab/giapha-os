@@ -1,4 +1,4 @@
-// connectors/local — the SQLite implementation of the connector interface, for data kept on
-// the user's own device (desktop and mobile app).
-// See docs/architecture.md.
-export {}
+// connectors/local — the data source of the desktop and mobile app: a SQLite file on the device.
+export { createTableSql } from './ddl'
+export type { SqlDriver, SqlValue } from './driver'
+export { createLocalGateway } from './gateway'
