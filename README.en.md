@@ -33,7 +33,7 @@ Designed primarily for Vietnamese families.
 - **Ancestral hall and online incense**: an altar drawn from the family's own data (board, couplet, tablets) whose parts open their details; relatives far away offer incense, and its smoke rises for an hour for the whole family to see.
 - **Profiles and family book**: print one member's profile, or the whole family tree as a book, generation by generation.
 - **Photo gallery**: keep family photos and tag the members in them.
-- **Backup and restore**: export and import JSON, CSV and GEDCOM; replace the whole tree or add a branch to the current one.
+- **Backup and restore**: one Zip file with all data, the profile photos and the photo gallery; JSON, CSV and GEDCOM export and import as well; replace the whole tree or add a branch to the current one.
 - **Security**: Admin, Editor and Member roles, with data protected by Supabase.
 - **Responsive, bilingual, light and dark**: works on desktop and mobile, switches between Vietnamese and English and between a light (Men ngọc) and a dark (Sơn mài) theme, and can be added to the home screen.
 

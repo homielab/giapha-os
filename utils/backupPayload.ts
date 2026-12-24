@@ -4,6 +4,10 @@ import {
   type FamilySettingsExport,
   type HallExport
 } from '@/utils/backupExtras'
+import {
+  areValidGalleryItems,
+  type GalleryItemExport
+} from '@/utils/backupGallery'
 import { toRecurrence, type CustomEventRecurrence } from '@/utils/eventHelpers'
 import { MAX_NAME, MAX_NOTE, MAX_PRIVATE } from '@/utils/limits'
 import { isValidSolarDate } from '@/utils/lunarCalendar'
@@ -73,7 +77,7 @@ export interface CustomEventExport {
   recurrence?: CustomEventRecurrence | null
 }
 
-/** A member tagged in a gallery photo. The photos themselves are not in the backup. */
+/** A member tagged in a gallery photo. */
 export interface GalleryTagExport {
   gallery_item_id: string
   person_id: string
@@ -91,6 +95,11 @@ export interface BackupPayload {
   /** Since v7; missing when the database had no such table. */
   ancestral_halls?: HallExport[]
   family_settings?: FamilySettingsExport
+  /**
+   * Since v8: the gallery photos, whose files are beside the JSON in a backup with photos
+   * (.zip). Missing when the database had no such table.
+   */
+  gallery_items?: GalleryItemExport[]
 }
 
 export interface ImportPayload {
@@ -104,6 +113,8 @@ export interface ImportPayload {
   /** Restored with the tree, or right after it (services/backup). */
   ancestral_halls?: unknown[]
   family_settings?: unknown
+  /** Restored with their files only, after the tree (services/backup/photos.ts). */
+  gallery_items?: unknown[]
 }
 
 export type SanitizedPerson = Omit<
@@ -153,10 +164,11 @@ export const RESTORE_PAYLOAD_VERSION = 1
  * lunar death dates, private details, relationship notes and custom events, v4
  * the recurrence of custom events, v5 the burial place, v6 the members tagged
  * in gallery photos, v7 the ancestral halls and the family settings
- * (introduction, own kinship terms). Raise it when the backup format changes;
- * files with a higher version are refused.
+ * (introduction, own kinship terms), v8 the gallery photos (their files and
+ * the avatars travel beside the JSON in the .zip backup). Raise it when the
+ * backup format changes; files with a higher version are refused.
  */
-export const BACKUP_VERSION = 7
+export const BACKUP_VERSION = 8
 
 // Keep in sync with private.restore_backup in docs/migrations.
 export const MAX_PERSONS = 10000
@@ -401,7 +413,8 @@ export function validateImportPayload(
     }
   }
 
-  if (!areValidExtras(payload)) return t('invalidDataStructure')
+  if (!areValidExtras(payload) || !areValidGalleryItems(payload))
+    return t('invalidDataStructure')
 
   return checkRelationshipIssues(
     persons as PersonExport[],

@@ -14,11 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The altar follows the calendar: peach blossom and bánh chưng from 23 Chạp to the 15th of Giêng, a feast tray on a ceremony day, and a glowing tablet on that ancestor's death anniversary. On such a day the dashboard links to the hall.
 - The hall's yearly ceremonies appear on the Events page, the dashboard and in the calendar file (.ics).
 - Gallery: a photo can be marked as a photo of the ancestral hall.
+- Full backup with photos: one Zip holds the whole tree, every profile photo and the gallery, and restoring it brings the photos back too, even on a new install.
 
 ### Changed
 
 - A member who still has relationships can no longer be deleted by any route, and incense is limited to one offering per member an hour at a hall even when two requests arrive together. Needs the migration `20261224180000_enforce_rules_in_database.sql`.
-- JSON backups (version 7) now include the ancestral hall, the family introduction and the family's own kinship terms. Incense offerings are not part of a backup.
+- JSON backups (version 8) now include the ancestral hall, the family introduction and the family's own kinship terms. Incense offerings are not part of a backup.
 
 ## [2.12.0] - 2026-12-23
 

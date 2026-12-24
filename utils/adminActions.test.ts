@@ -6,6 +6,7 @@ import {
   type TranslationValues
 } from '@/lib/i18n/messages'
 import packageJson from '@/package.json'
+import { BACKUP_VERSION } from '@/utils/backupPayload'
 
 import {
   fakeSupabase,
@@ -386,7 +387,7 @@ describe('gallery tags in backups', () => {
     }
     const exported = await exportData()
     if ('error' in exported) throw new Error(exported.error)
-    expect(exported.version).toBe(7)
+    expect(exported.version).toBe(BACKUP_VERSION)
     // B is not in the file: its tag is not exported.
     expect(exported.gallery_item_persons).toEqual([tags[0]])
 
@@ -431,7 +432,10 @@ describe('gallery tags in backups', () => {
       return { data: [] }
     }
     const exported = await exportData()
-    expect(exported).toMatchObject({ version: 7, gallery_item_persons: [] })
+    expect(exported).toMatchObject({
+      version: BACKUP_VERSION,
+      gallery_item_persons: []
+    })
   })
 })
 

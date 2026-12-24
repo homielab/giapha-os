@@ -33,7 +33,7 @@ Phù hợp với người Việt Nam.
 - **Nhà thờ họ và dâng hương trực tuyến**: gian thờ vẽ từ dữ liệu của dòng họ (hoành phi, câu đối, bài vị), bấm vào từng vật để xem chi tiết; con cháu ở xa thắp hương, khói hương bay trong một giờ cho cả họ cùng thấy.
 - **In hồ sơ và Phả ký**: in hồ sơ một thành viên, hoặc in cả gia phả thành sách theo từng đời.
 - **Phòng trưng bày ảnh**: lưu ảnh gia đình, gắn thẻ thành viên có trong ảnh.
-- **Sao lưu và phục hồi**: xuất/nhập JSON, CSV, GEDCOM; thay toàn bộ cây hoặc thêm một nhánh vào cây hiện có.
+- **Sao lưu và phục hồi**: một file Zip chứa toàn bộ dữ liệu kèm ảnh đại diện và thư viện ảnh; xuất/nhập thêm JSON, CSV, GEDCOM; thay toàn bộ cây hoặc thêm một nhánh vào cây hiện có.
 - **Bảo mật**: phân quyền Admin, Editor, Member; dữ liệu được bảo vệ bằng Supabase.
 - **Đa thiết bị, hai ngôn ngữ, hai giao diện**: dùng tốt trên máy tính và điện thoại, chuyển giữa tiếng Việt và tiếng Anh, giao diện sáng (Men ngọc) và tối (Sơn mài), thêm được vào màn hình chính.
 

@@ -690,8 +690,24 @@ describe('gallery tags in backups', () => {
   const withTags = (tags: unknown) =>
     ({ ...validPayload(), gallery_item_persons: tags }) as ImportPayload
 
-  test('the backup version counts photo tags', () => {
-    expect(BACKUP_VERSION).toBe(7)
+  test('the backup version counts photo tags and gallery rows', () => {
+    expect(BACKUP_VERSION).toBe(8)
+  })
+
+  test('accepts gallery rows and refuses a row that cannot be restored', () => {
+    const withGallery = (items: unknown) =>
+      ({ ...validPayload(), gallery_items: items }) as ImportPayload
+    const photo = { id: ITEM, title: 'Reunion', image_url: 'reunion.jpg' }
+    expect(validateImportPayload(withGallery([photo]), t)).toBeNull()
+    for (const bad of [
+      'photos',
+      [{ ...photo, id: 'abc' }],
+      [{ ...photo, image_url: '../reunion.jpg' }],
+      [photo, photo]
+    ])
+      expect(validateImportPayload(withGallery(bad), t)).toBe(
+        'invalidDataStructure'
+      )
   })
 
   test('accepts files with and without tags', () => {

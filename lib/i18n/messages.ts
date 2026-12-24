@@ -835,19 +835,23 @@ export const messages = {
       'Quản lý dữ liệu an toàn. Bạn có thể tải xuống bản sao lưu để lưu trữ hoặc phục hồi lại dữ liệu từ file đã lưu. Tính năng này chỉ dành cho Quản trị viên.',
     backupData: 'Sao lưu dữ liệu',
     backupDataDescription:
-      'Tải xuống định dạng file JSON, GEDCOM hoặc CSV (Zip). Chọn một điểm gốc bên dưới để chỉ sao lưu nhánh gia đình đó, hoặc chọn "Toàn bộ" để xuất toàn bộ cây.',
+      'Bản đầy đủ (Zip) chứa toàn bộ dữ liệu cùng ảnh đại diện và thư viện ảnh, dùng để phục hồi hoặc chuyển sang nơi khác. Cũng có thể tải riêng JSON, GEDCOM hoặc CSV (Zip). Chọn một điểm gốc bên dưới để chỉ sao lưu nhánh gia đình đó, hoặc chọn "Toàn bộ" để xuất toàn bộ cây.',
     backupPhotosNote:
-      'Bản sao lưu JSON/CSV/GEDCOM không chứa ảnh đại diện và thư viện ảnh (cả tiêu đề, mô tả ảnh); tải riêng các bucket avatars và gallery từ Supabase Storage. Lời giới thiệu dòng họ và cách gọi tuỳ chỉnh cũng không nằm trong bản sao lưu.',
+      'Chỉ bản đầy đủ (Zip) có file ảnh đại diện và thư viện ảnh; file JSON, CSV và GEDCOM không chứa file ảnh. Sổ dâng hương không nằm trong bản sao lưu nào.',
     exportRoot: 'Điểm gốc (Root) để xuất dữ liệu',
     exportPersonsLoadError:
       'Không tải được danh sách thành viên để chọn điểm gốc: {error}. Tải lại trang để thử lại; có thể vẫn xuất toàn bộ dữ liệu.',
     allData: 'Toàn bộ dữ liệu',
+    exportZip: 'Tải bản đầy đủ kèm ảnh (Zip)',
+    backupPhotosProgress: 'Đang gom ảnh: {done}/{total}',
+    backupPhotosMissing:
+      'Bản sao lưu đã tải thiếu {count} ảnh không đọc được: {files}',
     exportJson: 'Xuất JSON',
     exportGedcom: 'Xuất GEDCOM',
     exportCsv: 'Xuất CSV (Zip)',
     restoreData: 'Phục hồi dữ liệu',
     restoreDataDescription:
-      'Khôi phục cây gia phả từ file đã sao lưu (.json, .ged, hoặc .zip), hoặc thêm nhánh trong file vào cây hiện tại.',
+      'Khôi phục cây gia phả từ file đã sao lưu (.zip kèm ảnh, .json, .ged, hoặc .zip CSV), hoặc thêm nhánh trong file vào cây hiện tại.',
     restoreWarning:
       'Cảnh báo: chế độ "Thay toàn bộ cây" sẽ xoá toàn bộ dữ liệu hiện tại!',
     chooseRestoreFile: 'Chọn file phục hồi',
@@ -878,7 +882,17 @@ export const messages = {
     restoreSuccess:
       'Phục hồi thành công! Đã nhập {persons} thành viên, {relationships} quan hệ.',
     restoreFailed: 'Quá trình phục hồi đã xảy ra lỗi.',
-    fileTooLarge: 'File phục hồi không được vượt quá 25MB.',
+    fileTooLarge:
+      'File phục hồi không được vượt quá 25MB (trừ bản đầy đủ kèm ảnh).',
+    backupZipUnreadable:
+      'Không đọc được file ZIP: file bị hỏng hoặc không phải bản sao lưu.',
+    restoreFileHasPhotos: 'Kèm {count} ảnh (ảnh đại diện và thư viện ảnh).',
+    restorePhotosProgress: 'Đang phục hồi ảnh: {done}/{total}',
+    restorePhotosDone:
+      'Đã phục hồi {avatars} ảnh đại diện và {gallery} ảnh thư viện.',
+    restorePhotosMissing: 'File sao lưu thiếu {count} ảnh: {files}',
+    restorePhotosFailed: '{count} ảnh không phục hồi được: {files}',
+    photosListMore: 'và {count} ảnh khác',
     restoreTooLargeForHost:
       'Dữ liệu phục hồi lớn hơn 4,5 MB, mức tối đa máy chủ Vercel nhận (như bản demo). Bản tự host (Docker, máy chủ riêng) không giới hạn này.',
     csvRestoreZipOnly:
@@ -2298,19 +2312,23 @@ export const messages = {
       'Manage your data safely. Download a backup for storage or restore data from a saved file. This feature is for administrators only.',
     backupData: 'Back up data',
     backupDataDescription:
-      'Download JSON, GEDCOM, or CSV (Zip) files. Choose a root below to back up only that family branch, or choose "All data" to export the entire tree.',
+      'The full backup (Zip) holds all data with the profile photos and the photo gallery, to restore it or move it elsewhere. JSON, GEDCOM and CSV (Zip) files can be downloaded too. Choose a root below to back up only that family branch, or choose "All data" to export the entire tree.',
     backupPhotosNote:
-      'JSON/CSV/GEDCOM backups do not include profile photos or the photo gallery (nor photo titles and descriptions); download the avatars and gallery buckets from Supabase Storage separately. The family introduction and custom kinship terms are not included either.',
+      'Only the full backup (Zip) holds the profile and gallery photo files; JSON, CSV and GEDCOM files hold no photo files. The incense offering book is in no backup.',
     exportRoot: 'Root for data export',
     exportPersonsLoadError:
       'Could not load the member list for choosing a root: {error}. Reload the page to retry; you can still export all data.',
     allData: 'All data',
+    exportZip: 'Download the full backup with photos (Zip)',
+    backupPhotosProgress: 'Collecting photos: {done}/{total}',
+    backupPhotosMissing:
+      'The downloaded backup lacks {count} photos that could not be read: {files}',
     exportJson: 'Export JSON',
     exportGedcom: 'Export GEDCOM',
     exportCsv: 'Export CSV (Zip)',
     restoreData: 'Restore data',
     restoreDataDescription:
-      'Restore the family tree from a backup file (.json, .ged, or .zip), or add the branch in the file to the current tree.',
+      'Restore the family tree from a backup file (.zip with photos, .json, .ged, or CSV .zip), or add the branch in the file to the current tree.',
     restoreWarning:
       'Warning: "Replace the whole tree" deletes all current data!',
     chooseRestoreFile: 'Choose restore file',
@@ -2340,7 +2358,17 @@ export const messages = {
     restoreSuccess:
       'Restore successful! Imported {persons} members and {relationships} relationships.',
     restoreFailed: 'The restore process failed.',
-    fileTooLarge: 'The restore file must not exceed 25MB.',
+    fileTooLarge:
+      'The restore file must not exceed 25MB (except the full backup with photos).',
+    backupZipUnreadable:
+      'Could not read the ZIP file: it is damaged or not a backup.',
+    restoreFileHasPhotos: 'With {count} photos (profile photos and gallery).',
+    restorePhotosProgress: 'Restoring photos: {done}/{total}',
+    restorePhotosDone:
+      'Restored {avatars} profile photos and {gallery} gallery photos.',
+    restorePhotosMissing: 'The backup file lacks {count} photos: {files}',
+    restorePhotosFailed: '{count} photos could not be restored: {files}',
+    photosListMore: 'and {count} more',
     restoreTooLargeForHost:
       'The restore data is larger than 4.5 MB, the most a Vercel server accepts (like the demo). A self-hosted copy (Docker, your own server) has no such limit.',
     csvRestoreZipOnly:

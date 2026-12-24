@@ -41,6 +41,13 @@ export function galleryRepository(gateway: Gateway) {
       return rows.length > 0
     },
 
+    /** Every photo, oldest first. */
+    listAll(): Promise<GalleryItemRow[]> {
+      return gateway.select('gallery_items', {
+        orderBy: [{ column: 'created_at' }]
+      })
+    },
+
     /** The newest photos marked as a hall's. */
     listOfHall(hallId: string, limit: number): Promise<GalleryItemRow[]> {
       return gateway.select('gallery_items', {

@@ -30,6 +30,10 @@ interface ImportConfirmModalProps {
   surnameFirst?: boolean
   onSurnameFirstChange?: (value: boolean) => void
   isReadingFile?: boolean
+  /** Photo files of a backup with photos; restored when the whole tree is replaced. */
+  photos?: number
+  /** What the running import is doing, e.g. the photos restored so far. */
+  progress?: string | null
   locale: Locale
   isImporting: boolean
   isDownloading: boolean
@@ -50,6 +54,8 @@ export default function ImportConfirmModal({
   surnameFirst = true,
   onSurnameFirstChange,
   isReadingFile = false,
+  photos = 0,
+  progress = null,
   locale,
   isImporting,
   isDownloading,
@@ -135,6 +141,11 @@ export default function ImportConfirmModal({
                   events: summary.events
                 })}
               </p>
+              {photos > 0 && !append ? (
+                <p className='mt-1 text-sm font-medium text-ink'>
+                  {t('restoreFileHasPhotos', { count: photos })}
+                </p>
+              ) : null}
               {append && (
                 <div className='vui-alert mt-3' data-tone='info'>
                   <p className='vui-alert-text text-sm'>{t('appendNotes')}</p>
@@ -240,6 +251,11 @@ export default function ImportConfirmModal({
                   {t('restoreIrreversible')}
                 </p>
               )}
+              {progress ? (
+                <p role='status' className='mt-3 text-sm text-ink-muted'>
+                  {progress}
+                </p>
+              ) : null}
             </div>
           </div>
 

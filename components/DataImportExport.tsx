@@ -6,12 +6,17 @@ import { useRef, useState } from 'react'
 
 import { appendImportData, exportData, importData } from '@/app/actions/data'
 import DataCard from '@/components/DataCard'
-import ExportActions from '@/components/ExportActions'
+import ExportActions, { type ExportFormat } from '@/components/ExportActions'
 import ImportConfirmModal from '@/components/ImportConfirmModal'
 import ImportStatusMessage from '@/components/ImportStatusMessage'
 import { useAllPersons } from '@/hooks/useAllPersons'
+import { useAppConfig } from '@/lib/data/AppConfigProvider'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { buildBackupArchive } from '@/services/backup/archive'
+import { restorePhotos } from '@/services/backup/photos'
 import type { ImportMode } from '@/utils/appendImport'
+import { openBackupArchive, type BackupArchive } from '@/utils/backupArchive'
 import {
   validateImportPayload,
   type ImportPayload
@@ -29,6 +34,7 @@ import { requestDuplicateScan } from '@/utils/duplicateScanTrigger'
 import type { GedcomImportStats } from '@/utils/gedcom'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 import { restorePayloadTooLarge } from '@/utils/restoreLimit'
+import { ZipFormatError } from '@/utils/zipArchive'
 
 import PersonSelector from './PersonSelector'
 
@@ -38,6 +44,35 @@ const CSV_PROBLEM_MESSAGES = {
   brokenQuotes: 'csvBrokenQuotes'
 } as const
 
+/** Largest restore file without photos: all of it goes to the server in one request. */
+const MAX_RESTORE_FILE_BYTES = 25 * 1024 * 1024
+/** File names listed in a message before "and N more". */
+const LISTED_FILES = 10
+
+/** What the server restores: the tree. The photos of a backup go from the browser. */
+const treeOf = (payload: ImportPayload) => ({
+  version: payload.version,
+  persons: payload.persons,
+  relationships: payload.relationships,
+  person_details_private: payload.person_details_private,
+  custom_events: payload.custom_events,
+  gallery_item_persons: payload.gallery_item_persons,
+  // Only a full restore reads these two.
+  ancestral_halls: payload.ancestral_halls,
+  family_settings: payload.family_settings
+})
+
+function saveFile(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = name
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
+}
+
 export default function DataImportExport({
   restoreMaxBytes = null
 }: {
@@ -45,6 +80,21 @@ export default function DataImportExport({
   restoreMaxBytes?: number | null
 } = {}) {
   const { t, locale } = useI18n()
+  const connector = useConnector()
+  const { session } = useAppConfig()
+  // Photos read (backup) or restored so far.
+  const [photoProgress, setPhotoProgress] = useState<{
+    done: number
+    total: number
+  } | null>(null)
+  // Photos the last backup with photos could not read; stays until the next export.
+  const [exportWarning, setExportWarning] = useState<string | null>(null)
+  const listFiles = (names: string[]) =>
+    names.length > LISTED_FILES
+      ? `${names.slice(0, LISTED_FILES).join(', ')} ${t('photosListMore', {
+          count: names.length - LISTED_FILES
+        })}`
+      : names.join(', ')
   const [isExporting, setIsExporting] = useState(false)
   const [isImporting, setIsImporting] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -64,6 +114,8 @@ export default function DataImportExport({
     warning?: RestoreWarning
     truncated?: number
     gedcom?: GedcomImportStats
+    /** The backup with photos the payload was read from. */
+    archive?: BackupArchive
   } | null>(null)
   const [isReadingFile, setIsReadingFile] = useState(false)
   // GEDCOM names: surname first (Vietnamese order) or as the file writes them.
@@ -74,11 +126,12 @@ export default function DataImportExport({
   const [exportRootId, setExportRootId] = useState<string | null>(null)
 
   const handleExport = async (
-    format: 'json' | 'gedcom' | 'csv',
+    format: ExportFormat,
     rootId: string | null = exportRootId
   ) => {
     try {
       setIsExporting(true)
+      if (format === 'zip') setExportWarning(null)
       const rootParam = rootId || undefined
       const data = await exportData(rootParam)
 
@@ -88,17 +141,31 @@ export default function DataImportExport({
         return
       }
 
+      if (format === 'zip') {
+        // The photos are read here, one request each, never through the server action.
+        const built = await buildBackupArchive(
+          connector.files,
+          data,
+          (done, total) => setPhotoProgress({ done, total })
+        )
+        saveFile(built.archive, `giapha-backup-${formatIsoDay()}.zip`)
+        if (built.missing.length > 0) {
+          setExportWarning(
+            t('backupPhotosMissing', {
+              count: built.missing.length,
+              files: listFiles(built.missing)
+            })
+          )
+        }
+        return
+      }
+
       if (format === 'csv') {
         const { exportToCsvZip } = await import('@/utils/csv')
-        const zipBlob = await exportToCsvZip(data)
-        const url = URL.createObjectURL(zipBlob)
-        const a = document.createElement('a')
-        a.href = url
-        a.download = `giapha-export-${formatIsoDay()}.zip`
-        document.body.appendChild(a)
-        a.click()
-        document.body.removeChild(a)
-        URL.revokeObjectURL(url)
+        saveFile(
+          await exportToCsvZip(data),
+          `giapha-export-${formatIsoDay()}.zip`
+        )
         return
       }
 
@@ -117,15 +184,10 @@ export default function DataImportExport({
         extension = 'ged'
       }
 
-      const blob = new Blob([content], { type })
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `giapha-export-${formatIsoDay()}.${extension}`
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-      URL.revokeObjectURL(url)
+      saveFile(
+        new Blob([content], { type }),
+        `giapha-export-${formatIsoDay()}.${extension}`
+      )
     } catch (error: unknown) {
       setExportError(
         error instanceof Error ? error.message : t('downloadFailed')
@@ -133,6 +195,7 @@ export default function DataImportExport({
       setTimeout(() => setExportError(null), 5000)
     } finally {
       setIsExporting(false)
+      setPhotoProgress(null)
     }
   }
 
@@ -152,7 +215,6 @@ export default function DataImportExport({
       resetFile()
     }
 
-    if (file.size > 25 * 1024 * 1024) return fail(t('fileTooLarge'))
     const fileName = file.name.toLowerCase()
     if (fileName.endsWith('.csv')) return fail(t('csvRestoreZipOnly'))
     if (
@@ -167,36 +229,68 @@ export default function DataImportExport({
     // confirmation and the confirmation can say what the file holds.
     setImportStatus(null)
     setIsReadingFile(true)
+    // Set when the ZIP could not be read as a backup with photos.
+    let zipProblem = false
     try {
-      const { payload, warning, truncated, gedcom } = await readRestoreFile(
-        file,
-        { surnameFirst, unnamedName: t('gedcomUnnamedPerson') }
-      )
+      // A backup with photos is read entry by entry, so it may be any size; of it only
+      // the tree goes to the server.
+      let archive: BackupArchive | null = null
+      if (fileName.endsWith('.zip')) {
+        try {
+          archive = await openBackupArchive(file)
+        } catch (error: unknown) {
+          if (!(error instanceof ZipFormatError)) throw error
+          zipProblem = true
+        }
+      }
+      if (!archive && file.size > MAX_RESTORE_FILE_BYTES) {
+        return fail(t(zipProblem ? 'backupZipUnreadable' : 'fileTooLarge'))
+      }
+      const { payload, warning, truncated, gedcom } = archive
+        ? {
+            payload: archive.payload as ImportPayload,
+            warning: undefined,
+            truncated: undefined,
+            gedcom: undefined
+          }
+        : await readRestoreFile(file, {
+            surnameFirst,
+            unnamedName: t('gedcomUnnamedPerson')
+          })
       const summary = summarizeBackup(payload)
       if (!summary) return fail(t('invalidBackupFile'))
       const invalid = validateImportPayload(payload, t)
       if (invalid) return fail(invalid)
-      if (restorePayloadTooLarge(payload, restoreMaxBytes)) {
+      if (restorePayloadTooLarge(treeOf(payload), restoreMaxBytes)) {
         return fail(t('restoreTooLargeForHost'))
       }
       setSelectedFile(file)
-      setParsedBackup({ payload, summary, warning, truncated, gedcom })
+      setParsedBackup({
+        payload,
+        summary,
+        warning,
+        truncated,
+        gedcom,
+        archive: archive ?? undefined
+      })
       setShowConfirm(true)
     } catch (error: unknown) {
       fail(
-        error instanceof BackupParseError
-          ? t('restoreFileUnreadable')
-          : error instanceof CsvZipInvalidError
-            ? t('csvZipInvalid')
-            : error instanceof CsvParseError
-              ? t('csvParseError', {
-                  file: error.file,
-                  line: error.line,
-                  problem: t(CSV_PROBLEM_MESSAGES[error.problem])
-                })
-              : error instanceof Error && error.message
-                ? error.message
-                : t('restoreFailed')
+        zipProblem
+          ? t('backupZipUnreadable')
+          : error instanceof BackupParseError
+            ? t('restoreFileUnreadable')
+            : error instanceof CsvZipInvalidError
+              ? t('csvZipInvalid')
+              : error instanceof CsvParseError
+                ? t('csvParseError', {
+                    file: error.file,
+                    line: error.line,
+                    problem: t(CSV_PROBLEM_MESSAGES[error.problem])
+                  })
+                : error instanceof Error && error.message
+                  ? error.message
+                  : t('restoreFailed')
       )
     } finally {
       setIsReadingFile(false)
@@ -232,17 +326,9 @@ export default function DataImportExport({
       const payload = parsedBackup.payload
       const append = importMode === 'append'
 
-      const result = await (append ? appendImportData : importData)({
-        version: payload.version,
-        persons: payload.persons,
-        relationships: payload.relationships,
-        person_details_private: payload.person_details_private,
-        custom_events: payload.custom_events,
-        gallery_item_persons: payload.gallery_item_persons,
-        // Only a full restore reads these two.
-        ancestral_halls: payload.ancestral_halls,
-        family_settings: payload.family_settings
-      })
+      const result = await (append ? appendImportData : importData)(
+        treeOf(payload)
+      )
 
       if ('error' in result) {
         setImportStatus({
@@ -254,6 +340,45 @@ export default function DataImportExport({
       }
 
       memberSearchCache.clear()
+
+      // The tree is in place: now the photos, one request each. A photo that fails is
+      // listed and never undoes the restore.
+      const photoLines: string[] = []
+      if (!append && parsedBackup.archive) {
+        const report = await restorePhotos(
+          connector,
+          parsedBackup.archive,
+          payload,
+          {
+            createdBy: session.userId,
+            onProgress: (done, total) => setPhotoProgress({ done, total })
+          }
+        )
+        photoLines.push(
+          t('restorePhotosDone', {
+            avatars: report.avatars,
+            gallery: report.gallery
+          })
+        )
+        if (report.missing.length > 0) {
+          photoLines.push(
+            t('restorePhotosMissing', {
+              count: report.missing.length,
+              files: listFiles(report.missing)
+            })
+          )
+        }
+        if (report.failed.length > 0) {
+          photoLines.push(
+            t('restorePhotosFailed', {
+              count: report.failed.length,
+              files: listFiles(
+                report.failed.map(({ file, error }) => `${file} (${error})`)
+              )
+            })
+          )
+        }
+      }
       const counts = {
         persons: result.imported?.persons || 0,
         relationships: result.imported?.relationships || 0
@@ -261,11 +386,14 @@ export default function DataImportExport({
       setImportStatus({
         type: 'success',
         message: [
-          t(append ? 'appendSuccess' : 'restoreSuccess', counts),
-          'warning' in result ? result.warning : undefined
-        ]
-          .filter(Boolean)
-          .join(' '),
+          [
+            t(append ? 'appendSuccess' : 'restoreSuccess', counts),
+            'warning' in result ? result.warning : undefined
+          ]
+            .filter(Boolean)
+            .join(' '),
+          ...photoLines
+        ].join('\n'),
         appended: append
       })
       resetFile()
@@ -277,6 +405,7 @@ export default function DataImportExport({
       resetFile()
     } finally {
       setIsImporting(false)
+      setPhotoProgress(null)
     }
   }
 
@@ -320,6 +449,17 @@ export default function DataImportExport({
             isExporting={isExporting}
             onExport={(format) => handleExport(format)}
           />
+
+          {isExporting && photoProgress && photoProgress.total > 0 ? (
+            <p role='status' className='mt-3 text-sm text-ink-muted'>
+              {t('backupPhotosProgress', photoProgress)}
+            </p>
+          ) : null}
+          {exportWarning ? (
+            <div role='alert' className='vui-alert mt-4' data-tone='accent'>
+              <p className='vui-alert-text text-sm'>{exportWarning}</p>
+            </div>
+          ) : null}
 
           <AnimatePresence>
             {exportError && (
@@ -380,6 +520,12 @@ export default function DataImportExport({
           surnameFirst={surnameFirst}
           onSurnameFirstChange={handleSurnameFirstChange}
           isReadingFile={isReadingFile}
+          photos={parsedBackup.archive?.photoCount}
+          progress={
+            isImporting && photoProgress && photoProgress.total > 0
+              ? t('restorePhotosProgress', photoProgress)
+              : null
+          }
           locale={locale}
           isImporting={isImporting}
           isDownloading={isExporting}

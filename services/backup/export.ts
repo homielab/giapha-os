@@ -13,6 +13,7 @@ import {
   toSettingsExport,
   type BackupExtras
 } from '@/utils/backupExtras'
+import { toGalleryItemExport } from '@/utils/backupGallery'
 import {
   BACKUP_VERSION,
   toCustomEventExport,
@@ -26,8 +27,8 @@ import { filterBranch } from '@/utils/branchExport'
 
 /**
  * The backup file of the whole tree, or of the branch under `rootId`. Rejects when the tree
- * cannot be read. Tables a database older than the app lacks (photo tags, halls, settings)
- * are left out instead.
+ * cannot be read. Tables a database older than the app lacks (photo tags, halls, settings,
+ * gallery) are left out instead. The photo files are added by `buildBackupArchive`.
  */
 export async function exportBackup(
   gateway: Gateway,
@@ -84,8 +85,28 @@ export async function exportBackup(
     person_details_private: branch.details,
     custom_events: events,
     gallery_item_persons: tags.filter((tag) => exported.has(tag.person_id)),
-    // The halls and the family settings, whatever branch is exported.
-    ...(await loadExtras(gateway))
+    // The halls, the family settings and the gallery, whatever branch is exported.
+    ...(await loadExtras(gateway)),
+    ...(await loadGallery(gateway))
+  }
+}
+
+/** The gallery rows; without the table the key is left out, it never fails the export. */
+async function loadGallery(
+  gateway: Gateway
+): Promise<Pick<BackupPayload, 'gallery_items'>> {
+  try {
+    return {
+      gallery_items: (await galleryRepository(gateway).listAll()).flatMap(
+        (row) => {
+          const item = toGalleryItemExport(row)
+          return item ? [item] : []
+        }
+      )
+    }
+  } catch (error) {
+    console.error('Gallery not exported:', error)
+    return {}
   }
 }
 
