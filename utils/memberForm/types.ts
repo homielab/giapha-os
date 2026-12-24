@@ -14,7 +14,7 @@ export interface MemberFormSubmitContext {
   connector: Pick<Connector, 'gateway' | 'files'>
   /** Shifts the generation of everyone below a member (the server action). */
   shiftDescendantGenerations: SaveMemberOptions['shiftDescendantGenerations']
-  router: { push: (url: string) => void; refresh: () => void }
+  router: { push: (url: string) => void }
   t: (key: TranslationKey, values?: TranslationValues) => string
   isEditing: boolean
   initialData?: Person

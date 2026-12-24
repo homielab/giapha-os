@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import QuickAddSpouseForm from '@/components/relationship/QuickAddSpouseForm'
 import RelationshipErrorBanner from '@/components/relationship/RelationshipErrorBanner'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { createSpouseWithMarriage } from '@/services/relationships'
 import { Person } from '@/types'
@@ -12,7 +13,6 @@ import {
   relationshipErrorKey,
   RelationshipValidationError
 } from '@/utils/relationshipValidation'
-import { browserConnector } from '@/utils/supabase/browserConnector'
 import { PersonNotCreatedError, PersonOrphanedError } from '@/utils/writeErrors'
 
 interface QuickAddSpouseSectionProps {
@@ -29,6 +29,7 @@ export default function QuickAddSpouseSection({
   onSaved
 }: QuickAddSpouseSectionProps) {
   const { t } = useI18n()
+  const connector = useConnector()
 
   const [newSpouseName, setNewSpouseName] = useState('')
   const [newSpouseBirthYear, setNewSpouseBirthYear] = useState('')
@@ -59,7 +60,7 @@ export default function QuickAddSpouseSection({
     setError(null)
     setOrphanError(null)
     try {
-      await createSpouseWithMarriage(browserConnector().gateway, {
+      await createSpouseWithMarriage(connector.gateway, {
         person,
         name: newSpouseName,
         birthYear: newSpouseBirthYear,

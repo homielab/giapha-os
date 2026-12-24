@@ -9,7 +9,9 @@ import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import type { Person, RelationshipType } from '@/types'
 import type { MemberFormFields } from '@/utils/memberFormHelpers'
+import { hasGenerationChanged } from '@/utils/memberFormInit'
 
+import { saveBaseline } from './baseline'
 import { submitMemberForm } from './submit'
 import type { MemberFormSubmitContext, MemberSaveWarning } from './types'
 
@@ -95,7 +97,7 @@ function form(overrides: Partial<MemberFormSubmitContext> = {}) {
   const ctx: MemberFormSubmitContext = {
     connector: db,
     shiftDescendantGenerations: shift,
-    router: { push: (url) => state.pushed.push(url), refresh: () => {} },
+    router: { push: (url) => state.pushed.push(url) },
     t: (key: TranslationKey, values?: TranslationValues) =>
       values ? `${key} ${JSON.stringify(values)}` : key,
     isEditing: true,
@@ -241,6 +243,46 @@ describe('submitMemberForm', () => {
     // The form saves again from the row it just wrote.
     expect(state.updated).toEqual([now.updated_at])
     expect(now.generation).toBe(5)
+  })
+
+  test('saving again after generations failed shifts them, whatever the page shows by then', async () => {
+    shift.mockImplementation(async () => ({ error: 'no rights' }))
+    const changed = {
+      generation: 5,
+      fields: { generation: 5 } as MemberFormFields,
+      updateDescendantGenerations: true
+    } as const
+    const first = form({ ...changed, hasGenerationChanged: true })
+    await submitMemberForm(first.ctx)
+    expect(first.state.warning).not.toBeNull()
+
+    // The page was rendered again meanwhile: it now has the saved row.
+    const refreshed = await read(stored.id)
+    expect(hasGenerationChanged(true, refreshed, 5)).toBe(false)
+    // The form still compares with the member it was opened with.
+    const baseline = saveBaseline(stored, null, first.state.updated[0])
+    expect(baseline?.updated_at).toBe(refreshed.updated_at)
+    expect(hasGenerationChanged(true, baseline, 5)).toBe(true)
+
+    shift.mockClear()
+    shift.mockImplementation(async () => ({}))
+    const again = form({
+      ...changed,
+      initialData: baseline,
+      hasGenerationChanged: hasGenerationChanged(true, baseline, 5)
+    })
+    await submitMemberForm(again.ctx)
+    expect(shift).toHaveBeenCalledWith(stored.id, 2)
+    expect(again.state.error).toBeNull()
+    expect(again.state.warning).toBeNull()
+    expect(again.state.pushed).toEqual(['/dashboard/members/' + stored.id])
+  })
+
+  test('a member the form created is the baseline from then on', () => {
+    const created = { ...stored, id: 'new' }
+    expect(saveBaseline(undefined, created, null)).toBe(created)
+    expect(saveBaseline(stored, null, null)).toBe(stored)
+    expect(saveBaseline(undefined, null, 'x')).toBeUndefined()
   })
 
   test('a name of spaces is refused before anything is read', async () => {

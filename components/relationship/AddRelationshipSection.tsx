@@ -6,6 +6,7 @@ import AddRelationshipForm, {
   PickerPerson
 } from '@/components/relationship/AddRelationshipForm'
 import RelationshipErrorBanner from '@/components/relationship/RelationshipErrorBanner'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { addRelationshipWithTargetSync } from '@/services/relationships'
 import { Person, RelationshipType } from '@/types'
@@ -17,7 +18,6 @@ import {
   RelationshipWarningError
 } from '@/utils/relationshipValidation'
 import { searchPersons } from '@/utils/search'
-import { browserConnector } from '@/utils/supabase/browserConnector'
 import { createClient } from '@/utils/supabase/client'
 import { fetchAllRows } from '@/utils/supabase/fetchAll'
 import { PersonNotUpdatedError } from '@/utils/writeErrors'
@@ -37,6 +37,7 @@ export default function AddRelationshipSection({
   onSaved
 }: AddRelationshipSectionProps) {
   const { t } = useI18n()
+  const connector = useConnector()
   const supabase = createClient()
   const personId = person.id
 
@@ -119,7 +120,7 @@ export default function AddRelationshipSection({
 
     try {
       const { targetUpdateError } = await addRelationshipWithTargetSync(
-        browserConnector().gateway,
+        connector.gateway,
         {
           personId,
           selectedTargetId,

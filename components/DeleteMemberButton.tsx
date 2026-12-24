@@ -5,6 +5,7 @@ import { isRedirectError } from 'next/dist/client/components/redirect-error'
 import { useState } from 'react'
 
 import { deleteMemberProfile } from '@/app/actions/member'
+import { useInvalidate } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { noticeAria } from '@/utils/a11y'
 import { memberSearchCache } from '@/utils/memberSearchCache'
@@ -19,6 +20,7 @@ export default function DeleteMemberButton({
   className = ''
 }: DeleteMemberButtonProps) {
   const { t } = useI18n()
+  const invalidate = useInvalidate()
   const [isDeleting, setIsDeleting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -39,6 +41,8 @@ export default function DeleteMemberButton({
     } catch (err) {
       if (isRedirectError(err)) {
         memberSearchCache.clear()
+        // Deleted by a server action: the member, their relationships and private details.
+        invalidate()
         throw err
       }
       console.error('Delete failed:', err)

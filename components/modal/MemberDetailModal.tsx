@@ -3,7 +3,6 @@
 import { AnimatePresence, m } from 'framer-motion'
 import { ArrowLeft, Edit2, ExternalLink, X } from 'lucide-react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import {
   ReactNode,
   useCallback,
@@ -23,12 +22,12 @@ import { useUser } from '@/components/UserProvider'
 import ViewOnTreeLink from '@/components/ViewOnTreeLink'
 import { useMemberListView } from '@/context/useMemberListView'
 import { useModalA11y } from '@/hooks/useModalA11y'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { privateDetailsRepository } from '@/repositories'
 import { Person } from '@/types'
 import { createLatestGuard } from '@/utils/latestOnly'
 import { shouldCloseMemberModalOnEscape } from '@/utils/memberModalEscape'
-import { browserConnector } from '@/utils/supabase/browserConnector'
 
 export function ModalHeaderActions({
   isEditing,
@@ -186,7 +185,7 @@ export default function MemberDetailModal() {
     setShowCreateMember
   } = useMemberListView()
   const { isAdmin, isEditor: canEdit, supabase } = useUser()
-  const router = useRouter()
+  const connector = useConnector()
   const [isEditing, setIsEditing] = useState(false)
 
   const [loading, setLoading] = useState(false)
@@ -236,7 +235,7 @@ export default function MemberDetailModal() {
         const [personRes, privateRes] = await Promise.all([
           supabase.from('persons').select('*').eq('id', id).single(),
           isAdmin
-            ? privateDetailsRepository(browserConnector().gateway)
+            ? privateDetailsRepository(connector.gateway)
                 .get(id)
                 .then(
                   (data) => ({ data, failed: false }),
@@ -265,7 +264,7 @@ export default function MemberDetailModal() {
         if (fetchGuard.isCurrent(token)) setLoading(false)
       }
     },
-    [fetchGuard, isAdmin, supabase, t]
+    [connector, fetchGuard, isAdmin, supabase, t]
   )
 
   // Sync state with URL parameter or create mode
@@ -310,9 +309,8 @@ export default function MemberDetailModal() {
     setIsEditing(false)
     setPerson(null)
     setPrivateData(null)
+    // The save went through the connector, which refreshes the lists behind the modal.
     fetchData(savedPersonId)
-    // Revalidate Next.js server component cache so the dashboard list/members updates
-    router.refresh()
   }
 
   // Called by MemberForm after a successful CREATE
@@ -320,11 +318,6 @@ export default function MemberDetailModal() {
     setShowCreateMember(false)
     // Open the detail modal for the new member
     setMemberModalId(savedPersonId)
-    // Delay refresh so React commits state changes first,
-    // ensuring the server component re-fetches the updated member list.
-    setTimeout(() => {
-      router.refresh()
-    }, 100)
   }
 
   // initialData for MemberForm — merge public + private

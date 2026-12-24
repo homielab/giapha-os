@@ -76,7 +76,7 @@ A `Connector` (`connectors/types.ts`) is the gateway plus what is not one table:
 
 A service takes the parts it uses, a repository takes the gateway.
 
-In a server component or a server action of the web version, `getGateway()` and `getConnector()` (`utils/supabase/gateway.ts`) give those of the signed-in user; in a client component, `browserConnector()` (`utils/supabase/browserConnector.ts`).
+In a server component or a server action of the web version, `getGateway()` and `getConnector()` (`utils/supabase/gateway.ts`) give those of the signed-in user; in a client component under the dashboard layout, `useConnector()` (see "Data in the browser"); `browserConnector()` (`utils/supabase/browserConnector.ts`) only where no provider is above, because the screens do not hear of a write made through it.
 
 ## Writes
 
@@ -92,6 +92,7 @@ Screens load their data in the browser, through the connector, so the same scree
 - `ConnectorProvider` gives the screens below their data source; whoever starts the app chooses it (the web mounts `CloudConnectorProvider` in the dashboard layout). `useConnector()` returns it. `connector.capabilities` says at run time what this data source can do (`accounts`: sign-in, roles and approval), never the build or an environment variable.
 - A **resource** (`lib/data/resources.ts`) is a constant: a `key`, the `tables` it reads and `load(connector)`, which calls a service. `useData(resource)` returns `{ data, error, loading }`: no `data` yet, show the loading state; an `error` without `data`, throw it so the route's `error.tsx` shows (its "try again" loads afresh). A screen that is opened again shows what it had while it loads the new state.
 - **Refreshing after a write needs no code.** The provider's connector reports every `insert`, `update`, `remove` and `upsert`: the resources that read that table load again if a screen shows them, and are forgotten otherwise; a procedure refreshes all of them. So write through `useConnector()`, and never call `router.refresh()` or `revalidatePath` for a screen that loads with `useData`. Only a write the connector cannot see (a server action) says what it changed: `useInvalidate()('custom_events')`.
+- **Server-rendered pages on the web.** Next keeps the pages it rendered on the server in the browser, for Back and Forward. `CloudConnectorProvider` passes `onWrite` to the provider and calls `router.refresh()` there once the writes have settled (`lib/data/settled.ts`: one request for a save of several writes), which drops those copies; so no component calls it after writing through `useConnector()`. A refresh also renders the page behind an open form again, so a form keeps the data it was opened with for the whole edit (`saveBaseline` in `utils/memberForm/`) instead of following its props. The cache itself knows nothing of Next.
 - `AppConfigProvider` / `useAppConfig()` carry what the server knows when it serves the page: `siteName`, `shortName` (read from the environment at request time, so a Docker image keeps the names of its installation), `locale` and the `session` (user id, admin, editor).
 
 The events page is the reference: `app/dashboard/events/page.tsx` keeps the title and metadata, `components/events/EventsView.tsx` loads the list, `components/modal/CustomEventModal.tsx` writes. Pages not converted yet still load on the server.

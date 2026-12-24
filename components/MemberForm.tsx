@@ -15,12 +15,14 @@ import MemberGeneralFields from '@/components/member/MemberGeneralFields'
 import MemberPrivateFields from '@/components/member/MemberPrivateFields'
 import { useDeathDates } from '@/hooks/useDeathDates'
 import { useMemberAvatar } from '@/hooks/useMemberAvatar'
+import { useConnector, useInvalidate } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { Gender, Person } from '@/types'
 import {
   finishMemberSave,
   isFormDirty,
   MemberSaveWarning,
+  saveBaseline,
   submitMemberForm
 } from '@/utils/memberForm'
 import {
@@ -28,7 +30,6 @@ import {
   hasGenerationChanged,
   toNumberOrEmpty
 } from '@/utils/memberFormInit'
-import { browserConnector } from '@/utils/supabase/browserConnector'
 
 interface MemberFormProps {
   initialData?: Person
@@ -54,6 +55,8 @@ export default function MemberForm({
   onCancel
 }: MemberFormProps) {
   const router = useRouter()
+  const connector = useConnector()
+  const invalidate = useInvalidate()
   const { t } = useI18n()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -65,20 +68,16 @@ export default function MemberForm({
   // `updated_at` of the row after a save whose later step failed (see
   // `onUpdated`); without it, saving again would be taken as a conflict.
   const [savedUpdatedAt, setSavedUpdatedAt] = useState<string | null>(null)
-  const initialData =
-    createdPerson ??
-    (initialDataProp && savedUpdatedAt
-      ? { ...initialDataProp, updated_at: savedUpdatedAt }
-      : initialDataProp)
+  // What the form was opened with, for the whole edit: the page behind it is rendered
+  // again after each write, and following it would hide what a failed step still owes.
+  const [opened] = useState(initialDataProp)
+  const initialData = saveBaseline(opened, createdPerson, savedUpdatedAt)
   const isEditing = isEditingProp || createdPerson !== null
   const [confirmation, setConfirmation] = useState<string | null>(null)
 
   // Form states (defaults resolved by a plain helper to keep this component
   // free of per-field fallback branches)
-  const init = useMemo(
-    () => getMemberFormInitialValues(initialDataProp),
-    [initialDataProp]
-  )
+  const init = useMemo(() => getMemberFormInitialValues(opened), [opened])
   const [fullName, setFullName] = useState(init.fullName)
   const [otherNames, setOtherNames] = useState(init.otherNames)
   const [gender, setGender] = useState<Gender>(init.gender)
@@ -119,7 +118,7 @@ export default function MemberForm({
     avatarPreview,
     handleAvatarSelected,
     handleAvatarRemove
-  } = useMemberAvatar(initialDataProp)
+  } = useMemberAvatar(opened)
 
   const [note, setNote] = useState(initialData?.note || '')
   const errorRef = useRef<HTMLDivElement>(null)
@@ -190,8 +189,15 @@ export default function MemberForm({
   const submit = (confirmed: boolean) => {
     void submitMemberForm({
       confirmed,
-      connector: browserConnector(),
-      shiftDescendantGenerations: updateDescendantGenerationsAction,
+      connector,
+      // A server action: the connector does not see what it writes.
+      shiftDescendantGenerations: async (personId, delta) => {
+        try {
+          return await updateDescendantGenerationsAction(personId, delta)
+        } finally {
+          invalidate('persons')
+        }
+      },
       router,
       t,
       isEditing,

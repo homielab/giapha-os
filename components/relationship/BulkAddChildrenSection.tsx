@@ -8,6 +8,7 @@ import {
   emptyBulkChildRow,
   EnrichedRelationship
 } from '@/components/relationship/relationshipTypes'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { bulkCreateChildren } from '@/services/relationships'
 import { Person } from '@/types'
@@ -16,7 +17,6 @@ import {
   relationshipErrorKey,
   RelationshipValidationError
 } from '@/utils/relationshipValidation'
-import { browserConnector } from '@/utils/supabase/browserConnector'
 
 interface BulkAddChildrenSectionProps {
   person: Person
@@ -34,6 +34,7 @@ export default function BulkAddChildrenSection({
   onSaved
 }: BulkAddChildrenSectionProps) {
   const { t } = useI18n()
+  const connector = useConnector()
   const personId = person.id
 
   const [selectedSpouseId, setSelectedSpouseId] = useState<string>('')
@@ -61,7 +62,7 @@ export default function BulkAddChildrenSection({
 
     try {
       const { created, failures } = await bulkCreateChildren(
-        browserConnector().gateway,
+        connector.gateway,
         {
           children: validChildren,
           parentId: personId,

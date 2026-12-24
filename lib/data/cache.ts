@@ -73,8 +73,11 @@ function reporting(
  * What the screens of one data source have loaded, and the rule that keeps it true: a write
  * through `connector` makes every resource reading that table load again when a screen is
  * showing it, and forgets it otherwise. No screen names what to refresh.
+ *
+ * `onWrite` is told of each such write too: whoever mounts the cache keeps there what it
+ * holds outside of it (the web's server-rendered pages).
  */
-export function createDataCache(source: Connector) {
+export function createDataCache(source: Connector, onWrite?: () => void) {
   const entries = new Map<string, Entry>()
 
   const set = (entry: Entry, state: DataState<unknown>) => {
@@ -128,9 +131,11 @@ export function createDataCache(source: Connector) {
     for (const entry of [...entries.values()]) refresh(entry)
   }
 
-  const connector = reporting(source, (table) =>
-    table ? invalidate(table) : invalidateAll()
-  )
+  const connector = reporting(source, (table) => {
+    if (table) invalidate(table)
+    else invalidateAll()
+    onWrite?.()
+  })
 
   return {
     /** The data source; its writes refresh what the screens show. */

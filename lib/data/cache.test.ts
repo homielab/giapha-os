@@ -119,6 +119,61 @@ describe('the events list follows what is written', () => {
     expect(state.data?.persons[0].full_name).toBe('Nguyễn Văn An')
     stop()
   })
+
+  test('a member edited through the same connector loads the list again', async () => {
+    const person = await personsRepository(db.gateway).create({
+      full_name: 'Nguyễn Văn An',
+      gender: 'male',
+      birth_month: 3,
+      birth_day: 12
+    })
+    const stop = cache.watch(eventSources, () => {})
+    await until(eventSources, loaded)
+
+    await personsRepository(cache.connector.gateway).update(person.id, {
+      birth_day: 20
+    })
+    const state = await until(
+      eventSources,
+      (s) => !s.loading && s.data?.persons[0].birth_day === 20
+    )
+    expect(state.data?.persons).toHaveLength(1)
+    stop()
+  })
+})
+
+describe('whoever mounts the cache hears of each write', () => {
+  test('after a write and after a procedure, also a failed one; not after a read', async () => {
+    let writes = 0
+    const { connector } = createDataCache(db, () => writes++)
+
+    await customEventsRepository(connector.gateway).list()
+    expect(writes).toBe(0)
+
+    await saveCustomEvent(connector.gateway, event)
+    expect(writes).toBe(1)
+
+    const failed = connector.procedures.updateGenerations([
+      { id: '00000000-0000-4000-8000-000000000000', generation: 2 }
+    ])
+    await expect(failed).rejects.toThrow()
+    expect(writes).toBe(2)
+  })
+
+  test('a write that failed is not reported', async () => {
+    let writes = 0
+    const { connector } = createDataCache(
+      {
+        ...db,
+        gateway: intercept(db.gateway, (operation) =>
+          operation === 'insert' ? 'fail' : undefined
+        )
+      },
+      () => writes++
+    )
+    await expect(saveCustomEvent(connector.gateway, event)).rejects.toThrow()
+    expect(writes).toBe(0)
+  })
 })
 
 describe('the data cache', () => {

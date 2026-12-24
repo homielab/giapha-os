@@ -5,6 +5,7 @@ import { RefreshCw, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 
 import LineagePreviewTable from '@/components/lineage/LineagePreviewTable'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { applyGenerationUpdates } from '@/services/members'
 import { Person, Relationship } from '@/types'
@@ -15,7 +16,6 @@ import {
   computeGenerations,
   computeInLaws
 } from '@/utils/lineageCompute'
-import { browserConnector } from '@/utils/supabase/browserConnector'
 
 interface LineageManagerProps {
   persons: Person[]
@@ -82,6 +82,7 @@ export default function LineageManager({
   relationships
 }: LineageManagerProps) {
   const { t } = useI18n()
+  const connector = useConnector()
 
   const [updates, setUpdates] = useState<ComputedUpdate[] | null>(null)
   const [computing, setComputing] = useState(false)
@@ -150,7 +151,7 @@ export default function LineageManager({
 
     try {
       const rows = buildLineageUpdates(updates)
-      const result = await applyGenerationUpdates(browserConnector(), rows)
+      const result = await applyGenerationUpdates(connector, rows)
       if (result.ok) {
         setApplied(true)
         if (result.legacy) setWarning(t('generationUpgradeDatabase'))

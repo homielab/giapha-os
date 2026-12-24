@@ -9,6 +9,5 @@ export function finishMemberSave(
     ctx.onSuccess(personId)
   } else {
     ctx.router.push('/dashboard/members/' + personId)
-    ctx.router.refresh()
   }
 }

@@ -23,16 +23,22 @@ const DataContext = createContext<DataCache | null>(null)
 /**
  * Gives the screens below their data source, chosen by whoever mounts it: Supabase on the
  * web, the database on the device in the app. What they load is cached here, so it ends
- * with the session.
+ * with the session. `onWrite` (keep it the same function between renders) is called after
+ * each write made through `useConnector()`.
  */
 export function ConnectorProvider({
   connector,
+  onWrite,
   children
 }: {
   connector: Connector
+  onWrite?: () => void
   children: ReactNode
 }) {
-  const cache = useMemo(() => createDataCache(connector), [connector])
+  const cache = useMemo(
+    () => createDataCache(connector, onWrite),
+    [connector, onWrite]
+  )
   return <DataContext.Provider value={cache}>{children}</DataContext.Provider>
 }
 

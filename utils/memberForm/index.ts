@@ -1,3 +1,4 @@
+export { saveBaseline } from './baseline'
 export { isFormDirty } from './dirty'
 export type { MemberFormValues } from './dirty'
 export { finishMemberSave } from './finish'

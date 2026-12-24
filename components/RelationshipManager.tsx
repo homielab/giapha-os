@@ -10,6 +10,7 @@ import {
 import { FamilySkeleton } from '@/context/memberDetail/MemberDetailSkeleton'
 import { MemberListContext } from '@/context/memberListViewContext'
 import { useMemberListView } from '@/context/useMemberListView'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
   deleteRelationship,
@@ -19,7 +20,6 @@ import {
 import { Person } from '@/types'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 import { createLatestGuard } from '@/utils/latestOnly'
-import { browserConnector } from '@/utils/supabase/browserConnector'
 import { RelationshipNotDeletedError } from '@/utils/writeErrors'
 
 import AddRelationshipSection from './relationship/AddRelationshipSection'
@@ -47,6 +47,7 @@ export default function RelationshipManager({
   onStatsLoaded
 }: RelationshipManagerProps) {
   const { t } = useI18n()
+  const connector = useConnector()
   const memberListContext = useContext(MemberListContext)
   const { setMemberModalId } = useMemberListView()
   const router = useRouter()
@@ -89,7 +90,6 @@ export default function RelationshipManager({
   const fetchRelationships = useCallback(async () => {
     const token = fetchGuard.begin()
     try {
-      const connector = browserConnector()
       const { relationships, stats } = await loadRelationshipData(
         connector.queries,
         personId,
@@ -112,7 +112,7 @@ export default function RelationshipManager({
     } finally {
       if (fetchGuard.isCurrent(token)) setLoading(false)
     }
-  }, [fetchGuard, inAvatarProvider, personId, onStatsLoaded, t])
+  }, [connector, fetchGuard, inAvatarProvider, personId, onStatsLoaded, t])
 
   useEffect(() => {
     const timeoutId = window.setTimeout(fetchRelationships, 0)
@@ -126,15 +126,13 @@ export default function RelationshipManager({
   const handleSaved = (warning?: string) => {
     setSaveWarning(warning ?? null)
     fetchRelationships()
-    router.refresh()
   }
 
   const handleDelete = async (relId: string) => {
     if (!confirm(t('confirmDeleteRelationship'))) return
     try {
-      await deleteRelationship(browserConnector().gateway, relId)
+      await deleteRelationship(connector.gateway, relId)
       fetchRelationships()
-      router.refresh()
     } catch (err: unknown) {
       const e = err as Error
       setDeleteError(
