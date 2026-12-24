@@ -2,6 +2,7 @@ import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
 import { getAvatarStoragePath } from '@/utils/avatar'
+import { getConnector } from '@/utils/supabase/gateway'
 import { createClient } from '@/utils/supabase/server'
 
 export const runtime = 'nodejs'
@@ -29,9 +30,13 @@ export async function GET(request: Request) {
 
   if (!profile?.is_active) return new NextResponse('Forbidden', { status: 403 })
 
-  const { data, error } = await supabase.storage.from('avatars').download(path)
+  const data = await (
+    await getConnector()
+  ).files
+    .download('avatars', path)
+    .catch(() => null)
 
-  if (error || !data) return new NextResponse('Not found', { status: 404 })
+  if (!data) return new NextResponse('Not found', { status: 404 })
 
   if (!data.type.startsWith('image/')) {
     return new NextResponse('Unsupported avatar type', { status: 415 })

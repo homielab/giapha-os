@@ -17,7 +17,7 @@
 -- there is nothing to move for them. Only the avatar reference merges here;
 -- when the kept member already had a different photo, the app removes the
 -- dropped member's file from the avatars bucket after this function commits
--- (app/actions/mergePersons.ts, utils/mergeAvatarCleanup.ts).
+-- (app/actions/mergePersons.ts, services/members/avatars.ts).
 --
 -- There is no undo: the confirmation in the app asks for a backup first.
 -- Returns a JSON summary:

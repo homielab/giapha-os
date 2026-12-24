@@ -275,7 +275,7 @@ describe('saveMember avatar', () => {
       editing({ avatarFile: png('photo.jpg', 'image/jpeg') })
     )
     const path = `${stored.id}_nguyen-van-an.png`
-    expect(db.stored.get(`avatars/${path}`)).toBe('image/png')
+    expect(db.stored.has(`avatars/${path}`)).toBe(true)
     const now = await read(stored.id)
     expect(now.avatar_url).toBe(path)
     expect(result.savedUpdatedAt).toBe(now.updated_at)
@@ -314,7 +314,7 @@ describe('saveMember avatar', () => {
   test('removes the replaced photo, but never the file just stored', async () => {
     const old = `${stored.id}_old.jpg`
     const same = `${stored.id}_nguyen-van-an.png`
-    db.stored.set(`avatars/${old}`, 'image/jpeg')
+    db.stored.set(`avatars/${old}`, new Blob(['x']))
     await saveMember(
       db,
       editing({

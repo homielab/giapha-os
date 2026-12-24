@@ -73,6 +73,19 @@ describe('cloud files', () => {
     ])
   })
 
+  test('a gallery upload never replaces a file', async () => {
+    const { client, calls } = fakeSupabase(() => ({}))
+    const file = new Blob(['a'])
+    await createCloudFiles(client).upload('gallery', '1-a.jpg', file, {
+      contentType: 'image/jpeg'
+    })
+    expect(calls[0].payload).toEqual([
+      '1-a.jpg',
+      file,
+      { upsert: false, contentType: 'image/jpeg' }
+    ])
+  })
+
   test('remove sends the paths', async () => {
     const { client, calls } = fakeSupabase(() => ({}))
     await createCloudFiles(client).remove('avatars', ['a/b.jpg', 'c.jpg'])

@@ -5,11 +5,11 @@ import KinshipFinder from '@/components/KinshipFinder'
 import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
+import { signAvatarUrls } from '@/services/members'
 import { loadFamilySettings } from '@/services/settings'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
-import { signAvatarUrls } from '@/utils/avatarSigning'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getProfile, getSupabase } from '@/utils/supabase/queries'
+import { getConnector } from '@/utils/supabase/gateway'
+import { getProfile } from '@/utils/supabase/queries'
 
 export async function generateMetadata() {
   const { t } = await getServerTranslations()
@@ -17,10 +17,9 @@ export async function generateMetadata() {
 }
 
 export default async function KinshipPage() {
-  const [{ t }, supabase, gateway, profile] = await Promise.all([
+  const [{ t }, { gateway, files }, profile] = await Promise.all([
     getServerTranslations(),
-    getSupabase(),
-    getGateway(),
+    getConnector(),
     getProfile()
   ])
 
@@ -44,7 +43,7 @@ export default async function KinshipPage() {
 
   const isAdmin = profile?.is_active && profile.role === 'admin'
   const signedAvatarUrls = profile?.is_active
-    ? await signAvatarUrls(supabase, persons)
+    ? await signAvatarUrls(files, persons)
     : NO_SIGNED_AVATAR_URLS
 
   return (

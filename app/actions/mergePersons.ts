@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 
 import { getServerTranslations } from '@/lib/i18n/server'
-import { removeMergedAvatar } from '@/utils/mergeAvatarCleanup'
+import { removeMergedAvatar } from '@/services/members'
 import {
   MERGE_PERSON_COLUMNS,
   mergeIdsProblem,
@@ -15,6 +15,7 @@ import {
 } from '@/utils/mergePersons'
 import type { RelationshipLink } from '@/utils/relationshipValidation'
 import { fetchAllRows } from '@/utils/supabase/fetchAll'
+import { getConnector } from '@/utils/supabase/gateway'
 import { isMissingDatabaseFunction } from '@/utils/supabase/missingFunction'
 import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
 
@@ -186,10 +187,8 @@ export async function mergePersons(
     return { error: t('mergeFailed', { error: error.message }) }
   }
 
-  await removeMergedAvatar(
-    supabase,
-    (dropRow as { avatar_url?: string | null } | null)?.avatar_url
-  )
+  const avatar = (dropRow as { avatar_url?: string | null } | null)?.avatar_url
+  if (avatar) await removeMergedAvatar(await getConnector(), avatar)
 
   revalidatePath('/dashboard')
   revalidatePath('/dashboard/members')

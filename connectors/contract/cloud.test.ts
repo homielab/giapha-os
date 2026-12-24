@@ -2,6 +2,8 @@ import { createClient } from '@supabase/supabase-js'
 import { describe, test } from 'bun:test'
 
 import { createCloudGateway } from '../cloud/gateway'
+import { createCloudQueries } from '../cloud/queries'
+import { describeQueriesContract, removeFamily, storeFamily } from './queries'
 import { describeGatewayContract } from './scenarios'
 
 // Runs the contract on a real database, before a release (docs/architecture.md). It needs a
@@ -15,18 +17,29 @@ const url = process.env.CONTRACT_SUPABASE_URL
 const key = process.env.CONTRACT_SUPABASE_KEY
 
 if (url && key) {
-  describeGatewayContract('cloud (Supabase)', async () => {
+  const open = () => {
     const bare = process.env.CONTRACT_POSTGREST === '1'
     const rest = (input: Parameters<typeof fetch>[0], init?: RequestInit) =>
       fetch(String(input).replace('/rest/v1', ''), init)
-    const client = createClient(url, key, {
+    return createClient(url, key, {
       auth: { persistSession: false, autoRefreshToken: false },
       global: bare ? { fetch: rest as typeof fetch } : undefined
     })
-    return { gateway: createCloudGateway(client) }
+  }
+  describeGatewayContract('cloud (Supabase)', async () => ({
+    gateway: createCloudGateway(open())
+  }))
+  describeQueriesContract('cloud (Supabase)', async (family) => {
+    const client = open()
+    const gateway = createCloudGateway(client)
+    await storeFamily(gateway, family)
+    return {
+      queries: createCloudQueries(client),
+      close: () => removeFamily(gateway, family)
+    }
   })
 } else {
-  describe('gateway contract: cloud (Supabase)', () => {
+  describe('contract: cloud (Supabase)', () => {
     test.skip('needs CONTRACT_SUPABASE_URL and CONTRACT_SUPABASE_KEY', () => {})
   })
 }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { getGalleryStoragePath } from './storage-path'
+import { getGalleryStoragePath } from './galleryPath'
 
 describe('getGalleryStoragePath', () => {
   test('a bare path is returned as is', () => {

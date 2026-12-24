@@ -68,7 +68,13 @@ gateway.select('relationships', {
 
   A change to the gateway or to a scenario must pass on both.
 
-A `Connector` (`connectors/types.ts`) is the gateway plus what is not a table: `files` (upload and remove stored files) and `procedures` (a write the database does in one transaction, such as `updateGenerations`). A service takes the parts it uses, a repository takes the gateway.
+A `Connector` (`connectors/types.ts`) is the gateway plus what is not one table:
+
+- `queries`: the few reads that join tables, each written once per data source (the links of a person with the related person, the marriages of a set of people, how many children a person has, a gallery page filtered by tagged member with its total). `connectors/contract/queries.ts` is their shared set of scenarios; it runs on SQLite and on a stand-in for Supabase with `bun run test`, and on a real Supabase project with the command above.
+- `files`: `upload`, `remove`, `urls` (addresses a browser can load, with the time they stop working) and `download`. Cloud is Supabase Storage with signed URLs, cached for avatars; local keeps files behind a `FileDriver` (`connectors/local/files.ts`; `memoryFileDriver` for tests) whose addresses never expire.
+- `procedures`: a write the database does in one transaction, such as `updateGenerations`.
+
+A service takes the parts it uses, a repository takes the gateway.
 
 In a server component or a server action of the web version, `getGateway()` and `getConnector()` (`utils/supabase/gateway.ts`) give those of the signed-in user; in a client component, `browserConnector()` (`utils/supabase/browserConnector.ts`).
 
@@ -77,7 +83,7 @@ In a server component or a server action of the web version, `getGateway()` and 
 - A write returns the rows it changed. Zero rows is not an error for the database (the row is gone, someone else changed it, or a policy refused it), so the service decides: the repository returns `null` or `false`, and the service throws one of `utils/writeErrors.ts` (`PersonNotUpdatedError`, `PersonChangedError`, `PersonNotDeletedError`, `PersonOrphanedError`…).
 - "Only if nobody changed it meanwhile" is a filter of the write, not a read before it: `personsRepository(gateway).update(id, changes, { expected: { updated_at } })`.
 - An operation of several steps undoes what it can when a later step fails (a new person whose link failed is removed again) and says so when it can't.
-- Members and relationships are written by `services/members/` and `services/relationships/`; custom events, family settings, ancestral halls with their incense offerings, and gallery tags are read and written by `services/events/`, `services/settings/`, `services/hall/` and `services/gallery/`. Their tests run on a real SQLite database: `openSqlite()` in `connectors/testing/sqlite.ts` gives a connector with an empty migrated database, and `intercept()` makes chosen calls fail or change nothing.
+- Members and relationships are written by `services/members/` and `services/relationships/`; custom events, family settings, ancestral halls with their incense offerings, and the gallery (photos, tags, uploads) are read and written by `services/events/`, `services/settings/`, `services/hall/` and `services/gallery/`. Avatar addresses come from `services/members/avatars.ts`, a person's relationships from `services/relationships/load.ts`. A stored file is removed only when no row refers to it any more. Their tests run on a real SQLite database: `openSqlite()` in `connectors/testing/sqlite.ts` gives a connector with an empty migrated database, and `intercept()` makes chosen calls fail or change nothing.
 
 ## Data in the browser
 
@@ -101,7 +107,7 @@ if (!data) {
 ## Where does my code go?
 
 - **A pure function** (format a date, compute a kinship term, validate a form value): `core/`, with its test next to it. If it needs data, it takes the data as an argument.
-- **A new query** (read or write rows): a function in the area's module in `repositories/`, using the connector it is given. If the connector interface can't express it, extend the interface, implement it in both `connectors/cloud` and `connectors/local`, and add a scenario to `connectors/contract`.
+- **A new query** (read or write rows): a function in the area's module in `repositories/`, using the connector it is given. If the connector interface can't express it, extend the interface, implement it in both `connectors/cloud` and `connectors/local`, and add a scenario to `connectors/contract`. A read that joins tables is a named query in `connector.queries`, with a scenario in `connectors/contract/queries.ts`.
 - **Data a screen shows**: a resource in `lib/data/resources.ts` that calls a service, read with `useData`.
 - **A business rule or an operation of several steps** (check, then write to two tables): `services/`. The check itself, when it is pure, lives in `core/`. A rule that must hold even when someone calls the database directly also belongs in the database (`docs/migrations/`).
 - **Something only one data source can do** (sign-in by email, sharing with relatives): behind a capability the connector reports at run time; the screen asks the capability, never which connector it is.
@@ -117,7 +123,7 @@ Gia Phả OS là một bộ mã cho hai sản phẩm: bản **web** tự host (N
 - `services/`: nghiệp vụ nhiều bước, viết một lần.
 - `app/`, `components/`: giao diện, gọi service và repository.
 
-Gateway (`connectors/types.ts`) là giao diện chung của hai nguồn dữ liệu: đọc ghi từng bảng với bộ lọc có cấu trúc, không có chuỗi SQL hay PostgREST đi qua. `core/schema.ts` mô tả mọi bảng; database viết tay hai lần (Postgres ở `docs/`, SQLite ở `connectors/local/migrations/`) và test `connectors/contract/schemaParity.test.ts` báo lỗi khi ba nơi lệch nhau; `connectors/contract` là bộ kịch bản mà cả hai gateway phải qua (`bun run test` chạy trên SQLite; trước khi phát hành chạy thêm trên Supabase thử nghiệm, lệnh ở phần tiếng Anh).
+Gateway (`connectors/types.ts`) là giao diện chung của hai nguồn dữ liệu: đọc ghi từng bảng với bộ lọc có cấu trúc, không có chuỗi SQL hay PostgREST đi qua. `core/schema.ts` mô tả mọi bảng; database viết tay hai lần (Postgres ở `docs/`, SQLite ở `connectors/local/migrations/`) và test `connectors/contract/schemaParity.test.ts` báo lỗi khi ba nơi lệch nhau; `connectors/contract` là bộ kịch bản mà cả hai gateway phải qua (`bun run test` chạy trên SQLite; trước khi phát hành chạy thêm trên Supabase thử nghiệm, lệnh ở phần tiếng Anh). Ngoài gateway, connector còn có `queries` (vài truy vấn nối bảng, mỗi nguồn dữ liệu viết một lần), `files` (tải lên, xoá, lấy địa chỉ và tải về ảnh) và `procedures` (thao tác ghi trong một transaction).
 
 Quy tắc: `repositories/` và `services/` không import `@supabase/*`, `connectors/cloud` hay `connectors/local`; `app/` và `components/` không import `@supabase/*`. `bun run lint` báo lỗi khi vi phạm. Danh sách miễn `SUPABASE_IMPORT_ALLOWLIST` trong `eslint.config.mjs` chỉ được rút ngắn, không thêm mới.
 

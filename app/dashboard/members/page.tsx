@@ -8,12 +8,12 @@ import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
 import { MemberListProvider } from '@/context/MemberListContext'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
+import { signAvatarUrls } from '@/services/members'
 import { Person, Relationship } from '@/types'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
-import { signAvatarUrls } from '@/utils/avatarSigning'
 import { PERSON_LIST_FIELDS, RELATIONSHIP_FIELDS } from '@/utils/personColumns'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getProfile, getSupabase } from '@/utils/supabase/queries'
+import { getConnector } from '@/utils/supabase/gateway'
+import { getProfile } from '@/utils/supabase/queries'
 import { pickDefaultRootId } from '@/utils/treeRoot'
 import { parseViewMode } from '@/utils/viewMode'
 
@@ -40,7 +40,7 @@ export default async function FamilyTreePage({ searchParams }: PageProps) {
   // We fetch persons for all views to pass down as a prop if we want, or let components fetch.
   // Actually, to make transitions fast and avoid duplicate fetching across components,
   // we will fetch data here and pass it down as props.
-  const [supabase, gateway] = await Promise.all([getSupabase(), getGateway()])
+  const { gateway, files } = await getConnector()
 
   const [personRows, relationshipRows] = await Promise.all([
     personsRepository(gateway).listByBirthYear(PERSON_LIST_FIELDS),
@@ -57,7 +57,7 @@ export default async function FamilyTreePage({ searchParams }: PageProps) {
   // users sign, the same rule the /api/avatar route applies; the same URLs
   // come back on the next load, so the browser serves the photos from cache.
   const signedAvatarUrls = profile?.is_active
-    ? await signAvatarUrls(supabase, persons)
+    ? await signAvatarUrls(files, persons)
     : NO_SIGNED_AVATAR_URLS
 
   // Prepare map and roots for tree views

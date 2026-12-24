@@ -16,6 +16,7 @@ export type FakeOp =
   | 'upload'
   | 'remove'
   | 'createSignedUrls'
+  | 'download'
   | 'rpc'
 
 export interface FakeCall {
@@ -29,6 +30,8 @@ export interface FakeCall {
   selectOptions?: { count?: string; head?: boolean }
   /** Arguments of `.range(from, to)`, if any. */
   range?: [number, number]
+  /** Arguments of each `.order(column, options)`, in order. */
+  order?: [string, { ascending?: boolean; nullsFirst?: boolean }?][]
 }
 
 export interface FakeResult {
@@ -109,7 +112,13 @@ export function fakeSupabase(
         return builder
       },
       limit: () => builder,
-      order: () => builder,
+      order: (
+        column: string,
+        options?: { ascending?: boolean; nullsFirst?: boolean }
+      ) => {
+        ;(call.order ??= []).push([column, options])
+        return builder
+      },
       range: (from: number, to: number) => {
         call.range = [from, to]
         return builder
@@ -183,7 +192,9 @@ export function fakeSupabase(
       remove: (...args: unknown[]) =>
         directCall(`storage:${bucket}`, 'remove', args),
       createSignedUrls: (...args: unknown[]) =>
-        directCall(`storage:${bucket}`, 'createSignedUrls', args)
+        directCall(`storage:${bucket}`, 'createSignedUrls', args),
+      download: (...args: unknown[]) =>
+        directCall(`storage:${bucket}`, 'download', args)
     })
   }
 

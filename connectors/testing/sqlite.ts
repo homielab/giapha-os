@@ -1,16 +1,17 @@
-import type { Connector, FileStore, Procedures } from '..'
+import type { Connector, Procedures } from '..'
 import { ConnectorError } from '../errors'
+import { createLocalConnector } from '../local'
 import { bunSqliteDriver } from '../local/bunSqliteDriver'
-import { createLocalGateway } from '../local/gateway'
+import { memoryFileDriver } from '../local/memoryFileDriver'
 import { migrate } from '../local/migrate'
 
-// The data source of the tests of repositories and services: a real SQLite database in
-// memory with the app's schema, files kept in a map, and no procedures (as on a database
-// older than the app) unless the test gives some. Tests only.
+// The data source of the tests of repositories and services: the local connector on a real
+// SQLite database in memory with the app's schema, files kept in memory, and no procedures
+// (as on a database older than the app) unless the test gives some. Tests only.
 
 export interface TestConnector extends Connector {
-  /** Stored files, as `bucket/path` → content type. */
-  stored: Map<string, string>
+  /** Stored files, as `bucket/path` → content. */
+  stored: Map<string, Blob>
   close(): void
 }
 
@@ -19,27 +20,12 @@ export async function openSqlite(
 ): Promise<TestConnector> {
   const driver = bunSqliteDriver()
   await migrate(driver)
-  const stored = new Map<string, string>()
-  const files: FileStore = {
-    async upload(bucket, path, _file, { contentType }) {
-      stored.set(`${bucket}/${path}`, contentType)
-    },
-    async remove(bucket, paths) {
-      for (const path of paths) stored.delete(`${bucket}/${path}`)
-    }
-  }
+  const fileDriver = memoryFileDriver()
+  const connector = createLocalConnector(driver, fileDriver)
   return {
-    gateway: createLocalGateway(driver),
-    files,
-    procedures: {
-      updateGenerations: async () => {
-        throw new ConnectorError('missing_procedure', 'update_generations')
-      },
-      ...procedures
-    },
-    // The app on a device: one user, no accounts.
-    capabilities: { accounts: false },
-    stored,
+    ...connector,
+    procedures: { ...connector.procedures, ...procedures },
+    stored: fileDriver.files,
     close: () => driver.close()
   }
 }

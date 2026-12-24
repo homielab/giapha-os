@@ -1,5 +1,5 @@
-import { eq, isIn, type Gateway } from '@/connectors'
-import type { Row } from '@/core'
+import { eq, escapeLike, isIn, like, type Gateway } from '@/connectors'
+import type { NewRow, Row } from '@/core'
 
 export type GalleryItemRow = Row<'gallery_items'>
 export type GalleryTagRow = Row<'gallery_item_persons'>
@@ -7,6 +7,40 @@ export type GalleryTagRow = Row<'gallery_item_persons'>
 /** Photos and the members tagged in them. */
 export function galleryRepository(gateway: Gateway) {
   return {
+    /** Adds a photo; its id, or `null` when the data source did not return it. */
+    async create(row: NewRow<'gallery_items'>): Promise<string | null> {
+      const rows = await gateway.insert('gallery_items', [row])
+      return rows[0]?.id ?? null
+    },
+
+    /** Changes one photo; false when no row was changed (the user may not). */
+    async update(id: string, changes: Partial<GalleryItemRow>) {
+      const rows = await gateway.update('gallery_items', changes, [
+        eq('id', id)
+      ])
+      return rows.length > 0
+    },
+
+    /** Deletes one photo; false when no row was deleted (the user may not). */
+    async remove(id: string) {
+      const rows = await gateway.remove('gallery_items', [eq('id', id)])
+      return rows.length > 0
+    },
+
+    /**
+     * Whether a photo still points at the stored file. `image_url` holds the path or an old
+     * full URL ending in it, so the path is searched for literally: `_` and `%` in a file
+     * name match only themselves.
+     */
+    async isFileUsed(path: string) {
+      const rows = await gateway.select('gallery_items', {
+        columns: ['id'],
+        where: [like('image_url', `%${escapeLike(path)}%`)],
+        limit: 1
+      })
+      return rows.length > 0
+    },
+
     /** The newest photos marked as a hall's. */
     listOfHall(hallId: string, limit: number): Promise<GalleryItemRow[]> {
       return gateway.select('gallery_items', {

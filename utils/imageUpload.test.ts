@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, mock, test } from 'bun:test'
+import { describe, expect, test } from 'bun:test'
 
 import {
   detectImageType,
@@ -123,46 +123,5 @@ describe('validateGallerySource', () => {
       ok: false,
       reason: 'unsupported-type'
     })
-  })
-})
-
-describe('uploadGalleryImage', () => {
-  const upload = mock(async () => ({ data: {}, error: null }))
-
-  mock.module('@/utils/supabase/client', () => ({
-    createClient: () => ({ storage: { from: () => ({ upload }) } })
-  }))
-
-  beforeEach(() => upload.mockClear())
-
-  test('invalid files never reach storage', async () => {
-    const { InvalidImageError, uploadGalleryImage } =
-      await import('./supabase/storage')
-    const renamed = new File(['plain text'], 'x.jpg', { type: 'image/jpeg' })
-    const big = fileOf(JPEG, 'big.jpg', 'image/jpeg', 12 * 1024 * 1024)
-    const errorLog = console.error
-    console.error = () => {}
-    try {
-      for (const file of [renamed, big]) {
-        const { path, error } = await uploadGalleryImage(file)
-        expect(path).toBeNull()
-        expect(error).toBeInstanceOf(InvalidImageError)
-      }
-    } finally {
-      console.error = errorLog
-    }
-    expect(upload).not.toHaveBeenCalled()
-  })
-
-  test('valid files are stored with the detected extension and type', async () => {
-    const { uploadGalleryImage } = await import('./supabase/storage')
-    const { path, error } = await uploadGalleryImage(
-      fileOf(WEBP, 'holiday.JPG', 'image/webp')
-    )
-    expect(error).toBeNull()
-    expect(path).toMatch(/^\d+-[a-z0-9]+\.webp$/)
-    expect(upload).toHaveBeenCalledTimes(1)
-    const options = (upload.mock.calls[0] as unknown[])[2]
-    expect(options).toMatchObject({ contentType: 'image/webp' })
   })
 })

@@ -40,7 +40,7 @@ afterEach(() => db.close())
 describe('deleteMember', () => {
   test('deletes the row, then the avatar file', async () => {
     const id = await person({ avatar_url: 'a_an.jpg' })
-    db.stored.set('avatars/a_an.jpg', 'image/jpeg')
+    db.stored.set('avatars/a_an.jpg', new Blob(['x']))
     expect(await deleteMember(db, id)).toEqual({ fileRemoved: true })
     expect(await persons().get(id)).toBeNull()
     expect(db.stored.size).toBe(0)
@@ -48,7 +48,7 @@ describe('deleteMember', () => {
 
   test('a member that was not deleted throws and keeps the file', async () => {
     const id = await person({ avatar_url: 'a_an.jpg' })
-    db.stored.set('avatars/a_an.jpg', 'image/jpeg')
+    db.stored.set('avatars/a_an.jpg', new Blob(['x']))
     const gateway = intercept(db.gateway, (op) =>
       op === 'remove' ? 'refuse' : undefined
     )
@@ -82,7 +82,7 @@ describe('deleteMember', () => {
   })
 
   test('no avatar or a path outside the avatars bucket removes nothing', async () => {
-    db.stored.set('avatars/keep.jpg', 'image/jpeg')
+    db.stored.set('avatars/keep.jpg', new Blob(['x']))
     for (const avatar_url of [null, 'https://example.com/keep.jpg']) {
       const id = await person({ avatar_url })
       expect(await deleteMember(db, id)).toEqual({ fileRemoved: true })

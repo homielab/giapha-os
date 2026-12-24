@@ -1,4 +1,13 @@
-import type { ColumnName, NewRow, PrimaryKey, Row, TableName } from '@/core'
+import type {
+  ColumnName,
+  NewRow,
+  PersonRow,
+  PrimaryKey,
+  RelationshipRow,
+  Row,
+  TableName
+} from '@/core'
+import type { PERSON_LIST_FIELDS } from '@/utils/personColumns'
 
 // The interface every data source implements. It speaks in tables, columns and structured
 // filters only: no SQL and no PostgREST filter strings cross it, so a repository written
@@ -135,9 +144,28 @@ export interface Procedures {
   updateGenerations(updates: readonly GenerationUpdate[]): Promise<number>
 }
 
-/** The files kept next to the data, by bucket (`avatars`…) and path inside it. */
+/** A stored file, and optionally something that changes when its content does (`updated_at`). */
+export interface FileRef {
+  path: string
+  version?: string | null
+}
+
+/** Addresses the browser can load files from, by path. */
+export interface FileUrls {
+  urls: Record<string, string>
+  /** Epoch milliseconds after which the addresses must not be used; `Infinity`: never. */
+  expiresAt: number
+}
+
+/**
+ * The files kept next to the data, by bucket (`avatars`, `gallery`) and path inside it.
+ * Every method rejects with a `ConnectorError`.
+ */
 export interface FileStore {
-  /** Stores the file, replacing one already at that path. */
+  /**
+   * Stores the file. An avatar replaces the one already at its path; gallery files are
+   * given a new name each time, and Supabase refuses a second one at the same path.
+   */
   upload(
     bucket: string,
     path: string,
@@ -145,6 +173,61 @@ export interface FileStore {
     options: { contentType: string }
   ): Promise<void>
   remove(bucket: string, paths: readonly string[]): Promise<void>
+  /**
+   * An address for each file. A file without one (it is gone, or the user may not see it) is
+   * left out; rejects only when no address at all could be made.
+   */
+  urls(bucket: string, files: readonly FileRef[]): Promise<FileUrls>
+  /** The file's content; `null` when it is not there or the user may not read it. */
+  download(bucket: string, path: string): Promise<Blob | null>
+}
+
+/** A member as the named queries embed one: the columns of the member lists. */
+export type LinkedPerson = Pick<PersonRow, (typeof PERSON_LIST_FIELDS)[number]>
+
+type Link = Pick<RelationshipRow, 'id' | 'type' | 'note' | 'created_at'>
+
+/** A link of one member, with the member at its other end. */
+export interface PersonLink extends Link {
+  /** The end the asked member is at: `a` is the parent of a parent–child link. */
+  side: 'a' | 'b'
+  person: LinkedPerson
+}
+
+/** A marriage with both spouses; one is `null` when the user may not see that member. */
+export interface Marriage extends Link {
+  person_a: string
+  person_b: string
+  spouse_a: LinkedPerson | null
+  spouse_b: LinkedPerson | null
+}
+
+export interface GalleryPageQuery {
+  limit: number
+  offset: number
+  /** Only the photos this member is tagged in. */
+  personId?: string
+}
+
+/**
+ * The reads that join tables, which the gateway cannot express. Each has one implementation
+ * per data source and a scenario in connectors/contract. Every method rejects with a
+ * `ConnectorError`.
+ */
+export interface Queries {
+  /** Every link of one member: those where they are `a` first, then those where they are `b`. */
+  linksOfPerson(personId: string): Promise<PersonLink[]>
+  /** The marriages in which at least one of the members is a spouse, each once, by id. */
+  marriagesOf(personIds: readonly string[]): Promise<Marriage[]>
+  /** How many parent–child links (biological and adopted) start at one of the parents. */
+  countChildLinks(parentIds: readonly string[]): Promise<number>
+  /**
+   * Photos, newest first (event date, then when they were added), with how many there are
+   * in all. An offset past the end gives no rows and the total.
+   */
+  galleryPage(
+    query: GalleryPageQuery
+  ): Promise<{ rows: Row<'gallery_items'>[]; total: number }>
 }
 
 /**
@@ -159,6 +242,7 @@ export interface Capabilities {
 /** Everything one data source offers. */
 export interface Connector {
   gateway: Gateway
+  queries: Queries
   files: FileStore
   procedures: Procedures
   capabilities: Capabilities

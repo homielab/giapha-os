@@ -11,16 +11,15 @@ import { FamilySkeleton } from '@/context/memberDetail/MemberDetailSkeleton'
 import { MemberListContext } from '@/context/memberListViewContext'
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { deleteRelationship } from '@/services/relationships'
+import {
+  deleteRelationship,
+  loadRelationshipData,
+  signRelationshipAvatars
+} from '@/services/relationships'
 import { Person } from '@/types'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 import { createLatestGuard } from '@/utils/latestOnly'
-import {
-  fetchRelationshipData,
-  signRelationshipAvatars
-} from '@/utils/relationshipFetch'
 import { browserConnector } from '@/utils/supabase/browserConnector'
-import { createClient } from '@/utils/supabase/client'
 import { RelationshipNotDeletedError } from '@/utils/writeErrors'
 
 import AddRelationshipSection from './relationship/AddRelationshipSection'
@@ -48,7 +47,6 @@ export default function RelationshipManager({
   onStatsLoaded
 }: RelationshipManagerProps) {
   const { t } = useI18n()
-  const supabase = createClient()
   const memberListContext = useContext(MemberListContext)
   const { setMemberModalId } = useMemberListView()
   const router = useRouter()
@@ -91,15 +89,16 @@ export default function RelationshipManager({
   const fetchRelationships = useCallback(async () => {
     const token = fetchGuard.begin()
     try {
-      const { relationships, stats } = await fetchRelationshipData(
-        supabase,
+      const connector = browserConnector()
+      const { relationships, stats } = await loadRelationshipData(
+        connector.queries,
         personId,
         t
       )
       // Signed before the list shows, so no photo starts on `/api/avatar`.
       const signed = inAvatarProvider
         ? NO_SIGNED_AVATAR_URLS
-        : await signRelationshipAvatars(supabase, relationships)
+        : await signRelationshipAvatars(connector.files, relationships)
       if (!fetchGuard.isCurrent(token)) return
       setRelationships(relationships)
       setSignedAvatarUrls(signed)
@@ -113,7 +112,7 @@ export default function RelationshipManager({
     } finally {
       if (fetchGuard.isCurrent(token)) setLoading(false)
     }
-  }, [fetchGuard, inAvatarProvider, personId, supabase, onStatsLoaded, t])
+  }, [fetchGuard, inAvatarProvider, personId, onStatsLoaded, t])
 
   useEffect(() => {
     const timeoutId = window.setTimeout(fetchRelationships, 0)

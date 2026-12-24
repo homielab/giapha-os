@@ -18,6 +18,7 @@ import {
 import HallTabs from '@/components/hall/HallTabs'
 import { EmptyState } from '@/components/ui/empty-state'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { signGalleryRows } from '@/services/gallery'
 import {
   loadHallPerson,
   loadHallPersons,
@@ -27,7 +28,6 @@ import {
   loadOfferings
 } from '@/services/hall'
 import { formatIsoDay, vnToday } from '@/utils/dateHelpers'
-import { signGalleryRows } from '@/utils/gallery'
 import {
   burnProgress,
   ceremonyViews,
@@ -41,8 +41,8 @@ import {
   type CeremonyView,
   type HallPerson
 } from '@/utils/hall'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin, getSupabase, getUser } from '@/utils/supabase/queries'
+import { getConnector, getGateway } from '@/utils/supabase/gateway'
+import { getIsAdmin, getUser } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -52,10 +52,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** The hall's photos with signed addresses; none when signing fails. */
 async function loadHallPhotos(hallId: string) {
-  const [gateway, supabase] = await Promise.all([getGateway(), getSupabase()])
+  const connector = await getConnector()
   try {
-    const rows = await loadHallPhotoRows(gateway, hallId)
-    const items = await signGalleryRows(supabase, rows)
+    const rows = await loadHallPhotoRows(connector.gateway, hallId)
+    const items = await signGalleryRows(connector.files, rows)
     return items.filter((item) => item.image_url)
   } catch (err) {
     console.error('Cannot load hall photos:', err)

@@ -11,14 +11,10 @@ import ViewOnTreeLink from '@/components/ViewOnTreeLink'
 import MemberDetailContent from '@/context/MemberDetailContent'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { privateDetailsRepository } from '@/repositories'
-import { loadMemberPhotos } from '@/utils/gallery'
+import { loadMemberPhotos } from '@/services/gallery'
 import { memberPrintTitle } from '@/utils/memberPrint'
-import { getGateway } from '@/utils/supabase/gateway'
-import {
-  getPersonById,
-  getProfile,
-  getSupabase
-} from '@/utils/supabase/queries'
+import { getConnector, getGateway } from '@/utils/supabase/gateway'
+import { getPersonById, getProfile } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 
 interface PageProps {
@@ -51,8 +47,6 @@ export default async function MemberDetailPage({ params }: PageProps) {
     profile?.is_active === true &&
     (profile.role === 'admin' || profile.role === 'editor')
 
-  const supabase = await getSupabase()
-
   // Fetch Person Public Data
   // A database error is thrown to the dashboard error page; only a missing
   // row is a 404.
@@ -64,7 +58,7 @@ export default async function MemberDetailPage({ params }: PageProps) {
   // Fetch Private Data if Admin
   const [privateData, photos] = await Promise.all([
     isAdmin ? privateDetailsRepository(await getGateway()).get(id) : null,
-    loadMemberPhotos(supabase, id)
+    loadMemberPhotos(await getConnector(), id)
   ])
 
   return (

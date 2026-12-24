@@ -1,8 +1,10 @@
 import {
   all,
   eq,
+  escapeLike,
   isIn,
   isNull,
+  like,
   notNull,
   or,
   type Gateway,
@@ -142,6 +144,20 @@ export function personsRepository(gateway: Gateway) {
         { returning: options.returning ?? (['id'] as unknown as readonly K[]) }
       )
       return rows[0] ?? null
+    },
+
+    /**
+     * Whether a member still points at the stored avatar. `avatar_url` holds the path or an
+     * old full URL ending in it, so the path is searched for literally: `_` and `%` in a
+     * file name match only themselves.
+     */
+    async isAvatarUsed(path: string) {
+      const rows = await gateway.select('persons', {
+        columns: ['id'],
+        where: [like('avatar_url', `%${escapeLike(path)}%`)],
+        limit: 1
+      })
+      return rows.length > 0
     },
 
     /** Deletes one member; false when no row was deleted. */

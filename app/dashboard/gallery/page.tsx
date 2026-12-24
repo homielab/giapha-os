@@ -1,17 +1,13 @@
 import GalleryClient from '@/components/GalleryClient'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { attachGalleryTags } from '@/services/gallery'
+import { attachGalleryTags, loadGalleryPage } from '@/services/gallery'
 import { loadHalls } from '@/services/hall'
 import type { Person } from '@/types'
-import {
-  GallerySigningError,
-  loadGalleryPage,
-  parseGalleryPage
-} from '@/utils/gallery'
+import { GallerySigningError, parseGalleryPage } from '@/utils/gallery'
 import { parseGalleryMember, parseGalleryPhoto } from '@/utils/galleryTags'
 import { PERSON_PICKER_COLUMNS } from '@/utils/personColumns'
 import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
-import { getGateway } from '@/utils/supabase/gateway'
+import { getConnector } from '@/utils/supabase/gateway'
 import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
 
 export async function generateMetadata() {
@@ -31,12 +27,14 @@ export default async function GalleryPage({
     photo?: string | string[]
   }>
 }) {
-  const [supabase, gateway, isAdmin, params] = await Promise.all([
+  const [supabase, connector, isAdmin, params] = await Promise.all([
     getSupabase(),
-    getGateway(),
+    getConnector(),
     getIsAdmin(),
     searchParams
   ])
+
+  const { gateway } = connector
 
   const memberId = parseGalleryMember(params.member)
   const photoId = parseGalleryPhoto(params.photo)
@@ -44,7 +42,7 @@ export default async function GalleryPage({
   let gallery
   try {
     gallery = await loadGalleryPage(
-      supabase,
+      connector,
       parseGalleryPage(params.page),
       memberId
     )

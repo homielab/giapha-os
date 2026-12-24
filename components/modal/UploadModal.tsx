@@ -12,17 +12,22 @@ import UploadTagField from '@/components/modal/UploadTagField'
 import { useFilePreview } from '@/hooks/useFilePreview'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { GalleryTagsNotSavedError, saveGalleryTags } from '@/services/gallery'
+import {
+  GalleryTagsNotSavedError,
+  InvalidImageError,
+  saveGalleryItem,
+  saveGalleryTags,
+  setGalleryItemHall,
+  uploadGalleryImage
+} from '@/services/gallery'
 import type { GalleryItem, Person } from '@/types'
 import { isUploadFormDirty, uploadFormValuesFrom } from '@/utils/formDirty'
-import { saveGalleryItem } from '@/utils/gallery'
+import { getGalleryStoragePath } from '@/utils/galleryPath'
 import { sameIds } from '@/utils/galleryTags'
 import { resizeGalleryImage } from '@/utils/image'
 import { validateGallerySource } from '@/utils/imageUpload'
 import { browserConnector } from '@/utils/supabase/browserConnector'
 import { createClient } from '@/utils/supabase/client'
-import { InvalidImageError, uploadGalleryImage } from '@/utils/supabase/storage'
-import { getGalleryStoragePath } from '@/utils/supabase/storage-path'
 import { GalleryItemNotUpdatedError } from '@/utils/writeErrors'
 
 interface UploadModalProps {
@@ -111,6 +116,7 @@ export default function UploadModal({
     setIsUploading(true)
     setError(null)
 
+    const connector = browserConnector()
     try {
       let finalPath = initialData
         ? initialData.storage_path ||
@@ -120,6 +126,7 @@ export default function UploadModal({
       // 1. Upload to storage (only if new file selected)
       if (file) {
         const { path, error: uploadError } = await uploadGalleryImage(
+          connector.files,
           await resizeGalleryImage(file)
         )
         if (uploadError instanceof InvalidImageError) {
@@ -137,10 +144,9 @@ export default function UploadModal({
 
       // 2. Save to database (removes the new file if this fails, and the
       // replaced file once it succeeds)
-      const supabase = createClient()
-      const { data: userData } = await supabase.auth.getUser()
+      const { data: userData } = await createClient().auth.getUser()
 
-      const savedId = await saveGalleryItem(supabase, {
+      const savedId = await saveGalleryItem(connector, {
         initialData,
         fields: {
           title,
@@ -158,7 +164,7 @@ export default function UploadModal({
       if (!sameIds(personIds, initial.personIds ?? [])) {
         try {
           if (!savedId) throw new GalleryTagsNotSavedError('no photo id')
-          await saveGalleryTags(browserConnector().gateway, savedId, personIds)
+          await saveGalleryTags(connector.gateway, savedId, personIds)
         } catch (tagError) {
           console.error('Gallery tags not saved', tagError)
           alert(t('galleryTagsNotSaved'))
@@ -168,15 +174,15 @@ export default function UploadModal({
       // 4. The hall: its own step for the same reason, and so a database
       // without the column yet only fails when the box is used.
       if (hallId && savedId && isOfHall !== wasOfHall) {
-        const { data: marked, error: hallError } = await supabase
-          .from('gallery_items')
-          .update({ hall_id: isOfHall ? hallId : null })
-          .eq('id', savedId)
-          .select('id')
-        if (hallError || !marked?.length) {
+        const marked = await setGalleryItemHall(
+          connector,
+          savedId,
+          isOfHall ? hallId : null
+        ).catch((hallError: unknown) => {
           console.error('Hall photo mark not saved', hallError)
-          alert(t('hallPhotoNotSaved'))
-        }
+          return false
+        })
+        if (!marked) alert(t('hallPhotoNotSaved'))
       }
 
       // Success

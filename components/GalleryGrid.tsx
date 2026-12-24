@@ -12,10 +12,11 @@ import GalleryImage from '@/components/GalleryImage'
 import GalleryLightbox from '@/components/GalleryLightbox'
 import { EmptyState } from '@/components/ui/empty-state'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { deleteGalleryItem } from '@/services/gallery'
 import { GalleryItem, Person } from '@/types'
-import { deleteGalleryItem, GalleryItemNotDeletedError } from '@/utils/gallery'
+import { GalleryItemNotDeletedError } from '@/utils/gallery'
 import { idAfterDelete, stepIndex } from '@/utils/galleryNav'
-import { createClient } from '@/utils/supabase/client'
+import { browserConnector } from '@/utils/supabase/browserConnector'
 
 interface GalleryGridProps {
   items: GalleryItem[]
@@ -123,7 +124,7 @@ export default function GalleryGrid({
     if (!confirm(t('deleteImageConfirm'))) return
     setIsDeleting(true)
     try {
-      await deleteGalleryItem(createClient(), item)
+      await deleteGalleryItem(browserConnector(), item)
 
       setSelectedId(
         idAfterDelete(

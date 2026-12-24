@@ -1,3 +1,4 @@
+export { removeMergedAvatar, signAvatarUrls, type AvatarRef } from './avatars'
 export { deleteMember } from './delete'
 export { findPossibleDuplicates, type PossibleDuplicate } from './duplicates'
 export { InvalidAvatarError, LaterStepError } from './errors'

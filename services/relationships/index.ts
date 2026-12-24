@@ -13,3 +13,4 @@ export {
 } from './bulkChildren'
 export { createSpouseWithMarriage, type SpouseInput } from './spouse'
 export { errorMessage } from './shared'
+export { loadRelationshipData, signRelationshipAvatars } from './load'
