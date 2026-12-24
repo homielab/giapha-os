@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
-import { ConnectorError } from '@/connectors'
+import { ConnectorError, MEMBER_HAS_RELATIONSHIPS } from '@/connectors'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import { applyGenerationUpdates, deleteMember } from '@/services/members'
@@ -11,7 +11,6 @@ import {
   buildDescendantGenerationUpdates,
   collectDescendants
 } from '@/utils/generationUpdates'
-import { MEMBER_HAS_RELATIONSHIPS } from '@/utils/supabase/databaseRules'
 import { getConnector } from '@/utils/supabase/gateway'
 import { getProfile, getUser } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'

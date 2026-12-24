@@ -21,9 +21,15 @@ export type Condition<C extends string = string> =
   | { op: 'in' | 'notIn'; column: C; values: readonly Scalar[] }
   | { op: 'isNull' | 'notNull'; column: C }
 
-/** A condition, or `or`: at least one of its conditions holds. Filters in a list all hold. */
+/** Conditions that must all hold, as one branch of an `or`. */
+export interface All<C extends string = string> {
+  op: 'and'
+  all: readonly Condition<C>[]
+}
+
+/** A condition, or `or`: at least one of its branches holds. Filters in a list all hold. */
 export type Filter<C extends string = string> =
-  Condition<C> | { op: 'or'; any: readonly Condition<C>[] }
+  Condition<C> | { op: 'or'; any: readonly (Condition<C> | All<C>)[] }
 
 /**
  * Where empty values go is always sent to the database; left out, it is the Postgres default

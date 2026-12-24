@@ -11,14 +11,15 @@ import EventModalFooter from '@/components/modal/EventModalFooter'
 import EventNameField from '@/components/modal/EventNameField'
 import EventRecurrenceField from '@/components/modal/EventRecurrenceField'
 import EventTextFields from '@/components/modal/EventTextFields'
+import { ConnectorError } from '@/connectors'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { resolveLunarEventDate } from '@/utils/customEventLunar'
 import {
   CustomEventNotAllowedError,
   deleteCustomEvent,
   saveCustomEvent
-} from '@/utils/customEventMutations'
+} from '@/services/events'
+import { resolveLunarEventDate } from '@/utils/customEventLunar'
 import {
   CustomEventRecord,
   CustomEventRecurrence,
@@ -27,7 +28,7 @@ import {
 } from '@/utils/eventHelpers'
 import { isCustomEventFormDirty } from '@/utils/formDirty'
 import { TextTooLongError } from '@/utils/limits'
-import { createClient } from '@/utils/supabase/client'
+import { browserConnector } from '@/utils/supabase/browserConnector'
 
 interface CustomEventModalProps {
   isOpen: boolean
@@ -148,7 +149,7 @@ export default function CustomEventModal({
     setError(null)
 
     try {
-      const supabase = createClient()
+      const { gateway } = browserConnector()
       const payload = {
         name,
         event_date: date,
@@ -161,7 +162,7 @@ export default function CustomEventModal({
           : {})
       }
 
-      await saveCustomEvent(supabase, payload, eventToEdit?.id)
+      await saveCustomEvent(gateway, payload, eventToEdit?.id)
 
       onSuccess()
       onClose()
@@ -171,7 +172,7 @@ export default function CustomEventModal({
         setError(t('eventNotAllowed'))
       } else if (err instanceof TextTooLongError) {
         setError(t('textTooLong', { field: t(err.label), max: err.max }))
-      } else if (err instanceof Error) {
+      } else if (err instanceof Error && !(err instanceof ConnectorError)) {
         setError(err.message || t('saveEventError'))
       } else {
         setError(t('saveEventError'))
@@ -188,8 +189,7 @@ export default function CustomEventModal({
     setLoading(true)
     setError(null)
     try {
-      const supabase = createClient()
-      await deleteCustomEvent(supabase, eventToEdit.id)
+      await deleteCustomEvent(browserConnector().gateway, eventToEdit.id)
 
       onSuccess()
       onClose()
@@ -197,7 +197,7 @@ export default function CustomEventModal({
       console.error(err)
       if (err instanceof CustomEventNotAllowedError) {
         setError(t('eventNotAllowed'))
-      } else if (err instanceof Error) {
+      } else if (err instanceof Error && !(err instanceof ConnectorError)) {
         setError(err.message || t('deleteEventError'))
       } else {
         setError(t('deleteEventError'))

@@ -12,7 +12,7 @@ import {
   resolveOrder,
   writtenColumns
 } from '../query'
-import type { Condition, Filter, Gateway, Order, Scalar } from '../types'
+import type { All, Condition, Filter, Gateway, Order, Scalar } from '../types'
 import { toConnectorError } from './errors'
 
 type Rows = Record<string, unknown>[]
@@ -63,8 +63,10 @@ function literal(value: Scalar): string {
 
 const list = (values: readonly Scalar[]) => `(${values.map(literal).join(',')})`
 
-function orTerm(c: Condition): string {
+function orTerm(c: Condition | All): string {
   switch (c.op) {
+    case 'and':
+      return `and(${c.all.map(orTerm).join(',')})`
     case 'eq':
     case 'neq':
     case 'gte':

@@ -1,7 +1,7 @@
 import { tableOf, type Table } from '@/core'
 
 import { ConnectorError } from './errors'
-import type { Condition, Filter, Order, Scalar } from './types'
+import type { All, Condition, Filter, Order, Scalar } from './types'
 
 // What both gateways do to a request before they translate it, so they cannot drift apart.
 
@@ -21,7 +21,10 @@ export const isNull = <C extends string>(column: C) =>
   ({ op: 'isNull', column }) as const
 export const notNull = <C extends string>(column: C) =>
   ({ op: 'notNull', column }) as const
-export const or = <C extends string>(...any: Condition<C>[]) =>
+/** One branch of an `or` whose conditions must all hold: `or(all(a, b), c)`. */
+export const all = <C extends string>(...conditions: Condition<C>[]) =>
+  ({ op: 'and', all: conditions }) as const
+export const or = <C extends string>(...any: (Condition<C> | All<C>)[]) =>
   ({ op: 'or', any }) as const
 
 /** Makes `value` match literally inside a `like` pattern: `like('note', `%${escapeLike(v)}%`)`. */
@@ -56,10 +59,20 @@ export function requireColumns(
 /** Marks a `where` no row can match: the gateway answers without asking the database. */
 export const NO_ROWS = Symbol('no rows')
 
-function simplify(condition: Condition): Condition | typeof NO_ROWS | null {
-  if (condition.op === 'in' && condition.values.length === 0) return NO_ROWS
-  if (condition.op === 'notIn' && condition.values.length === 0) return null
-  return condition
+type Branch = Condition | All
+
+/** `null`: matches every row. */
+function simplify(branch: Branch): Branch | typeof NO_ROWS | null {
+  if (branch.op === 'and') {
+    const parts = branch.all.map(simplify)
+    if (parts.includes(NO_ROWS)) return NO_ROWS
+    const kept = parts.filter((c): c is Condition => c !== null)
+    if (kept.length === 0) return null
+    return kept.length === 1 ? kept[0] : { op: 'and', all: kept }
+  }
+  if (branch.op === 'in' && branch.values.length === 0) return NO_ROWS
+  if (branch.op === 'notIn' && branch.values.length === 0) return null
+  return branch
 }
 
 /**
@@ -77,22 +90,25 @@ export function normalizeWhere(
       requireColumns(tableName, table, [filter.column])
       const simple = simplify(filter)
       if (simple === NO_ROWS) return NO_ROWS
-      if (simple) result.push(simple)
+      if (simple) result.push(simple as Condition)
       continue
     }
     requireColumns(
       tableName,
       table,
-      filter.any.map((c) => c.column)
+      filter.any.flatMap((c) =>
+        c.op === 'and' ? c.all.map((part) => part.column) : [c.column]
+      )
     )
     const any = filter.any.map(simplify)
     // One branch that matches every row makes the whole `or` true.
     if (any.includes(null)) continue
-    const possible = any.filter((c): c is Condition => c !== NO_ROWS)
+    const possible = any.filter((c): c is Branch => c !== NO_ROWS)
     if (possible.length === 0) return NO_ROWS
-    result.push(
-      possible.length === 1 ? possible[0] : { op: 'or', any: possible }
-    )
+    const [only] = possible
+    if (possible.length > 1) result.push({ op: 'or', any: possible })
+    else if (only.op === 'and') result.push(...only.all)
+    else result.push(only)
   }
   return result
 }

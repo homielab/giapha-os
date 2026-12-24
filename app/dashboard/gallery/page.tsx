@@ -1,19 +1,17 @@
 import GalleryClient from '@/components/GalleryClient'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { attachGalleryTags } from '@/services/gallery'
+import { loadHalls } from '@/services/hall'
 import type { Person } from '@/types'
 import {
   GallerySigningError,
   loadGalleryPage,
   parseGalleryPage
 } from '@/utils/gallery'
-import {
-  attachGalleryTags,
-  parseGalleryMember,
-  parseGalleryPhoto
-} from '@/utils/galleryTags'
-import { loadHalls } from '@/utils/hall/load'
+import { parseGalleryMember, parseGalleryPhoto } from '@/utils/galleryTags'
 import { PERSON_PICKER_COLUMNS } from '@/utils/personColumns'
 import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
+import { getGateway } from '@/utils/supabase/gateway'
 import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
 
 export async function generateMetadata() {
@@ -33,8 +31,9 @@ export default async function GalleryPage({
     photo?: string | string[]
   }>
 }) {
-  const [supabase, isAdmin, params] = await Promise.all([
+  const [supabase, gateway, isAdmin, params] = await Promise.all([
     getSupabase(),
+    getGateway(),
     getIsAdmin(),
     searchParams
   ])
@@ -63,7 +62,7 @@ export default async function GalleryPage({
   }
   const { page, pageCount, total } = gallery
   const [items, { data: persons }, { halls }] = await Promise.all([
-    attachGalleryTags(supabase, gallery.items),
+    attachGalleryTags(gateway, gallery.items),
     // Names for the member filter, the tags and the tag picker.
     fetchAllRowsOrThrow<Person>(
       (from, to) =>
@@ -77,7 +76,7 @@ export default async function GalleryPage({
           error: { message: string } | null
         }>
     ),
-    loadHalls(supabase)
+    loadHalls(gateway)
   ])
 
   return (

@@ -1,6 +1,5 @@
 export * from './ceremonies'
 export * from './incense'
-export * from './load'
 export * from './parse'
 export * from './read'
 export * from './scene'

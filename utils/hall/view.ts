@@ -6,8 +6,7 @@ import {
 } from '@/utils/eventHelpers'
 
 import { ceremonyEvents, HALL_EVENT_PREFIX } from './ceremonies'
-import type { HallPerson } from './load'
-import type { Hall, HallCeremony, HallWorshipped } from './types'
+import type { Hall, HallCeremony, HallPerson, HallWorshipped } from './types'
 
 /** "1902–1975", "1902–", "–1975" or "" when neither year is known. */
 export function yearsLabel(

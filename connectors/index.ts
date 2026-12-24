@@ -5,6 +5,12 @@
 // See docs/architecture.md.
 export { ConnectorError, type ConnectorErrorCode } from './errors'
 export {
+  INCENSE_DISABLED,
+  INCENSE_STILL_BURNING,
+  MEMBER_HAS_RELATIONSHIPS
+} from './rules'
+export {
+  all,
   eq,
   escapeLike,
   gte,
@@ -17,6 +23,7 @@ export {
   or
 } from './query'
 export type {
+  All,
   Condition,
   Connector,
   FileStore,

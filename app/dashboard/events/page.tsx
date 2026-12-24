@@ -4,10 +4,10 @@ import EventsList from '@/components/EventsList'
 import MemberDetailModal from '@/components/modal/MemberDetailModal'
 import { MemberListProvider } from '@/context/MemberListContext'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { EVENT_PERSON_COLUMNS, EVENT_PERSON_FILTER } from '@/utils/eventPersons'
-import { loadCeremonyEvents } from '@/utils/hall/load'
-import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
-import { getIsAdmin, getSupabase, getUser } from '@/utils/supabase/queries'
+import { loadEventSources } from '@/services/events'
+import { ceremonyEvents } from '@/utils/hall'
+import { getGateway } from '@/utils/supabase/gateway'
+import { getIsAdmin, getUser } from '@/utils/supabase/queries'
 
 export async function generateMetadata() {
   const { t } = await getServerTranslations()
@@ -15,36 +15,20 @@ export async function generateMetadata() {
 }
 
 export default async function EventsPage() {
-  const [{ t }, supabase, user, isAdmin] = await Promise.all([
+  const [{ t }, gateway, user, isAdmin] = await Promise.all([
     getServerTranslations(),
-    getSupabase(),
+    getGateway(),
     getUser(),
     getIsAdmin()
   ])
 
-  const [personsRes, customEventsRes, ceremonyEvents] = await Promise.all([
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('persons')
-        .select(EVENT_PERSON_COLUMNS)
-        .or(EVENT_PERSON_FILTER)
-        .order('id')
-        .range(from, to)
-    ),
-    fetchAllRowsOrThrow((from, to) =>
-      supabase
-        .from('custom_events')
-        // '*' includes recurrence once the database has the column.
-        .select('*')
-        .order('id')
-        .range(from, to)
-    ),
+  const sources = await loadEventSources(gateway)
+  const persons = sources.persons
+  const customEvents = [
+    ...sources.customEvents,
     // The yearly ceremonies of the ancestral hall.
-    loadCeremonyEvents(supabase)
-  ])
-
-  const persons = personsRes.data || []
-  const customEvents = [...(customEventsRes.data || []), ...ceremonyEvents]
+    ...ceremonyEvents(sources.halls.halls)
+  ]
 
   return (
     <Suspense fallback={null}>
@@ -61,8 +45,8 @@ export default async function EventsPage() {
 
           <main className='mx-auto w-full max-w-3xl flex-1 px-4 sm:px-6 lg:px-8'>
             <EventsList
-              persons={persons ?? []}
-              customEvents={customEvents ?? []}
+              persons={persons}
+              customEvents={customEvents}
               currentUserId={user?.id ?? null}
               isAdmin={Boolean(isAdmin)}
             />

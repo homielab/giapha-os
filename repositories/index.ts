@@ -3,6 +3,29 @@
 // A repository receives its connector as an argument; it does not import connectors/cloud
 // or connectors/local.
 // See docs/architecture.md.
+export {
+  customEventsRepository,
+  type CustomEventRow,
+  type CustomEventsRepository
+} from './customEvents'
+export {
+  familySettingsRepository,
+  type FamilySettingsRepository,
+  type FamilySettingsRow
+} from './familySettings'
+export {
+  galleryRepository,
+  type GalleryItemRow,
+  type GalleryRepository,
+  type GalleryTagRow
+} from './gallery'
+export {
+  hallsRepository,
+  type HallRow,
+  type HallsRepository,
+  type OfferingRow,
+  type OfferingSummary
+} from './halls'
 export { personsRepository, type PersonsRepository } from './persons'
 export {
   privateDetailsRepository,

@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 
 import FamilyIntroduction from '@/components/FamilyIntroduction'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { loadFamilySettings } from '@/utils/familySettings'
-import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
+import { loadFamilySettings } from '@/services/settings'
+import { getGateway } from '@/utils/supabase/gateway'
+import { getIsAdmin } from '@/utils/supabase/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()
@@ -11,12 +12,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FamilyIntroductionPage() {
-  const [{ t }, supabase, isAdmin] = await Promise.all([
+  const [{ t }, gateway, isAdmin] = await Promise.all([
     getServerTranslations(),
-    getSupabase(),
+    getGateway(),
     getIsAdmin()
   ])
-  const { introduction, status } = await loadFamilySettings(supabase)
+  const { introduction, status } = await loadFamilySettings(gateway)
 
   return (
     <main className='mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6 lg:px-8'>

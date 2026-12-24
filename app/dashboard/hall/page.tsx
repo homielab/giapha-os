@@ -18,18 +18,21 @@ import {
 import HallTabs from '@/components/hall/HallTabs'
 import { EmptyState } from '@/components/ui/empty-state'
 import { getServerTranslations } from '@/lib/i18n/server'
+import {
+  loadHallPerson,
+  loadHallPersons,
+  loadHallPhotoRows,
+  loadHalls,
+  loadMyPrayers,
+  loadOfferings
+} from '@/services/hall'
 import { formatIsoDay, vnToday } from '@/utils/dateHelpers'
-import { EVENT_PERSON_COLUMNS } from '@/utils/eventPersons'
+import { signGalleryRows } from '@/utils/gallery'
 import {
   burnProgress,
   ceremonyViews,
   directionsUrl,
   groupOfferings,
-  loadHallPersons,
-  loadHallPhotos,
-  loadHalls,
-  loadMyPrayers,
-  loadOfferings,
   MAX_TABLETS,
   offeringDay,
   renderTime,
@@ -38,12 +41,26 @@ import {
   type CeremonyView,
   type HallPerson
 } from '@/utils/hall'
+import { getGateway } from '@/utils/supabase/gateway'
 import { getIsAdmin, getSupabase, getUser } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()
   return { title: t('hallTitle') }
+}
+
+/** The hall's photos with signed addresses; none when signing fails. */
+async function loadHallPhotos(hallId: string) {
+  const [gateway, supabase] = await Promise.all([getGateway(), getSupabase()])
+  try {
+    const rows = await loadHallPhotoRows(gateway, hallId)
+    const items = await signGalleryRows(supabase, rows)
+    return items.filter((item) => item.image_url)
+  } catch (err) {
+    console.error('Cannot load hall photos:', err)
+    return []
+  }
 }
 
 const MAIN = 'mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:px-8'
@@ -53,14 +70,14 @@ export default async function HallPage({
 }: {
   searchParams: Promise<{ gio?: string | string[] }>
 }) {
-  const [{ t, locale }, supabase, isAdmin, user, params] = await Promise.all([
+  const [{ t, locale }, gateway, isAdmin, user, params] = await Promise.all([
     getServerTranslations(),
-    getSupabase(),
+    getGateway(),
     getIsAdmin(),
     getUser(),
     searchParams
   ])
-  const { halls, status } = await loadHalls(supabase)
+  const { halls, status } = await loadHalls(gateway)
   const hall = halls[0]
 
   if (!hall)
@@ -102,21 +119,14 @@ export default async function HallPage({
   const gio =
     typeof params.gio === 'string' && isUuid(params.gio) ? params.gio : null
   const [persons, offerings, photos, prayers] = await Promise.all([
-    loadHallPersons(supabase, hall),
-    loadOfferings(supabase, hall.id),
-    loadHallPhotos(supabase, hall.id),
-    loadMyPrayers(supabase)
+    loadHallPersons(gateway, hall),
+    loadOfferings(gateway, hall.id),
+    loadHallPhotos(hall.id),
+    loadMyPrayers(gateway)
   ])
   // The member whose death anniversary brought the visitor here.
   let visited: HallPerson | null = gio ? (persons.get(gio) ?? null) : null
-  if (gio && !visited) {
-    const { data } = await supabase
-      .from('persons')
-      .select(`${EVENT_PERSON_COLUMNS}, generation`)
-      .eq('id', gio)
-      .maybeSingle()
-    visited = (data as unknown as HallPerson | null) ?? null
-  }
+  if (gio && !visited) visited = await loadHallPerson(gateway, gio)
 
   const worshippedPersons = hall.worshipped.flatMap((w) => {
     const person = w.personId ? persons.get(w.personId) : undefined

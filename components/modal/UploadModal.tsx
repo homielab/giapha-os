@@ -12,16 +12,14 @@ import UploadTagField from '@/components/modal/UploadTagField'
 import { useFilePreview } from '@/hooks/useFilePreview'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { GalleryTagsNotSavedError, saveGalleryTags } from '@/services/gallery'
 import type { GalleryItem, Person } from '@/types'
 import { isUploadFormDirty, uploadFormValuesFrom } from '@/utils/formDirty'
 import { saveGalleryItem } from '@/utils/gallery'
-import {
-  GalleryTagsNotSavedError,
-  sameIds,
-  saveGalleryTags
-} from '@/utils/galleryTags'
+import { sameIds } from '@/utils/galleryTags'
 import { resizeGalleryImage } from '@/utils/image'
 import { validateGallerySource } from '@/utils/imageUpload'
+import { browserConnector } from '@/utils/supabase/browserConnector'
 import { createClient } from '@/utils/supabase/client'
 import { InvalidImageError, uploadGalleryImage } from '@/utils/supabase/storage'
 import { getGalleryStoragePath } from '@/utils/supabase/storage-path'
@@ -160,7 +158,7 @@ export default function UploadModal({
       if (!sameIds(personIds, initial.personIds ?? [])) {
         try {
           if (!savedId) throw new GalleryTagsNotSavedError('no photo id')
-          await saveGalleryTags(supabase, savedId, personIds)
+          await saveGalleryTags(browserConnector().gateway, savedId, personIds)
         } catch (tagError) {
           console.error('Gallery tags not saved', tagError)
           alert(t('galleryTagsNotSaved'))

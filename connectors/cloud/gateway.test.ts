@@ -7,7 +7,18 @@ import {
 } from '@/utils/testing/fakeSupabase'
 
 import { ConnectorError } from '../errors'
-import { eq, gte, isIn, isNull, like, neq, notIn, notNull, or } from '../query'
+import {
+  all,
+  eq,
+  gte,
+  isIn,
+  isNull,
+  like,
+  neq,
+  notIn,
+  notNull,
+  or
+} from '../query'
 import { createCloudGateway } from './gateway'
 
 const A = '11111111-1111-4111-8111-111111111111'
@@ -53,7 +64,8 @@ describe('cloud gateway', () => {
           notIn('gender', ['male']),
           isNull('note'),
           notNull('note'),
-          eq('is_deceased', true)
+          eq('is_deceased', true),
+          all(notNull('birth_month'), notNull('birth_day'))
         )
       ]
     })
@@ -69,7 +81,7 @@ describe('cloud gateway', () => {
       [
         'or',
         '',
-        'note.eq."x, y (z)",full_name.like."a\\\\%b_",birth_year.in.(1,2),gender.not.in.("male"),note.is.null,note.not.is.null,is_deceased.eq.true'
+        'note.eq."x, y (z)",full_name.like."a\\\\%b_",birth_year.in.(1,2),gender.not.in.("male"),note.is.null,note.not.is.null,is_deceased.eq.true,and(birth_month.not.is.null,birth_day.not.is.null)'
       ]
     ])
   })

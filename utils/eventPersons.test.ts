@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
 import { computeEvents } from './eventHelpers'
-import { EVENT_PERSON_FILTER, hasEventDate } from './eventPersons'
+import { hasEventDate } from './eventPersons'
 
 type PersonInput = Parameters<typeof computeEvents>[0][number]
 
@@ -73,11 +73,5 @@ describe('event person filter', () => {
     expect(ids).not.toContain('year-only')
     expect(ids).not.toContain('lunar-day-only')
     expect(ids).not.toContain('deceased-no-date')
-  })
-
-  test('the PostgREST filter has one clause per date pair', () => {
-    expect(EVENT_PERSON_FILTER).toBe(
-      'and(birth_month.not.is.null,birth_day.not.is.null),and(death_lunar_month.not.is.null,death_lunar_day.not.is.null),and(death_month.not.is.null,death_day.not.is.null)'
-    )
   })
 })

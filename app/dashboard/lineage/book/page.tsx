@@ -3,13 +3,13 @@ import type { Metadata } from 'next'
 import LineageBookView from '@/components/lineage/LineageBookView'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
+import { loadFamilySettings } from '@/services/settings'
 import { Relationship } from '@/types'
 import { vnToday } from '@/utils/dateHelpers'
-import { loadFamilySettings } from '@/utils/familySettings'
 import { buildLineageBook, type LineageBookPerson } from '@/utils/lineageBook'
 import { RELATIONSHIP_FIELDS } from '@/utils/personColumns'
 import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
+import { getIsAdmin } from '@/utils/supabase/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()
@@ -18,9 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LineageBookPage() {
-  const [{ t }, supabase, gateway, isAdmin] = await Promise.all([
+  const [{ t }, gateway, isAdmin] = await Promise.all([
     getServerTranslations(),
-    getSupabase(),
     getGateway(),
     getIsAdmin()
   ])
@@ -31,7 +30,7 @@ export default async function LineageBookPage() {
       LineageBookPerson[]
     >,
     relationshipsRepository(gateway).listByCreation(RELATIONSHIP_FIELDS),
-    loadFamilySettings(supabase)
+    loadFamilySettings(gateway)
   ])
 
   // RELATIONSHIP_FIELDS leaves out note/updated_at; no view reads them.

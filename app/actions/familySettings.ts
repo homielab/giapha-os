@@ -3,12 +3,14 @@
 import { revalidatePath } from 'next/cache'
 
 import { getServerTranslations } from '@/lib/i18n/server'
-import { isMissingTable, MAX_INTRODUCTION } from '@/utils/familySettings'
+import { saveFamilySettings } from '@/services/settings'
+import { MAX_INTRODUCTION } from '@/utils/familySettings'
 import {
   parseKinshipTerms,
   type KinshipTermMap
 } from '@/utils/kinshipCustomTerms'
-import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
+import { getGateway } from '@/utils/supabase/gateway'
+import { getIsAdmin } from '@/utils/supabase/queries'
 
 type SaveResult = { error?: string }
 
@@ -21,18 +23,10 @@ async function saveSettings(
   ])
   if (!isAdmin) return { error: t('dataAccessDenied') }
 
-  const supabase = await getSupabase()
-  const { data, error } = await supabase
-    .from('family_settings')
-    .update(values)
-    .eq('id', 1)
-    .select('id')
-  if (isMissingTable(error)) return { error: t('familySettingsUpgrade') }
-  // Row-level security refuses an update by changing no row.
-  if (error || !data?.length) {
-    if (error) console.error('Failed to save family settings:', error.message)
-    return { error: t('familySettingsSaveFailed') }
-  }
+  const saved = await saveFamilySettings(await getGateway(), values)
+  if (saved === 'missing') return { error: t('familySettingsUpgrade') }
+  // Nothing was changed: the user may not, or the write failed.
+  if (saved !== 'ok') return { error: t('familySettingsSaveFailed') }
   return {}
 }
 

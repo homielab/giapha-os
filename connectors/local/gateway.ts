@@ -57,7 +57,14 @@ function whereSql(table: Table, where: readonly Filter[]): Sql {
   if (where.length === 0) return { text: '', params: [] }
   const parts = where.map((f): Sql => {
     if (f.op !== 'or') return conditionSql(table, f)
-    const any = f.any.map((c) => conditionSql(table, c))
+    const any = f.any.map((c): Sql => {
+      if (c.op !== 'and') return conditionSql(table, c)
+      const parts = c.all.map((part) => conditionSql(table, part))
+      return {
+        text: `(${parts.map((s) => s.text).join(' AND ')})`,
+        params: parts.flatMap((s) => s.params)
+      }
+    })
     return {
       text: `(${any.map((s) => s.text).join(' OR ')})`,
       params: any.flatMap((s) => s.params)

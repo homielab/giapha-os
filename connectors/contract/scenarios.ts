@@ -5,6 +5,7 @@ import { personsRepository, relationshipsRepository } from '@/repositories'
 
 import { ConnectorError, type ConnectorErrorCode } from '../errors'
 import {
+  all,
   eq,
   escapeLike,
   gte,
@@ -228,6 +229,27 @@ export function describeGatewayContract(
           'An'
         ])
         expect(await found(or(isIn('id', [])))).toEqual([])
+      })
+
+      test('a branch of or can need several conditions at once', async () => {
+        expect(
+          await found(
+            or(
+              all(gte('birth_year', 1975), like('full_name', '%B%')),
+              all(isNull('birth_year'), notNull('note'))
+            )
+          )
+        ).toEqual(['Binh', 'Dung'])
+        // A branch that can match nothing is dropped, one without conditions matches all.
+        expect(
+          await found(or(all(isIn('id', []), notNull('id')), eq('id', ids.An)))
+        ).toEqual(['An'])
+        expect(
+          await found(or(all(notIn('id', [])), eq('id', ids.An)))
+        ).toHaveLength(4)
+        expect(await found(or(all(eq('id', ids.An), notNull('id'))))).toEqual([
+          'An'
+        ])
       })
 
       test('like matches case-sensitively and escapes its wildcards', async () => {

@@ -43,7 +43,7 @@ Arrows point down only, and only `connectors/` knows which database is in use:
 
 ## The gateway
 
-`connectors/types.ts` is the interface both data sources implement: `select`, `count`, `insert`, `update`, `remove` and `upsert` on one table, with structured filters (`eq`, `neq`, `gte`, `like`, `isIn`, `notIn`, `isNull`, `notNull`, `or`), an order and a limit. No SQL and no PostgREST filter string crosses it. Failures are a `ConnectorError` with a `code` (`unique`, `foreign_key`, `permission`…) that means the same on both.
+`connectors/types.ts` is the interface both data sources implement: `select`, `count`, `insert`, `update`, `remove` and `upsert` on one table, with structured filters (`eq`, `neq`, `gte`, `like`, `isIn`, `notIn`, `isNull`, `notNull`, `or`, and `all` for a branch of `or` that needs several conditions at once), an order and a limit. No SQL and no PostgREST filter string crosses it. Failures are a `ConnectorError` with a `code` (`unique`, `foreign_key`, `permission`…) that means the same on both; a business rule the database enforces itself answers with the code `rule` and its name in `rule` (`connectors/rules.ts`).
 
 ```ts
 import { eq } from '@/connectors'
@@ -77,7 +77,7 @@ In a server component or a server action of the web version, `getGateway()` and 
 - A write returns the rows it changed. Zero rows is not an error for the database (the row is gone, someone else changed it, or a policy refused it), so the service decides: the repository returns `null` or `false`, and the service throws one of `utils/writeErrors.ts` (`PersonNotUpdatedError`, `PersonChangedError`, `PersonNotDeletedError`, `PersonOrphanedError`…).
 - "Only if nobody changed it meanwhile" is a filter of the write, not a read before it: `personsRepository(gateway).update(id, changes, { expected: { updated_at } })`.
 - An operation of several steps undoes what it can when a later step fails (a new person whose link failed is removed again) and says so when it can't.
-- Members and relationships are written by `services/members/` and `services/relationships/`. Their tests run on a real SQLite database: `openSqlite()` in `connectors/testing/sqlite.ts` gives a connector with an empty migrated database, and `intercept()` makes chosen calls fail or change nothing.
+- Members and relationships are written by `services/members/` and `services/relationships/`; custom events, family settings, ancestral halls with their incense offerings, and gallery tags are read and written by `services/events/`, `services/settings/`, `services/hall/` and `services/gallery/`. Their tests run on a real SQLite database: `openSqlite()` in `connectors/testing/sqlite.ts` gives a connector with an empty migrated database, and `intercept()` makes chosen calls fail or change nothing.
 
 ## Where does my code go?
 

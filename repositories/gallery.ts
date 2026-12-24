@@ -1,0 +1,56 @@
+import { eq, isIn, type Gateway } from '@/connectors'
+import type { Row } from '@/core'
+
+export type GalleryItemRow = Row<'gallery_items'>
+export type GalleryTagRow = Row<'gallery_item_persons'>
+
+/** Photos and the members tagged in them. */
+export function galleryRepository(gateway: Gateway) {
+  return {
+    /** The newest photos marked as a hall's. */
+    listOfHall(hallId: string, limit: number): Promise<GalleryItemRow[]> {
+      return gateway.select('gallery_items', {
+        where: [eq('hall_id', hallId)],
+        orderBy: [
+          { column: 'event_date', descending: true, nulls: 'last' },
+          { column: 'created_at', descending: true }
+        ],
+        limit
+      })
+    },
+
+    /** The tags of the given photos, ordered by photo then member. */
+    listTags(itemIds: readonly string[]): Promise<GalleryTagRow[]> {
+      return gateway.select('gallery_item_persons', {
+        where: [isIn('gallery_item_id', itemIds)]
+      })
+    },
+
+    /** The ids of the members tagged in one photo. */
+    async listTagged(itemId: string): Promise<string[]> {
+      const rows = await gateway.select('gallery_item_persons', {
+        columns: ['person_id'],
+        where: [eq('gallery_item_id', itemId)]
+      })
+      return rows.map((row) => row.person_id)
+    },
+
+    /** How many tags were removed: 0 when the user may not remove them. */
+    async removeTags(itemId: string, personIds: readonly string[]) {
+      const rows = await gateway.remove('gallery_item_persons', [
+        eq('gallery_item_id', itemId),
+        isIn('person_id', personIds)
+      ])
+      return rows.length
+    },
+
+    async addTags(itemId: string, personIds: readonly string[]) {
+      await gateway.insert(
+        'gallery_item_persons',
+        personIds.map((person_id) => ({ gallery_item_id: itemId, person_id }))
+      )
+    }
+  }
+}
+
+export type GalleryRepository = ReturnType<typeof galleryRepository>

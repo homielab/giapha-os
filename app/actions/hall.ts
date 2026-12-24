@@ -2,33 +2,22 @@
 
 import { revalidatePath } from 'next/cache'
 
+import { ConnectorError } from '@/connectors'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { hallsRepository } from '@/repositories'
+import { offerIncense as recordOffering } from '@/services/hall'
 import { vnToday } from '@/utils/dateHelpers'
-import { EVENT_PERSON_COLUMNS } from '@/utils/eventPersons'
-import { isMissingTable } from '@/utils/familySettings'
-import {
-  INCENSE_BURN_MS,
-  MAX_OFFERED_BY,
-  MAX_PRAYER,
-  offeringFromRow
-} from '@/utils/hall/incense'
-import {
-  HALLS_TABLE,
-  loadHallPersons,
-  OFFERINGS_TABLE,
-  PRAYERS_TABLE,
-  type HallPerson
-} from '@/utils/hall/load'
+import { MAX_OFFERED_BY, MAX_PRAYER } from '@/utils/hall/incense'
 import { cleanText, parseHallInput, type HallError } from '@/utils/hall/parse'
-import { hallFromRow } from '@/utils/hall/read'
 import { sceneOccasion } from '@/utils/hall/scene'
-import type { HallInput, IncenseOffering } from '@/utils/hall/types'
-import {
-  hasErrorCode,
-  INCENSE_DISABLED,
-  INCENSE_STILL_BURNING
-} from '@/utils/supabase/databaseRules'
-import { getIsAdmin, getSupabase, getUser } from '@/utils/supabase/queries'
+import type {
+  Hall,
+  HallInput,
+  HallPerson,
+  IncenseOffering
+} from '@/utils/hall/types'
+import { getGateway } from '@/utils/supabase/gateway'
+import { getIsAdmin, getUser } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 
 type Translate = Awaited<ReturnType<typeof getServerTranslations>>['t']
@@ -65,28 +54,30 @@ export async function saveHall(
   const parsed = parseHallInput(input)
   if ('error' in parsed) return { error: hallErrorMessage(parsed.error, t) }
 
-  const supabase = await getSupabase()
+  const halls = hallsRepository(await getGateway())
   const id = typeof input?.id === 'string' && isUuid(input.id) ? input.id : null
-  const { data, error } = id
-    ? await supabase
-        .from(HALLS_TABLE)
-        .update(parsed.row)
-        .eq('id', id)
-        .select('id')
-    : await supabase.from(HALLS_TABLE).insert([parsed.row]).select('id')
-  if (isMissingTable(error)) return { error: t('hallUpgrade') }
-  // Row-level security refuses a write by changing no row.
-  if (error || !data?.length) {
-    if (error) console.error('Failed to save the hall:', error.message)
-    return { error: t('hallSaveFailed') }
+  let savedId: string | null
+  try {
+    // Changing no row means the user may not, or the hall is gone.
+    savedId = id
+      ? (await halls.update(id, parsed.row))
+        ? id
+        : null
+      : await halls.create(parsed.row)
+  } catch (error) {
+    if (error instanceof ConnectorError && error.code === 'missing_table')
+      return { error: t('hallUpgrade') }
+    console.error('Failed to save the hall:', error)
+    savedId = null
   }
+  if (!savedId) return { error: t('hallSaveFailed') }
   for (const path of HALL_PATHS) revalidatePath(path)
-  return { id: data[0].id as string }
+  return { id: savedId }
 }
 
 /** Today's ceremonies and death anniversaries at the hall, as one label. */
 function occasionLabel(
-  hall: ReturnType<typeof hallFromRow>,
+  hall: Hall,
   persons: HallPerson[],
   t: Translate
 ): string {
@@ -113,10 +104,10 @@ export async function offerIncense(input: {
   prayer?: string
   forPersonId?: string | null
 }): Promise<{ error?: string; offering?: IncenseOffering }> {
-  const [{ t }, user, supabase] = await Promise.all([
+  const [{ t }, user, gateway] = await Promise.all([
     getServerTranslations(),
     getUser(),
-    getSupabase()
+    getGateway()
   ])
   if (!user) return { error: t('hallOfferFailed') }
   if (!input || !isUuid(String(input.hallId)))
@@ -130,80 +121,20 @@ export async function offerIncense(input: {
   if (prayer.length > MAX_PRAYER)
     return { error: t('hallErrTooLong', { max: MAX_PRAYER }) }
 
-  const { data: hallRow, error: hallError } = await supabase
-    .from(HALLS_TABLE)
-    .select('*')
-    .eq('id', input.hallId)
-    .maybeSingle()
-  if (hallError || !hallRow) return { error: t('hallOfferFailed') }
-  const hall = hallFromRow(hallRow)
-  if (!hall.incenseEnabled) return { error: t('hallOfferDisabled') }
-
-  // The member's latest offering at this hall, lit at or after `since`.
-  const ownOffering = (since?: string) => {
-    const query = supabase
-      .from(OFFERINGS_TABLE)
-      .select('id, user_id, offered_by, occasion, lit_at')
-      .eq('hall_id', hall.id)
-      .eq('user_id', user.id)
-    return (since ? query.gte('lit_at', since) : query)
-      .order('lit_at', { ascending: false })
-      .limit(1)
-  }
-  const { data: burning, error: burningError } = await ownOffering(
-    new Date(Date.now() - INCENSE_BURN_MS).toISOString()
-  )
-  if (burningError) return { error: t('hallOfferFailed') }
-  if (burning?.length) return { offering: offeringFromRow(burning[0]) }
-
-  const persons = [...(await loadHallPersons(supabase, hall)).values()]
-  const forPersonId = input.forPersonId
-  if (
-    typeof forPersonId === 'string' &&
-    isUuid(forPersonId) &&
-    !persons.some((p) => p.id === forPersonId)
-  ) {
-    const { data: person } = await supabase
-      .from('persons')
-      .select(`${EVENT_PERSON_COLUMNS}, generation`)
-      .eq('id', forPersonId)
-      .maybeSingle()
-    if (person) persons.push(person as unknown as HallPerson)
-  }
-
-  const { data, error } = await supabase
-    .from(OFFERINGS_TABLE)
-    .insert([
-      {
-        hall_id: hall.id,
-        user_id: user.id,
-        offered_by: name,
-        occasion: occasionLabel(hall, persons, t)
-      }
-    ])
-    .select('id, user_id, offered_by, occasion, lit_at')
-  // The database checks both rules again and sets the time itself; these
-  // answers come when something changed since the checks above.
-  if (hasErrorCode(error, INCENSE_DISABLED))
-    return { error: t('hallOfferDisabled') }
-  if (hasErrorCode(error, INCENSE_STILL_BURNING)) {
-    const { data: latest } = await ownOffering()
-    if (latest?.length) return { offering: offeringFromRow(latest[0]) }
-  }
-  if (error || !data?.length) {
-    if (error) console.error('Failed to record an offering:', error.message)
-    return { error: t('hallOfferFailed') }
-  }
-  const offering = offeringFromRow(data[0])
-
-  // The offering stands without its prayer: a failure here is only logged.
-  if (prayer) {
-    const { error: prayerError } = await supabase
-      .from(PRAYERS_TABLE)
-      .insert([{ offering_id: offering.id, user_id: user.id, prayer }])
-    if (prayerError)
-      console.error('Failed to save a prayer:', prayerError.message)
-  }
-  revalidatePath('/dashboard/hall')
-  return { offering }
+  const result = await recordOffering(gateway, {
+    hallId: input.hallId,
+    userId: user.id,
+    name,
+    prayer,
+    forPersonId: input.forPersonId,
+    occasion: (hall, persons) => occasionLabel(hall, persons, t)
+  })
+  if (!('offering' in result))
+    return {
+      error: t(
+        result.status === 'disabled' ? 'hallOfferDisabled' : 'hallOfferFailed'
+      )
+    }
+  if (result.status === 'offered') revalidatePath('/dashboard/hall')
+  return { offering: result.offering }
 }

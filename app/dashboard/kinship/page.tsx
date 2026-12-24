@@ -5,9 +5,9 @@ import KinshipFinder from '@/components/KinshipFinder'
 import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
+import { loadFamilySettings } from '@/services/settings'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 import { signAvatarUrls } from '@/utils/avatarSigning'
-import { loadFamilySettings } from '@/utils/familySettings'
 import { getGateway } from '@/utils/supabase/gateway'
 import { getProfile, getSupabase } from '@/utils/supabase/queries'
 
@@ -39,7 +39,7 @@ export default async function KinshipPage() {
       'updated_at'
     ]),
     relationshipsRepository(gateway).list(['type', 'person_a', 'person_b']),
-    loadFamilySettings(supabase)
+    loadFamilySettings(gateway)
   ])
 
   const isAdmin = profile?.is_active && profile.role === 'admin'

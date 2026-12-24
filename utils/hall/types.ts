@@ -1,3 +1,6 @@
+import type { PersonRow } from '@/core'
+import { EVENT_PERSON_FIELDS } from '@/utils/eventPersons'
+
 export const HALL_KINDS = ['main', 'branch', 'family'] as const
 export type HallKind = (typeof HALL_KINDS)[number]
 
@@ -100,3 +103,12 @@ export interface IncenseOffering {
   /** ISO time the incense was lit. */
   litAt: string
 }
+
+/** Columns of a member the hall reads: the ones events are computed from, and the generation. */
+export const HALL_PERSON_FIELDS = [
+  ...EVENT_PERSON_FIELDS,
+  'generation'
+] as const
+
+/** A member as the hall shows them. */
+export type HallPerson = Pick<PersonRow, (typeof HALL_PERSON_FIELDS)[number]>

@@ -758,7 +758,7 @@ describe('ancestral hall actions', () => {
     currentUser = { id: USER }
     respond = (call) =>
       call.table === 'ancestral_halls'
-        ? { data: hallRow({ incense_enabled: false }) }
+        ? { data: [hallRow({ incense_enabled: false })] }
         : { data: [] }
     expect(await offerIncense({ hallId: HALL, name: 'Minh' })).toEqual({
       error: vi.hallOfferDisabled
@@ -769,7 +769,7 @@ describe('ancestral hall actions', () => {
   test('records the offering in the name given, and the prayer apart', async () => {
     currentUser = { id: USER }
     respond = (call) => {
-      if (call.table === 'ancestral_halls') return { data: hallRow() }
+      if (call.table === 'ancestral_halls') return { data: [hallRow()] }
       if (call.op === 'insert') return { data: [offered('o-1')] }
       return { data: [] }
     }
@@ -796,7 +796,7 @@ describe('ancestral hall actions', () => {
     currentUser = { id: USER }
     let code = 'GP002'
     respond = (call) => {
-      if (call.table === 'ancestral_halls') return { data: hallRow() }
+      if (call.table === 'ancestral_halls') return { data: [hallRow()] }
       if (call.op === 'insert') return { error: { message: 'refused', code } }
       // Nothing burning before the insert, the other request's offering after.
       return calls.some((earlier) => earlier.op === 'insert')
@@ -812,7 +812,7 @@ describe('ancestral hall actions', () => {
   test('incense still burning is kept: no second offering', async () => {
     currentUser = { id: USER }
     respond = (call) => {
-      if (call.table === 'ancestral_halls') return { data: hallRow() }
+      if (call.table === 'ancestral_halls') return { data: [hallRow()] }
       if (call.table === 'hall_incense_offerings')
         return { data: [offered('o-burning')] }
       return { data: [] }

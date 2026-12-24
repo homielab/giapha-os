@@ -2,10 +2,12 @@ import type { Metadata } from 'next'
 
 import HallEditForm from '@/components/hall/HallEditForm'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { loadHalls } from '@/services/hall'
 import type { Person } from '@/types'
-import { emptyHallInput, loadHalls } from '@/utils/hall'
+import { emptyHallInput } from '@/utils/hall'
 import { PERSON_PICKER_COLUMNS } from '@/utils/personColumns'
 import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
+import { getGateway } from '@/utils/supabase/gateway'
 import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,7 +34,7 @@ export default async function HallEditPage() {
       </main>
     )
 
-  const { halls, status } = await loadHalls(supabase)
+  const { halls, status } = await loadHalls(await getGateway())
   if (status !== 'ok')
     return (
       <main className={main}>

@@ -1,8 +1,10 @@
 import {
+  all,
   eq,
   isIn,
   isNull,
   notNull,
+  or,
   type Gateway,
   type Where
 } from '@/connectors'
@@ -92,6 +94,23 @@ export function personsRepository(gateway: Gateway) {
           notNull('death_lunar_year'),
           notNull('death_lunar_month'),
           notNull('death_lunar_day')
+        ]
+      })
+    },
+
+    /**
+     * The members who can produce an event: a solar birth day and month, or a death day and
+     * month, lunar or solar (the lunar date is derived from the solar one).
+     */
+    listWithEventDates<K extends Column = Column>(columns?: readonly K[]) {
+      return gateway.select('persons', {
+        columns,
+        where: [
+          or(
+            all(notNull('birth_month'), notNull('birth_day')),
+            all(notNull('death_lunar_month'), notNull('death_lunar_day')),
+            all(notNull('death_month'), notNull('death_day'))
+          )
         ]
       })
     },
