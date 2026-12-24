@@ -111,3 +111,39 @@ export interface Gateway {
     options: UpsertOptions<T, K>
   ): Promise<Picked<T, K>[]>
 }
+
+/** One member of `Procedures.updateGenerations`: a column changes only when its key is present. */
+export interface GenerationUpdate {
+  id: string
+  generation?: number | null
+  birth_order?: number | null
+  is_in_law?: boolean
+}
+
+/**
+ * Operations the data source runs as one transaction. Each rejects with a `ConnectorError`;
+ * `missing_procedure` means the database is older than the app.
+ */
+export interface Procedures {
+  /** Changes every listed member or none; resolves to how many were changed. */
+  updateGenerations(updates: readonly GenerationUpdate[]): Promise<number>
+}
+
+/** The files kept next to the data, by bucket (`avatars`…) and path inside it. */
+export interface FileStore {
+  /** Stores the file, replacing one already at that path. */
+  upload(
+    bucket: string,
+    path: string,
+    file: Blob,
+    options: { contentType: string }
+  ): Promise<void>
+  remove(bucket: string, paths: readonly string[]): Promise<void>
+}
+
+/** Everything one data source offers. */
+export interface Connector {
+  gateway: Gateway
+  files: FileStore
+  procedures: Procedures
+}

@@ -1,6 +1,6 @@
-import { SupabaseClient } from '@supabase/supabase-js'
-
-import { BulkChildRow } from '@/components/relationship/relationshipTypes'
+import type { BulkChildRow } from '@/components/relationship/relationshipTypes'
+import type { Gateway } from '@/connectors'
+import { personsRepository, relationshipsRepository } from '@/repositories'
 import { vnToday } from '@/utils/dateHelpers'
 import { checkTextLength, MAX_NAME } from '@/utils/limits'
 import { memberSearchCache } from '@/utils/memberSearchCache'
@@ -82,7 +82,7 @@ type ChildOutcome =
 // counts as created when every parent link is saved; when a link fails the
 // new person is removed again (its links go with it, ON DELETE CASCADE).
 async function createChildWithParents(
-  supabase: SupabaseClient,
+  gateway: Gateway,
   { child, parentId, otherParentId, parentGeneration }: BulkChildInput
 ): Promise<ChildOutcome> {
   const personPayload: {
@@ -107,18 +107,10 @@ async function createChildWithParents(
   if (birthOrder != null) personPayload.birth_order = birthOrder
 
   try {
-    const { data: newPersonData, error: insertError } = await supabase
-      .from('persons')
-      .insert(personPayload)
-      .select('id')
-      .single()
-
-    if (insertError || !newPersonData) {
-      return {
-        ok: false,
-        error: insertError ? errorMessage(insertError) : 'no id returned',
-        orphaned: false
-      }
+    const persons = personsRepository(gateway)
+    const newPersonData = await persons.create(personPayload)
+    if (!newPersonData) {
+      return { ok: false, error: 'no id returned', orphaned: false }
     }
 
     const newChildId: string = newPersonData.id
@@ -129,26 +121,23 @@ async function createChildWithParents(
       parentIds.push(otherParentId)
     }
 
-    const { error: linkError } = await supabase.from('relationships').insert(
-      parentIds.map((id) => ({
-        person_a: id,
-        person_b: newChildId,
-        type: 'biological_child'
-      }))
-    )
-    if (!linkError) return { ok: true }
-
-    // RLS turns a refused delete into "0 rows", so check what was removed.
-    const { data: removed, error: removeError } = await supabase
-      .from('persons')
-      .delete()
-      .eq('id', newChildId)
-      .select('id')
-    return {
-      ok: false,
-      error: errorMessage(linkError),
-      orphaned: removeError != null || !removed || removed.length === 0
+    let linkError: unknown
+    try {
+      await relationshipsRepository(gateway).create(
+        parentIds.map((id) => ({
+          person_a: id,
+          person_b: newChildId,
+          type: 'biological_child' as const
+        }))
+      )
+      return { ok: true }
+    } catch (err) {
+      linkError = err
     }
+
+    // A refused delete removes no row and raises no error, so check it.
+    const removed = await persons.remove(newChildId).catch(() => false)
+    return { ok: false, error: errorMessage(linkError), orphaned: !removed }
   } catch (err) {
     return { ok: false, error: errorMessage(err), orphaned: false }
   }
@@ -158,7 +147,7 @@ async function createChildWithParents(
 // avoid firing every insert at once from the browser). Returns how many
 // children were created with their parent links, and the rows that failed.
 export async function bulkCreateChildren(
-  supabase: SupabaseClient,
+  gateway: Gateway,
   input: {
     children: BulkChildRow[]
     parentId: string
@@ -197,7 +186,7 @@ export async function bulkCreateChildren(
 
     const results = await Promise.all(
       batch.map((child) =>
-        createChildWithParents(supabase, {
+        createChildWithParents(gateway, {
           child,
           parentId,
           otherParentId,

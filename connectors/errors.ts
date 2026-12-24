@@ -17,6 +17,8 @@ export type ConnectorErrorCode =
   | 'missing_table'
   /** A column does not exist: the database is older than the app, or the name is wrong. */
   | 'missing_column'
+  /** A database procedure does not exist: the database is older than the app. */
+  | 'missing_procedure'
   /** The signed-in user may not do this. */
   | 'permission'
   /** A business rule enforced by the database refused it; `rule` names it (`GP001`…). */

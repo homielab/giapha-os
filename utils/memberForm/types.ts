@@ -1,62 +1,8 @@
-import { SupabaseClient } from '@supabase/supabase-js'
-
+import type { Connector } from '@/connectors'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
+import type { SaveMemberOptions } from '@/services/members'
 import { Person } from '@/types'
 import { DeathDateValues, MemberFormFields } from '@/utils/memberFormHelpers'
-
-export interface SaveMemberOptions {
-  supabase: SupabaseClient
-  isEditing: boolean
-  initialData?: Person
-  fields: MemberFormFields
-  /** Normalized death-date values after solar/lunar reconciliation. */
-  deathValues: {
-    day: number | ''
-    month: number | ''
-    year: number | ''
-    lunarDay: number | ''
-    lunarMonth: number | ''
-    lunarYear: number | ''
-  }
-  /** Avatar path scratch value maintained by the form (submit-only data). */
-  avatarUrl: string
-  avatarFile: File | null
-  removeExistingAvatar: boolean
-  isAdmin: boolean
-  /**
-   * False when the private details could not be read for this form: they are
-   * then left exactly as stored (no upsert, and above all no delete).
-   * Defaults to true.
-   */
-  privateLoaded?: boolean
-  privateFields: {
-    phoneNumber: string
-    occupation: string
-    currentResidence: string
-  }
-  hasGenerationChanged: boolean
-  updateDescendantGenerations: boolean
-}
-
-export interface SaveMemberResult {
-  /** The saved person's ID (undefined when the insert returned none). */
-  personId: string | undefined
-  /**
-   * Set when the member was saved but shifting the descendants' generations
-   * failed; the form shows it as a warning instead of a success.
-   */
-  generationUpdateError: string | null
-  /**
-   * Only for a newly created member: messages of the steps after the insert
-   * (avatar upload, private details) that failed. The person already exists,
-   * so the form must switch to editing it instead of creating it again.
-   */
-  warnings: string[]
-  /** The row just inserted (set only when this call created the member). */
-  createdPerson?: Person
-  /** `updated_at` of the person row after this save (edit or create). */
-  savedUpdatedAt?: string
-}
 
 export interface MemberSaveWarning {
   message: string
@@ -64,7 +10,10 @@ export interface MemberSaveWarning {
 }
 
 export interface MemberFormSubmitContext {
-  supabase: SupabaseClient
+  /** Where the member is saved. */
+  connector: Pick<Connector, 'gateway' | 'files'>
+  /** Shifts the generation of everyone below a member (the server action). */
+  shiftDescendantGenerations: SaveMemberOptions['shiftDescendantGenerations']
   router: { push: (url: string) => void; refresh: () => void }
   t: (key: TranslationKey, values?: TranslationValues) => string
   isEditing: boolean

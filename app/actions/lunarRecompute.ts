@@ -4,19 +4,15 @@ import { revalidatePath } from 'next/cache'
 
 import { getServerTranslations } from '@/lib/i18n/server'
 import {
-  findLunarMismatches,
-  LUNAR_RECOMPUTE_COLUMNS,
+  applyLunarRecompute as applyRecompute,
+  listLunarMismatches
+} from '@/services/members'
+import {
   parseRecomputeIds,
-  type LunarRecomputeRow,
-  type LunarRecomputeSource
+  type LunarRecomputeRow
 } from '@/utils/lunarRecompute'
-import { fetchAllRows } from '@/utils/supabase/fetchAll'
-import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
-
-// Ids per `.in()` filter, kept short enough for the request URL.
-const ID_CHUNK = 200
-// Row updates sent at the same time.
-const UPDATE_CONCURRENCY = 20
+import { getGateway } from '@/utils/supabase/gateway'
+import { getIsAdmin } from '@/utils/supabase/queries'
 
 export interface LunarRecomputeApplyResult {
   /** Rows whose lunar death date was replaced. */
@@ -41,30 +37,15 @@ export async function previewLunarRecompute(): Promise<
   ])
   if (!isAdmin) return { error: t('dataAccessDenied') }
 
-  const supabase = await getSupabase()
-  const { data, error } = await fetchAllRows<LunarRecomputeSource>(
-    (from, to) =>
-      supabase
-        .from('persons')
-        .select(LUNAR_RECOMPUTE_COLUMNS)
-        .not('death_year', 'is', null)
-        .not('death_month', 'is', null)
-        .not('death_day', 'is', null)
-        .not('death_lunar_year', 'is', null)
-        .not('death_lunar_month', 'is', null)
-        .not('death_lunar_day', 'is', null)
-        .order('id')
-        .range(from, to) as unknown as PromiseLike<{
-        data: LunarRecomputeSource[] | null
-        error: { message: string } | null
-      }>
-  )
-  if (error) return { error: error.message }
+  let rows: LunarRecomputeRow[]
+  try {
+    rows = await listLunarMismatches(await getGateway())
+  } catch (error) {
+    return { error: (error as Error).message }
+  }
 
   return {
-    rows: findLunarMismatches(data).sort((a, b) =>
-      a.fullName.localeCompare(b.fullName, 'vi')
-    )
+    rows: rows.sort((a, b) => a.fullName.localeCompare(b.fullName, 'vi'))
   }
 }
 
@@ -74,9 +55,8 @@ export async function previewLunarRecompute(): Promise<
  * The new value is computed again on the server from the current row, and
  * each update only matches while the solar and lunar dates are still the ones
  * it was computed from, so a member edited since the preview is skipped
- * instead of overwritten. Rows are updated one by one (PostgREST has no
- * multi-row update with different values); every row update is atomic and
- * running the tool again picks up any row that failed. Admins only.
+ * instead of overwritten. Rows are updated one by one; every row update is
+ * atomic and running the tool again picks up any row that failed. Admins only.
  */
 export async function applyLunarRecompute(
   ids: string[]
@@ -90,46 +70,12 @@ export async function applyLunarRecompute(
   const validIds = parseRecomputeIds(ids)
   if (!validIds) return { error: t('lunarRecomputeInvalidSelection') }
 
-  const supabase = await getSupabase()
-
-  const sources: LunarRecomputeSource[] = []
-  for (let i = 0; i < validIds.length; i += ID_CHUNK) {
-    const { data, error } = await supabase
-      .from('persons')
-      .select(LUNAR_RECOMPUTE_COLUMNS)
-      .in('id', validIds.slice(i, i + ID_CHUNK))
-    if (error) return { error: error.message }
-    sources.push(...((data ?? []) as LunarRecomputeSource[]))
-  }
-
-  const rows = findLunarMismatches(sources)
-  let updated = 0
-  let failed = 0
-
-  for (let i = 0; i < rows.length; i += UPDATE_CONCURRENCY) {
-    const results = await Promise.all(
-      rows.slice(i, i + UPDATE_CONCURRENCY).map((row) =>
-        supabase
-          .from('persons')
-          .update({
-            death_lunar_year: row.recomputed.year,
-            death_lunar_month: row.recomputed.month,
-            death_lunar_day: row.recomputed.day
-          })
-          .eq('id', row.id)
-          .eq('death_year', row.solar.year)
-          .eq('death_month', row.solar.month)
-          .eq('death_day', row.solar.day)
-          .eq('death_lunar_year', row.stored.year)
-          .eq('death_lunar_month', row.stored.month)
-          .eq('death_lunar_day', row.stored.day)
-          .select('id')
-      )
-    )
-    for (const { data, error } of results) {
-      if (error) failed++
-      else updated += data?.length ?? 0
-    }
+  let updated: number
+  let failed: number
+  try {
+    ;({ updated, failed } = await applyRecompute(await getGateway(), validIds))
+  } catch (error) {
+    return { error: (error as Error).message }
   }
 
   if (updated > 0) {

@@ -9,14 +9,14 @@ import {
   EnrichedRelationship
 } from '@/components/relationship/relationshipTypes'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { bulkCreateChildren } from '@/services/relationships'
 import { Person } from '@/types'
 import { TextTooLongError } from '@/utils/limits'
-import { bulkCreateChildren } from '@/utils/relationshipMutations'
 import {
   relationshipErrorKey,
   RelationshipValidationError
 } from '@/utils/relationshipValidation'
-import { createClient } from '@/utils/supabase/client'
+import { browserConnector } from '@/utils/supabase/browserConnector'
 
 interface BulkAddChildrenSectionProps {
   person: Person
@@ -34,7 +34,6 @@ export default function BulkAddChildrenSection({
   onSaved
 }: BulkAddChildrenSectionProps) {
   const { t } = useI18n()
-  const supabase = createClient()
   const personId = person.id
 
   const [selectedSpouseId, setSelectedSpouseId] = useState<string>('')
@@ -61,18 +60,21 @@ export default function BulkAddChildrenSection({
     setError(null)
 
     try {
-      const { created, failures } = await bulkCreateChildren(supabase, {
-        children: validChildren,
-        parentId: personId,
-        otherParentId: selectedSpouseId,
-        parentGeneration: person.generation,
-        parents: [
-          person,
-          ...spouseOptions
-            .filter((s) => s.targetPerson.id === selectedSpouseId)
-            .map((s) => s.targetPerson)
-        ]
-      })
+      const { created, failures } = await bulkCreateChildren(
+        browserConnector().gateway,
+        {
+          children: validChildren,
+          parentId: personId,
+          otherParentId: selectedSpouseId,
+          parentGeneration: person.generation,
+          parents: [
+            person,
+            ...spouseOptions
+              .filter((s) => s.targetPerson.id === selectedSpouseId)
+              .map((s) => s.targetPerson)
+          ]
+        }
+      )
 
       if (failures.length === 0) {
         onClose()

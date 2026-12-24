@@ -68,7 +68,16 @@ gateway.select('relationships', {
 
   A change to the gateway or to a scenario must pass on both.
 
-In a server component or a server action of the web version, `getGateway()` (`utils/supabase/gateway.ts`) gives the gateway of the signed-in user.
+A `Connector` (`connectors/types.ts`) is the gateway plus what is not a table: `files` (upload and remove stored files) and `procedures` (a write the database does in one transaction, such as `updateGenerations`). A service takes the parts it uses, a repository takes the gateway.
+
+In a server component or a server action of the web version, `getGateway()` and `getConnector()` (`utils/supabase/gateway.ts`) give those of the signed-in user; in a client component, `browserConnector()` (`utils/supabase/browserConnector.ts`).
+
+## Writes
+
+- A write returns the rows it changed. Zero rows is not an error for the database (the row is gone, someone else changed it, or a policy refused it), so the service decides: the repository returns `null` or `false`, and the service throws one of `utils/writeErrors.ts` (`PersonNotUpdatedError`, `PersonChangedError`, `PersonNotDeletedError`, `PersonOrphanedError`…).
+- "Only if nobody changed it meanwhile" is a filter of the write, not a read before it: `personsRepository(gateway).update(id, changes, { expected: { updated_at } })`.
+- An operation of several steps undoes what it can when a later step fails (a new person whose link failed is removed again) and says so when it can't.
+- Members and relationships are written by `services/members/` and `services/relationships/`. Their tests run on a real SQLite database: `openSqlite()` in `connectors/testing/sqlite.ts` gives a connector with an empty migrated database, and `intercept()` makes chosen calls fail or change nothing.
 
 ## Where does my code go?
 

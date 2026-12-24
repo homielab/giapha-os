@@ -1,18 +1,8 @@
-import { SupabaseClient } from '@supabase/supabase-js'
-
-import { updateDescendantGenerationsAction } from '@/app/actions/member'
+import type { Connector } from '@/connectors'
+import { personsRepository, privateDetailsRepository } from '@/repositories'
 import { Person } from '@/types'
 import { getAvatarStoragePath } from '@/utils/avatar'
 import { IMAGE_EXTENSIONS, readImageType } from '@/utils/imageUpload'
-import {
-  errorMessage,
-  InvalidAvatarError,
-  LaterStepError
-} from '@/utils/memberForm/errors'
-import type {
-  SaveMemberOptions,
-  SaveMemberResult
-} from '@/utils/memberForm/types'
 import {
   buildPersonData,
   MemberFormFields,
@@ -20,22 +10,83 @@ import {
 } from '@/utils/memberFormHelpers'
 import { PersonChangedError, PersonNotUpdatedError } from '@/utils/writeErrors'
 
+import { errorMessage, InvalidAvatarError, LaterStepError } from './errors'
+
+type Persons = ReturnType<typeof personsRepository>
+
+export interface SaveMemberOptions {
+  isEditing: boolean
+  initialData?: Person
+  fields: MemberFormFields
+  /** Normalized death-date values after solar/lunar reconciliation. */
+  deathValues: {
+    day: number | ''
+    month: number | ''
+    year: number | ''
+    lunarDay: number | ''
+    lunarMonth: number | ''
+    lunarYear: number | ''
+  }
+  /** Avatar path scratch value maintained by the form (submit-only data). */
+  avatarUrl: string
+  avatarFile: File | null
+  removeExistingAvatar: boolean
+  isAdmin: boolean
+  /**
+   * False when the private details could not be read for this form: they are
+   * then left exactly as stored (no upsert, and above all no delete).
+   * Defaults to true.
+   */
+  privateLoaded?: boolean
+  privateFields: {
+    phoneNumber: string
+    occupation: string
+    currentResidence: string
+  }
+  hasGenerationChanged: boolean
+  updateDescendantGenerations: boolean
+  /**
+   * Shifts the generation of everyone below the member by `delta`; its `error`
+   * is returned as `generationUpdateError`.
+   */
+  shiftDescendantGenerations: (
+    personId: string,
+    delta: number
+  ) => Promise<{ error?: string }>
+}
+
+export interface SaveMemberResult {
+  /** The saved person's ID (undefined when the insert returned none). */
+  personId: string | undefined
+  /**
+   * Set when the member was saved but shifting the descendants' generations
+   * failed; the form shows it as a warning instead of a success.
+   */
+  generationUpdateError: string | null
+  /**
+   * Only for a newly created member: messages of the steps after the insert
+   * (avatar upload, private details) that failed. The person already exists,
+   * so the form must switch to editing it instead of creating it again.
+   */
+  warnings: string[]
+  /** The row just inserted (set only when this call created the member). */
+  createdPerson?: Person
+  /** `updated_at` of the person row after this save (edit or create). */
+  savedUpdatedAt?: string
+}
+
 /**
- * An update that changed no row: read the person back to tell RLS (not
+ * An update that changed no row: read the person back to tell a refusal (not
  * readable, or readable with the same `updated_at`) from a concurrent edit
- * (readable with another `updated_at`). Returns the error to throw.
+ * (readable with another `updated_at`). Returns the error to throw; a failed
+ * read rejects.
  */
 async function explainRefusedUpdate(
-  supabase: SupabaseClient,
+  persons: Persons,
   personId: string,
   expectedUpdatedAt: string | undefined
 ): Promise<Error> {
-  const { data, error } = await supabase
-    .from('persons')
-    .select('id, updated_at')
-    .eq('id', personId)
-    .maybeSingle()
-  if (error) return error as unknown as Error
+  const data = await persons.get(personId, ['id', 'updated_at'])
   if (!data || !expectedUpdatedAt || data.updated_at === expectedUpdatedAt) {
     return new PersonNotUpdatedError()
   }
@@ -46,10 +97,12 @@ async function explainRefusedUpdate(
 // generation deltas. Throws on blocking errors; a failed generation update is
 // returned instead because the member itself is already saved.
 export async function saveMember(
+  connector: Pick<Connector, 'gateway' | 'files'>,
   options: SaveMemberOptions
 ): Promise<SaveMemberResult> {
+  const persons = personsRepository(connector.gateway)
+  const privateDetails = privateDetailsRepository(connector.gateway)
   const {
-    supabase,
     isEditing,
     initialData,
     fields,
@@ -61,7 +114,8 @@ export async function saveMember(
     privateLoaded = true,
     privateFields,
     hasGenerationChanged,
-    updateDescendantGenerations
+    updateDescendantGenerations,
+    shiftDescendantGenerations
   } = options
 
   let currentAvatarUrl = avatarUrl
@@ -93,52 +147,42 @@ export async function saveMember(
     warnings.push(errorMessage(err))
   }
 
+  const personData = buildPersonData(
+    fullFields,
+    currentAvatarUrl || null,
+    Boolean(initialData?.burial_place)
+  )
   // For a new member, we must insert first to get the ID for the avatar filename
   if (!isEditing || !currentPersonId) {
-    const { data: newPerson, error: createError } = await supabase
-      .from('persons')
-      .insert(
-        buildPersonData(
-          fullFields,
-          currentAvatarUrl || null,
-          Boolean(initialData?.burial_place)
-        )
-      )
-      .select()
-      .single()
-    if (createError) throw createError
-    currentPersonId = newPerson.id
-    createdPerson = newPerson as Person
-    savedUpdatedAt = createdPerson.updated_at
+    const stored = await persons.create(personData, [
+      'id',
+      'created_at',
+      'updated_at'
+    ])
+    if (stored) {
+      currentPersonId = stored.id
+      createdPerson = { ...personData, ...stored }
+      savedUpdatedAt = stored.updated_at
+    }
   } else {
     // Update existing member info first. The update only matches while the
     // row still has the `updated_at` the form was loaded with, so a change
     // saved by someone else in the meantime is never overwritten.
-    // RLS turns a refused update into "0 rows" without an error.
-    let update = supabase
-      .from('persons')
-      .update(
-        buildPersonData(
-          fullFields,
-          currentAvatarUrl || null,
-          Boolean(initialData?.burial_place)
-        )
-      )
-      .eq('id', currentPersonId)
-    if (initialData?.updated_at) {
-      update = update.eq('updated_at', initialData.updated_at)
-    }
-    const { data: updated, error: updateError } =
-      await update.select('id, updated_at')
-    if (updateError) throw updateError
-    if (!updated || updated.length === 0) {
+    // A refused update changes no row and raises no error.
+    const updated = await persons.update(currentPersonId, personData, {
+      expected: initialData?.updated_at
+        ? { updated_at: initialData.updated_at }
+        : {},
+      returning: ['id', 'updated_at']
+    })
+    if (!updated) {
       throw await explainRefusedUpdate(
-        supabase,
+        persons,
         currentPersonId,
         initialData?.updated_at
       )
     }
-    savedUpdatedAt = updated[0].updated_at
+    savedUpdatedAt = updated.updated_at
   }
 
   // 2. Handle Avatar Upload if a new file is selected (now we have currentPersonId)
@@ -149,25 +193,20 @@ export async function saveMember(
       const fileName = `${currentPersonId}_${slugName}.${fileExt}`
       const filePath = `${fileName}`
 
-      const { error: uploadError } = await supabase.storage
-        .from('avatars')
-        .upload(filePath, avatarFile, { upsert: true, contentType: avatarType })
-
-      if (uploadError) throw uploadError
+      await connector.files.upload('avatars', filePath, avatarFile, {
+        contentType: avatarType
+      })
 
       currentAvatarUrl = filePath
 
       // Update the person with the final avatar URL
-      const { data: avatarRows, error: updateAvatarError } = await supabase
-        .from('persons')
-        .update({ avatar_url: currentAvatarUrl })
-        .eq('id', currentPersonId)
-        .select('id, updated_at')
-      if (updateAvatarError) throw updateAvatarError
-      if (!avatarRows || avatarRows.length === 0) {
-        throw new PersonNotUpdatedError()
-      }
-      savedUpdatedAt = avatarRows[0].updated_at
+      const withAvatar = await persons.update(
+        currentPersonId,
+        { avatar_url: currentAvatarUrl },
+        { returning: ['id', 'updated_at'] }
+      )
+      if (!withAvatar) throw new PersonNotUpdatedError()
+      savedUpdatedAt = withAvatar.updated_at
     } catch (err) {
       fail(err)
     }
@@ -178,10 +217,9 @@ export async function saveMember(
     const filePath = getAvatarStoragePath(initialData.avatar_url)
     const replacedSameFile = filePath && filePath === currentAvatarUrl
     if (filePath && !replacedSameFile) {
-      const { error: removeError } = await supabase.storage
-        .from('avatars')
-        .remove([filePath])
-      if (removeError) {
+      try {
+        await connector.files.remove('avatars', [filePath])
+      } catch (removeError) {
         console.error('Error removing avatar from storage:', removeError)
       }
     }
@@ -202,20 +240,8 @@ export async function saveMember(
       normalizedData.current_residence
 
     try {
-      if (hasData) {
-        const { error } = await supabase
-          .from('person_details_private')
-          .upsert(normalizedData)
-
-        if (error) throw error
-      } else {
-        const { error } = await supabase
-          .from('person_details_private')
-          .delete()
-          .eq('person_id', currentPersonId)
-
-        if (error) throw error
-      }
+      if (hasData) await privateDetails.save(normalizedData)
+      else await privateDetails.remove(currentPersonId)
     } catch (err) {
       fail(err)
     }
@@ -227,10 +253,7 @@ export async function saveMember(
     const delta = Number(fields.generation) - (initialData?.generation || 0)
     if (delta !== 0) {
       try {
-        const res = await updateDescendantGenerationsAction(
-          currentPersonId,
-          delta
-        )
+        const res = await shiftDescendantGenerations(currentPersonId, delta)
         if (res.error) generationUpdateError = res.error
       } catch (err) {
         generationUpdateError = (err as Error)?.message || String(err)

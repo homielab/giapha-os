@@ -5,6 +5,7 @@ import { User } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+import { updateDescendantGenerationsAction } from '@/app/actions/member'
 import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
 import MemberAvatarField from '@/components/member/MemberAvatarField'
 import MemberDeathFields from '@/components/member/MemberDeathFields'
@@ -27,7 +28,7 @@ import {
   hasGenerationChanged,
   toNumberOrEmpty
 } from '@/utils/memberFormInit'
-import { createClient } from '@/utils/supabase/client'
+import { browserConnector } from '@/utils/supabase/browserConnector'
 
 interface MemberFormProps {
   initialData?: Person
@@ -53,7 +54,6 @@ export default function MemberForm({
   onCancel
 }: MemberFormProps) {
   const router = useRouter()
-  const supabase = createClient()
   const { t } = useI18n()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -190,7 +190,8 @@ export default function MemberForm({
   const submit = (confirmed: boolean) => {
     void submitMemberForm({
       confirmed,
-      supabase,
+      connector: browserConnector(),
+      shiftDescendantGenerations: updateDescendantGenerationsAction,
       router,
       t,
       isEditing,

@@ -24,10 +24,11 @@ import ViewOnTreeLink from '@/components/ViewOnTreeLink'
 import { useMemberListView } from '@/context/useMemberListView'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { privateDetailsRepository } from '@/repositories'
 import { Person } from '@/types'
 import { createLatestGuard } from '@/utils/latestOnly'
 import { shouldCloseMemberModalOnEscape } from '@/utils/memberModalEscape'
-import { fetchPrivateDetails } from '@/utils/privateDetails'
+import { browserConnector } from '@/utils/supabase/browserConnector'
 
 export function ModalHeaderActions({
   isEditing,
@@ -235,13 +236,15 @@ export default function MemberDetailModal() {
         const [personRes, privateRes] = await Promise.all([
           supabase.from('persons').select('*').eq('id', id).single(),
           isAdmin
-            ? fetchPrivateDetails(supabase, id).then(
-                (data) => ({ data, failed: false }),
-                (err: unknown) => {
-                  console.error('Error fetching private details:', err)
-                  return { data: null, failed: true }
-                }
-              )
+            ? privateDetailsRepository(browserConnector().gateway)
+                .get(id)
+                .then(
+                  (data) => ({ data, failed: false }),
+                  (err: unknown) => {
+                    console.error('Error fetching private details:', err)
+                    return { data: null, failed: true }
+                  }
+                )
             : Promise.resolve(null)
         ])
 

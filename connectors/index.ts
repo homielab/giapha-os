@@ -18,9 +18,13 @@ export {
 } from './query'
 export type {
   Condition,
+  Connector,
+  FileStore,
   Filter,
   Gateway,
+  GenerationUpdate,
   Order,
+  Procedures,
   Scalar,
   SelectQuery,
   UpsertOptions,

@@ -1,9 +1,12 @@
+import {
+  findPossibleDuplicates,
+  InvalidAvatarError,
+  LaterStepError,
+  loadSavedRelatives,
+  saveMember
+} from '@/services/members'
 import { Person } from '@/types'
-import { findPossibleDuplicates } from '@/utils/duplicatePeople'
-import { InvalidAvatarError, LaterStepError } from '@/utils/memberForm/errors'
 import { finishMemberSave } from '@/utils/memberForm/finish'
-import { loadSavedRelatives } from '@/utils/memberForm/relatives'
-import { saveMember } from '@/utils/memberForm/save'
 import type { MemberFormSubmitContext } from '@/utils/memberForm/types'
 import {
   findTooLongText,
@@ -128,7 +131,7 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
         deathOrGenderChanged(ctx.initialData, person)
       ) {
         const { parents, children } = await loadSavedRelatives(
-          ctx.supabase,
+          ctx.connector.gateway,
           personId
         )
         const conflict = birthChanged
@@ -159,7 +162,7 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
       }
     } else {
       const duplicates = await findPossibleDuplicates(
-        ctx.supabase,
+        ctx.connector.gateway,
         fullName,
         toNullable(ctx.birthYear)
       )
@@ -191,8 +194,7 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
       warnings: savedWarnings,
       createdPerson,
       savedUpdatedAt
-    } = await saveMember({
-      supabase: ctx.supabase,
+    } = await saveMember(ctx.connector, {
       isEditing: ctx.isEditing,
       initialData: ctx.initialData,
       fields: ctx.fields,
@@ -204,7 +206,8 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
       privateLoaded: ctx.privateLoaded,
       privateFields: ctx.privateFields,
       hasGenerationChanged: ctx.hasGenerationChanged,
-      updateDescendantGenerations: ctx.updateDescendantGenerations
+      updateDescendantGenerations: ctx.updateDescendantGenerations,
+      shiftDescendantGenerations: ctx.shiftDescendantGenerations
     })
 
     memberSearchCache.clear()

@@ -5,6 +5,12 @@
 // See docs/architecture.md.
 export { personsRepository, type PersonsRepository } from './persons'
 export {
+  privateDetailsRepository,
+  type PrivateDetailsRepository,
+  type PrivateDetailsRow
+} from './privateDetails'
+export {
+  PARENT_CHILD_TYPES,
   relationshipsRepository,
   type RelationshipsRepository
 } from './relationships'

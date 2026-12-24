@@ -6,7 +6,8 @@ import { notFound } from 'next/navigation'
 import MemberForm from '@/components/MemberForm'
 import { buttonProps } from '@/components/ui/vui'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { fetchPrivateDetails } from '@/utils/privateDetails'
+import { privateDetailsRepository } from '@/repositories'
+import { getGateway } from '@/utils/supabase/gateway'
 import { getProfile, getSupabase } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 
@@ -63,7 +64,7 @@ export default async function EditMemberPage({ params }: PageProps) {
   // Fetch Private Data
   let privateData = null
   if (isAdmin) {
-    privateData = await fetchPrivateDetails(supabase, id)
+    privateData = await privateDetailsRepository(await getGateway()).get(id)
   }
 
   const initialData = isAdmin ? { ...person, ...privateData } : { ...person }

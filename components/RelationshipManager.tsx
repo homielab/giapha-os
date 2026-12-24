@@ -11,6 +11,7 @@ import { FamilySkeleton } from '@/context/memberDetail/MemberDetailSkeleton'
 import { MemberListContext } from '@/context/memberListViewContext'
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { deleteRelationship } from '@/services/relationships'
 import { Person } from '@/types'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 import { createLatestGuard } from '@/utils/latestOnly'
@@ -18,7 +19,7 @@ import {
   fetchRelationshipData,
   signRelationshipAvatars
 } from '@/utils/relationshipFetch'
-import { deleteRelationship } from '@/utils/relationshipMutations'
+import { browserConnector } from '@/utils/supabase/browserConnector'
 import { createClient } from '@/utils/supabase/client'
 import { RelationshipNotDeletedError } from '@/utils/writeErrors'
 
@@ -132,7 +133,7 @@ export default function RelationshipManager({
   const handleDelete = async (relId: string) => {
     if (!confirm(t('confirmDeleteRelationship'))) return
     try {
-      await deleteRelationship(supabase, relId)
+      await deleteRelationship(browserConnector().gateway, relId)
       fetchRelationships()
       router.refresh()
     } catch (err: unknown) {

@@ -1,5 +1,5 @@
-import { SupabaseClient } from '@supabase/supabase-js'
-
+import type { Gateway } from '@/connectors'
+import { personsRepository, relationshipsRepository } from '@/repositories'
 import { Person } from '@/types'
 import { checkTextLength, MAX_NAME, MAX_NOTE } from '@/utils/limits'
 import { memberSearchCache } from '@/utils/memberSearchCache'
@@ -25,7 +25,7 @@ export interface SpouseInput {
 // error is thrown; if that removal fails too, PersonOrphanedError says the
 // person was left without the marriage.
 export async function createSpouseWithMarriage(
-  supabase: SupabaseClient,
+  gateway: Gateway,
   { person, name, birthYear, note }: SpouseInput
 ): Promise<string> {
   // Determine default gender based on current person
@@ -64,13 +64,8 @@ export async function createSpouseWithMarriage(
   if (year != null) personPayload.birth_year = year
 
   // 1. Insert Person
-  const { data: newPersonData, error: insertError } = await supabase
-    .from('persons')
-    .insert(personPayload)
-    .select('id')
-    .single()
-
-  if (insertError) throw insertError
+  const persons = personsRepository(gateway)
+  const newPersonData = await persons.create(personPayload)
   if (!newPersonData) throw new PersonNotCreatedError()
 
   const newSpouseId = newPersonData.id
@@ -78,21 +73,19 @@ export async function createSpouseWithMarriage(
   memberSearchCache.clear()
 
   // 2. Insert Marriage Relationship
-  const { error: relError } = await supabase.from('relationships').insert({
-    person_a: person.id,
-    person_b: newSpouseId,
-    type: 'marriage',
-    note: relationshipNote || null
-  })
-
-  if (relError) {
-    // RLS turns a refused delete into "0 rows", so check what was removed.
-    const { data: removed, error: removeError } = await supabase
-      .from('persons')
-      .delete()
-      .eq('id', newSpouseId)
-      .select('id')
-    if (removeError || !removed || removed.length === 0) {
+  try {
+    await relationshipsRepository(gateway).create([
+      {
+        person_a: person.id,
+        person_b: newSpouseId,
+        type: 'marriage',
+        note: relationshipNote || null
+      }
+    ])
+  } catch (relError) {
+    // A refused delete removes no row and raises no error, so check it.
+    const removed = await persons.remove(newSpouseId).catch(() => false)
+    if (!removed) {
       throw new PersonOrphanedError(newSpouseId, errorMessage(relError))
     }
     throw relError

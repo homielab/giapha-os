@@ -7,9 +7,9 @@ import AddRelationshipForm, {
 } from '@/components/relationship/AddRelationshipForm'
 import RelationshipErrorBanner from '@/components/relationship/RelationshipErrorBanner'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { addRelationshipWithTargetSync } from '@/services/relationships'
 import { Person, RelationshipType } from '@/types'
 import { PERSON_PICKER_COLUMNS } from '@/utils/personColumns'
-import { addRelationshipWithTargetSync } from '@/utils/relationshipMutations'
 import {
   RELATIONSHIP_WARNING_KEYS,
   relationshipErrorKey,
@@ -17,6 +17,7 @@ import {
   RelationshipWarningError
 } from '@/utils/relationshipValidation'
 import { searchPersons } from '@/utils/search'
+import { browserConnector } from '@/utils/supabase/browserConnector'
 import { createClient } from '@/utils/supabase/client'
 import { fetchAllRows } from '@/utils/supabase/fetchAll'
 import { PersonNotUpdatedError } from '@/utils/writeErrors'
@@ -118,7 +119,7 @@ export default function AddRelationshipSection({
 
     try {
       const { targetUpdateError } = await addRelationshipWithTargetSync(
-        supabase,
+        browserConnector().gateway,
         {
           personId,
           selectedTargetId,

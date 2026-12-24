@@ -10,9 +10,10 @@ import { buttonProps } from '@/components/ui/vui'
 import ViewOnTreeLink from '@/components/ViewOnTreeLink'
 import MemberDetailContent from '@/context/MemberDetailContent'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { privateDetailsRepository } from '@/repositories'
 import { loadMemberPhotos } from '@/utils/gallery'
 import { memberPrintTitle } from '@/utils/memberPrint'
-import { fetchPrivateDetails } from '@/utils/privateDetails'
+import { getGateway } from '@/utils/supabase/gateway'
 import {
   getPersonById,
   getProfile,
@@ -62,7 +63,7 @@ export default async function MemberDetailPage({ params }: PageProps) {
 
   // Fetch Private Data if Admin
   const [privateData, photos] = await Promise.all([
-    isAdmin ? fetchPrivateDetails(supabase, id) : null,
+    isAdmin ? privateDetailsRepository(await getGateway()).get(id) : null,
     loadMemberPhotos(supabase, id)
   ])
 
