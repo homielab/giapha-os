@@ -3,6 +3,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { LOCAL_USER_ID } from '@/core'
 
 import { bunSqliteDriver } from './bunSqliteDriver'
+import type { SqlDriver } from './driver'
 import { migrate, schemaVersion } from './migrate'
 import { MIGRATIONS } from './migrations'
 
@@ -61,6 +62,211 @@ describe('migrate', () => {
     open()
     await driver.query(`PRAGMA user_version = ${MIGRATIONS.length + 1}`, [])
     await expect(migrate(driver)).rejects.toThrow(/version/)
+  })
+})
+
+describe('a migration that rebuilds a table others refer to', () => {
+  const FIRST = [
+    'CREATE TABLE parent (id TEXT PRIMARY KEY NOT NULL, name TEXT)',
+    'CREATE TABLE owned (id TEXT PRIMARY KEY, parent_id TEXT NOT NULL REFERENCES parent(id) ON DELETE CASCADE)',
+    'CREATE TABLE linked (id TEXT PRIMARY KEY, parent_id TEXT REFERENCES parent(id) ON DELETE SET NULL)'
+  ]
+  /** Makes `name` required: SQLite can only do that by rebuilding the table. */
+  const REBUILD = [
+    'CREATE TABLE new_parent (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL)',
+    'INSERT INTO new_parent SELECT id, name FROM parent',
+    'DROP TABLE parent',
+    'ALTER TABLE new_parent RENAME TO parent'
+  ]
+  const ROWS = {
+    parent: [
+      { id: 'p1', name: 'one' },
+      { id: 'p2', name: 'two' }
+    ],
+    owned: [
+      { id: 'o1', parent_id: 'p1' },
+      { id: 'o2', parent_id: 'p2' }
+    ],
+    linked: [
+      { id: 'l1', parent_id: 'p1' },
+      { id: 'l2', parent_id: null }
+    ]
+  }
+
+  async function filled() {
+    open()
+    await migrate(driver, [FIRST])
+    await driver.batch(
+      Object.entries(ROWS).flatMap(([table, rows]) =>
+        rows.map((row) => ({
+          sql: `INSERT INTO ${table} VALUES (?, ?)`,
+          params: Object.values(row)
+        }))
+      )
+    )
+  }
+  const rows = async () => ({
+    parent: await driver.query('SELECT * FROM parent ORDER BY id', []),
+    owned: await driver.query('SELECT * FROM owned ORDER BY id', []),
+    linked: await driver.query('SELECT * FROM linked ORDER BY id', [])
+  })
+  const orphan = () =>
+    driver.query(`INSERT INTO owned VALUES ('o9', 'nobody')`, [])
+
+  /** Version 1, every row as it was, and references checked again. */
+  async function untouched() {
+    expect(await schemaVersion(driver)).toBe(1)
+    expect(await rows()).toEqual(ROWS)
+    expect(await one('PRAGMA foreign_keys')).toEqual({ foreign_keys: 1 })
+    await expect(orphan()).rejects.toThrow()
+    expect(
+      await driver.query(
+        `SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name`,
+        []
+      )
+    ).toEqual([{ name: 'linked' }, { name: 'owned' }, { name: 'parent' }])
+  }
+
+  test('keeps the rows that refer to it, and their references', async () => {
+    await filled()
+    expect(await migrate(driver, [FIRST, { rebuild: REBUILD }])).toBe(2)
+    expect(await schemaVersion(driver)).toBe(2)
+    expect(await rows()).toEqual(ROWS)
+
+    // The table is the new one, and references are enforced again, on the new table too.
+    await expect(
+      driver.query(`INSERT INTO parent (id) VALUES ('p3')`, [])
+    ).rejects.toThrow()
+    await expect(orphan()).rejects.toThrow()
+    await driver.query(`DELETE FROM parent WHERE id = 'p1'`, [])
+    expect(await rows()).toEqual({
+      parent: [ROWS.parent[1]],
+      owned: [ROWS.owned[1]],
+      linked: [{ id: 'l1', parent_id: null }, ROWS.linked[1]]
+    })
+  })
+
+  test('written as a plain migration it would empty them', async () => {
+    await filled()
+    await migrate(driver, [FIRST, REBUILD])
+    expect(await rows()).toEqual({
+      parent: ROWS.parent,
+      owned: [],
+      linked: ROWS.linked.map((row) => ({ ...row, parent_id: null }))
+    })
+  })
+
+  test('a statement that fails changes nothing', async () => {
+    await filled()
+    const broken = [...REBUILD, 'CREATE TABLE owned (id TEXT)']
+    await expect(
+      migrate(driver, [FIRST, { rebuild: broken }])
+    ).rejects.toThrow()
+    await untouched()
+  })
+
+  test('a reference left pointing at nothing changes nothing', async () => {
+    await filled()
+    const losing = REBUILD.map((sql) =>
+      sql.startsWith('INSERT') ? `${sql} WHERE id <> 'p1'` : sql
+    )
+    await expect(migrate(driver, [FIRST, { rebuild: losing }])).rejects.toThrow(
+      /2 broken references/
+    )
+    await untouched()
+  })
+
+  test('is refused by a driver that cannot switch foreign keys off', async () => {
+    await filled()
+    const stubborn: SqlDriver = {
+      batch: (statements) => driver.batch(statements),
+      query: async (sql, params) =>
+        sql === 'PRAGMA foreign_keys = OFF' ? [] : driver.query(sql, params)
+    }
+    await expect(
+      migrate(stubborn, [FIRST, { rebuild: REBUILD }])
+    ).rejects.toThrow(/foreign keys/)
+    await untouched()
+  })
+
+  /** A driver on which foreign keys cannot be switched on again. */
+  const stuckOff = (how: 'fails' | 'ignored'): SqlDriver => ({
+    batch: (statements) => driver.batch(statements),
+    query: async (sql, params) => {
+      if (sql !== 'PRAGMA foreign_keys = ON') return driver.query(sql, params)
+      if (how === 'fails') throw new Error('cannot switch on')
+      return []
+    }
+  })
+
+  test.each(['fails', 'ignored'] as const)(
+    'a failed rebuild keeps its own error when switching foreign keys on %s',
+    async (how) => {
+      await filled()
+      const broken = [...REBUILD, 'CREATE TABLE owned (id TEXT)']
+      const error = await migrate(stuckOff(how), [
+        FIRST,
+        { rebuild: broken }
+      ]).catch((caught: unknown) => caught as Error)
+      expect(error).toBeInstanceOf(Error)
+      expect((error as Error).message).toContain('Foreign keys stayed off')
+      expect((error as Error).message).toContain('owned')
+      expect(String(((error as Error).cause as Error).message)).toContain(
+        'owned'
+      )
+      expect(await schemaVersion(driver)).toBe(1)
+      expect(await rows()).toEqual(ROWS)
+    }
+  )
+
+  test.each(['fails', 'ignored'] as const)(
+    'a rebuild that went through still reports foreign keys left off when switching on %s',
+    async (how) => {
+      await filled()
+      await expect(
+        migrate(stuckOff(how), [FIRST, { rebuild: REBUILD }])
+      ).rejects.toThrow(/Foreign keys stayed off after migration 2\.$/)
+      expect(await schemaVersion(driver)).toBe(2)
+    }
+  )
+
+  test('a view naming the table is dropped before and created again after', async () => {
+    await filled()
+    // The check SQLite makes by default; the one bun ships on macOS skips it.
+    await driver.query('PRAGMA legacy_alter_table = OFF', [])
+    await driver.query(
+      'CREATE VIEW parent_names AS SELECT name FROM parent',
+      []
+    )
+    await expect(
+      migrate(driver, [FIRST, { rebuild: REBUILD }])
+    ).rejects.toThrow(/parent_names/)
+    expect(await schemaVersion(driver)).toBe(1)
+    expect(await rows()).toEqual(ROWS)
+
+    const withView = [
+      'DROP VIEW parent_names',
+      ...REBUILD,
+      'CREATE VIEW parent_names AS SELECT name FROM parent'
+    ]
+    expect(await migrate(driver, [FIRST, { rebuild: withView }])).toBe(2)
+    expect(
+      await driver.query('SELECT name FROM parent_names ORDER BY name', [])
+    ).toEqual([{ name: 'one' }, { name: 'two' }])
+    expect(await rows()).toEqual(ROWS)
+  })
+
+  test('the next migrations run after it', async () => {
+    await filled()
+    await migrate(driver, [
+      FIRST,
+      { rebuild: REBUILD },
+      ['ALTER TABLE parent ADD COLUMN note TEXT']
+    ])
+    expect(await schemaVersion(driver)).toBe(3)
+    expect(await one(`SELECT note FROM parent WHERE id = 'p1'`)).toEqual({
+      note: null
+    })
   })
 })
 

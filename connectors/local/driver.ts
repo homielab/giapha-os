@@ -7,7 +7,9 @@ export type SqlValue = string | number | null
  *
  * A driver opens its database with `PRAGMA foreign_keys = ON` (SQLite leaves it off) and
  * `PRAGMA case_sensitive_like = ON` (LIKE must tell `A` from `a`, as Postgres does);
- * connectors/contract checks both.
+ * connectors/contract checks both. Every call runs on that one connection: a `PRAGMA` set
+ * with `query` holds for the batches after it (`migrate` switches foreign keys off around
+ * a table rebuild).
  */
 export interface SqlDriver {
   /** Runs one statement with `?` parameters; the rows it returns, or none. */

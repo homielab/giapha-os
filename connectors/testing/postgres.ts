@@ -90,18 +90,63 @@ export async function postgresSchemaFiles(): Promise<string[]> {
   ]
 }
 
-/** A new in-memory Postgres with the whole schema of the web version; `close()` it after use. */
-export async function openPostgres(): Promise<PGlite> {
+/**
+ * docs/schema.sql as it was on 2026-08-31, the oldest one every migration still runs on:
+ * the database of a family that installed then. Never edit it, and never replace it by a
+ * newer one: the older it is, the more migrations the comparison really exercises.
+ */
+const OLD_SCHEMA = path.join(
+  import.meta.dir,
+  'fixtures',
+  'schema-2026-08-31.sql'
+)
+
+export interface PostgresSources {
+  /** `false` stops after the schema file: the database of a new install. */
+  migrations?: boolean
+  /** Start from the schema file of an old install instead of today's docs/schema.sql. */
+  oldInstall?: boolean
+  /** SQL added at the end of docs/schema.sql, as an edit of that file would. */
+  schemaEdit?: string
+  /** SQL run after the last migration, as one more file in docs/migrations would. */
+  newMigration?: string
+}
+
+/**
+ * A new in-memory Postgres with the whole schema of the web version; `close()` it after use.
+ * By default today's docs/schema.sql and every migration.
+ */
+export async function openPostgres({
+  migrations = true,
+  oldInstall = false,
+  schemaEdit,
+  newMigration
+}: PostgresSources = {}): Promise<PGlite> {
   const db = await PGlite.create({ extensions: { pgcrypto } })
   await db.exec(SUPABASE_STUB)
-  for (const file of await postgresSchemaFiles()) {
+  const [schema, ...files] = await postgresSchemaFiles()
+  const steps: [name: string, sql: () => Promise<string> | string][] = [
+    oldInstall
+      ? [path.basename(OLD_SCHEMA), () => readFile(OLD_SCHEMA, 'utf8')]
+      : ['schema.sql', () => readFile(schema, 'utf8')]
+  ]
+  if (schemaEdit !== undefined && !oldInstall) {
+    steps.push(['schema.sql (edited)', () => schemaEdit])
+  }
+  if (migrations) {
+    for (const file of files) {
+      steps.push([path.relative(DOCS, file), () => readFile(file, 'utf8')])
+    }
+    if (newMigration !== undefined) {
+      steps.push(['migrations (new)', () => newMigration])
+    }
+  }
+  for (const [name, sql] of steps) {
     try {
-      await db.exec(await readFile(file, 'utf8'))
+      await db.exec(await sql())
     } catch (error) {
       await db.close()
-      throw new Error(`${path.relative(DOCS, file)}: ${String(error)}`, {
-        cause: error
-      })
+      throw new Error(`${name}: ${String(error)}`, { cause: error })
     }
   }
   return db
