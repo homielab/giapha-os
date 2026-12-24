@@ -20,6 +20,10 @@ cp .env.example .env.local   # fill in your own Supabase values
 bun run dev
 ```
 
+## Architecture
+
+The code is cut into layers (`core/`, `connectors/`, `repositories/`, `services/`, then `app/` and `components/`) with one dependency rule that `bun run lint` enforces. Read [docs/architecture.md](docs/architecture.md) before adding a query, a business rule or a pure function: it says where each goes.
+
 ## Checks
 
 CI (`.github/workflows/test.yml`) runs these on every push to `main` and every pull request (changes to Markdown files only are skipped). Run them before you open one:
@@ -54,6 +58,7 @@ Client components read strings through `useI18n()`: the root layout passes only 
 
 - Cài đặt: `bun install`, tạo `.env.local` từ `.env.example`, chạy `bun run dev`.
 - Trước khi gửi pull request chạy: `bun run lint`, `bun run format:check`, `bun run typecheck`, `bun run test` (giống CI).
+- Kiến trúc: mã chia tầng `core/`, `connectors/`, `repositories/`, `services/`; `bun run lint` kiểm chiều phụ thuộc. Đọc [docs/architecture.md](docs/architecture.md) trước khi thêm truy vấn, quy tắc nghiệp vụ hoặc hàm thuần.
 - Chuỗi giao diện thêm vào `lib/i18n/messages.ts` cho cả `vi` và `en`.
 - Commit theo Conventional Commits; thay đổi người dùng thấy được ghi vào `CHANGELOG.md`, mục `## [Unreleased]`.
 - Lỗi bảo mật: báo riêng theo [SECURITY.md](SECURITY.md), không mở issue công khai.

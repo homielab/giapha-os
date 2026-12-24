@@ -1,0 +1,64 @@
+# Architecture / Kiến trúc
+
+Gia Phả OS is one codebase for two products: the **web** version a family hosts itself (Next.js + Supabase), and the desktop and mobile **app** that keeps the data on the user's own device (SQLite). To keep one codebase from splitting in two, the code is cut into layers with one dependency rule, and ESLint enforces it.
+
+The layers are being filled step by step: today most logic still lives in `utils/` and `app/actions/`. New code follows this page; existing code moves over time.
+
+## Layers
+
+```
+app/  components/          screens: pages, layouts, React components
+        │
+        ▼
+services/                  business operations of several steps
+        │
+        ▼
+repositories/              queries, one module per area
+        │
+        ▼
+connectors/  (interface)   where the data lives
+   ├── cloud/              Supabase
+   └── local/              SQLite on the device
+
+core/                      pure logic, used by every layer above
+```
+
+| Folder                | What goes there                                                                                                                                                 | May import                                        |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `core/`               | Pure functions and types: data shapes, validation, kinship, lunar dates, statistics. No I/O, no React, no Next.js.                                              | `core/` only                                      |
+| `connectors/`         | The interface to a data source (table access, a few named queries, photo files, session, atomic procedures) and its two implementations, `cloud/` and `local/`. | `core/`, database clients                         |
+| `repositories/`       | Queries, grouped by area (members, relationships, events, gallery…). Written once, against the connector interface.                                             | `core/`, the connector interface                  |
+| `services/`           | Operations with several steps or a business rule: save a member with relatives, merge two people, restore a backup. Written once.                               | `core/`, `repositories/`, the connector interface |
+| `app/`, `components/` | Screens. They call services and repositories and render the result.                                                                                             | everything above except a database client         |
+
+## The dependency rule
+
+Arrows point down only, and only `connectors/` knows which database is in use:
+
+1. `core/` imports nothing outside `core/`.
+2. `repositories/` and `services/` never import `@supabase/*`, `connectors/cloud` or `connectors/local`. They receive a connector as an argument, so the same code runs on Supabase and on SQLite.
+3. `app/` and `components/` never import `@supabase/*`.
+
+`bun run lint` fails when a file breaks one of these (`no-restricted-imports` in `eslint.config.mjs`; `eslint.config.test.ts` tests the rules). Files that broke rule 3 before it existed are listed in `SUPABASE_IMPORT_ALLOWLIST` in `eslint.config.mjs`. That list only shrinks: don't add to it.
+
+## Where does my code go?
+
+- **A pure function** (format a date, compute a kinship term, validate a form value): `core/`, with its test next to it. If it needs data, it takes the data as an argument.
+- **A new query** (read or write rows): a function in the area's module in `repositories/`, using the connector it is given. If the connector interface can't express it, extend the interface and implement it in both `connectors/cloud` and `connectors/local`.
+- **A business rule or an operation of several steps** (check, then write to two tables): `services/`. The check itself, when it is pure, lives in `core/`. A rule that must hold even when someone calls the database directly also belongs in the database (`docs/migrations/`).
+- **Something only one data source can do** (sign-in by email, sharing with relatives): behind a capability the connector reports at run time; the screen asks the capability, never which connector it is.
+- **A screen**: `app/` and `components/`, as before.
+
+## Tiếng Việt (tóm tắt)
+
+Gia Phả OS là một bộ mã cho hai sản phẩm: bản **web** tự host (Next.js + Supabase) và **app** máy tính, điện thoại lưu dữ liệu ngay trên máy (SQLite). Mã chia thành các tầng, phụ thuộc chỉ đi một chiều:
+
+- `core/`: hàm thuần và kiểu dữ liệu, chỉ import trong `core/`.
+- `connectors/`: nơi duy nhất biết dữ liệu nằm ở đâu; `cloud/` là Supabase, `local/` là SQLite.
+- `repositories/`: truy vấn theo từng mảng, viết một lần, dùng connector được truyền vào.
+- `services/`: nghiệp vụ nhiều bước, viết một lần.
+- `app/`, `components/`: giao diện, gọi service và repository.
+
+Quy tắc: `repositories/` và `services/` không import `@supabase/*`, `connectors/cloud` hay `connectors/local`; `app/` và `components/` không import `@supabase/*`. `bun run lint` báo lỗi khi vi phạm. Danh sách miễn `SUPABASE_IMPORT_ALLOWLIST` trong `eslint.config.mjs` chỉ được rút ngắn, không thêm mới.
+
+Thêm mã mới: hàm thuần vào `core/`; truy vấn mới vào `repositories/`; quy tắc nghiệp vụ hoặc thao tác nhiều bước vào `services/`; màn hình vào `app/` và `components/`.
