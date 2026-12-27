@@ -349,6 +349,17 @@ function mergedPerson(keep: Stored, drop: Stored) {
   return { set, filled }
 }
 
+/**
+ * A batch the rules of the database do not apply to (migrations/0002_enforce_rules.ts), as
+ * the Postgres functions run outside them: the switch goes off and on again inside the
+ * batch, so a batch that fails leaves the rules on.
+ */
+const outsideRules = (statements: SqlStatement[]): SqlStatement[] => [
+  { sql: 'UPDATE database_rules SET enforced = 0 WHERE id = 1' },
+  ...statements,
+  { sql: 'UPDATE database_rules SET enforced = 1 WHERE id = 1' }
+]
+
 /** The procedures on a SQLite database, reached through `driver`. */
 export function createLocalProcedures(driver: SqlDriver): Procedures {
   async function run(statements: SqlStatement[], conflict?: string) {
@@ -436,17 +447,19 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
         throw refuse('Invalid restore payload: too many rows.')
       }
 
-      await run([
-        ...(keepsTags ? setTagsAside : []),
-        // Children first, because of the foreign keys.
-        { sql: 'DELETE FROM custom_events' },
-        { sql: 'DELETE FROM relationships' },
-        { sql: 'DELETE FROM person_details_private' },
-        { sql: 'DELETE FROM persons' },
-        ...treeInserts(sections),
-        ...(keepsTags ? putTagsBack : [tagInsert(given as Json[])]),
-        ...extrasStatements(extras)
-      ])
+      await run(
+        outsideRules([
+          ...(keepsTags ? setTagsAside : []),
+          // Children first, because of the foreign keys.
+          { sql: 'DELETE FROM custom_events' },
+          { sql: 'DELETE FROM relationships' },
+          { sql: 'DELETE FROM person_details_private' },
+          { sql: 'DELETE FROM persons' },
+          ...treeInserts(sections),
+          ...(keepsTags ? putTagsBack : [tagInsert(given as Json[])]),
+          ...extrasStatements(extras)
+        ])
+      )
       return { counts: countsOf(sections), extrasRestored: true }
     },
 
@@ -631,7 +644,7 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
       )
 
       await run(
-        statements,
+        outsideRules(statements),
         'The two members changed while they were being merged. Nothing was changed.'
       )
       return {

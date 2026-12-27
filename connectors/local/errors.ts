@@ -11,12 +11,22 @@ const MESSAGES: [RegExp, ConnectorErrorCode][] = [
   [/no such column|has no column named/i, 'missing_column']
 ]
 
+/**
+ * A rule the database enforces itself: its trigger fails with `GP001: reason`
+ * (migrations/0002_enforce_rules.ts). A driver may put its own words before it.
+ */
+const RULE = /\b(GP\d{3}): (.+)$/
+
 export function toConnectorError(error: unknown): ConnectorError {
   if (error instanceof ConnectorError) return error
   if (error instanceof BatchChangesError) {
     return new ConnectorError('conflict', error.message, { cause: error })
   }
   const message = error instanceof Error ? error.message : String(error)
+  const rule = RULE.exec(message)
+  if (rule) {
+    return new ConnectorError('rule', rule[2], { cause: error, rule: rule[1] })
+  }
   const code = MESSAGES.find(([test]) => test.test(message))?.[1] ?? 'unknown'
   return new ConnectorError(code, message, { cause: error })
 }

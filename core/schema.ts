@@ -47,6 +47,8 @@ export interface Table {
   readonly primaryKey: readonly string[]
   /** Timestamp column set to the current time on every update. */
   readonly touchOnUpdate?: string
+  /** Timestamp column an insert always sets to the current time, whatever the caller gave. */
+  readonly stampOnInsert?: string
 }
 
 const column = <T>(type: ColumnType, extra: Partial<ColumnDef> = {}) =>
@@ -242,7 +244,10 @@ export const SCHEMA = {
       occasion: textOrEmpty(),
       lit_at: now()
     },
-    primaryKey: ['id']
+    primaryKey: ['id'],
+    // When the incense was lit is the data source's clock: an hour of burning is counted
+    // from it (on Postgres the trigger check_incense_offering sets it).
+    stampOnInsert: 'lit_at'
   },
   hall_incense_prayers: {
     columns: {

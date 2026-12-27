@@ -320,7 +320,12 @@ describe('the SQLite schema', () => {
         params: [ID(5), ID(1)]
       }
     ])
-    await driver.query('DELETE FROM persons WHERE id = ?', [ID(1)])
+    // As the procedures do: outside the rule that keeps a member with relationships.
+    await driver.batch([
+      { sql: 'UPDATE database_rules SET enforced = 0 WHERE id = 1' },
+      { sql: 'DELETE FROM persons WHERE id = ?', params: [ID(1)] },
+      { sql: 'UPDATE database_rules SET enforced = 1 WHERE id = 1' }
+    ])
     await driver.query('DELETE FROM ancestral_halls', [])
     for (const table of [
       'relationships',

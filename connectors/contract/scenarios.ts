@@ -84,8 +84,16 @@ export function describeGatewayContract(
     })
 
     afterAll(async () => {
-      // Relationships go with their members.
-      await gateway?.remove('persons', [mine])
+      if (gateway) {
+        // A member with relationships stays (a rule of the database): those go first.
+        const members = (
+          await gateway.select('persons', { columns: ['id'], where: [mine] })
+        ).map((row) => row.id)
+        await gateway.remove('relationships', [
+          or(isIn('person_a', members), isIn('person_b', members))
+        ])
+        await gateway.remove('persons', [mine])
+      }
       await close?.()
     })
 
@@ -439,22 +447,19 @@ export function describeGatewayContract(
         )
       })
 
-      test('remove returns the deleted rows and takes their relationships along', async () => {
-        const [a, b] = await gateway.insert('persons', [
-          person('w-remove-a'),
-          person('w-remove-b')
-        ])
-        const [link] = await gateway.insert('relationships', [
-          { type: 'marriage', person_a: a.id, person_b: b.id }
-        ])
+      // Relationships would go along too, but the database keeps a member who still
+      // has some (rules.test.ts): the private details stand for what goes with a member.
+      test('remove returns the deleted rows and takes what belongs to them along', async () => {
+        const [a] = await gateway.insert('persons', [person('w-remove-a')])
+        await gateway.insert('person_details_private', [{ person_id: a.id }])
         expect(
           await gateway.remove('persons', [eq('id', a.id)], {
             returning: ['id', 'full_name']
           })
         ).toEqual([{ id: a.id, full_name: `${prefix}w-remove-a` }])
-        expect(await gateway.count('relationships', [eq('id', link.id)])).toBe(
-          0
-        )
+        expect(
+          await gateway.count('person_details_private', [eq('person_id', a.id)])
+        ).toBe(0)
         expect(await gateway.remove('persons', [eq('id', a.id)])).toEqual([])
       })
 

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
 import {
   ConnectorError,
+  eq,
   INCENSE_DISABLED,
   INCENSE_STILL_BURNING,
   type Gateway
@@ -188,8 +189,13 @@ describe('offering incense', () => {
     const id = await hall()
     await offer(id)
     expect((await offer(id, { userId: OTHER })).status).toBe('offered')
-    const later = Date.now() + INCENSE_BURN_MS + 60_000
-    expect((await offer(id, { now: later })).status).toBe('offered')
+    // The database goes by its own clock: the first offering is moved into the past.
+    const lit = new Date(Date.now() - INCENSE_BURN_MS - 60_000).toISOString()
+    await db.gateway.update('hall_incense_offerings', { lit_at: lit }, [
+      eq('hall_id', id),
+      eq('user_id', USER)
+    ])
+    expect((await offer(id)).status).toBe('offered')
     expect(await loadOfferings(db.gateway, id)).toHaveLength(3)
   })
 

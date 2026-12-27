@@ -20,6 +20,8 @@ import {
 
 /** Tables only the web version has: accounts, sign-up approval, its own migration log. */
 const CLOUD_ONLY = ['profiles', 'user_approval_requests', 'app_migrations']
+/** SQLite tables with no twin: the switch of the database rules (Postgres uses its roles). */
+const LOCAL_ONLY = ['database_rules']
 
 const POSTGRES_TYPES: Record<string, ColumnType> = {
   uuid: 'uuid',
@@ -114,6 +116,7 @@ async function sqliteShape(): Promise<SchemaShape> {
       []
     )
     for (const { name } of tables) {
+      if (LOCAL_ONLY.includes(String(name))) continue
       const table: SchemaShape[string] = { columns: {}, primaryKey: [] }
       const columns = await driver.query(
         `SELECT name, type, "notnull", pk FROM pragma_table_info(?) ORDER BY cid`,
