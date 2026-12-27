@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { EmptyState } from '@/components/ui/empty-state'
 import { useGalleryView } from '@/hooks/useGalleryView'
+import { useInvalidate } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { GalleryItem, Person } from '@/types'
 import { GALLERY_RESIGN_AFTER_MS, shouldResignGallery } from '@/utils/gallery'
@@ -43,18 +44,19 @@ export default function GalleryClient({
   /** Photo to open at first (`?photo=`), if any. */
   photoId: string | null
 }) {
-  // Hide deleted items right away; router.refresh() then brings the new page.
+  // Hide deleted items right away; the page then loads again by itself.
   const [deletedIds, setDeletedIds] = useState<Set<string>>(() => new Set())
   const items = pageItems.filter((item) => !deletedIds.has(item.id))
   const viewMode = useGalleryView()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingItem, setEditingItem] = useState<GalleryItem | null>(null)
   const router = useRouter()
+  const invalidate = useInvalidate()
   const { t } = useI18n()
   const member = memberId ? persons.find((p) => p.id === memberId) : undefined
 
-  // Signed image URLs last 1 h. A new `pageItems` means the server just signed
-  // them; refresh once before they expire or when an image fails to load.
+  // Signed image URLs last 1 h. A new `pageItems` means they were just signed; load the
+  // page's data again (which signs them again) once before they expire or when an image fails.
   const signing = useRef({ signedAt: 0, resigned: false })
   useEffect(() => {
     signing.current = { signedAt: Date.now(), resigned: false }
@@ -73,9 +75,9 @@ export default function GalleryClient({
       )
         return
       signing.current.resigned = true
-      router.refresh()
+      invalidate('gallery_items')
     },
-    [router]
+    [invalidate]
   )
   const handleImageError = useCallback(() => resign(true), [resign])
 
@@ -87,13 +89,10 @@ export default function GalleryClient({
   const handleUploadSuccess = () => {
     setIsModalOpen(false)
     setEditingItem(null)
-    // Refresh the server component to get new data
-    router.refresh()
   }
 
   const handleDeleteSuccess = (deletedId: string) => {
     setDeletedIds((prev) => new Set(prev).add(deletedId))
-    router.refresh()
   }
 
   const handleEdit = (item: GalleryItem) => {

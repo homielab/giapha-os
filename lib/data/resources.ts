@@ -5,7 +5,10 @@ import {
   loadKinshipSources,
   loadLineageBook
 } from '@/services/family'
+import { loadGalleryPickers, loadGalleryScreen } from '@/services/gallery'
+import { loadHallPage } from '@/services/hall'
 import { loadMemberDetail } from '@/services/members'
+import { loadFamilySettings } from '@/services/settings'
 
 import type { Resource } from './cache'
 
@@ -66,5 +69,54 @@ export function memberDetail(
       'gallery_item_persons'
     ],
     load: (connector) => loadMemberDetail(connector, id, { withPrivate })
+  }
+}
+
+/** The text about the family and the family's own terms. */
+export const familySettings: Resource<Loaded<typeof loadFamilySettings>> = {
+  key: 'familySettings',
+  tables: ['family_settings'],
+  load: (connector) => loadFamilySettings(connector.gateway)
+}
+
+/** The members and the hall the gallery's pickers offer. */
+export const galleryPickers: Resource<Loaded<typeof loadGalleryPickers>> = {
+  key: 'galleryPickers',
+  tables: ['persons', 'ancestral_halls'],
+  load: (connector) => loadGalleryPickers(connector.gateway)
+}
+
+/**
+ * One page of the gallery, of everyone or of one member. Loading it again signs the
+ * addresses of its images again. Keep the returned object between renders (`useMemo`).
+ */
+export function galleryPage(
+  page: number,
+  memberId: string | null
+): Resource<Loaded<typeof loadGalleryScreen>> {
+  return {
+    key: `galleryPage:${page}:${memberId ?? ''}`,
+    tables: ['gallery_items', 'gallery_item_persons'],
+    load: (connector) => loadGalleryScreen(connector, page, memberId)
+  }
+}
+
+/**
+ * The ancestral hall page; `visitedId` is the member whose death anniversary brought the
+ * visitor. Keep the returned object between renders (`useMemo`).
+ */
+export function hallPage(
+  visitedId: string | null
+): Resource<Loaded<typeof loadHallPage>> {
+  return {
+    key: `hallPage:${visitedId ?? ''}`,
+    tables: [
+      'ancestral_halls',
+      'hall_incense_offerings',
+      'hall_incense_prayers',
+      'gallery_items',
+      'persons'
+    ],
+    load: (connector) => loadHallPage(connector, visitedId)
   }
 }

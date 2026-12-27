@@ -1,12 +1,12 @@
 'use client'
 
 import { Pencil } from 'lucide-react'
-import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { saveFamilyIntroduction } from '@/app/actions/familySettings'
 import { EmptyState } from '@/components/ui/empty-state'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { saveFamilyIntroduction } from '@/services/settings'
 import { MAX_INTRODUCTION, type FamilySettings } from '@/utils/familySettings'
 
 interface Props {
@@ -22,7 +22,7 @@ export default function FamilyIntroduction({
   isAdmin
 }: Props) {
   const { t } = useI18n()
-  const router = useRouter()
+  const { gateway } = useConnector()
   /** null: reading, not editing. */
   const [draft, setDraft] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
@@ -33,13 +33,20 @@ export default function FamilyIntroduction({
     setIsSaving(true)
     setError(null)
     try {
-      const result = await saveFamilyIntroduction(draft)
-      if (result.error) {
-        setError(result.error)
+      const saved = await saveFamilyIntroduction(gateway, draft)
+      if (saved !== 'ok') {
+        setError(
+          saved === 'too_long'
+            ? t('familyIntroTooLong', { max: MAX_INTRODUCTION })
+            : t(
+                saved === 'missing'
+                  ? 'familySettingsUpgrade'
+                  : 'familySettingsSaveFailed'
+              )
+        )
         return
       }
       setDraft(null)
-      router.refresh()
     } catch {
       setError(t('familySettingsSaveFailed'))
     } finally {

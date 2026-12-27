@@ -13,15 +13,23 @@ import {
   type TestConnector
 } from '@/connectors/testing/sqlite'
 import { hallsRepository, personsRepository } from '@/repositories'
-import { INCENSE_BURN_MS } from '@/utils/hall'
+import {
+  INCENSE_BURN_MS,
+  MAX_OFFERED_BY,
+  MAX_PRAYER,
+  type HallInput
+} from '@/utils/hall'
 
 import {
   loadCeremonyEvents,
+  loadHallForEdit,
+  loadHallPage,
   loadHallPersons,
   loadHalls,
   loadMyPrayers,
   loadOfferings,
   offerIncense,
+  saveHall,
   type OfferIncenseInput
 } from '.'
 
@@ -66,6 +74,12 @@ const turningDown = (rule: string, before?: () => Promise<unknown>) =>
       }
     }
   }) as Gateway
+
+/** The test connector with every call of its gateway ending in `verdict`. */
+const broken = (verdict: 'fail' | 'refuse') => ({
+  ...db,
+  gateway: intercept(db.gateway, () => verdict)
+})
 
 beforeEach(async () => {
   db = await openSqlite()
@@ -252,5 +266,144 @@ describe('offering incense', () => {
     const result = await offer(id, {}, racing)
     expect(result.status).toBe('burning')
     expect(await loadOfferings(db.gateway, id)).toHaveLength(1)
+  })
+})
+
+describe('offering incense: what is asked first', () => {
+  test('a name is needed, and nothing is written without one', async () => {
+    const id = await hall()
+    expect(await offer(id, { name: '  ' })).toEqual({ status: 'name_required' })
+    expect(await loadOfferings(db.gateway, id)).toEqual([])
+  })
+
+  test('a name or prayer that is too long is turned down with its limit', async () => {
+    const id = await hall()
+    expect(await offer(id, { name: 'a'.repeat(MAX_OFFERED_BY + 1) })).toEqual({
+      status: 'too_long',
+      max: MAX_OFFERED_BY
+    })
+    expect(await offer(id, { prayer: 'a'.repeat(MAX_PRAYER + 1) })).toEqual({
+      status: 'too_long',
+      max: MAX_PRAYER
+    })
+    expect(await loadOfferings(db.gateway, id)).toEqual([])
+  })
+
+  test('the name is stored tidied, and no one offers without an account', async () => {
+    const id = await hall()
+    await offer(id, { name: ' Vạn  Trí Minh ' })
+    expect((await loadOfferings(db.gateway, id))[0].offeredBy).toBe(
+      'Vạn Trí Minh'
+    )
+    expect(await offer(id, { userId: '' })).toEqual({ status: 'failed' })
+    expect(await offer('not-an-id')).toEqual({ status: 'failed' })
+  })
+})
+
+describe('saving the hall', () => {
+  const input = { name: 'Nhà thờ họ Vạn' } as HallInput
+
+  test('a new hall is created, an existing one saved by its id', async () => {
+    const created = await saveHall(db.gateway, input)
+    expect(created.status).toBe('saved')
+    const id = 'id' in created ? created.id : ''
+    expect(
+      await saveHall(db.gateway, { ...input, id, name: 'Từ đường' })
+    ).toEqual({ status: 'saved', id })
+    expect((await loadHalls(db.gateway)).halls.map((h) => h.name)).toEqual([
+      'Từ đường'
+    ])
+  })
+
+  test('a hall that cannot be stored writes nothing and says what is wrong', async () => {
+    expect(await saveHall(db.gateway, { ...input, name: ' ' })).toEqual({
+      status: 'invalid',
+      error: { code: 'nameRequired' }
+    })
+    expect((await loadHalls(db.gateway)).halls).toEqual([])
+  })
+
+  test('a write that changes no row, is turned down or fails is refused', async () => {
+    expect(
+      await saveHall(db.gateway, { ...input, id: crypto.randomUUID() })
+    ).toEqual({ status: 'refused' })
+    for (const verdict of ['fail', 'refuse'] as const)
+      expect(
+        await saveHall(
+          intercept(db.gateway, () => verdict),
+          input
+        )
+      ).toEqual({ status: 'refused' })
+    const older = new Proxy(db.gateway, {
+      get: () => async () => {
+        throw new ConnectorError('missing_table', 'ancestral_halls')
+      }
+    }) as Gateway
+    expect(await saveHall(older, input)).toEqual({ status: 'missing' })
+  })
+})
+
+describe('the hall screen', () => {
+  test('no hall yet: an empty screen that says the read worked', async () => {
+    const page = await loadHallPage(db)
+    expect(page).toMatchObject({ hall: null, status: 'ok', offerings: [] })
+    expect(await loadHallPage(broken('fail'))).toMatchObject({
+      hall: null,
+      status: 'error'
+    })
+  })
+
+  test('the hall comes with its members, offerings, own prayers and photos', async () => {
+    const persons = personsRepository(db.gateway)
+    const head = (await persons.create({
+      full_name: 'Trưởng',
+      gender: 'male'
+    }))!
+    const late = (await persons.create({ full_name: 'Cụ Tổ', gender: 'male' }))!
+    const id = await hall({ head_person_id: head.id })
+    await offer(id, { prayer: 'Bình an' })
+    await db.gateway.insert('gallery_items', [
+      { title: 'Cổng', image_url: 'gate.jpg', hall_id: id },
+      { title: 'Khác', image_url: 'other.jpg' }
+    ])
+    db.stored.set('gallery/gate.jpg', new Blob(['x']))
+
+    const before = Date.now()
+    const page = await loadHallPage(db, late.id)
+    expect(page.hall?.id).toBe(id)
+    expect([...page.persons.keys()]).toEqual([head.id])
+    expect(page.offerings).toHaveLength(1)
+    expect([...page.prayers.values()]).toEqual(['Bình an'])
+    expect(page.photos.map((photo) => photo.title)).toEqual(['Cổng'])
+    expect(page.visited?.full_name).toBe('Cụ Tổ')
+    expect(page.loadedAt).toBeGreaterThanOrEqual(before)
+
+    expect((await loadHallPage(db, 'not-an-id')).visited).toBeNull()
+    expect((await loadHallPage(db, crypto.randomUUID())).visited).toBeNull()
+  })
+
+  test('the form opens with the hall as stored, or an empty one', async () => {
+    await personsRepository(db.gateway).create({
+      full_name: 'Trưởng',
+      gender: 'male'
+    })
+    const empty = await loadHallForEdit(db.gateway)
+    expect(empty).toMatchObject({ status: 'ok', isNew: true })
+    expect('persons' in empty && empty.persons.map((p) => p.full_name)).toEqual(
+      ['Trưởng']
+    )
+    const id = await hall()
+    expect(await loadHallForEdit(db.gateway)).toMatchObject({
+      status: 'ok',
+      isNew: false,
+      hall: { id, name: 'Nhà thờ họ Vạn' }
+    })
+    expect(
+      await loadHallForEdit(
+        intercept(db.gateway, (_operation, table) =>
+          table === 'ancestral_halls' ? 'fail' : undefined
+        )
+      )
+    ).toEqual({ status: 'error' })
   })
 })

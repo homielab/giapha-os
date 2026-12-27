@@ -8,11 +8,14 @@ import { hallsRepository } from '@/repositories'
 import {
   hallFromRow,
   INCENSE_BURN_MS,
+  MAX_OFFERED_BY,
+  MAX_PRAYER,
   offeringFromRow,
   type Hall,
   type HallPerson,
   type IncenseOffering
 } from '@/utils/hall'
+import { cleanText } from '@/utils/hall/parse'
 import { isUuid } from '@/utils/uuid'
 
 import { loadHallPerson, loadHallPersons } from './load'
@@ -20,7 +23,7 @@ import { loadHallPerson, loadHallPersons } from './load'
 export interface OfferIncenseInput {
   hallId: string
   userId: string
-  /** The name the offering is made in, already cleaned and checked. */
+  /** The name the offering is made in, as typed. */
   name: string
   /** Only the member reads it; empty for none. */
   prayer: string
@@ -35,6 +38,9 @@ export type OfferIncenseResult =
   /** `offered`: recorded now; `burning`: the member's incense of the last hour is kept. */
   | { status: 'offered' | 'burning'; offering: IncenseOffering }
   | { status: 'disabled' | 'failed' }
+  /** What was typed cannot be stored; nothing was read or written. */
+  | { status: 'name_required' }
+  | { status: 'too_long'; max: number }
 
 /**
  * Offers incense at a hall in a member's name. Incense of the same member that is still
@@ -47,6 +53,15 @@ export async function offerIncense(
 ): Promise<OfferIncenseResult> {
   const halls = hallsRepository(gateway)
   const failed = { status: 'failed' } as const
+  if (!isUuid(String(input.hallId)) || !isUuid(String(input.userId)))
+    return failed
+
+  const name = cleanText(input.name)
+  if (!name) return { status: 'name_required' }
+  if (name.length > MAX_OFFERED_BY)
+    return { status: 'too_long', max: MAX_OFFERED_BY }
+  const prayer = cleanText(input.prayer, true)
+  if (prayer.length > MAX_PRAYER) return { status: 'too_long', max: MAX_PRAYER }
 
   let hall: Hall
   try {
@@ -87,7 +102,7 @@ export async function offerIncense(
     const row = await halls.createOffering({
       hall_id: hall.id,
       user_id: input.userId,
-      offered_by: input.name,
+      offered_by: name,
       occasion: input.occasion(hall, persons)
     })
     if (!row) return failed
@@ -108,12 +123,12 @@ export async function offerIncense(
     return failed
   }
 
-  if (input.prayer) {
+  if (prayer) {
     try {
       await halls.createPrayer({
         offering_id: offering.id,
         user_id: input.userId,
-        prayer: input.prayer
+        prayer
       })
     } catch (error) {
       console.error('Failed to save a prayer:', error)

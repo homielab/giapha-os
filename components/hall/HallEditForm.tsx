@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, type ReactNode } from 'react'
 
-import { saveHall } from '@/app/actions/hall'
 import {
   CeremonyEditor,
   Field,
@@ -14,8 +13,11 @@ import {
   toNumber,
   WorshippedEditor
 } from '@/components/hall/HallEditLists'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { saveHall } from '@/services/hall'
 import type { Person } from '@/types'
+import { hallErrorMessage } from '@/utils/hall/messages'
 import { HALL_LIMITS } from '@/utils/hall/parse'
 import { HALL_KINDS, type HallInput, type HallKind } from '@/utils/hall/types'
 
@@ -37,7 +39,7 @@ function Section({
   )
 }
 
-/** The whole hall in one form, saved at once. Admins only (checked on save). */
+/** The whole hall in one form, saved at once. Admins only (the data source refuses others). */
 export default function HallEditForm({
   initial,
   persons
@@ -47,6 +49,7 @@ export default function HallEditForm({
 }) {
   const { t } = useI18n()
   const router = useRouter()
+  const { gateway } = useConnector()
   const [hall, setHall] = useState(initial)
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -57,13 +60,16 @@ export default function HallEditForm({
     setIsSaving(true)
     setError(null)
     try {
-      const result = await saveHall(hall)
-      if (result.error) {
-        setError(result.error)
+      const result = await saveHall(gateway, hall)
+      if (result.status !== 'saved') {
+        setError(
+          result.status === 'invalid'
+            ? hallErrorMessage(result.error, t)
+            : t(result.status === 'missing' ? 'hallUpgrade' : 'hallSaveFailed')
+        )
         return
       }
       router.push('/dashboard/hall')
-      router.refresh()
     } catch {
       setError(t('hallSaveFailed'))
     } finally {

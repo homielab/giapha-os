@@ -79,11 +79,3 @@ export function offeringFromRow(row: Record<string, unknown>): IncenseOffering {
     litAt: str(row.lit_at)
   }
 }
-
-/**
- * The time a page is rendered on the server, handed to the client so both
- * work out the same burn progress for the first paint.
- */
-export function renderTime(): number {
-  return Date.now()
-}

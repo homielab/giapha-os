@@ -9,6 +9,7 @@ export {
   signGalleryRows,
   uploadGalleryImage
 } from './items'
+export { loadGalleryPickers, loadGalleryScreen } from './screen'
 export {
   attachGalleryTags,
   GalleryTagsNotSavedError,

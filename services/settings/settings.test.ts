@@ -6,8 +6,14 @@ import {
   openSqlite,
   type TestConnector
 } from '@/connectors/testing/sqlite'
+import { MAX_INTRODUCTION } from '@/utils/familySettings'
 
-import { loadFamilySettings, saveFamilySettings } from '.'
+import {
+  loadFamilySettings,
+  saveFamilyIntroduction,
+  saveFamilySettings,
+  saveKinshipTerms
+} from '.'
 
 let db: TestConnector
 let logged: typeof console.error
@@ -81,5 +87,37 @@ describe('family settings', () => {
       expect(
         await loadFamilySettings(intercept(db.gateway, () => verdict))
       ).toEqual({ introduction: '', kinshipTerms: {}, status: 'error' })
+  })
+
+  test('the introduction is stored tidied, and one that is too long is not', async () => {
+    expect(
+      await saveFamilyIntroduction(db.gateway, '  Họ Vạn\r\nở Hà Nam \n')
+    ).toBe('ok')
+    expect((await loadFamilySettings(db.gateway)).introduction).toBe(
+      'Họ Vạn\nở Hà Nam'
+    )
+    expect(
+      await saveFamilyIntroduction(db.gateway, 'a'.repeat(MAX_INTRODUCTION + 1))
+    ).toBe('too_long')
+    expect(
+      await saveFamilyIntroduction(
+        intercept(db.gateway, () => 'refuse'),
+        'x'
+      )
+    ).toBe('refused')
+    expect((await loadFamilySettings(db.gateway)).introduction).toBe(
+      'Họ Vạn\nở Hà Nam'
+    )
+  })
+
+  test("the family's own terms are saved without touching the introduction", async () => {
+    await saveFamilyIntroduction(db.gateway, 'Họ Vạn')
+    expect(await saveKinshipTerms(db.gateway, { Bố: 'Ba' })).toBe('ok')
+    expect(await loadFamilySettings(db.gateway)).toEqual({
+      introduction: 'Họ Vạn',
+      kinshipTerms: { Bố: 'Ba' },
+      status: 'ok'
+    })
+    expect(await saveKinshipTerms(withoutTable(), { Bố: 'Ba' })).toBe('missing')
   })
 })

@@ -1,6 +1,6 @@
 import { ConnectorError, type Gateway } from '@/connectors'
 import { familySettingsRepository } from '@/repositories'
-import type { FamilySettings } from '@/utils/familySettings'
+import { MAX_INTRODUCTION, type FamilySettings } from '@/utils/familySettings'
 import {
   parseKinshipTerms,
   type KinshipTermMap
@@ -44,4 +44,31 @@ export async function saveFamilySettings(
     console.error('Failed to save family settings:', error)
     return 'refused'
   }
+}
+
+/**
+ * Saves the text about the family as typed (trimmed, one kind of line break). `too_long`:
+ * over `MAX_INTRODUCTION`, nothing was written. Who may is the data source's rule
+ * (administrators).
+ */
+export async function saveFamilyIntroduction(
+  gateway: Gateway,
+  introduction: string
+): Promise<'ok' | 'missing' | 'refused' | 'too_long'> {
+  const text = String(introduction ?? '')
+    .normalize('NFC')
+    .replace(/\r\n?/g, '\n')
+    .trim()
+  if (text.length > MAX_INTRODUCTION) return 'too_long'
+  return saveFamilySettings(gateway, { introduction: text })
+}
+
+/** Saves the family's own kinship terms; what is not a valid term is left out. */
+export function saveKinshipTerms(
+  gateway: Gateway,
+  terms: KinshipTermMap
+): Promise<'ok' | 'missing' | 'refused'> {
+  return saveFamilySettings(gateway, {
+    kinship_terms: parseKinshipTerms(terms)
+  })
 }

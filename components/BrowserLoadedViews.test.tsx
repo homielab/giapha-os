@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
+import DashboardHome from '@/components/DashboardHome'
 import FamilyStatsView from '@/components/FamilyStatsView'
+import FamilyView from '@/components/FamilyView'
 import KinshipView from '@/components/kinship/KinshipView'
 import LineageBookLoader from '@/components/lineage/LineageBookLoader'
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
@@ -42,7 +44,9 @@ const page = (view: ReactNode) => (
 const views: [string, ReactNode][] = [
   ['statistics', <FamilyStatsView key='stats' />],
   ['kinship', <KinshipView key='kinship' />],
-  ['family book', <LineageBookLoader key='book' />]
+  ['family book', <LineageBookLoader key='book' />],
+  ['family introduction', <FamilyView key='family' />],
+  ['home', <DashboardHome key='home' />]
 ]
 
 describe('views loaded in the browser', () => {

@@ -3,9 +3,9 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
-import { saveKinshipTerms } from '@/app/actions/familySettings'
-import { useInvalidate } from '@/lib/data/ConnectorProvider'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { saveKinshipTerms } from '@/services/settings'
 import {
   COMMON_KINSHIP_TERMS,
   MAX_CUSTOM_TERMS,
@@ -29,7 +29,7 @@ export default function KinshipTermsEditor({
   terms: KinshipTermMap
 }) {
   const { t } = useI18n()
-  const invalidate = useInvalidate()
+  const { gateway } = useConnector()
   const [rows, setRows] = useState<Row[]>(() => toRows(terms))
   const [nextKey, setNextKey] = useState(rows.length)
   const [isSaving, setIsSaving] = useState(false)
@@ -59,17 +59,23 @@ export default function KinshipTermsEditor({
     setIsSaving(true)
     setStatus(null)
     try {
-      const result = await saveKinshipTerms(
+      const saved = await saveKinshipTerms(
+        gateway,
         Object.fromEntries(filled.map((row) => [row.from, row.to]))
       )
-      if (result.error) {
-        setStatus({ tone: 'danger', text: result.error })
+      if (saved !== 'ok') {
+        setStatus({
+          tone: 'danger',
+          text: t(
+            saved === 'missing'
+              ? 'familySettingsUpgrade'
+              : 'familySettingsSaveFailed'
+          )
+        })
         return
       }
       setRows(filled)
       setStatus({ tone: 'success', text: t('kinshipTermsSaved') })
-      // Saved by a server action: the connector did not see it.
-      invalidate('family_settings')
     } catch {
       setStatus({ tone: 'danger', text: t('familySettingsSaveFailed') })
     } finally {

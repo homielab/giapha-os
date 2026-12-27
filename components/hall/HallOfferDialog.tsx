@@ -2,10 +2,14 @@
 
 import { useId, useState } from 'react'
 
-import { offerIncense } from '@/app/actions/hall'
 import { useModalA11y } from '@/hooks/useModalA11y'
+import { useAppConfig } from '@/lib/data/AppConfigProvider'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { offerIncense } from '@/services/hall'
+import { vnToday } from '@/utils/dateHelpers'
 import { MAX_OFFERED_BY, MAX_PRAYER } from '@/utils/hall/incense'
+import { occasionLabel } from '@/utils/hall/messages'
 import type { IncenseOffering } from '@/utils/hall/types'
 
 interface Props {
@@ -25,6 +29,8 @@ export default function HallOfferDialog({
   onOffered
 }: Props) {
   const { t } = useI18n()
+  const { gateway } = useConnector()
+  const { session } = useAppConfig()
   const titleId = useId()
   const nameId = useId()
   const prayerId = useId()
@@ -45,9 +51,27 @@ export default function HallOfferDialog({
     setIsSaving(true)
     setError(null)
     try {
-      const result = await offerIncense({ hallId, name, prayer, forPersonId })
-      if (result.offering) onOffered(result.offering)
-      else setError(result.error ?? t('hallOfferFailed'))
+      const result = await offerIncense(gateway, {
+        hallId,
+        userId: session.userId,
+        name,
+        prayer,
+        forPersonId,
+        occasion: (hall, persons) => occasionLabel(hall, persons, vnToday(), t)
+      })
+      if ('offering' in result) onOffered(result.offering)
+      else if (result.status === 'too_long')
+        setError(t('hallErrTooLong', { max: result.max }))
+      else
+        setError(
+          t(
+            result.status === 'name_required'
+              ? 'hallOfferNameRequired'
+              : result.status === 'disabled'
+                ? 'hallOfferDisabled'
+                : 'hallOfferFailed'
+          )
+        )
     } catch {
       setError(t('hallOfferFailed'))
     } finally {

@@ -1,20 +1,26 @@
-import { ConnectorError, type Gateway } from '@/connectors'
+import { ConnectorError, type Connector, type Gateway } from '@/connectors'
 import {
   galleryRepository,
   hallsRepository,
   personsRepository
 } from '@/repositories'
-import type { GalleryItem } from '@/types'
+import type { GalleryItem, Person } from '@/types'
 import {
   ceremonyEvents,
+  emptyHallInput,
   HALL_PERSON_FIELDS,
   hallFromRow,
   OFFERING_BOOK_SIZE,
   offeringFromRow,
   type Hall,
+  type HallInput,
   type HallPerson,
   type IncenseOffering
 } from '@/utils/hall'
+import { PERSON_PICKER_FIELDS } from '@/utils/personColumns'
+import { isUuid } from '@/utils/uuid'
+
+import { signGalleryRows } from '../gallery/items'
 
 export interface HallsResult {
   halls: Hall[]
@@ -131,4 +137,94 @@ export async function loadMyPrayers(
     console.error('Failed to load prayers:', error)
   }
   return prayers
+}
+
+export interface HallPage {
+  /** The hall the page shows: the first one. None yet, or `status` says why not. */
+  hall: Hall | null
+  status: HallsResult['status']
+  /** The members the hall points at that still exist, by id. */
+  persons: Map<string, HallPerson>
+  offerings: IncenseOffering[]
+  /** The hall's photos that have an address. */
+  photos: GalleryItem[]
+  /** The reader's own prayers, by offering id. */
+  prayers: Map<string, string>
+  /** The member whose death anniversary brought the visitor here, when they exist. */
+  visited: HallPerson | null
+  /** When this was read: burn progress is counted from here on every screen. */
+  loadedAt: number
+}
+
+/**
+ * Everything the hall page shows. `visitedId`: the member whose death anniversary brought
+ * the visitor here. Never rejects: each part that cannot be read is simply empty.
+ */
+export async function loadHallPage(
+  connector: Pick<Connector, 'gateway' | 'files'>,
+  visitedId: string | null = null
+): Promise<HallPage> {
+  const { gateway } = connector
+  const { halls, status } = await loadHalls(gateway)
+  const hall = halls[0] ?? null
+  const page: HallPage = {
+    hall,
+    status,
+    persons: new Map(),
+    offerings: [],
+    photos: [],
+    prayers: new Map(),
+    visited: null,
+    loadedAt: Date.now()
+  }
+  if (!hall) return page
+
+  const photos = async () => {
+    try {
+      const rows = await loadHallPhotoRows(gateway, hall.id)
+      const items = await signGalleryRows(connector.files, rows)
+      return items.filter((item) => item.image_url)
+    } catch (error) {
+      console.error('Cannot load hall photos:', error)
+      return []
+    }
+  }
+  ;[page.persons, page.offerings, page.photos, page.prayers] =
+    await Promise.all([
+      loadHallPersons(gateway, hall),
+      loadOfferings(gateway, hall.id),
+      photos(),
+      loadMyPrayers(gateway)
+    ])
+  if (visitedId && isUuid(visitedId))
+    page.visited =
+      page.persons.get(visitedId) ?? (await loadHallPerson(gateway, visitedId))
+  return page
+}
+
+/**
+ * What the hall form opens with: the hall as stored (an empty one when there is none yet)
+ * and the members its pickers offer. Not `ok`: the halls could not be read, so there is
+ * nothing to edit. A failed read of the members rejects.
+ */
+export async function loadHallForEdit(gateway: Gateway): Promise<
+  | { status: 'missing' | 'error' }
+  | {
+      status: 'ok'
+      hall: HallInput
+      isNew: boolean
+      persons: Person[]
+    }
+> {
+  const { halls, status } = await loadHalls(gateway)
+  if (status !== 'ok') return { status }
+  const persons =
+    await personsRepository(gateway).listByBirthYear(PERSON_PICKER_FIELDS)
+  return {
+    status,
+    hall: halls[0] ?? emptyHallInput(),
+    isNew: !halls[0],
+    // PERSON_PICKER_FIELDS is what the pickers read of a member.
+    persons: persons as unknown as Person[]
+  }
 }

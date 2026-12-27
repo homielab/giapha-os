@@ -2,7 +2,6 @@
 
 import { Flame } from 'lucide-react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
 import HallOfferDialog from '@/components/hall/HallOfferDialog'
@@ -44,6 +43,7 @@ interface Props {
   currentUserId: string | null
   defaultName: string
   forPersonId: string | null
+  /** When the offerings were read. */
   serverNow: number
 }
 
@@ -68,10 +68,9 @@ export default function HallExperience({
   serverNow
 }: Props) {
   const { t } = useI18n()
-  const router = useRouter()
   const [selected, setSelected] = useState<HallSpot | null>(null)
   const [isOffering, setIsOffering] = useState(false)
-  /** The offering made on this page, shown before the refresh brings it. */
+  /** The offering made on this page: its caption, and the bowl before the reload brings it. */
   const [mine, setMine] = useState<IncenseOffering | null>(null)
 
   const all = useMemo(
@@ -218,7 +217,6 @@ export default function HallExperience({
           onOffered={(offering) => {
             setMine(offering)
             setIsOffering(false)
-            router.refresh()
           }}
         />
       )}
