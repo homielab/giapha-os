@@ -220,6 +220,9 @@ export function computeAutoCollapsed(
   return collapsed
 }
 
+/** Set on a measured row; the tree's CSS then skips it while off screen. */
+export const TREE_ROW_SIZED_ATTRIBUTE = 'data-sized'
+
 /**
  * Normalizes each tree level's node heights so rows align. The resize/zoom
  * wiring lives in the component; this is the pure DOM pass.
@@ -227,6 +230,10 @@ export function computeAutoCollapsed(
  * Runs in three passes over all levels (reset every node, measure every node,
  * then write every max) so the browser lays out once per call instead of once
  * per level: reading `offsetHeight` right after a style write forces a reflow.
+ *
+ * Every row also gets its measured width and the sized mark. With both, a row
+ * keeps its exact box when the browser stops rendering what is inside it
+ * (`content-visibility: auto`), so the tree around it never moves.
  */
 export function equalizeNodeHeights(container: HTMLElement) {
   const nodes = container.querySelectorAll('.node-container')
@@ -241,29 +248,38 @@ export function equalizeNodeHeights(container: HTMLElement) {
     else levelMap.set(level, [innerFlex])
   })
 
-  // Pass 1: reset min-height everywhere to get natural heights
+  // Pass 1: back to natural sizes, everything rendered
   levelMap.forEach((levelNodes) => {
     levelNodes.forEach((el) => {
+      el.removeAttribute(TREE_ROW_SIZED_ATTRIBUTE)
+      el.style.width = ''
       el.style.minHeight = '0px'
     })
   })
 
-  // Pass 2: measure every node (one layout for the whole tree)
+  // Pass 2: measure every node (one layout for the whole tree). The width
+  // comes from the computed style: exact to the fraction, zoom leaves it alone.
   const maxHeights = new Map<string, number>()
+  const widths = new Map<HTMLElement, string>()
   levelMap.forEach((levelNodes, level) => {
     let maxHeight = 0
     levelNodes.forEach((el) => {
       maxHeight = Math.max(maxHeight, el.offsetHeight)
+      widths.set(el, getComputedStyle(el).width)
     })
     maxHeights.set(level, maxHeight)
   })
 
-  // Pass 3: apply each level's max height
+  // Pass 3: apply each level's max height and fix each row's box
   levelMap.forEach((levelNodes, level) => {
     const maxHeight = maxHeights.get(level) ?? 0
     if (maxHeight <= 0) return
     levelNodes.forEach((el) => {
       el.style.minHeight = `${maxHeight}px`
+      const width = widths.get(el)
+      if (!width || !(parseFloat(width) > 0)) return
+      el.style.width = width
+      el.setAttribute(TREE_ROW_SIZED_ATTRIBUTE, '')
     })
   })
 }

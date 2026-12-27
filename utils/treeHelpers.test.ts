@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
 import { Person, Relationship } from '@/types'
 
@@ -322,12 +322,23 @@ describe('equalizeNodeHeights', () => {
    */
   function fakeTree(levels: Record<string, Record<string, number>>) {
     const log: LogEntry[] = []
-    const inner = new Map<string, { style: { minHeight: string } }>()
+    const inner = new Map<
+      string,
+      { style: { minHeight: string; width: string }; sized: boolean }
+    >()
     const nodes = Object.entries(levels).flatMap(([level, heights]) =>
       Object.entries(heights).map(([id, height]) => {
         let minHeight = ''
         const el = {
+          sized: false,
+          setAttribute: (name: string) => {
+            if (name === 'data-sized') el.sized = true
+          },
+          removeAttribute: (name: string) => {
+            if (name === 'data-sized') el.sized = false
+          },
           style: {
+            width: '',
             get minHeight() {
               return minHeight
             },
@@ -356,8 +367,20 @@ describe('equalizeNodeHeights', () => {
       }
     } as unknown as HTMLElement
     const minHeight = (id: string) => inner.get(id)?.style.minHeight
-    return { container, log, minHeight }
+    const row = (id: string) => inner.get(id)
+    return { container, log, minHeight, row }
   }
+
+  // Rows report a computed width of 96.5px (the fake has no layout).
+  const realGetComputedStyle = globalThis.getComputedStyle
+  beforeAll(() => {
+    globalThis.getComputedStyle = (() => ({
+      width: '96.5px'
+    })) as unknown as typeof getComputedStyle
+  })
+  afterAll(() => {
+    globalThis.getComputedStyle = realGetComputedStyle
+  })
 
   const threeLevels = {
     '0': { a: 80, b: 120 },
@@ -382,6 +405,21 @@ describe('equalizeNodeHeights', () => {
       log.slice(firstRead, lastRead + 1).every((e) => e.op === 'read')
     ).toBe(true)
     expect(log.slice(lastRead + 1).every((e) => e.op === 'write')).toBe(true)
+  })
+
+  test('fixes each row at its measured width and marks it sized', () => {
+    const { container, row } = fakeTree(threeLevels)
+    equalizeNodeHeights(container)
+    expect(row('a')?.style.width).toBe('96.5px')
+    expect(row('f')?.sized).toBe(true)
+  })
+
+  test('a level with no height is left unsized', () => {
+    const { container, row } = fakeTree({ '0': { a: 0 }, '1': { b: 50 } })
+    equalizeNodeHeights(container)
+    expect(row('a')?.sized).toBe(false)
+    expect(row('a')?.style.width).toBe('')
+    expect(row('b')?.sized).toBe(true)
   })
 
   test('measures each node exactly once', () => {

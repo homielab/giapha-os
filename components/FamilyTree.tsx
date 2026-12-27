@@ -230,8 +230,14 @@ export default function FamilyTree({
     }
 
     window.addEventListener('resize', scheduleEqualize)
+    // A web font that arrives late changes how wide and tall the names are.
+    let active = true
+    void document.fonts?.ready.then(() => {
+      if (active) scheduleEqualize()
+    })
 
     return () => {
+      active = false
       cancelAnimationFrame(frame)
       window.removeEventListener('resize', scheduleEqualize)
     }

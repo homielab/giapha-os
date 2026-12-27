@@ -100,12 +100,16 @@ const TreeNode = memo(function TreeNode({
 
   return (
     <li>
+      {/* align-top: a skipped row has no text baseline to sit on, which
+          would leave a gap under the line. */}
       <div
-        className='node-container inline-flex flex-col items-center'
+        className='node-container relative inline-flex flex-col items-center align-top'
         data-level={level}>
-        {/* Main Person & Spouses Row */}
+        {/* Main Person & Spouses Row: the browser skips what is inside it
+            while it is off screen (TreeLinesStyle), so nothing in it may
+            reach outside its box. */}
         <div
-          className={`relative z-10 flex h-full items-stretch ${ctx.showAvatar ? 'rounded-lg border border-line bg-raised' : ''}`}>
+          className={`tree-row relative z-10 flex h-full items-stretch ${ctx.showAvatar ? 'rounded-lg border border-line bg-raised' : ''}`}>
           <FamilyNodeCard person={data.person} level={level} />
 
           {/* A ring before every spouse: each is married to the person on
@@ -119,16 +123,17 @@ const TreeNode = memo(function TreeNode({
               />
             </div>
           ))}
-
-          {/* Expand/Collapse Toggle – centered on the row */}
-          {!ctx.hideExpandButtons && hasChildren && (
-            <TreeExpandToggle
-              name={data.person.full_name}
-              isCollapsed={isCollapsed}
-              onToggle={(button) => ctx.toggleCollapse(personId, button)}
-            />
-          )}
         </div>
+
+        {/* Expand/Collapse Toggle – centered on the row's bottom edge; outside
+            the row because it hangs below it */}
+        {!ctx.hideExpandButtons && hasChildren && (
+          <TreeExpandToggle
+            name={data.person.full_name}
+            isCollapsed={isCollapsed}
+            onToggle={(button) => ctx.toggleCollapse(personId, button)}
+          />
+        )}
       </div>
 
       {/* Children; a branch the user just opened animates in */}

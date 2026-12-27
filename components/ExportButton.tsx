@@ -8,7 +8,7 @@ import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { noticeAria } from '@/utils/a11y'
 import { formatIsoDay } from '@/utils/dateHelpers'
-import { keepInExport } from '@/utils/exportFilter'
+import { EXPORTING_ATTRIBUTE, keepInExport } from '@/utils/exportFilter'
 import {
   canvasLimitsFor,
   ExportTooLargeError,
@@ -323,6 +323,8 @@ export default function ExportButton({
       if (!element) throw new Error(t('exportError'))
 
       const restore = prepare?.(element) ?? null
+      // Tells the target's CSS to draw what it skips while off screen.
+      element.setAttribute(EXPORTING_ATTRIBUTE, '')
       try {
         if (format === 'png') {
           await handleExportPng(element)
@@ -330,6 +332,7 @@ export default function ExportButton({
           await handleExportPdf(element, format)
         }
       } finally {
+        element.removeAttribute(EXPORTING_ATTRIBUTE)
         restore?.()
       }
     } catch (err) {

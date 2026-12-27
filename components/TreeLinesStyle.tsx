@@ -70,6 +70,25 @@ export default function TreeLinesStyle() {
           border-radius: 12px 0 0 0;
         }
 
+        /* A measured row keeps its box, so the browser can skip the people in
+           it while it is off screen: a fully opened tree of thousands stays
+           quick to zoom and scroll. Export and print need every row drawn. */
+        .css-tree .tree-row[data-sized] {
+          content-visibility: auto;
+        }
+        .css-tree[data-exporting] .tree-row[data-sized] {
+          content-visibility: visible;
+        }
+        @media print {
+          .css-tree .tree-row[data-sized] {
+            content-visibility: visible;
+          }
+        }
+        /* Skipping clips a row to its box: keep the focus ring inside it. */
+        .css-tree .tree-row :focus-visible {
+          outline-offset: -2px;
+        }
+
         /* Downward connectors from parents */
         .css-tree ul ul::before {
           content: '';
