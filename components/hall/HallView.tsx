@@ -31,6 +31,8 @@ import {
   ceremonyViews,
   directionsUrl,
   groupOfferings,
+  hallEditHref,
+  hallHref,
   MAX_TABLETS,
   offeringDay,
   sceneOccasion,
@@ -42,21 +44,27 @@ import { isUuid } from '@/utils/uuid'
 const MAIN = 'mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:px-8'
 
 /**
- * The ancestral hall, loaded in the browser. `?gio=<member id>` names the member whose
- * death anniversary brought the visitor here.
+ * An ancestral hall, loaded in the browser: the one `?id=<hall id>` names, else the first.
+ * `?gio=<member id>` names the member whose death anniversary brought the visitor here.
  */
 export default function HallView() {
   const { t, locale } = useI18n()
   const { session } = useAppConfig()
   const { isAdmin } = session
-  const param = useSearchParams().get('gio')
-  const gio = param && isUuid(param) ? param : null
-  const resource = useMemo(() => hallPage(gio), [gio])
+  const params = useSearchParams()
+  const uuid = (name: string) => {
+    const value = params.get(name)
+    return value && isUuid(value) ? value : null
+  }
+  const gio = uuid('gio')
+  const hallId = uuid('id')
+  const resource = useMemo(() => hallPage(gio, hallId), [gio, hallId])
   const { data } = useData(resource)
 
   // The loader never fails: what it could not read is empty, and `status` says so.
   if (!data) return <LoadingComponent />
-  const { hall, status, persons, offerings, photos, prayers, visited } = data
+  const { hall, halls, status, persons, offerings, photos, prayers, visited } =
+    data
 
   if (!hall)
     return (
@@ -80,7 +88,7 @@ export default function HallView() {
             actions={
               isAdmin ? (
                 <Link
-                  href='/dashboard/hall/edit'
+                  href={hallEditHref()}
                   className='vui-btn'
                   data-variant='primary'>
                   {t('hallCreate')}
@@ -203,6 +211,24 @@ export default function HallView() {
 
   return (
     <main className={MAIN}>
+      {halls.length > 1 && (
+        <nav aria-label={t('hallPickerLabel')} className='mb-4'>
+          <ul className='flex flex-wrap gap-2'>
+            {halls.map((other) => (
+              <li key={other.id}>
+                <Link
+                  href={hallHref(other.id, gio)}
+                  aria-current={other.id === hall.id ? 'page' : undefined}
+                  className='vui-btn'
+                  data-size='sm'
+                  data-variant={other.id === hall.id ? 'primary' : 'secondary'}>
+                  {other.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <div className='flex flex-wrap items-start gap-x-4 gap-y-3'>
         <div className='min-w-0 flex-1 basis-72'>
           {hall.hanName && (
@@ -240,7 +266,7 @@ export default function HallView() {
           )}
           {isAdmin && (
             <Link
-              href='/dashboard/hall/edit'
+              href={hallEditHref(hall.id)}
               className='vui-btn'
               data-variant='secondary'>
               <Pencil className='size-4' aria-hidden='true' />

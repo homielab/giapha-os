@@ -307,6 +307,71 @@ const text = (value: SqlValue | undefined) =>
   typeof value === 'string' ? value : ''
 const unique = (values: string[]) => [...new Set(values)]
 
+/**
+ * The halls naming the merged member as head, caretaker or among the worshipped name the
+ * kept one instead; among the worshipped the kept member stays once, the first entry. Each
+ * hall must still be as read.
+ */
+function hallStatements(
+  halls: Stored[],
+  keep: string,
+  drop: string
+): SqlStatement[] {
+  const statements: SqlStatement[] = []
+  for (const hall of halls) {
+    const moved = (id: SqlValue) => (id === drop ? keep : id)
+    let worshipped = hall.worshipped
+    let entries: unknown = null
+    try {
+      entries = JSON.parse(String(hall.worshipped))
+    } catch {
+      // Not a list the app wrote: left as it is.
+    }
+    const personOf = (entry: unknown) =>
+      entry && typeof entry === 'object' && !Array.isArray(entry)
+        ? (entry as Json).personId
+        : undefined
+    if (
+      Array.isArray(entries) &&
+      entries.some((entry) => personOf(entry) === drop)
+    ) {
+      let listed = false
+      worshipped = JSON.stringify(
+        entries.flatMap((entry: unknown) => {
+          const id = personOf(entry)
+          if (id !== keep && id !== drop) return [entry]
+          if (listed) return []
+          listed = true
+          return [{ ...(entry as Json), personId: keep }]
+        })
+      )
+    }
+    const head = moved(hall.head_person_id)
+    const keeper = moved(hall.keeper_person_id)
+    if (
+      head === hall.head_person_id &&
+      keeper === hall.keeper_person_id &&
+      worshipped === hall.worshipped
+    )
+      continue
+    statements.push({
+      sql: `UPDATE ancestral_halls SET head_person_id = ?, keeper_person_id = ?, worshipped = ?
+        WHERE id = ? AND head_person_id IS ? AND keeper_person_id IS ? AND worshipped = ?`,
+      params: [
+        head,
+        keeper,
+        worshipped,
+        hall.id,
+        hall.head_person_id,
+        hall.keeper_person_id,
+        hall.worshipped
+      ],
+      changes: 1
+    })
+  }
+  return statements
+}
+
 /** What the kept member's row becomes, and how many of its fields change. */
 function mergedPerson(keep: Stored, drop: Stored) {
   const set: Stored = {}
@@ -506,6 +571,11 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
         [keep, drop]
       )
 
+      const halls = await query(
+        'SELECT id, head_person_id, keeper_person_id, worshipped FROM ancestral_halls',
+        []
+      )
+
       // What the statements below must find, counted from what was just read.
       const both = (link: Stored) =>
         (link.person_a === keep && link.person_b === drop) ||
@@ -635,6 +705,8 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
             SELECT gallery_item_id, ? FROM gallery_item_persons WHERE person_id = ?`,
           params: [keep, drop]
         },
+        // Halls that name the merged member name the kept one.
+        ...hallStatements(halls, String(keep), String(drop)),
         // 6. The merged member leaves; the cascade clears the rest of its rows.
         {
           sql: 'DELETE FROM persons WHERE id = ? AND updated_at = ?',

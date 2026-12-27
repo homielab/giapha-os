@@ -26,7 +26,7 @@ export async function loadGalleryScreen(
 
 /**
  * What the gallery's pickers offer: every member by name (the filter, the tags) and the
- * ancestral hall a photo can be marked as showing, if there is one.
+ * ancestral halls a photo can be marked as showing, in the family's order.
  */
 export async function loadGalleryPickers(gateway: Gateway) {
   const [persons, { halls }] = await Promise.all([
@@ -36,6 +36,6 @@ export async function loadGalleryPickers(gateway: Gateway) {
   return {
     // PERSON_PICKER_FIELDS is what the pickers read of a member.
     persons: persons as unknown as Person[],
-    hallId: halls[0]?.id ?? null
+    halls: halls.map(({ id, name }) => ({ id, name }))
   }
 }

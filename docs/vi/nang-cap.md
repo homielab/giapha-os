@@ -28,6 +28,8 @@ Admin có thể mở mục **Nâng cấp hệ thống** trong menu quản trị 
 
 **Hai quy tắc được kiểm ngay trong database nhờ migration `20261224180000_enforce_rules_in_database.sql`.** Migration thêm hai trigger: lần dâng hương bị từ chối khi nhà thờ đã tắt dâng hương hoặc khi hương của chính người đó ở nhà thờ ấy còn cháy (một giờ), và giờ thắp luôn là giờ của database; thành viên còn quan hệ thì không xoá được (trước đây chỉ ứng dụng kiểm). Phục hồi sao lưu và gộp hồ sơ không bị ảnh hưởng. Migration cũng thêm hàm `schema_version()` trả về tên migration mới nhất của database, cho tài khoản đã đăng nhập. Chỉ thêm, chạy lại nhiều lần không lỗi, không đổi bảng, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, ứng dụng hoạt động như cũ.
 
+**Gộp hồ sơ giữ đúng trang nhà thờ nhờ migration `20261227120000_merge_persons_keeps_hall_links.sql`.** Migration thay hàm `merge_persons`: nhà thờ đang ghi hồ sơ bị gộp là trưởng họ, người trông nom hay vị được thờ sẽ ghi hồ sơ giữ, mỗi vị một lần. Migration cũng cập nhật `schema_version()`. Không đổi bảng, không đổi dữ liệu, chạy lại nhiều lần không lỗi. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, gộp hồ sơ hoạt động như cũ và nhà thờ có thể còn tên của hồ sơ đã gộp nhưng mất liên kết.
+
 **Giới thiệu dòng họ và cách gọi riêng cần migration `20261223120000_add_family_settings.sql`.** Migration thêm bảng `family_settings` (một dòng: lời giới thiệu và bảng cách gọi; thành viên đã duyệt xem được, chỉ admin sửa). Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, ứng dụng hoạt động như cũ, chỉ chưa viết được lời giới thiệu và chưa đổi được cách gọi.
 
 ## Hướng dẫn cập nhật source code

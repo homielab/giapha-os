@@ -74,16 +74,19 @@ describe('the gallery screen', () => {
     ).rejects.toBeInstanceOf(GallerySigningError)
   })
 
-  test('the pickers offer every member by name and the hall, if any', async () => {
+  test('the pickers offer every member by name and the halls, if any', async () => {
     await member('Bình')
     await member('An')
     expect(await loadGalleryPickers(db.gateway)).toMatchObject({
       persons: [{ full_name: 'An' }, { full_name: 'Bình' }],
-      hallId: null
+      halls: []
     })
-    const hallId = await hallsRepository(db.gateway).create({
-      name: 'Từ đường'
-    })
-    expect((await loadGalleryPickers(db.gateway)).hallId).toBe(hallId!)
+    const halls = hallsRepository(db.gateway)
+    const branch = await halls.create({ name: 'Nhà thờ chi', sort_order: 1 })
+    const main = await halls.create({ name: 'Từ đường' })
+    expect((await loadGalleryPickers(db.gateway)).halls).toEqual([
+      { id: main!, name: 'Từ đường' },
+      { id: branch!, name: 'Nhà thờ chi' }
+    ])
   })
 })

@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The altar follows the calendar: peach blossom and bánh chưng from 23 Chạp to the 15th of Giêng, a feast tray on a ceremony day, and a glowing tablet on that ancestor's death anniversary. On such a day the dashboard links to the hall.
 - The hall's yearly ceremonies appear on the Events page, the dashboard and in the calendar file (.ics).
 - Gallery: a photo can be marked as a photo of the ancestral hall.
+- Several ancestral halls (main hall, branch halls, family shrine): an administrator adds halls, sets their order and can delete one (its offering book and prayers go with it, its photos stay in the gallery). With more than one hall the page lets visitors pick, each hall has its own link, and incense, the offering book, ceremonies and photos are per hall.
 - Full backup with photos: one Zip holds the whole tree, every profile photo and the gallery, and restoring it brings the photos back too, even on a new install.
 
 ### Changed
@@ -22,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Restoring a backup on Vercel is no longer limited to 4.5 MB of data.
 - The dashboard, the members list and tree, a member's page and forms, the lineage tools, the family book, the statistics, the kinship page, the gallery, the ancestral hall and the family introduction now load their data in the browser, so they show a short loading state first. A member's page moved to `/dashboard/members/detail?id=…` and the edit form to `/dashboard/members/edit?id=…`; old links and bookmarks are redirected.
 - JSON backups (version 8) now include the ancestral hall, the family introduction and the family's own kinship terms. Incense offerings are not part of a backup.
+- Merging two profiles updates the ancestral halls: a hall naming the merged profile (head of the family, caretaker, an ancestor worshipped) names the kept one, once. Needs the migration `20261227120000_merge_persons_keeps_hall_links.sql`.
 - Family tree: a large tree with every branch open (thousands of people) zooms and scrolls smoothly; people off screen are no longer drawn until they come into view.
 
 ## [2.12.0] - 2026-12-23

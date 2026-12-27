@@ -56,7 +56,7 @@ export default function GalleryView() {
         total={gallery.data.total}
         isAdmin={session.isAdmin}
         persons={pickers.data.persons}
-        hallId={pickers.data.hallId}
+        halls={pickers.data.halls}
         memberId={memberId}
         photoId={photoId}
       />

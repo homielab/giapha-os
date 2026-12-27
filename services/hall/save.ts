@@ -11,7 +11,8 @@ export type SaveHallResult =
   | { status: 'missing' | 'refused' }
 
 /**
- * Creates the hall, or saves the one `input.id` names: the whole form at once. Who may is
+ * Creates the hall, or saves the one `input.id` names: the whole form at once. A new hall
+ * comes after the ones there are. Who may is
  * the data source's rule (administrators); a write it turns down, or a hall that is gone,
  * is `refused`. Never rejects.
  */
@@ -25,11 +26,13 @@ export async function saveHall(
   const halls = hallsRepository(gateway)
   const id = typeof input?.id === 'string' && isUuid(input.id) ? input.id : null
   try {
+    const last = async () =>
+      Math.max(-1, ...(await halls.list()).map((row) => row.sort_order))
     const savedId = id
       ? (await halls.update(id, parsed.row))
         ? id
         : null
-      : await halls.create(parsed.row)
+      : await halls.create({ ...parsed.row, sort_order: (await last()) + 1 })
     return savedId ? { status: 'saved', id: savedId } : { status: 'refused' }
   } catch (error) {
     if (error instanceof ConnectorError && error.code === 'missing_table')

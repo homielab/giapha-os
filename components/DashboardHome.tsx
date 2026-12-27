@@ -37,6 +37,11 @@ import {
   formatLunarDateLabel
 } from '@/utils/eventHelpers'
 import { ceremonyEvents } from '@/utils/hall/ceremonies'
+import {
+  hallForAnniversary,
+  hallHref,
+  hallOfCeremonyEvent
+} from '@/utils/hall/links'
 
 /* ── Event type helpers ───────────────────────────────────────────── */
 const eventTypeConfig = {
@@ -81,11 +86,11 @@ export default function DashboardHome() {
     : []
 
   // On a death anniversary, the way to the hall to offer incense.
-  const offerAtHall = halls[0]?.incenseEnabled
-    ? upcomingEvents.filter(
-        (e) => e.type === 'death_anniversary' && e.daysUntil === 0 && e.personId
-      )
-    : []
+  const offerAtHall = upcomingEvents.flatMap((evt) => {
+    if (evt.type !== 'death_anniversary' || evt.daysUntil !== 0) return []
+    const hall = evt.personId ? hallForAnniversary(halls, evt.personId) : null
+    return hall ? [{ evt, href: hallHref(hall.id, evt.personId) }] : []
+  })
 
   const lunar = getTodayLunar(t)
 
@@ -219,10 +224,19 @@ export default function DashboardHome() {
                   {upcomingEvents.slice(0, 4).map((evt) => {
                     const cfg = eventTypeConfig[evt.type]
                     const Icon = cfg.icon
+                    // A ceremony opens the hall that holds it.
+                    const ceremonyHall = hallOfCeremonyEvent(
+                      halls,
+                      evt.personId
+                    )
                     return (
                       <Link
                         key={`${evt.type}-${evt.personId}-${evt.nextOccurrence.getTime()}`}
-                        href={eventHref(evt)}
+                        href={
+                          ceremonyHall
+                            ? hallHref(ceremonyHall.id)
+                            : eventHref(evt)
+                        }
                         className='relative z-10 flex items-center gap-3.5 rounded-md bg-fill p-3 transition-colors duration-200 hover:bg-fill focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none'>
                         <div
                           className={`size-10 rounded-md ${cfg.bg} flex shrink-0 items-center justify-center`}>
@@ -252,10 +266,10 @@ export default function DashboardHome() {
                 </div>
                 {offerAtHall.length > 0 && (
                   <ul className='relative z-10 space-y-1'>
-                    {offerAtHall.map((evt) => (
+                    {offerAtHall.map(({ evt, href }) => (
                       <li key={evt.personId}>
                         <Link
-                          href={`/dashboard/hall?gio=${evt.personId}`}
+                          href={href}
                           className='inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline'>
                           <Landmark className='size-4' aria-hidden='true' />
                           {eventTitle(evt, t)} · {t('hallOfferFromEvent')}

@@ -434,3 +434,60 @@ describe('database rules on SQLite: the procedures run outside them', () => {
     }
   })
 })
+
+describe('deleting a hall on Postgres', () => {
+  test('only an administrator deletes it; its offerings and prayers go, its photos stay unmarked', async () => {
+    const db: PGlite = await openPostgres()
+    try {
+      const admin = await createAccount(db, 'admin')
+      const member = await createAccount(db, 'member')
+      await db.query(
+        `INSERT INTO public.ancestral_halls (id, name) VALUES ($1, 'Hall 1'), ($2, 'Hall 2')`,
+        [id(1), id(2)]
+      )
+      await db.query(
+        `INSERT INTO public.hall_incense_offerings (id, hall_id, user_id, offered_by)
+         VALUES ($1, $2, $5, 'Member'), ($3, $4, $5, 'Member')`,
+        [id(11), id(1), id(12), id(2), member]
+      )
+      await db.query(
+        `INSERT INTO public.hall_incense_prayers (offering_id, user_id, prayer)
+         VALUES ($1, $3, 'one'), ($2, $3, 'two')`,
+        [id(11), id(12), member]
+      )
+      await db.query(
+        `INSERT INTO public.gallery_items (id, title, image_url, hall_id) VALUES ($1, 'Gate', 'gate.jpg', $2)`,
+        [id(21), id(1)]
+      )
+      const remove = (userId: string) =>
+        queryAs<{ id: string }>(
+          db,
+          userId,
+          'DELETE FROM public.ancestral_halls WHERE id = $1 RETURNING id',
+          [id(1)]
+        )
+      const left = async (table: string, column: string) =>
+        (
+          await db.query<Record<string, unknown>>(
+            `SELECT ${column} AS value FROM public.${table} ORDER BY 1`
+          )
+        ).rows.map((row) => row.value)
+
+      // Turned down without an error: no row is the member's to delete.
+      expect(await remove(member)).toEqual([])
+      expect(await left('ancestral_halls', 'id')).toEqual([id(1), id(2)])
+      expect(await left('hall_incense_prayers', 'prayer')).toEqual([
+        'one',
+        'two'
+      ])
+
+      expect(await remove(admin)).toEqual([{ id: id(1) }])
+      expect(await left('ancestral_halls', 'id')).toEqual([id(2)])
+      expect(await left('hall_incense_offerings', 'hall_id')).toEqual([id(2)])
+      expect(await left('hall_incense_prayers', 'prayer')).toEqual(['two'])
+      expect(await left('gallery_items', 'hall_id')).toEqual([null])
+    } finally {
+      await db.close()
+    }
+  })
+})

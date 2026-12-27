@@ -103,13 +103,15 @@ export function galleryPage(
 
 /**
  * The ancestral hall page; `visitedId` is the member whose death anniversary brought the
- * visitor. Keep the returned object between renders (`useMemo`).
+ * visitor, `hallId` the hall to show (none: the first). Keep the returned object between
+ * renders (`useMemo`).
  */
 export function hallPage(
-  visitedId: string | null
+  visitedId: string | null,
+  hallId: string | null = null
 ): Resource<Loaded<typeof loadHallPage>> {
   return {
-    key: `hallPage:${visitedId ?? ''}`,
+    key: `hallPage:${hallId ?? ''}:${visitedId ?? ''}`,
     tables: [
       'ancestral_halls',
       'hall_incense_offerings',
@@ -117,6 +119,6 @@ export function hallPage(
       'gallery_items',
       'persons'
     ],
-    load: (connector) => loadHallPage(connector, visitedId)
+    load: (connector) => loadHallPage(connector, visitedId, hallId)
   }
 }

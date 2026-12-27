@@ -36,8 +36,8 @@ interface UploadModalProps {
   initialData?: GalleryItem | null
   /** Members that can be tagged in the photo. */
   persons?: Person[]
-  /** The ancestral hall, when there is one: adds "photo of the hall". */
-  hallId?: string | null
+  /** The ancestral halls, when there are any: adds "photo of the hall". */
+  halls?: readonly { id: string; name: string }[]
 }
 
 export default function UploadModal({
@@ -46,7 +46,7 @@ export default function UploadModal({
   onSuccess,
   initialData,
   persons = [],
-  hallId = null
+  halls = []
 }: UploadModalProps) {
   const { t } = useI18n()
   const connector = useConnector()
@@ -58,8 +58,10 @@ export default function UploadModal({
   const [description, setDescription] = useState(initial.description)
   const [eventDate, setEventDate] = useState(initial.eventDate)
   const [personIds, setPersonIds] = useState<string[]>(initial.personIds ?? [])
-  const wasOfHall = Boolean(hallId) && initialData?.hall_id === hallId
-  const [isOfHall, setIsOfHall] = useState(wasOfHall)
+  // The hall the photo is marked as showing; a hall that is gone counts as none.
+  const savedHallId =
+    halls.find((hall) => hall.id === initialData?.hall_id)?.id ?? null
+  const [hallId, setHallId] = useState(savedHallId)
   // The current photo shows until a new one is chosen or it is cleared;
   // clearing it without choosing another keeps the saved photo.
   const [showCurrent, setShowCurrent] = useState(Boolean(initialData))
@@ -172,11 +174,11 @@ export default function UploadModal({
 
       // 4. The hall: its own step for the same reason, and so a database
       // without the column yet only fails when the box is used.
-      if (hallId && savedId && isOfHall !== wasOfHall) {
+      if (savedId && hallId !== savedHallId) {
         const marked = await setGalleryItemHall(
           connector,
           savedId,
-          isOfHall ? hallId : null
+          hallId
         ).catch((hallError: unknown) => {
           console.error('Hall photo mark not saved', hallError)
           return false
@@ -206,7 +208,7 @@ export default function UploadModal({
     setDescription(initial.description)
     setEventDate(initial.eventDate)
     setPersonIds(initial.personIds ?? [])
-    setIsOfHall(wasOfHall)
+    setHallId(savedHallId)
     setShowCurrent(Boolean(initialData))
     setError(null)
     if (fileInputRef.current) {
@@ -225,7 +227,7 @@ export default function UploadModal({
   const requestClose = () => {
     if (isUploading) return
     if (
-      isOfHall !== wasOfHall ||
+      hallId !== savedHallId ||
       isUploadFormDirty(
         {
           hasFile: Boolean(file),
@@ -333,16 +335,37 @@ export default function UploadModal({
                   onChange={setPersonIds}
                 />
 
-                {hallId && (
+                {halls.length === 1 && (
                   <label className='flex items-center gap-2.5 text-sm font-medium text-ink'>
                     <input
                       type='checkbox'
                       className='vui-checkbox'
-                      checked={isOfHall}
+                      checked={hallId !== null}
                       disabled={isUploading}
-                      onChange={(e) => setIsOfHall(e.target.checked)}
+                      onChange={(e) =>
+                        setHallId(e.target.checked ? halls[0].id : null)
+                      }
                     />
                     {t('hallPhotoCheckbox')}
+                  </label>
+                )}
+                {halls.length > 1 && (
+                  <label className='vui-field'>
+                    <span className='vui-label'>{t('hallPhotoOf')}</span>
+                    <span className='vui-select-wrap'>
+                      <select
+                        className='vui-select'
+                        value={hallId ?? ''}
+                        disabled={isUploading}
+                        onChange={(e) => setHallId(e.target.value || null)}>
+                        <option value=''>{t('hallPhotoOfNone')}</option>
+                        {halls.map((hall) => (
+                          <option key={hall.id} value={hall.id}>
+                            {hall.name}
+                          </option>
+                        ))}
+                      </select>
+                    </span>
                   </label>
                 )}
 

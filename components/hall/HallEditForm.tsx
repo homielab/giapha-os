@@ -17,6 +17,7 @@ import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { saveHall } from '@/services/hall'
 import type { Person } from '@/types'
+import { hallHref } from '@/utils/hall/links'
 import { hallErrorMessage } from '@/utils/hall/messages'
 import { HALL_LIMITS } from '@/utils/hall/parse'
 import { HALL_KINDS, type HallInput, type HallKind } from '@/utils/hall/types'
@@ -69,7 +70,7 @@ export default function HallEditForm({
         )
         return
       }
-      router.push('/dashboard/hall')
+      router.push(hallHref(result.id))
     } catch {
       setError(t('hallSaveFailed'))
     } finally {
@@ -276,7 +277,7 @@ export default function HallEditForm({
       )}
       <div className='flex justify-end gap-2'>
         <Link
-          href='/dashboard/hall'
+          href={hallHref(initial.id)}
           className='vui-btn'
           data-variant='secondary'>
           {t('cancel')}

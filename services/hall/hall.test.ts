@@ -21,6 +21,7 @@ import {
 } from '@/utils/hall'
 
 import {
+  deleteHall,
   loadCeremonyEvents,
   loadHallForEdit,
   loadHallPage,
@@ -29,6 +30,7 @@ import {
   loadMyPrayers,
   loadOfferings,
   offerIncense,
+  reorderHalls,
   saveHall,
   type OfferIncenseInput
 } from '.'
@@ -405,5 +407,159 @@ describe('the hall screen', () => {
         )
       )
     ).toEqual({ status: 'error' })
+  })
+})
+
+describe('several halls', () => {
+  const names = async () =>
+    (await loadHalls(db.gateway)).halls.map((h) => h.name)
+  const add = async (name: string) => {
+    const saved = await saveHall(db.gateway, { name } as HallInput)
+    return 'id' in saved ? saved.id : ''
+  }
+
+  test('a new hall comes last; the order is the one given', async () => {
+    const main = await add('Đại tôn')
+    const branch = await add('Chi hai')
+    const shrine = await add('Từ đường')
+    expect(await names()).toEqual(['Đại tôn', 'Chi hai', 'Từ đường'])
+
+    expect(await reorderHalls(db.gateway, [shrine, main, branch])).toBe(true)
+    expect(await names()).toEqual(['Từ đường', 'Đại tôn', 'Chi hai'])
+    // Saving a hall keeps its place; one added later still comes last.
+    await saveHall(db.gateway, {
+      id: shrine,
+      name: 'Từ đường mới'
+    } as HallInput)
+    await add('Chi ba')
+    expect(await names()).toEqual([
+      'Từ đường mới',
+      'Đại tôn',
+      'Chi hai',
+      'Chi ba'
+    ])
+  })
+
+  test('an order that names a hall twice, no hall or one that is gone is not saved', async () => {
+    const main = await add('Đại tôn')
+    const branch = await add('Chi hai')
+    expect(await reorderHalls(db.gateway, [branch, branch])).toBe(false)
+    expect(await reorderHalls(db.gateway, ['x', main])).toBe(false)
+    expect(
+      await reorderHalls(db.gateway, [branch, crypto.randomUUID(), main])
+    ).toBe(false)
+    expect(
+      await reorderHalls(
+        intercept(db.gateway, () => 'fail'),
+        [branch, main]
+      )
+    ).toBe(false)
+  })
+
+  test('each hall opens by its id with its own offerings and photos; no id or a hall that is gone opens the first', async () => {
+    const main = await add('Đại tôn')
+    const branch = await add('Chi hai')
+    await offer(branch)
+    await db.gateway.insert('gallery_items', [
+      { title: 'Cổng chi', image_url: 'branch.jpg', hall_id: branch },
+      { title: 'Cổng đại tôn', image_url: 'main.jpg', hall_id: main }
+    ])
+    db.stored.set('gallery/branch.jpg', new Blob(['x']))
+    db.stored.set('gallery/main.jpg', new Blob(['x']))
+
+    const first = await loadHallPage(db)
+    expect(first.hall?.id).toBe(main)
+    expect(first.halls).toEqual([
+      { id: main, name: 'Đại tôn' },
+      { id: branch, name: 'Chi hai' }
+    ])
+    expect(first.offerings).toEqual([])
+    expect(first.photos.map((photo) => photo.title)).toEqual(['Cổng đại tôn'])
+
+    const second = await loadHallPage(db, null, branch)
+    expect(second.hall?.id).toBe(branch)
+    expect(second.offerings).toHaveLength(1)
+    expect(second.photos.map((photo) => photo.title)).toEqual(['Cổng chi'])
+
+    expect((await loadHallPage(db, null, crypto.randomUUID())).hall?.id).toBe(
+      main
+    )
+  })
+
+  test('the form opens the hall asked for, an empty one to add, or says the hall is gone', async () => {
+    const main = await add('Đại tôn')
+    const branch = await add('Chi hai')
+    expect(await loadHallForEdit(db.gateway, { id: branch })).toMatchObject({
+      status: 'ok',
+      isNew: false,
+      hall: { id: branch },
+      halls: [{ id: main }, { id: branch }]
+    })
+    const added = await loadHallForEdit(db.gateway, { isNew: true })
+    expect(added).toMatchObject({ status: 'ok', isNew: true })
+    expect('hall' in added && added.hall.id).toBeUndefined()
+    expect(
+      await loadHallForEdit(db.gateway, { id: crypto.randomUUID() })
+    ).toEqual({ status: 'gone' })
+  })
+})
+
+describe('deleting a hall', () => {
+  test('its offerings and prayers go, its photos stay unmarked, other halls are untouched', async () => {
+    const main = await hall()
+    const branch = await hall({ name: 'Chi hai', sort_order: 1 })
+    await offer(main, { prayer: 'Bình an' })
+    await offer(branch, { prayer: 'Mạnh khoẻ' })
+    await db.gateway.insert('gallery_items', [
+      { title: 'Cổng', image_url: 'gate.jpg', hall_id: main },
+      { title: 'Cổng chi', image_url: 'branch.jpg', hall_id: branch }
+    ])
+
+    expect(await deleteHall(db.gateway, main)).toBe('deleted')
+
+    expect((await loadHalls(db.gateway)).halls.map((h) => h.id)).toEqual([
+      branch
+    ])
+    const offerings = await db.gateway.select('hall_incense_offerings', {})
+    expect(offerings.map((row) => row.hall_id)).toEqual([branch])
+    const prayers = await db.gateway.select('hall_incense_prayers', {})
+    expect(prayers.map((row) => row.prayer)).toEqual(['Mạnh khoẻ'])
+    const photos = await db.gateway.select('gallery_items', {
+      orderBy: [{ column: 'title' }]
+    })
+    expect(photos.map((row) => [row.title, row.hall_id])).toEqual([
+      ['Cổng', null],
+      ['Cổng chi', branch]
+    ])
+  })
+
+  test('the last hall deleted leaves the empty screen', async () => {
+    const only = await hall()
+    expect(await deleteHall(db.gateway, only)).toBe('deleted')
+    expect(await loadHallPage(db)).toMatchObject({
+      hall: null,
+      halls: [],
+      status: 'ok'
+    })
+  })
+
+  test('a hall that is gone, a delete turned down or failing is refused', async () => {
+    const id = await hall()
+    expect(await deleteHall(db.gateway, crypto.randomUUID())).toBe('refused')
+    expect(await deleteHall(db.gateway, 'not-an-id')).toBe('refused')
+    for (const verdict of ['fail', 'refuse'] as const)
+      expect(
+        await deleteHall(
+          intercept(db.gateway, () => verdict),
+          id
+        )
+      ).toBe('refused')
+    const older = new Proxy(db.gateway, {
+      get: () => async () => {
+        throw new ConnectorError('missing_table', 'ancestral_halls')
+      }
+    }) as Gateway
+    expect(await deleteHall(older, id)).toBe('missing')
+    expect((await loadHalls(db.gateway)).halls).toHaveLength(1)
   })
 })

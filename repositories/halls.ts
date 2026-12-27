@@ -49,6 +49,15 @@ export function hallsRepository(gateway: Gateway) {
     },
 
     /**
+     * Deletes the hall; the database takes its offerings and their prayers with it and
+     * unmarks its photos. `false`: no such hall, or the user may not delete it.
+     */
+    async remove(id: string) {
+      const rows = await gateway.remove('ancestral_halls', [eq('id', id)])
+      return rows.length > 0
+    },
+
+    /**
      * Makes the halls exactly these: each is added or overwritten by id (a hall that keeps
      * its id keeps its offerings), every other hall is deleted. Not one transaction: when a
      * hall was not written, nothing is deleted and the answer is `false`.

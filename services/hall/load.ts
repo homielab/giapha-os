@@ -139,9 +139,19 @@ export async function loadMyPrayers(
   return prayers
 }
 
+/** A hall as the pickers name it. */
+export type HallLink = Pick<Hall, 'id' | 'name'>
+
+const toLink = ({ id, name }: Hall): HallLink => ({ id, name })
+
 export interface HallPage {
-  /** The hall the page shows: the first one. None yet, or `status` says why not. */
+  /**
+   * The hall the page shows: the one asked for, or the first. None yet, or `status` says
+   * why not.
+   */
   hall: Hall | null
+  /** Every hall, in the family's order: more than one and the page offers the choice. */
+  halls: HallLink[]
   status: HallsResult['status']
   /** The members the hall points at that still exist, by id. */
   persons: Map<string, HallPerson>
@@ -158,17 +168,20 @@ export interface HallPage {
 
 /**
  * Everything the hall page shows. `visitedId`: the member whose death anniversary brought
- * the visitor here. Never rejects: each part that cannot be read is simply empty.
+ * the visitor here. `hallId`: the hall to show; without it, or when it is gone, the first.
+ * Never rejects: each part that cannot be read is simply empty.
  */
 export async function loadHallPage(
   connector: Pick<Connector, 'gateway' | 'files'>,
-  visitedId: string | null = null
+  visitedId: string | null = null,
+  hallId: string | null = null
 ): Promise<HallPage> {
   const { gateway } = connector
   const { halls, status } = await loadHalls(gateway)
-  const hall = halls[0] ?? null
+  const hall = halls.find((h) => h.id === hallId) ?? halls[0] ?? null
   const page: HallPage = {
     hall,
+    halls: halls.map(toLink),
     status,
     persons: new Map(),
     offerings: [],
@@ -203,27 +216,41 @@ export async function loadHallPage(
 }
 
 /**
- * What the hall form opens with: the hall as stored (an empty one when there is none yet)
- * and the members its pickers offer. Not `ok`: the halls could not be read, so there is
- * nothing to edit. A failed read of the members rejects.
+ * What the hall form opens with: the hall as stored and the members its pickers offer.
+ * `which.id` names the hall, `which.isNew` asks for an empty one to add; neither is the
+ * first hall, or an empty one when there is none yet. `missing` / `error`: the halls could
+ * not be read, so there is nothing to edit; `gone`: the hall asked for does not exist. A
+ * failed read of the members rejects.
  */
-export async function loadHallForEdit(gateway: Gateway): Promise<
-  | { status: 'missing' | 'error' }
+export async function loadHallForEdit(
+  gateway: Gateway,
+  which: { id?: string | null; isNew?: boolean } = {}
+): Promise<
+  | { status: 'missing' | 'error' | 'gone' }
   | {
       status: 'ok'
       hall: HallInput
       isNew: boolean
+      /** Every hall stored, in the family's order. */
+      halls: HallLink[]
       persons: Person[]
     }
 > {
   const { halls, status } = await loadHalls(gateway)
   if (status !== 'ok') return { status }
+  const stored = which.isNew
+    ? null
+    : which.id
+      ? halls.find((h) => h.id === which.id)
+      : halls[0]
+  if (which.id && !which.isNew && !stored) return { status: 'gone' }
   const persons =
     await personsRepository(gateway).listByBirthYear(PERSON_PICKER_FIELDS)
   return {
     status,
-    hall: halls[0] ?? emptyHallInput(),
-    isNew: !halls[0],
+    hall: stored ?? emptyHallInput(),
+    isNew: !stored,
+    halls: halls.map(toLink),
     // PERSON_PICKER_FIELDS is what the pickers read of a member.
     persons: persons as unknown as Person[]
   }

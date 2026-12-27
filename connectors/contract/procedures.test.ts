@@ -847,6 +847,75 @@ describe('mergePersons', () => {
     )
   })
 
+  test('halls that name the merged member name the kept one, once', async () => {
+    const worshipped = (n: number | null, name: string) => ({
+      personId: n === null ? null : idOf('persons', n),
+      name,
+      title: `title of ${name}`
+    })
+    const hall = (n: number, overrides: Json) =>
+      fixture('ancestral_halls', n, overrides)
+    const done = await onBoth(
+      {
+        ...tangled(),
+        ancestral_halls: [
+          // Head, caretaker and listed twice: after the kept member, and alone.
+          hall(1, {
+            head_person_id: DROP,
+            keeper_person_id: DROP,
+            worshipped: [
+              worshipped(3, 'three'),
+              worshipped(1, 'kept'),
+              worshipped(null, 'no profile'),
+              worshipped(2, 'merged'),
+              worshipped(null, 'another without')
+            ]
+          }),
+          // Only the merged member is listed, twice; the kept one is the caretaker.
+          hall(2, {
+            head_person_id: idOf('persons', 3),
+            keeper_person_id: KEEP,
+            worshipped: [worshipped(2, 'merged'), worshipped(2, 'again')]
+          }),
+          // Only the head.
+          hall(3, {
+            head_person_id: DROP,
+            worshipped: [worshipped(4, 'four')]
+          }),
+          // Names neither: untouched, the kept member listed twice included.
+          hall(4, {
+            head_person_id: KEEP,
+            worshipped: [worshipped(1, 'kept'), worshipped(1, 'kept again')]
+          })
+        ]
+      },
+      (p) => p.mergePersons(KEEP, DROP)
+    )
+    const halls = done.tables.ancestral_halls
+    expect(JSON.stringify(halls)).not.toContain(DROP)
+    const listed = (n: number) =>
+      (
+        halls.find((row) => row.id === idOf('ancestral_halls', n))!
+          .worshipped as Json[]
+      ).map((entry) => [entry.personId, entry.name])
+    expect(listed(1)).toEqual([
+      [idOf('persons', 3), 'three'],
+      [KEEP, 'kept'],
+      [null, 'no profile'],
+      [null, 'another without']
+    ])
+    expect(listed(2)).toEqual([[KEEP, 'merged']])
+    expect(listed(4)).toHaveLength(2)
+    expect(
+      halls.map((row) => [row.head_person_id, row.keeper_person_id])
+    ).toEqual([
+      [KEEP, KEEP],
+      [idOf('persons', 3), KEEP],
+      [KEEP, null],
+      [KEEP, null]
+    ])
+  })
+
   test("empty fields of the kept member take the merged member's values", async () => {
     const done = await onBoth(
       {
@@ -1030,11 +1099,25 @@ describe('mergePersons', () => {
         'the kept member gets its first details',
         [details(2)],
         insert('person_details_private', details(1))
+      ],
+      [
+        'a hall naming the merged member is edited',
+        [],
+        update(
+          'UPDATE ancestral_halls SET keeper_person_id = head_person_id WHERE head_person_id = ?',
+          DROP
+        )
       ]
     ]
 
     test.each(cases)('%s', async (_what, stored, lateWrite) => {
-      const seed: Seed = { ...tangled(), person_details_private: stored }
+      const seed: Seed = {
+        ...tangled(),
+        person_details_private: stored,
+        ancestral_halls: [
+          fixture('ancestral_halls', 1, { head_person_id: DROP })
+        ]
+      }
       for (const name of TABLES) {
         const rows = seed[name] ?? []
         if (rows.length > 0)

@@ -56,8 +56,12 @@ async function seed() {
     phone_number: '0900'
   })
   const halls = hallsRepository(db.gateway)
-  const main = (await halls.create(hall('Main hall')))!
-  const branch = (await halls.create(hall('Branch hall')))!
+  // The family's order is not the order they were added in.
+  const main = (await halls.create({ ...hall('Main hall'), sort_order: 1 }))!
+  const branch = (await halls.create({
+    ...hall('Branch hall'),
+    sort_order: 0
+  }))!
   await familySettingsRepository(db.gateway).update({ introduction: 'Hello' })
   return { parent, child, main, branch }
 }
@@ -165,7 +169,7 @@ describe('backup', () => {
       true
     ]
   ])('a restore brings everything back, %s', async (_name, source, legacy) => {
-    const { parent, main } = await seed()
+    const { parent, main, branch } = await seed()
     const file = asFile(await exportBackup(db.gateway))
     const before = await stored()
 
@@ -175,7 +179,9 @@ describe('backup', () => {
       gender: 'male'
     })
     const halls = hallsRepository(db.gateway)
-    await halls.update(main, { name: 'Renamed' })
+    // Since the backup: a hall renamed and moved, one deleted, one added.
+    await halls.update(main, { name: 'Renamed', sort_order: -1 })
+    await halls.remove(branch)
     await halls.create(hall('Added later'))
     await familySettingsRepository(db.gateway).update({ introduction: 'Bye' })
 
@@ -190,6 +196,11 @@ describe('backup', () => {
       extrasRestored: true
     })
     expect(await stored()).toEqual(before)
+    // Every hall of the backup, in the family's order.
+    expect((await halls.list()).map((row) => row.name)).toEqual([
+      'Branch hall',
+      'Main hall'
+    ])
   })
 
   test('a file without halls or settings leaves those alone', async () => {

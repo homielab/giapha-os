@@ -9,6 +9,7 @@ export {
   loadHalls,
   loadMyPrayers,
   loadOfferings,
+  type HallLink,
   type HallPage,
   type HallsResult
 } from './load'
@@ -17,4 +18,5 @@ export {
   type OfferIncenseInput,
   type OfferIncenseResult
 } from './offer'
+export { deleteHall, reorderHalls, type DeleteHallResult } from './manage'
 export { saveHall, type SaveHallResult } from './save'
