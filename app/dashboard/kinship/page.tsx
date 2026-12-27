@@ -1,50 +1,16 @@
 import { Suspense } from 'react'
 
-import KinshipTermsEditor from '@/components/kinship/KinshipTermsEditor'
-import KinshipFinder from '@/components/KinshipFinder'
-import { getConnector } from '@/connectors/cloud/serverConnector'
-import { getProfile } from '@/connectors/cloud/serverSession'
-import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
+import KinshipView from '@/components/kinship/KinshipView'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { personsRepository, relationshipsRepository } from '@/repositories'
-import { signAvatarUrls } from '@/services/members'
-import { loadFamilySettings } from '@/services/settings'
-import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 
 export async function generateMetadata() {
   const { t } = await getServerTranslations()
   return { title: t('kinshipPageTitle') }
 }
 
+// The page loads its data in the browser (components/kinship/KinshipView.tsx).
 export default async function KinshipPage() {
-  const [{ t }, { gateway, files }, profile] = await Promise.all([
-    getServerTranslations(),
-    getConnector(),
-    getProfile()
-  ])
-
-  const [persons, relationships, settings] = await Promise.all([
-    personsRepository(gateway).listByBirthYear([
-      'id',
-      'full_name',
-      'gender',
-      'birth_year',
-      'birth_month',
-      'birth_day',
-      'birth_order',
-      'generation',
-      'is_in_law',
-      'avatar_url',
-      'updated_at'
-    ]),
-    relationshipsRepository(gateway).list(['type', 'person_a', 'person_b']),
-    loadFamilySettings(gateway)
-  ])
-
-  const isAdmin = profile?.is_active && profile.role === 'admin'
-  const signedAvatarUrls = profile?.is_active
-    ? await signAvatarUrls(files, persons)
-    : NO_SIGNED_AVATAR_URLS
+  const { t } = await getServerTranslations()
 
   return (
     <div className='relative flex w-full flex-1 flex-col pb-12'>
@@ -57,32 +23,9 @@ export default async function KinshipPage() {
         </p>
       </div>
 
-      <main className='mx-auto w-full max-w-3xl flex-1 px-4 sm:px-6 lg:px-8'>
-        <Suspense fallback={null}>
-          <AvatarUrlProvider signedUrls={signedAvatarUrls}>
-            <KinshipFinder
-              persons={persons}
-              relationships={relationships}
-              customTerms={settings.kinshipTerms}
-            />
-          </AvatarUrlProvider>
-        </Suspense>
-        {isAdmin && (
-          <div className='mt-6'>
-            {settings.status === 'ok' ? (
-              <KinshipTermsEditor terms={settings.kinshipTerms} />
-            ) : (
-              <p className='vui-alert text-sm' data-tone='accent'>
-                {t(
-                  settings.status === 'missing'
-                    ? 'familySettingsUpgrade'
-                    : 'familySettingsLoadFailed'
-                )}
-              </p>
-            )}
-          </div>
-        )}
-      </main>
+      <Suspense fallback={null}>
+        <KinshipView />
+      </Suspense>
     </div>
   )
 }

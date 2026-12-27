@@ -6,6 +6,7 @@ import type { TranslationValues } from '@/lib/i18n/interpolate'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { formatLunarDate } from '@/utils/dateHelpers'
 import { formatSolarDate, type BookEntry } from '@/utils/lineageBook'
+import { memberHref } from '@/utils/memberLinks'
 
 export type Translate = (
   key: TranslationKey,
@@ -63,7 +64,7 @@ export default function BookPerson({
         <div className='flex flex-wrap items-center gap-x-3 gap-y-1'>
           <h3 className='text-base font-semibold text-ink'>
             <Link
-              href={`/dashboard/members/${p.id}`}
+              href={memberHref(p.id)}
               className='transition-colors hover:text-primary hover:underline'>
               {p.full_name}
             </Link>

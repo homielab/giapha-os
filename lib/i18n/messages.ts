@@ -460,13 +460,10 @@ export const messages = {
     invalidProfile: 'Hồ sơ không hợp lệ.',
     memberDeleteAccessDenied:
       'Từ chối truy cập. Chỉ Admin hoặc Editor mới có quyền xoá hồ sơ.',
-    relationshipCheckError: 'Lỗi kiểm tra mối quan hệ gia đình.',
     memberHasRelationships:
       'Không thể xoá. Vui lòng xoá hết các mối quan hệ gia đình của người này trước.',
     memberDeleteError: 'Đã xảy ra lỗi khi xoá hồ sơ.',
     invalidGenerationDelta: 'Giá trị thay đổi thế hệ không hợp lệ.',
-    memberEditAccessDenied:
-      'Từ chối truy cập. Chỉ Admin hoặc Editor mới có quyền chỉnh sửa.',
     relationshipsFetchError: 'Lỗi lấy danh sách quan hệ',
     generationsFetchError: 'Lỗi lấy thông tin thế hệ',
     descendantGenerationUpdateError:
@@ -1207,7 +1204,6 @@ export const messages = {
       'Bạn có chắc chắn muốn xoá hồ sơ này không? Hành động này không thể hoàn tác.',
     deletingProfile: 'Đang xoá...',
     deleteProfile: 'Xoá hồ sơ',
-    deleteProfileError: 'Đã xảy ra lỗi khi xoá hồ sơ.',
     upgradeCheckTitle: 'Kiểm tra và nâng cấp',
     upgradeRefreshError: 'Không thể kiểm tra trạng thái nâng cấp lúc này.',
     databaseUpdated: 'Database đã được cập nhật.',
@@ -1939,13 +1935,10 @@ export const messages = {
     invalidProfile: 'Invalid profile.',
     memberDeleteAccessDenied:
       'Access denied. Only Admins or Editors can delete profiles.',
-    relationshipCheckError: 'Could not check family relationships.',
     memberHasRelationships:
       'Cannot delete this profile. Remove all family relationships first.',
     memberDeleteError: 'An error occurred while deleting the profile.',
     invalidGenerationDelta: 'The generation change value is invalid.',
-    memberEditAccessDenied:
-      'Access denied. Only Admins or Editors can edit profiles.',
     relationshipsFetchError: 'Could not load relationships.',
     generationsFetchError: 'Could not load generations.',
     descendantGenerationUpdateError:
@@ -2690,7 +2683,6 @@ export const messages = {
       'Are you sure you want to delete this profile? This action cannot be undone.',
     deletingProfile: 'Deleting...',
     deleteProfile: 'Delete profile',
-    deleteProfileError: 'An error occurred while deleting the profile.',
     upgradeCheckTitle: 'Check and upgrade',
     upgradeRefreshError: 'Could not check the upgrade status right now.',
     databaseUpdated: 'Database was updated.',

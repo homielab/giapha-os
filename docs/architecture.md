@@ -104,7 +104,13 @@ Screens load their data in the browser, through the connector, so the same scree
 - **Server-rendered pages on the web.** Next keeps the pages it rendered on the server in the browser, for Back and Forward. `CloudConnectorProvider` passes `onWrite` to the provider and calls `router.refresh()` there once the writes have settled (`lib/data/settled.ts`: one request for a save of several writes), which drops those copies; so no component calls it after writing through `useConnector()`. A refresh also renders the page behind an open form again, so a form keeps the data it was opened with for the whole edit (`saveBaseline` in `utils/memberForm/`) instead of following its props. The cache itself knows nothing of Next.
 - `AppConfigProvider` / `useAppConfig()` carry what the server knows when it serves the page: `siteName`, `shortName` (read from the environment at request time, so a Docker image keeps the names of its installation), `locale` and the `session` (user id, admin, editor).
 
-The events page is the reference: `app/dashboard/events/page.tsx` keeps the title and metadata, `components/events/EventsView.tsx` loads the list, `components/modal/CustomEventModal.tsx` writes. Pages not converted yet still load on the server.
+The events page is the reference: `app/dashboard/events/page.tsx` keeps the title and metadata, `components/events/EventsView.tsx` loads the list, `components/modal/CustomEventModal.tsx` writes. The members list and tree, a member's page and forms, the lineage tools, the family book, the statistics and the kinship page load the same way (`services/family/`, `services/members/load.ts`). Pages not converted yet still load on the server.
+
+- **One page per screen, the id in the query.** A member's page is `/dashboard/members/detail?id=` and the edit form `/dashboard/members/edit?id=`, so no route is rendered per member; build the links with `memberHref()` / `memberEditHref()` (`utils/memberLinks.ts`). The web redirects the older `/dashboard/members/<id>` and `/<id>/edit` (`redirects()` in `next.config.ts`).
+- **A resource per id** is made by a function (`memberDetail(id, withPrivate)`): the key carries the id, and the view keeps the resource in `useMemo`.
+- **A form reads its row itself, once**, when it opens (`loadMemberForEdit`), not with `useData`: it edits the member as stored at that moment and a refresh never replaces what is being typed.
+- **Avatars**: the loader of a screen asks for every avatar address in one request (`signAvatarUrls`) and the view hands them to `AvatarUrlProvider`.
+- Deleting a member, moving the descendants' generations and recomputing lunar dates are services called in the browser (`removeMember`, `shiftDescendantGenerations`, `applyLunarRecompute`); who may do it is decided by the database.
 
 ```tsx
 const { data, error } = useData(eventSources)

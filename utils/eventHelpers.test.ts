@@ -14,6 +14,7 @@ import {
   type CustomEventRecord
 } from './eventHelpers'
 import { lunarToSolar } from './lunarCalendar'
+import { memberHref } from './memberLinks'
 
 const tFor =
   (locale: 'vi' | 'en') =>
@@ -582,10 +583,10 @@ describe('computeEvents: past occurrences across the new year', () => {
 describe('eventHref', () => {
   test('birthday and death anniversary open the member profile', () => {
     expect(eventHref({ type: 'birthday', personId: 'p1' })).toBe(
-      '/dashboard/members/p1'
+      memberHref('p1')
     )
     expect(eventHref({ type: 'death_anniversary', personId: 'p2' })).toBe(
-      '/dashboard/members/p2'
+      memberHref('p2')
     )
   })
   test('custom event opens the events page, not a member', () => {

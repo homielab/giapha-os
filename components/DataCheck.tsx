@@ -10,6 +10,7 @@ import ImportStatusMessage from '@/components/ImportStatusMessage'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { DATA_CHECK_KINDS, type DataCheckFinding } from '@/utils/dataChecks'
+import { memberHref } from '@/utils/memberLinks'
 
 const KIND_TITLES = {
   deathBeforeBirth: 'dataCheckKindDeathBeforeBirth',
@@ -171,7 +172,7 @@ export default function DataCheck() {
                               {f.people.map((p) => (
                                 <Link
                                   key={p.id}
-                                  href={`/dashboard/members/${p.id}`}
+                                  href={memberHref(p.id)}
                                   target='_blank'
                                   rel='noopener'
                                   aria-label={`${t('dataCheckOpen')}: ${p.name}`}

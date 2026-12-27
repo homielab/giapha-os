@@ -11,6 +11,7 @@ import type {
   KinshipPathStep
 } from '@/utils/kinshipHelpers'
 import { describeKinship, describePathStep } from '@/utils/kinshipText'
+import { memberEditHref, memberHref } from '@/utils/memberLinks'
 
 interface KinshipResultProps {
   personA: PersonNode
@@ -141,7 +142,7 @@ export default function KinshipResult({
                     <span key={person.id}>
                       {i > 0 && ` ${t('kinshipUncertainOr')} `}
                       <Link
-                        href={`/dashboard/members/${person.id}/edit`}
+                        href={memberEditHref(person.id)}
                         className='font-medium text-primary underline'>
                         {person.name}
                       </Link>
@@ -158,7 +159,7 @@ export default function KinshipResult({
               <span className='vui-alert-text text-sm'>
                 {t('kinshipSpouseOfAncestorHint')}{' '}
                 <Link
-                  href={`/dashboard/members/${result.description.child.id}`}
+                  href={memberHref(result.description.child.id)}
                   className='font-medium text-primary underline'>
                   {result.description.child.name}
                 </Link>

@@ -4,21 +4,23 @@ import { AnimatePresence, m } from 'framer-motion'
 import { AlertTriangle, CalendarSync } from 'lucide-react'
 import { useState } from 'react'
 
-import {
-  applyLunarRecompute,
-  previewLunarRecompute
-} from '@/app/actions/lunarRecompute'
 import DataCard from '@/components/DataCard'
 import ImportStatusMessage from '@/components/ImportStatusMessage'
 import LunarRecomputeTable from '@/components/LunarRecomputeTable'
 import { useModalA11y } from '@/hooks/useModalA11y'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
-import type { LunarRecomputeRow } from '@/utils/lunarRecompute'
+import { applyLunarRecompute, listLunarMismatches } from '@/services/members'
+import {
+  parseRecomputeIds,
+  type LunarRecomputeRow
+} from '@/utils/lunarRecompute'
 
 type Status = { type: 'success' | 'error'; message: string | undefined }
 
 export default function LunarRecompute() {
   const { t } = useI18n()
+  const { gateway } = useConnector()
   const [rows, setRows] = useState<LunarRecomputeRow[] | null>(null)
   // Nothing is selected by default: the admin decides row by row.
   const [selected, setSelected] = useState<Set<string>>(new Set())
@@ -32,15 +34,11 @@ export default function LunarRecompute() {
     if (!isApplying) setShowConfirm(false)
   })
 
-  const loadPreview = async (): Promise<boolean> => {
-    const result = await previewLunarRecompute()
-    if ('error' in result) {
-      setStatus({ type: 'error', message: result.error })
-      return false
-    }
-    setRows(result.rows)
+  // Reads only. A failed read rejects: the callers show it.
+  const loadPreview = async () => {
+    const found = await listLunarMismatches(gateway)
+    setRows(found.sort((a, b) => a.fullName.localeCompare(b.fullName, 'vi')))
     setSelected(new Set())
-    return true
   }
 
   const handleCheck = async () => {
@@ -59,17 +57,22 @@ export default function LunarRecompute() {
     setIsApplying(true)
     setStatus(null)
     try {
-      const result = await applyLunarRecompute([...selected])
-      if ('error' in result) {
-        setStatus({ type: 'error', message: result.error })
+      const ids = parseRecomputeIds([...selected])
+      if (!ids) {
+        setStatus({
+          type: 'error',
+          message: t('lunarRecomputeInvalidSelection')
+        })
         return
       }
+      // A member edited since the preview is skipped, not overwritten.
+      const { updated, failed } = await applyLunarRecompute(gateway, ids)
       setStatus({
-        type: result.failed > 0 ? 'error' : 'success',
+        type: failed > 0 ? 'error' : 'success',
         message: t('lunarRecomputeResult', {
-          updated: result.updated,
-          skipped: result.skipped,
-          failed: result.failed
+          updated,
+          skipped: ids.length - updated - failed,
+          failed
         })
       })
       await loadPreview()

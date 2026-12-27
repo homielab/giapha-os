@@ -6,6 +6,7 @@ import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
 import type { OfferingDay } from '@/utils/hall/incense'
 import { MAX_TABLETS } from '@/utils/hall/scene'
 import type { Hall, HallCeremony, HallInscription } from '@/utils/hall/types'
+import { memberHref } from '@/utils/memberLinks'
 
 type Translate = (key: TranslationKey, values?: TranslationValues) => string
 
@@ -14,7 +15,7 @@ export function PersonName({ id, name }: { id: string | null; name: string }) {
   if (!id) return <>{name}</>
   return (
     <Link
-      href={`/dashboard/members/${id}`}
+      href={memberHref(id)}
       className='font-medium text-primary underline underline-offset-2'>
       {name}
     </Link>
@@ -208,9 +209,7 @@ export function HallWorshippedList({
           )
           return row.personId ? (
             <li key={i}>
-              <Link
-                href={`/dashboard/members/${row.personId}`}
-                className='vui-list-item'>
+              <Link href={memberHref(row.personId)} className='vui-list-item'>
                 {body}
               </Link>
             </li>

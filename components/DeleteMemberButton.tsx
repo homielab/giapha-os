@@ -1,26 +1,30 @@
 'use client'
 
 import { X } from 'lucide-react'
-import { isRedirectError } from 'next/dist/client/components/redirect-error'
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { deleteMemberProfile } from '@/app/actions/member'
-import { useInvalidate } from '@/lib/data/ConnectorProvider'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { removeMember } from '@/services/members'
 import { noticeAria } from '@/utils/a11y'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 
 interface DeleteMemberButtonProps {
   memberId: string
   className?: string
+  /** Called once the member is gone, before the list opens. */
+  onDeleted?: () => void
 }
 
 export default function DeleteMemberButton({
   memberId,
-  className = ''
+  className = '',
+  onDeleted
 }: DeleteMemberButtonProps) {
   const { t } = useI18n()
-  const invalidate = useInvalidate()
+  const router = useRouter()
+  const connector = useConnector()
   const [isDeleting, setIsDeleting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -32,21 +36,23 @@ export default function DeleteMemberButton({
     setIsDeleting(true)
     setError(null)
     try {
-      const result = await deleteMemberProfile(memberId)
-      if (result?.error) {
-        setError(result.error)
+      const outcome = await removeMember(connector, memberId)
+      if (outcome !== 'deleted') {
+        setError(
+          t(
+            outcome === 'has_relationships'
+              ? 'memberHasRelationships'
+              : 'memberDeleteAccessDenied'
+          )
+        )
         return
       }
-      // Note: the server action will redirect on success
+      memberSearchCache.clear()
+      onDeleted?.()
+      router.push('/dashboard/members')
     } catch (err) {
-      if (isRedirectError(err)) {
-        memberSearchCache.clear()
-        // Deleted by a server action: the member, their relationships and private details.
-        invalidate()
-        throw err
-      }
       console.error('Delete failed:', err)
-      setError(err instanceof Error ? err.message : t('deleteProfileError'))
+      setError(t('memberDeleteError'))
     } finally {
       setIsDeleting(false)
     }

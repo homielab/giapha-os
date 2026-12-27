@@ -14,7 +14,7 @@ import packageJson from '@/package.json'
 import { BACKUP_VERSION } from '@/utils/backupPayload'
 
 // Admin-only server actions in app/actions/ (data, mergePersons, dataCheck,
-// duplicateScan, lunarRecompute, migrations) with Supabase, the database
+// duplicateScan, migrations) with Supabase, the database
 // driver, translations and the Next.js cache replaced. A non-admin must be
 // refused before anything reaches the database.
 const vi = getMessages('vi')
@@ -89,8 +89,6 @@ const { appendImportData, exportData, importData } =
 const { offerIncense, saveHall } = await import('@/app/actions/hall')
 const { checkTreeData } = await import('@/app/actions/dataCheck')
 const { scanPossibleDuplicates } = await import('@/app/actions/duplicateScan')
-const { applyLunarRecompute, previewLunarRecompute } =
-  await import('@/app/actions/lunarRecompute')
 const { loadMergePreview, mergePersons } =
   await import('@/app/actions/mergePersons')
 const { getMigrationStatus, runPendingMigrations } =
@@ -157,8 +155,6 @@ const adminActions = {
   appendImportData: () => appendImportData(backup()),
   checkTreeData: () => checkTreeData(),
   scanPossibleDuplicates: () => scanPossibleDuplicates(),
-  previewLunarRecompute: () => previewLunarRecompute(),
-  applyLunarRecompute: () => applyLunarRecompute([A]),
   loadMergePreview: () => loadMergePreview(A, B),
   mergePersons: () => mergePersons(A, B),
   runPendingMigrations: () => runPendingMigrations()
@@ -454,31 +450,6 @@ describe('read-only admin scans', () => {
   ])('%s passes a database error on', async (_name, run) => {
     respond = () => ({ error: { message: 'down' } })
     expect(await run()).toEqual({ error: 'down' })
-  })
-
-  test('previewLunarRecompute passes a database error on', async () => {
-    respond = () => ({ error: { message: 'down' } })
-    expect(await previewLunarRecompute()).toEqual({ error: 'down' })
-  })
-})
-
-describe('lunar recompute', () => {
-  beforeEach(() => {
-    isAdmin = true
-  })
-
-  test('refuses a bad selection before the database', async () => {
-    expect(await applyLunarRecompute(['not-an-id'])).toEqual({
-      error: vi.lunarRecomputeInvalidSelection
-    })
-    expect(getSupabase).not.toHaveBeenCalled()
-  })
-
-  test('passes a failed load on without updating', async () => {
-    respond = () => ({ error: { message: 'down' } })
-    expect(await applyLunarRecompute([A])).toEqual({ error: 'down' })
-    expect(calls.some((c) => c.op === 'update')).toBe(false)
-    expect(revalidatePath).not.toHaveBeenCalled()
   })
 })
 

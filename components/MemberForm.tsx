@@ -5,7 +5,6 @@ import { User } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { updateDescendantGenerationsAction } from '@/app/actions/member'
 import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
 import MemberAvatarField from '@/components/member/MemberAvatarField'
 import MemberDeathFields from '@/components/member/MemberDeathFields'
@@ -15,14 +14,16 @@ import MemberGeneralFields from '@/components/member/MemberGeneralFields'
 import MemberPrivateFields from '@/components/member/MemberPrivateFields'
 import { useDeathDates } from '@/hooks/useDeathDates'
 import { useMemberAvatar } from '@/hooks/useMemberAvatar'
-import { useConnector, useInvalidate } from '@/lib/data/ConnectorProvider'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { shiftDescendantGenerations } from '@/services/members'
 import { Gender, Person } from '@/types'
 import {
   finishMemberSave,
   isFormDirty,
   MemberSaveWarning,
   saveBaseline,
+  shiftGenerationsError,
   submitMemberForm
 } from '@/utils/memberForm'
 import {
@@ -56,7 +57,6 @@ export default function MemberForm({
 }: MemberFormProps) {
   const router = useRouter()
   const connector = useConnector()
-  const invalidate = useInvalidate()
   const { t } = useI18n()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -190,14 +190,12 @@ export default function MemberForm({
     void submitMemberForm({
       confirmed,
       connector,
-      // A server action: the connector does not see what it writes.
-      shiftDescendantGenerations: async (personId, delta) => {
-        try {
-          return await updateDescendantGenerationsAction(personId, delta)
-        } finally {
-          invalidate('persons')
-        }
-      },
+      shiftDescendantGenerations: async (personId, delta) => ({
+        error: shiftGenerationsError(
+          await shiftDescendantGenerations(connector, personId, delta),
+          t
+        )
+      }),
       router,
       t,
       isEditing,

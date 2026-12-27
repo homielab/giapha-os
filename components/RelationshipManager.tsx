@@ -20,6 +20,7 @@ import {
 import { Person } from '@/types'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 import { createLatestGuard } from '@/utils/latestOnly'
+import { memberHref } from '@/utils/memberLinks'
 import { RelationshipNotDeletedError } from '@/utils/writeErrors'
 
 import AddRelationshipSection from './relationship/AddRelationshipSection'
@@ -62,7 +63,7 @@ export default function RelationshipManager({
     if (memberListContext !== undefined) {
       setMemberModalId(id)
     } else {
-      router.push(`/dashboard/members/${id}`)
+      router.push(memberHref(id))
     }
   }
 

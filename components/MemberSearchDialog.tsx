@@ -18,6 +18,7 @@ import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { personsRepository } from '@/repositories'
 import { highlightMatch } from '@/utils/highlightMatch'
+import { memberHref } from '@/utils/memberLinks'
 import {
   formatLifeYears,
   GLOBAL_SEARCH_FIELDS,
@@ -43,7 +44,7 @@ interface Group {
 const memberOption = (member: SearchableMember): Option => ({
   kind: 'member',
   key: member.id,
-  href: `/dashboard/members/${member.id}`,
+  href: memberHref(member.id),
   member
 })
 

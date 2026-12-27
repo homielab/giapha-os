@@ -10,6 +10,7 @@ import { personsRepository, relationshipsRepository } from '@/repositories'
 import type { Person, RelationshipType } from '@/types'
 import type { MemberFormFields } from '@/utils/memberFormHelpers'
 import { hasGenerationChanged } from '@/utils/memberFormInit'
+import { memberHref } from '@/utils/memberLinks'
 
 import { saveBaseline } from './baseline'
 import { submitMemberForm } from './submit'
@@ -174,7 +175,7 @@ describe('submitMemberForm', () => {
     expect(state.error).toBeNull()
     expect(state.warning).toBeNull()
     expect(state.loading).toBe(false)
-    expect(state.pushed).toEqual([`/dashboard/members/${stored.id}`])
+    expect(state.pushed).toEqual([memberHref(stored.id)])
     expect((await read(stored.id)).birth_year).toBe(1951)
   })
 
@@ -275,7 +276,7 @@ describe('submitMemberForm', () => {
     expect(shift).toHaveBeenCalledWith(stored.id, 2)
     expect(again.state.error).toBeNull()
     expect(again.state.warning).toBeNull()
-    expect(again.state.pushed).toEqual(['/dashboard/members/' + stored.id])
+    expect(again.state.pushed).toEqual([memberHref(stored.id)])
   })
 
   test('a member the form created is the baseline from then on', () => {
@@ -424,7 +425,7 @@ describe('submitMemberForm for a new member', () => {
     await submitMemberForm(ctx)
     expect(state.confirmation).toBeNull()
     const [created] = await named('Trần Thị Bình')
-    expect(state.pushed).toEqual([`/dashboard/members/${created.id}`])
+    expect(state.pushed).toEqual([memberHref(created.id)])
   })
 
   test('editing a member does not look for duplicates', async () => {

@@ -8,6 +8,7 @@ import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
 import type { Person } from '@/types'
+import { memberHref } from '@/utils/memberLinks'
 
 const noop = () => {}
 const id = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c'
@@ -60,14 +61,14 @@ describe('member modal header', () => {
   test('viewers get the tree link but not view/edit', () => {
     const html = header(false)
     expect(html).toContain(`href="${treeHref}"`)
-    expect(html).not.toContain(`href="/dashboard/members/${id}"`)
+    expect(html).not.toContain(`href="${memberHref(id)}"`)
     expect(html).not.toContain('Chỉnh sửa thành viên')
   })
 
   test('editors get the tree link next to view and edit', () => {
     const html = header(true)
     expect(html).toContain(`href="${treeHref}"`)
-    expect(html).toContain(`href="/dashboard/members/${id}"`)
+    expect(html).toContain(`href="${memberHref(id)}"`)
     expect(html).toContain('Chỉnh sửa thành viên')
   })
 

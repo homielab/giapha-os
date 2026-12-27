@@ -1,12 +1,5 @@
-import FamilyStats from '@/components/FamilyStats'
-import { getGateway } from '@/connectors/cloud/serverConnector'
+import FamilyStatsView from '@/components/FamilyStatsView'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { personsRepository, relationshipsRepository } from '@/repositories'
-import {
-  computeFamilyStats,
-  STATS_PERSON_COLUMNS,
-  STATS_RELATIONSHIP_COLUMNS
-} from '@/utils/familyStats'
 
 export async function generateMetadata() {
   const { t } = await getServerTranslations()
@@ -14,22 +7,9 @@ export async function generateMetadata() {
   return { title: t('statsPageTitle') }
 }
 
+// The page loads its data in the browser (components/FamilyStatsView.tsx).
 export default async function StatsPage() {
-  const [{ t }, gateway] = await Promise.all([
-    getServerTranslations(),
-    getGateway()
-  ])
-
-  // Only the columns the counts need, and only marriages; the totals are
-  // computed here so the browser receives the numbers, not the whole family.
-  const [persons, relationships] = await Promise.all([
-    personsRepository(gateway).list(STATS_PERSON_COLUMNS),
-    relationshipsRepository(gateway).list(STATS_RELATIONSHIP_COLUMNS, {
-      type: 'marriage'
-    })
-  ])
-
-  const stats = computeFamilyStats(persons, relationships)
+  const { t } = await getServerTranslations()
 
   return (
     <div className='relative flex w-full flex-1 flex-col pb-12'>
@@ -42,9 +22,7 @@ export default async function StatsPage() {
         </p>
       </div>
 
-      <main className='mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6 lg:px-8'>
-        <FamilyStats stats={stats} />
-      </main>
+      <FamilyStatsView />
     </div>
   )
 }

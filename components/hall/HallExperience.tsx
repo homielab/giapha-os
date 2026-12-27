@@ -15,6 +15,7 @@ import { useI18n } from '@/lib/i18n/useI18n'
 import { burningOffering, burnProgress } from '@/utils/hall/incense'
 import { incenseSticks } from '@/utils/hall/scene'
 import type { HallInscription, IncenseOffering } from '@/utils/hall/types'
+import { memberHref } from '@/utils/memberLinks'
 
 /** A tablet of the scene with what its panel says. */
 export interface HallTablet extends SceneTablet {
@@ -192,7 +193,7 @@ export default function HallExperience({
             </p>
             {tablet.personId && (
               <Link
-                href={`/dashboard/members/${tablet.personId}`}
+                href={memberHref(tablet.personId)}
                 className='mt-1 inline-block font-medium text-primary underline underline-offset-2'>
                 {t('hallViewProfile')}
               </Link>

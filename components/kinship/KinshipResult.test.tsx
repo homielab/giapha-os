@@ -7,6 +7,7 @@ import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
 import { computeKinship } from '@/utils/kinshipHelpers'
+import { memberHref } from '@/utils/memberLinks'
 
 const noop = () => {}
 
@@ -148,7 +149,7 @@ describe('KinshipResult', () => {
       'Bà Ba là vợ của Ông An nhưng chưa được ghi là mẹ của Bình'
     )
     expect(html).toContain(dict.kinshipSpouseOfAncestorHint)
-    expect(html).toContain('href="/dashboard/members/Bình"')
+    expect(html).toContain(`href="${memberHref('Bình')}"`)
     expect(html).toContain(dict.kinshipDisclaimer)
   })
 })

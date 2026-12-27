@@ -1,5 +1,6 @@
 import { formatIsoDay, vnToday, type Translate } from '@/utils/dateHelpers'
 import { lunarAnniversaryInYear, solarToLunar } from '@/utils/lunarCalendar'
+import { memberHref } from '@/utils/memberLinks'
 
 export type EventType = 'birthday' | 'death_anniversary' | 'custom_event'
 
@@ -440,5 +441,5 @@ export function eventHref(
     return '/dashboard/hall'
   if (event.type === 'custom_event' || !event.personId)
     return '/dashboard/events'
-  return `/dashboard/members/${event.personId}`
+  return memberHref(event.personId)
 }

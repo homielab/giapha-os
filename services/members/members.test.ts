@@ -13,9 +13,13 @@ import {
 } from '@/repositories'
 import { PersonNotDeletedError } from '@/utils/writeErrors'
 
-import { deleteMember } from './delete'
+import { deleteMember, removeMember } from './delete'
 import { findPossibleDuplicates } from './duplicates'
-import { applyGenerationUpdates } from './generations'
+import {
+  applyGenerationUpdates,
+  shiftDescendantGenerations
+} from './generations'
+import { loadMemberDetail, loadMemberForEdit } from './load'
 import { applyLunarRecompute, listLunarMismatches } from './lunarRecompute'
 import { loadSavedRelatives } from './relatives'
 
@@ -96,6 +100,172 @@ describe('deleteMember', () => {
       op === 'remove' ? 'fail' : undefined
     )
     await expect(deleteMember({ ...db, gateway }, id)).rejects.toThrow('boom')
+  })
+})
+
+describe('removeMember', () => {
+  test('deletes a member nobody is linked to', async () => {
+    const id = await person()
+    expect(await removeMember(db, id)).toBe('deleted')
+    expect(await persons().get(id)).toBeNull()
+  })
+
+  test('keeps a member with a relationship', async () => {
+    const id = await person()
+    const child = await person({ full_name: 'Con' })
+    await links().create([
+      { type: 'biological_child', person_a: id, person_b: child }
+    ])
+    expect(await removeMember(db, id)).toBe('has_relationships')
+    expect(await persons().get(id)).not.toBeNull()
+  })
+
+  test('a delete the database refuses is reported, not thrown', async () => {
+    const id = await person()
+    const gateway = intercept(db.gateway, (op) =>
+      op === 'remove' ? 'refuse' : undefined
+    )
+    expect(await removeMember({ ...db, gateway }, id)).toBe('refused')
+    expect(await persons().get(id)).not.toBeNull()
+  })
+
+  test('a failed read or delete is thrown as is', async () => {
+    const id = await person()
+    const gateway = intercept(db.gateway, (op) =>
+      op === 'remove' ? 'fail' : undefined
+    )
+    await expect(removeMember({ ...db, gateway }, id)).rejects.toThrow('boom')
+  })
+})
+
+describe('member pages', () => {
+  const details = { phone_number: '0900000000' }
+
+  test('the detail page gets private details only when asked for', async () => {
+    const id = await person()
+    await privateDetailsRepository(db.gateway).save({
+      person_id: id,
+      ...details
+    })
+    const open = await loadMemberDetail(db, id, { withPrivate: false })
+    expect(open).toMatchObject({ person: { id }, privateData: null })
+    expect(open!.photos).toEqual({ items: [], total: 0 })
+    const full = await loadMemberDetail(db, id, { withPrivate: true })
+    expect(full!.privateData).toMatchObject(details)
+  })
+
+  test('the edit form gets one row, private details merged in when asked for', async () => {
+    const id = await person()
+    await privateDetailsRepository(db.gateway).save({
+      person_id: id,
+      ...details
+    })
+    expect(
+      await loadMemberForEdit(db.gateway, id, { withPrivate: true })
+    ).toMatchObject({ id, full_name: 'Nguyễn Văn An', ...details })
+    expect(
+      await loadMemberForEdit(db.gateway, id, { withPrivate: false })
+    ).not.toHaveProperty('phone_number')
+  })
+
+  test('a member that does not exist is null', async () => {
+    const id = await person()
+    await persons().remove(id)
+    expect(await loadMemberDetail(db, id, { withPrivate: true })).toBeNull()
+    expect(
+      await loadMemberForEdit(db.gateway, id, { withPrivate: true })
+    ).toBeNull()
+  })
+
+  test('a failed read of the member rejects', async () => {
+    const id = await person()
+    const gateway = intercept(db.gateway, (_op, table) =>
+      table === 'persons' ? 'fail' : undefined
+    )
+    await expect(
+      loadMemberDetail({ ...db, gateway }, id, { withPrivate: false })
+    ).rejects.toThrow('boom')
+    await expect(
+      loadMemberForEdit(gateway, id, { withPrivate: false })
+    ).rejects.toThrow('boom')
+  })
+})
+
+describe('shiftDescendantGenerations', () => {
+  async function line() {
+    const root = await person({ generation: 1 })
+    const child = await person({ full_name: 'Con', generation: 2 })
+    const grandchild = await person({ full_name: 'Cháu', generation: 3 })
+    const unnumbered = await person({ full_name: 'Út' })
+    await links().create([
+      { type: 'biological_child', person_a: root, person_b: child },
+      { type: 'adopted_child', person_a: child, person_b: grandchild },
+      { type: 'biological_child', person_a: root, person_b: unnumbered }
+    ])
+    return { root, child, grandchild, unnumbered }
+  }
+  const generation = async (id: string) => (await persons().get(id))!.generation
+
+  test('moves every numbered descendant, not the member', async () => {
+    const { root, child, grandchild, unnumbered } = await line()
+    expect(await shiftDescendantGenerations(db, root, 2)).toMatchObject({
+      status: 'ok'
+    })
+    expect(await generation(root)).toBe(1)
+    expect(await generation(child)).toBe(4)
+    expect(await generation(grandchild)).toBe(5)
+    expect(await generation(unnumbered)).toBeNull()
+  })
+
+  test('refuses a bad member or change before reading anything', async () => {
+    const { root, child } = await line()
+    const gateway = intercept(db.gateway, () => 'fail')
+    const offline = { ...db, gateway }
+    expect(await shiftDescendantGenerations(offline, 'x', 1)).toEqual({
+      status: 'invalid_person'
+    })
+    for (const delta of [0.5, 101, -101, Number.NaN])
+      expect(await shiftDescendantGenerations(offline, root, delta)).toEqual({
+        status: 'invalid_delta'
+      })
+    expect(await shiftDescendantGenerations(offline, root, 0)).toMatchObject({
+      status: 'ok'
+    })
+    expect(await generation(child)).toBe(2)
+  })
+
+  test('a failed read is reported with what could not be read', async () => {
+    const { root } = await line()
+    const log = spyOn(console, 'error').mockImplementation(() => {})
+    const failing = (failed: string) => ({
+      ...db,
+      gateway: intercept(db.gateway, (_op, table) =>
+        table === failed ? 'fail' : undefined
+      )
+    })
+    expect(
+      await shiftDescendantGenerations(failing('relationships'), root, 1)
+    ).toEqual({ status: 'relationships_unread' })
+    expect(
+      await shiftDescendantGenerations(failing('persons'), root, 1)
+    ).toEqual({ status: 'generations_unread' })
+    log.mockRestore()
+  })
+
+  test('a failed write is reported and moves nobody', async () => {
+    const { root, child } = await line()
+    const log = spyOn(console, 'error').mockImplementation(() => {})
+    const procedures = {
+      ...db.procedures,
+      updateGenerations: async () => {
+        throw new ConnectorError('unknown', 'down')
+      }
+    }
+    expect(
+      await shiftDescendantGenerations({ ...db, procedures }, root, 1)
+    ).toMatchObject({ status: 'failed', legacy: false })
+    expect(await generation(child)).toBe(2)
+    log.mockRestore()
   })
 })
 

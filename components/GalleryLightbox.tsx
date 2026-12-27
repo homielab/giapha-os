@@ -9,6 +9,7 @@ import GalleryImage from '@/components/GalleryImage'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { GalleryItem } from '@/types'
+import { memberHref } from '@/utils/memberLinks'
 
 interface GalleryLightboxProps {
   item: GalleryItem
@@ -133,7 +134,7 @@ export default function GalleryLightbox({
                   {people.map((person) => (
                     <li key={person.id}>
                       <Link
-                        href={`/dashboard/members/${person.id}`}
+                        href={memberHref(person.id)}
                         className='inline-block rounded-full bg-primary-soft px-3 py-1 text-sm font-medium text-primary hover:underline'>
                         {person.name}
                       </Link>

@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next'
 
+import { OLD_MEMBER_LINKS } from './utils/memberLinks'
+
 const nextConfig: NextConfig = {
   output: process.env.BUILD_STANDALONE === '1' ? 'standalone' : undefined,
   // /setup and the upgrade server actions read the SQL files at runtime;
@@ -16,6 +18,11 @@ const nextConfig: NextConfig = {
       // limit of the restore file picker.
       bodySizeLimit: '25mb'
     }
+  },
+  // A member's page and edit form are /dashboard/members/detail?id= and /edit?id=;
+  // links saved or shared before that keep working.
+  async redirects() {
+    return OLD_MEMBER_LINKS.map((link) => ({ ...link, permanent: false }))
   },
   async headers() {
     return [

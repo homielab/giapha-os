@@ -1,4 +1,5 @@
 import type { MemberFormSubmitContext } from '@/utils/memberForm/types'
+import { memberHref } from '@/utils/memberLinks'
 
 // What happens after a save: the caller's onSuccess, or the member's page.
 export function finishMemberSave(
@@ -8,6 +9,6 @@ export function finishMemberSave(
   if (ctx.onSuccess) {
     ctx.onSuccess(personId)
   } else {
-    ctx.router.push('/dashboard/members/' + personId)
+    ctx.router.push(memberHref(personId))
   }
 }

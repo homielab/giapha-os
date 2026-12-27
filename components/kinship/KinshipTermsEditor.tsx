@@ -1,10 +1,10 @@
 'use client'
 
 import { Plus, Trash2 } from 'lucide-react'
-import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import { saveKinshipTerms } from '@/app/actions/familySettings'
+import { useInvalidate } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
   COMMON_KINSHIP_TERMS,
@@ -29,7 +29,7 @@ export default function KinshipTermsEditor({
   terms: KinshipTermMap
 }) {
   const { t } = useI18n()
-  const router = useRouter()
+  const invalidate = useInvalidate()
   const [rows, setRows] = useState<Row[]>(() => toRows(terms))
   const [nextKey, setNextKey] = useState(rows.length)
   const [isSaving, setIsSaving] = useState(false)
@@ -68,7 +68,8 @@ export default function KinshipTermsEditor({
       }
       setRows(filled)
       setStatus({ tone: 'success', text: t('kinshipTermsSaved') })
-      router.refresh()
+      // Saved by a server action: the connector did not see it.
+      invalidate('family_settings')
     } catch {
       setStatus({ tone: 'danger', text: t('familySettingsSaveFailed') })
     } finally {

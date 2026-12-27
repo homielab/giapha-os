@@ -15,6 +15,7 @@ import MergePersonsModal from '@/components/MergePersonsModal'
 import { Table } from '@/components/ui/table'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { onDuplicateScanRequest } from '@/utils/duplicateScanTrigger'
+import { memberHref } from '@/utils/memberLinks'
 import { deathYearOf } from '@/utils/memberSearch'
 
 export default function DuplicateScan() {
@@ -171,7 +172,7 @@ export default function DuplicateScan() {
                             </td>
                             <td data-align='end'>
                               <Link
-                                href={`/dashboard/members/${member.id}`}
+                                href={memberHref(member.id)}
                                 target='_blank'
                                 rel='noopener'
                                 className='vui-link'>

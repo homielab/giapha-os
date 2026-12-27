@@ -27,6 +27,7 @@ import { useI18n } from '@/lib/i18n/useI18n'
 import { personsRepository, privateDetailsRepository } from '@/repositories'
 import { Person } from '@/types'
 import { createLatestGuard } from '@/utils/latestOnly'
+import { memberHref } from '@/utils/memberLinks'
 import { shouldCloseMemberModalOnEscape } from '@/utils/memberModalEscape'
 
 export function ModalHeaderActions({
@@ -71,7 +72,7 @@ export function ModalHeaderActions({
             {canEdit && (
               <>
                 <Link
-                  href={`/dashboard/members/${person.id}`}
+                  href={memberHref(person.id)}
                   className='vui-btn'
                   data-variant='secondary'
                   aria-label={t('view')}>

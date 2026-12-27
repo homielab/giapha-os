@@ -85,7 +85,7 @@ describe('createSessionQueries', () => {
   test('a member page and its metadata read the person once', async () => {
     const { queries, calls } = setup({ id: 'user-1' })
 
-    // members/[id]/page.tsx: generateMetadata and the page body.
+    // A page that reads the person for its metadata and for its body.
     const [metadata, page] = await Promise.all([
       queries.getPersonById('person-1'),
       queries.getPersonById('person-1')

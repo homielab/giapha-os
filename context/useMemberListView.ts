@@ -7,7 +7,7 @@ import { MemberListContext, MemberListViewState } from './memberListViewContext'
 export function useMemberListView(): MemberListViewState {
   const context = useContext(MemberListContext)
   // Return a safe no-op fallback when used outside MemberListProvider
-  // (e.g., on the /dashboard/members/[id] standalone page)
+  // (e.g., on a member's own page)
   if (context === undefined) {
     return {
       memberModalId: null,

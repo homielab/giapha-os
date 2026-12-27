@@ -12,7 +12,7 @@ export interface MemberSaveWarning {
 export interface MemberFormSubmitContext {
   /** Where the member is saved. */
   connector: Pick<Connector, 'gateway' | 'files'>
-  /** Shifts the generation of everyone below a member (the server action). */
+  /** Shifts the generation of everyone below a member after their own changed. */
   shiftDescendantGenerations: SaveMemberOptions['shiftDescendantGenerations']
   router: { push: (url: string) => void }
   t: (key: TranslationKey, values?: TranslationValues) => string

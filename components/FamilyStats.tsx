@@ -7,6 +7,7 @@ import Link from 'next/link'
 import StatCardsGrid from '@/components/StatCardsGrid'
 import { useI18n } from '@/lib/i18n/useI18n'
 import type { FamilyStatsResult, LifespanPerson } from '@/utils/familyStats'
+import { memberHref } from '@/utils/memberLinks'
 
 interface FamilyStatsProps {
   stats: FamilyStatsResult
@@ -61,7 +62,7 @@ function LifespanPersonRow({
         {person ? (
           <>
             <Link
-              href={`/dashboard/members/${person.id}`}
+              href={memberHref(person.id)}
               className='text-primary underline-offset-2 hover:underline'>
               {person.name}
             </Link>{' '}

@@ -1,65 +1,59 @@
+'use client'
+
 import { ArrowLeft } from 'lucide-react'
-import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, useSearchParams } from 'next/navigation'
+import { useEffect, useMemo, useState } from 'react'
 
 import DeleteMemberButton from '@/components/DeleteMemberButton'
+import LoadingComponent from '@/components/LoadingComponent'
 import MemberPhotoStrip from '@/components/MemberPhotoStrip'
 import PrintButton from '@/components/PrintButton'
 import { buttonProps } from '@/components/ui/vui'
 import ViewOnTreeLink from '@/components/ViewOnTreeLink'
-import { getConnector, getGateway } from '@/connectors/cloud/serverConnector'
-import { getPersonById, getProfile } from '@/connectors/cloud/serverSession'
 import MemberDetailContent from '@/context/MemberDetailContent'
-import { getServerTranslations } from '@/lib/i18n/server'
-import { privateDetailsRepository } from '@/repositories'
-import { loadMemberPhotos } from '@/services/gallery'
+import { useAppConfig } from '@/lib/data/AppConfigProvider'
+import { useData } from '@/lib/data/ConnectorProvider'
+import { memberDetail } from '@/lib/data/resources'
+import { useI18n } from '@/lib/i18n/useI18n'
+import { memberEditHref } from '@/utils/memberLinks'
 import { memberPrintTitle } from '@/utils/memberPrint'
 import { isUuid } from '@/utils/uuid'
 
-interface PageProps {
-  params: Promise<{ id: string }>
-}
-
-export async function generateMetadata({
-  params
-}: PageProps): Promise<Metadata> {
-  const [{ t }, { id }] = await Promise.all([getServerTranslations(), params])
-  if (!isUuid(id)) return { title: t('familyTree') }
-
-  // Same cached row as the page below: one persons query per visit.
-  const { person } = await getPersonById(id)
-
-  return { title: person?.full_name || t('familyTree') }
-}
-
-export default async function MemberDetailPage({ params }: PageProps) {
-  const [{ t }, { id }, profile] = await Promise.all([
-    getServerTranslations(),
-    params,
-    getProfile()
-  ])
+/** A member's page, for the id in the address (`?id=`). */
+export default function MemberDetailView() {
+  const id = useSearchParams().get('id') ?? ''
   // A shortened or mistyped link is a 404, not a database error.
   if (!isUuid(id)) notFound()
+  // A new member, a new page: nothing of the one shown before is kept.
+  return <MemberDetail key={id} id={id} />
+}
 
-  const isAdmin = profile?.role === 'admin' && profile.is_active
-  const canEdit =
-    profile?.is_active === true &&
-    (profile.role === 'admin' || profile.role === 'editor')
+function MemberDetail({ id }: { id: string }) {
+  const { t } = useI18n()
+  const { siteName, session } = useAppConfig()
+  const resource = useMemo(
+    () => memberDetail(id, session.isAdmin),
+    [id, session.isAdmin]
+  )
+  const { data, error } = useData(resource)
+  // Deleted here: the list comes next, not "no such member".
+  const [deleted, setDeleted] = useState(false)
 
-  // Fetch Person Public Data
-  // A database error is thrown to the dashboard error page; only a missing
-  // row is a 404.
-  const { person, error } = await getPersonById(id)
+  const name = data?.person.full_name
+  useEffect(() => {
+    if (name) document.title = `${name} | ${siteName}`
+  }, [name, siteName])
 
-  if (error) throw error
-  if (!person) notFound()
+  if (data === undefined || deleted) {
+    // The route's error screen; its "try again" starts a fresh load.
+    if (error !== undefined && !deleted) throw error
+    return <LoadingComponent />
+  }
+  if (data === null) notFound()
 
-  // Fetch Private Data if Admin
-  const [privateData, photos] = await Promise.all([
-    isAdmin ? privateDetailsRepository(await getGateway()).get(id) : null,
-    loadMemberPhotos(await getConnector(), id)
-  ])
+  const { person, privateData, photos } = data
+  const canEdit = session.isEditor
 
   return (
     <div className='flex w-full flex-1 flex-col pb-8'>
@@ -87,7 +81,7 @@ export default async function MemberDetailPage({ params }: PageProps) {
           {canEdit && (
             <>
               <Link
-                href={`/dashboard/members/${id}/edit`}
+                href={memberEditHref(id)}
                 className='vui-btn w-full flex-1 sm:w-auto sm:flex-none'
                 data-variant='secondary'>
                 {t('editMember')}
@@ -95,6 +89,7 @@ export default async function MemberDetailPage({ params }: PageProps) {
               <DeleteMemberButton
                 memberId={id}
                 className='flex-1 sm:flex-none'
+                onDeleted={() => setDeleted(true)}
               />
             </>
           )}
@@ -106,7 +101,7 @@ export default async function MemberDetailPage({ params }: PageProps) {
           <MemberDetailContent
             person={person}
             privateData={privateData}
-            isAdmin={isAdmin}
+            isAdmin={session.isAdmin}
             canEdit={canEdit}
           />
         </div>
