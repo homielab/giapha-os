@@ -1,16 +1,20 @@
 import { createClient } from '@supabase/supabase-js'
 import { describe, test } from 'bun:test'
 
-import { createCloudGateway } from '../cloud/gateway'
-import { createCloudQueries } from '../cloud/queries'
-import { describeQueriesContract, removeFamily, storeFamily } from './queries'
-import { describeGatewayContract } from './scenarios'
+import {
+  describeQueriesContract,
+  removeFamily,
+  storeFamily
+} from '../contract/queries'
+import { describeGatewayContract } from '../contract/scenarios'
+import { createCloudGateway } from './gateway'
+import { createCloudQueries } from './queries'
 
 // Runs the contract on a real database, before a release (docs/architecture.md). It needs a
 // Supabase project made for tests and a key that may write every row (the service role):
 //
 //   CONTRACT_SUPABASE_URL=https://<project>.supabase.co CONTRACT_SUPABASE_KEY=<key> \
-//     bun test connectors/contract/cloud.test.ts
+//     bun test connectors/cloud/contract.test.ts
 //
 // CONTRACT_POSTGREST=1 when the URL is a bare PostgREST server (no `/rest/v1` in its path).
 const url = process.env.CONTRACT_SUPABASE_URL

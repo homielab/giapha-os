@@ -1,7 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { fetchAllRows, SUPABASE_PAGE_SIZE } from '@/utils/supabase/fetchAll'
-
 import { ConnectorError } from '../errors'
 import {
   NO_ROWS,
@@ -14,6 +12,7 @@ import {
 } from '../query'
 import type { All, Condition, Filter, Gateway, Order, Scalar } from '../types'
 import { toConnectorError } from './errors'
+import { fetchAllRows, SUPABASE_PAGE_SIZE } from './fetchAll'
 
 type Rows = Record<string, unknown>[]
 interface Result {

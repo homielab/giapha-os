@@ -6,7 +6,8 @@ import {
   getApprovalTokenExpiry,
   hashApprovalToken
 } from '@/utils/approval'
-import { getAdminSupabase } from '@/utils/supabase/admin'
+
+import { getAdminSupabase } from './admin'
 
 interface PendingUser {
   id: string

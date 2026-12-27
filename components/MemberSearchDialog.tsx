@@ -14,11 +14,13 @@ import DefaultAvatar from '@/components/DefaultAvatar'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useUser } from '@/components/UserProvider'
 import { useModalA11y } from '@/hooks/useModalA11y'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { personsRepository } from '@/repositories'
 import { highlightMatch } from '@/utils/highlightMatch'
 import {
   formatLifeYears,
-  GLOBAL_SEARCH_COLUMNS,
+  GLOBAL_SEARCH_FIELDS,
   rankMembers,
   searchStatusKey,
   type SearchableMember
@@ -27,8 +29,6 @@ import { memberSearchCache } from '@/utils/memberSearchCache'
 import { isImeComposing } from '@/utils/pickerNavigation'
 import { readRecentMembers, rememberMember } from '@/utils/recentMembers'
 import { normalizeSearchText } from '@/utils/search'
-import { createClient } from '@/utils/supabase/client'
-import { fetchAllRows } from '@/utils/supabase/fetchAll'
 
 /** A row the arrow keys can reach. */
 type Option =
@@ -62,6 +62,7 @@ export default function MemberSearchDialog({
 }) {
   const { t } = useI18n()
   const { isAdmin } = useUser()
+  const { gateway } = useConnector()
   const router = useRouter()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
@@ -80,28 +81,24 @@ export default function MemberSearchDialog({
     const cached = memberSearchCache.get()
     if (cached && memberSearchCache.isFresh()) return
     let cancelled = false
-    const supabase = createClient()
-    fetchAllRows<SearchableMember>((from, to) =>
-      supabase
-        .from('persons')
-        .select(GLOBAL_SEARCH_COLUMNS)
-        .order('full_name')
-        .order('id')
-        .range(from, to)
-    ).then(({ data, error }) => {
-      if (cancelled) return
-      if (error) {
-        // A failed background reload keeps the old list on screen.
-        if (!cached) setLoadError(error.message)
-        return
-      }
-      memberSearchCache.set(data)
-      setMembers(data)
-    })
+    personsRepository(gateway)
+      .listByName(GLOBAL_SEARCH_FIELDS)
+      .then(
+        (data) => {
+          if (cancelled) return
+          memberSearchCache.set(data)
+          setMembers(data)
+        },
+        (error: unknown) => {
+          // A failed background reload keeps the old list on screen.
+          if (cancelled || cached) return
+          setLoadError(error instanceof Error ? error.message : String(error))
+        }
+      )
     return () => {
       cancelled = true
     }
-  }, [reloadKey])
+  }, [gateway, reloadKey])
 
   const typed = query.trim()
   const results = useMemo(

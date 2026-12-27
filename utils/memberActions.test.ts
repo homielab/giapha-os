@@ -1,17 +1,16 @@
 import { beforeEach, describe, expect, mock, test } from 'bun:test'
 
 import {
+  fakeSupabase,
+  type FakeCall,
+  type FakeResult
+} from '@/connectors/cloud/testing/fakeSupabase'
+import {
   getMessages,
   type TranslationKey,
   type TranslationValues
 } from '@/lib/i18n/messages'
 import type { Profile } from '@/types'
-
-import {
-  fakeSupabase,
-  type FakeCall,
-  type FakeResult
-} from './testing/fakeSupabase'
 
 // Member server actions in app/actions/member.ts with Supabase, translations
 // and the Next.js helpers replaced. Only an active admin or editor may write;
@@ -39,7 +38,7 @@ const redirect = mock((path: string) => {
   throw new Error(`NEXT_REDIRECT ${path}`)
 })
 
-mock.module('@/utils/supabase/queries', () => ({
+mock.module('@/connectors/cloud/serverSession', () => ({
   getUser: async () => user,
   getProfile: async () => profile,
   getIsAdmin: async () => profile?.role === 'admin' && profile.is_active,

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 
 import FamilyIntroduction from '@/components/FamilyIntroduction'
+import { getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { loadFamilySettings } from '@/services/settings'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin } from '@/utils/supabase/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()

@@ -22,6 +22,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
+import { getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { loadEventSources } from '@/services/events'
 import { getTodayLunar, vnToday } from '@/utils/dateHelpers'
@@ -33,8 +35,6 @@ import {
   formatLunarDateLabel
 } from '@/utils/eventHelpers'
 import { ceremonyEvents } from '@/utils/hall/ceremonies'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin } from '@/utils/supabase/queries'
 
 /* ── Event type helpers ───────────────────────────────────────────── */
 const eventTypeConfig = {

@@ -1,5 +1,5 @@
-import { createCloudConnector } from '@/connectors/cloud'
-import { getSupabase } from '@/utils/supabase/queries'
+import { createCloudConnector } from './index'
+import { getSupabase } from './serverSession'
 
 /** The data source of the current request: Supabase, as the signed-in user. */
 export async function getConnector() {

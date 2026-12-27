@@ -1,4 +1,6 @@
-import type { SupabaseClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+
+import { supabasePublishableKey, supabaseSecretKey, supabaseUrl } from './env'
 
 export interface HealthResult {
   status: 'ok' | 'error'
@@ -9,13 +11,25 @@ export interface HealthResult {
 // table, so the database is up (and the query counts as activity).
 const PERMISSION_DENIED = '42501'
 
+/** The client of the health check; `null` when Supabase is not configured. */
+export function healthClient(): SupabaseClient | null {
+  const url = supabaseUrl()
+  // The secret key reads the table; without it the publishable key still
+  // reaches the database (and gets "permission denied").
+  const key = supabaseSecretKey() ?? supabasePublishableKey()
+  if (!url || !key) return null
+  return createClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false }
+  })
+}
+
 /**
  * Checks the database with one tiny query (no rows are returned). Called
  * daily by the Vercel cron in vercel.json, which also keeps a Supabase Free
  * project from being paused for inactivity.
  */
 export async function checkHealth(
-  client: SupabaseClient | null
+  client: SupabaseClient | null = healthClient()
 ): Promise<HealthResult> {
   if (!client) return { status: 'error', database: 'not_configured' }
   try {

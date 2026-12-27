@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 
+import {
+  fakeSupabase,
+  type FakeCall
+} from '@/connectors/cloud/testing/fakeSupabase'
 import { AVATAR_SIGNED_URL_TTL_SECONDS } from '@/utils/avatar'
-import { fakeSupabase, type FakeCall } from '@/utils/testing/fakeSupabase'
 
 import { ConnectorError } from '../errors'
 import {

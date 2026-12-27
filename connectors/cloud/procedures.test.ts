@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { fakeSupabase, type FakeResult } from '@/utils/testing/fakeSupabase'
+import {
+  fakeSupabase,
+  type FakeResult
+} from '@/connectors/cloud/testing/fakeSupabase'
 
 import { ConnectorError, type ConnectorErrorCode } from '../errors'
 import { createCloudFiles } from './files'

@@ -6,8 +6,8 @@ import Link from 'next/link'
 
 import Footer from '@/components/Footer'
 import { buttonProps } from '@/components/ui/vui'
+import { databaseUrl } from '@/connectors/cloud/env'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { databaseUrl } from '@/utils/supabase/env'
 
 import CopyButton from './CopyButton'
 import InstallButton from './InstallButton'

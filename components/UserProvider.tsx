@@ -1,17 +1,20 @@
 'use client'
 
-import { SupabaseClient, User } from '@supabase/supabase-js'
 import { createContext, ReactNode, useContext, useMemo } from 'react'
 
 import { Profile } from '@/types'
-import { createClient } from '@/utils/supabase/client'
+
+/** The signed-in account, as the header shows it. */
+interface User {
+  id: string
+  email?: string | null
+}
 
 interface UserState {
   user: User | null
   profile: Profile | null
   isAdmin: boolean
   isEditor: boolean
-  supabase: SupabaseClient
 }
 
 const UserContext = createContext<UserState | undefined>(undefined)
@@ -25,14 +28,13 @@ export function UserProvider({
   user: User | null
   profile: Profile | null
 }) {
-  const supabase = useMemo(() => createClient(), [])
   const isActive = profile?.is_active === true
   const isAdmin = isActive && profile?.role === 'admin'
   const isEditor = isActive && (profile?.role === 'editor' || isAdmin)
 
   const value = useMemo(
-    () => ({ user, profile, isAdmin, isEditor, supabase }),
-    [user, profile, isAdmin, isEditor, supabase]
+    () => ({ user, profile, isAdmin, isEditor }),
+    [user, profile, isAdmin, isEditor]
   )
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>

@@ -3,6 +3,8 @@
 import { revalidatePath } from 'next/cache'
 
 import { ConnectorError } from '@/connectors'
+import { getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin, getUser } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { hallsRepository } from '@/repositories'
 import { offerIncense as recordOffering } from '@/services/hall'
@@ -16,8 +18,6 @@ import type {
   HallPerson,
   IncenseOffering
 } from '@/utils/hall/types'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin, getUser } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 
 type Translate = Awaited<ReturnType<typeof getServerTranslations>>['t']

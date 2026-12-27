@@ -2,30 +2,30 @@
 
 import { useEffect, useState } from 'react'
 
+import type { Gateway } from '@/connectors'
+import { useConnector } from '@/lib/data/ConnectorProvider'
+import { personsRepository } from '@/repositories'
 import { Person } from '@/types'
-import { createClient } from '@/utils/supabase/client'
-import { fetchAllRows } from '@/utils/supabase/fetchAll'
 
-type PersonsClient = Pick<ReturnType<typeof createClient>, 'from'>
-
-/** Loads every person (all pages) for the export root picker; only the picker's columns are selected. */
-export function loadAllPersons(supabase: PersonsClient) {
-  return fetchAllRows<Person>((from, to) =>
-    supabase
-      .from('persons')
-      .select('id, full_name, birth_year, gender, avatar_url, generation')
-      .returns<Person[]>()
-      .order('birth_year', { ascending: true, nullsFirst: false })
-      .order('id')
-      .range(from, to)
-  )
+/** Loads every person for the export root picker; only the picker's columns are selected. */
+export async function loadAllPersons(gateway: Gateway) {
+  const rows = await personsRepository(gateway).listByBirthYear([
+    'id',
+    'full_name',
+    'birth_year',
+    'gender',
+    'avatar_url',
+    'generation'
+  ])
+  return rows as Person[]
 }
 
 /**
- * Every person for export pickers. When any page fails, `persons` stays empty
+ * Every person for export pickers. When loading fails, `persons` stays empty
  * and `error` is set, so a partial list is never offered as the whole family.
  */
 export function useAllPersons() {
+  const { gateway } = useConnector()
   const [state, setState] = useState<{
     persons: Person[]
     error: string | null
@@ -34,18 +34,20 @@ export function useAllPersons() {
 
   useEffect(() => {
     let cancelled = false
-    loadAllPersons(createClient()).then(({ data, error }) => {
-      if (cancelled) return
-      setState(
-        error
-          ? { persons: [], error: error.message, loading: false }
-          : { persons: data, error: null, loading: false }
-      )
-    })
+    loadAllPersons(gateway).then(
+      (persons) => {
+        if (!cancelled) setState({ persons, error: null, loading: false })
+      },
+      (error: unknown) => {
+        if (cancelled) return
+        const message = error instanceof Error ? error.message : String(error)
+        setState({ persons: [], error: message, loading: false })
+      }
+    )
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [gateway])
 
   return state
 }

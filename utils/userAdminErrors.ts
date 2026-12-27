@@ -37,10 +37,15 @@ export function knownUserAdminErrorKey(
   const known = KNOWN_DATABASE_ERRORS[message]
   if (known) return known
 
+  // Each code as the connector names it, and as Postgres does.
   // 42501 = insufficient_privilege (a revoked grant or a raise with that code).
-  if (error.code === '42501') return 'userAdminAccessDenied'
+  if (error.code === 'permission' || error.code === '42501') {
+    return 'userAdminAccessDenied'
+  }
   // 23505 = unique_violation: auth.users already has this email.
-  if (error.code === '23505') return 'userAdminEmailTaken'
+  if (error.code === 'unique' || error.code === '23505') {
+    return 'userAdminEmailTaken'
+  }
 
   return null
 }

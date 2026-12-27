@@ -4,12 +4,12 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
 import LineageManager from '@/components/LineageManager'
+import { getGateway } from '@/connectors/cloud/serverConnector'
+import { getProfile } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import { Person, Relationship } from '@/types'
 import { PERSON_LIST_FIELDS, RELATIONSHIP_FIELDS } from '@/utils/personColumns'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getProfile } from '@/utils/supabase/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()

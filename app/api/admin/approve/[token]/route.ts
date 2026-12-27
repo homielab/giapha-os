@@ -2,6 +2,11 @@ import { NextResponse } from 'next/server'
 
 import config from '@/app/config'
 import {
+  approveRequest,
+  findApprovalRequest,
+  isAccountInactive
+} from '@/connectors/cloud/approval'
+import {
   getLocale,
   getMessages,
   Locale,
@@ -9,8 +14,6 @@ import {
   TranslationValues
 } from '@/lib/i18n/messages'
 import { hashApprovalToken } from '@/utils/approval'
-import { getAdminSupabase } from '@/utils/supabase/admin'
-import { isMissingDatabaseFunction } from '@/utils/supabase/missingFunction'
 
 export const runtime = 'nodejs'
 
@@ -97,17 +100,8 @@ function isApprovalToken(token: string) {
 }
 
 async function getRequest(token: string) {
-  if (!isApprovalToken(token)) return { supabase: null, request: null }
-
-  const supabase = getAdminSupabase()
-  const { data, error } = await supabase
-    .from('user_approval_requests')
-    .select('id, user_id, email, expires_at, used_at')
-    .eq('token_hash', hashApprovalToken(token))
-    .maybeSingle()
-
-  if (error) throw error
-  return { supabase, request: data }
+  if (!isApprovalToken(token)) return null
+  return findApprovalRequest(hashApprovalToken(token))
 }
 
 function invalidRequestResponse(locale: Locale, t: Translator) {
@@ -134,32 +128,15 @@ function revokedResponse(locale: Locale, t: Translator) {
   )
 }
 
-type AdminSupabase = ReturnType<typeof getAdminSupabase>
-
-// What public.approve_user_request (migration 20261031180000) answers.
-interface ApprovalResult {
-  status?:
-    'approved' | 'processed' | 'revoked' | 'expired' | 'invalid' | 'not_found'
-  email?: string | null
-}
-
 // A used link whose account is inactive was revoked: locking a user in
 // Manage users closes their open approval link. Answer 410 so the old email
 // cannot be mistaken for a working approval.
 async function usedRequestResponse(
-  supabase: AdminSupabase,
   userId: string,
   locale: Locale,
   t: Translator
 ) {
-  const { data: profile, error } = await supabase
-    .from('profiles')
-    .select('is_active')
-    .eq('id', userId)
-    .maybeSingle()
-
-  if (error) throw error
-  if (profile && !profile.is_active) return revokedResponse(locale, t)
+  if (await isAccountInactive(userId)) return revokedResponse(locale, t)
   return processedResponse(locale, t)
 }
 
@@ -167,12 +144,12 @@ export async function GET(_request: Request, { params }: RouteContext) {
   const { locale, t } = getRequestTranslations(_request)
   try {
     const { token } = await params
-    const { supabase, request } = await getRequest(token)
+    const request = await getRequest(token)
 
-    if (!request || !supabase) return invalidRequestResponse(locale, t)
+    if (!request) return invalidRequestResponse(locale, t)
 
     if (request.used_at) {
-      return usedRequestResponse(supabase, request.user_id, locale, t)
+      return usedRequestResponse(request.user_id, locale, t)
     }
 
     if (new Date(request.expires_at).getTime() <= Date.now()) {
@@ -227,12 +204,9 @@ export async function POST(_request: Request, { params }: RouteContext) {
     // activates it, so a lock made after this page was opened (even one
     // landing during this request) is never undone, and of two concurrent
     // clicks only one approves.
-    const { data, error } = await getAdminSupabase().rpc(
-      'approve_user_request',
-      { p_token_hash: hashApprovalToken(token) }
-    )
+    const result = await approveRequest(hashApprovalToken(token))
 
-    if (isMissingDatabaseFunction(error)) {
+    if (!result) {
       console.error(
         'Cannot approve pending user: run the database migrations (approve_user_request is missing).'
       )
@@ -242,9 +216,6 @@ export async function POST(_request: Request, { params }: RouteContext) {
         locale
       )
     }
-    if (error) throw error
-
-    const result = (data ?? {}) as ApprovalResult
     switch (result.status) {
       case 'approved':
         return htmlResponse(

@@ -1,4 +1,5 @@
 import FamilyStats from '@/components/FamilyStats'
+import { getGateway } from '@/connectors/cloud/serverConnector'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import {
@@ -6,7 +7,6 @@ import {
   STATS_PERSON_COLUMNS,
   STATS_RELATIONSHIP_COLUMNS
 } from '@/utils/familyStats'
-import { getGateway } from '@/utils/supabase/gateway'
 
 export async function generateMetadata() {
   const { t } = await getServerTranslations()

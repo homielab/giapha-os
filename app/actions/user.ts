@@ -2,15 +2,16 @@
 
 import { revalidatePath } from 'next/cache'
 
-import { getServerTranslations } from '@/lib/i18n/server'
-import { UserRole } from '@/types'
-import { notifyAdminIfPending } from '@/utils/approval-notification'
+import type { Accounts } from '@/connectors'
+import { notifyAdminIfPending } from '@/connectors/cloud/approvalNotification'
+import { getConnector } from '@/connectors/cloud/serverConnector'
 import {
   getIsAdmin,
   getProfile,
-  getSupabase,
   getUser
-} from '@/utils/supabase/queries'
+} from '@/connectors/cloud/serverSession'
+import { getServerTranslations } from '@/lib/i18n/server'
+import { UserRole } from '@/types'
 import {
   knownUserAdminErrorKey,
   UserAdminAction,
@@ -48,6 +49,20 @@ async function checkAdmin() {
   return { isAdmin, t }
 }
 
+// Runs one account change of the data source; `null` when it has no accounts.
+async function change(
+  run: (accounts: Accounts) => Promise<void>
+): Promise<{ error: UserAdminDatabaseError | null } | null> {
+  const { accounts } = await getConnector()
+  if (!accounts) return null
+  try {
+    await run(accounts)
+    return { error: null }
+  } catch (error) {
+    return { error: error as UserAdminDatabaseError }
+  }
+}
+
 function failure(
   t: Translate,
   action: UserAdminAction,
@@ -67,11 +82,9 @@ export async function changeUserRole(
   const { isAdmin, t } = await checkAdmin()
   if (!isAdmin) return { error: t('userAdminAccessDenied') }
 
-  const supabase = await getSupabase()
-  const { error } = await supabase.rpc('set_user_role', {
-    target_user_id: userId,
-    new_role: newRole
-  })
+  const done = await change((accounts) => accounts.setRole(userId, newRole))
+  if (!done) return { error: t('userAdminAccessDenied') }
+  const { error } = done
 
   if (error) {
     return failure(t, 'role', error, 'Failed to change user role:')
@@ -85,10 +98,9 @@ export async function deleteUser(userId: string): Promise<UserAdminResult> {
   const { isAdmin, t } = await checkAdmin()
   if (!isAdmin) return { error: t('userAdminAccessDenied') }
 
-  const supabase = await getSupabase()
-  const { error } = await supabase.rpc('delete_user', {
-    target_user_id: userId
-  })
+  const done = await change((accounts) => accounts.remove(userId))
+  if (!done) return { error: t('userAdminAccessDenied') }
+  const { error } = done
 
   if (error) {
     return failure(t, 'delete', error, 'Failed to delete user:')
@@ -123,14 +135,11 @@ export async function adminCreateUser(
     return { error: t('userAdminPasswordTooShort') }
   }
 
-  const supabase = await getSupabase()
-
-  const { error } = await supabase.rpc('admin_create_user', {
-    new_email: email,
-    new_password: password,
-    new_role: role,
-    new_active: isActive
-  })
+  const done = await change((accounts) =>
+    accounts.create({ email, password, role, active: isActive })
+  )
+  if (!done) return { error: t('userAdminAccessDenied') }
+  const { error } = done
 
   if (error) {
     return failure(t, 'create', error, 'Failed to create user:')
@@ -147,11 +156,9 @@ export async function toggleUserStatus(
   const { isAdmin, t } = await checkAdmin()
   if (!isAdmin) return { error: t('userAdminAccessDenied') }
 
-  const supabase = await getSupabase()
-  const { error } = await supabase.rpc('set_user_active_status', {
-    target_user_id: userId,
-    new_status: newStatus
-  })
+  const done = await change((accounts) => accounts.setActive(userId, newStatus))
+  if (!done) return { error: t('userAdminAccessDenied') }
+  const { error } = done
 
   if (error) {
     return failure(t, 'status', error, 'Failed to change user status:')

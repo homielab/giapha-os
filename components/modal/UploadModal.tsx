@@ -11,6 +11,7 @@ import UploadModalActions from '@/components/modal/UploadModalActions'
 import UploadTagField from '@/components/modal/UploadTagField'
 import { useFilePreview } from '@/hooks/useFilePreview'
 import { useModalA11y } from '@/hooks/useModalA11y'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
   GalleryTagsNotSavedError,
@@ -26,8 +27,6 @@ import { getGalleryStoragePath } from '@/utils/galleryPath'
 import { sameIds } from '@/utils/galleryTags'
 import { resizeGalleryImage } from '@/utils/image'
 import { validateGallerySource } from '@/utils/imageUpload'
-import { browserConnector } from '@/utils/supabase/browserConnector'
-import { createClient } from '@/utils/supabase/client'
 import { GalleryItemNotUpdatedError } from '@/utils/writeErrors'
 
 interface UploadModalProps {
@@ -50,6 +49,7 @@ export default function UploadModal({
   hallId = null
 }: UploadModalProps) {
   const { t } = useI18n()
+  const connector = useConnector()
   const { file, previewUrl: preview, setFile } = useFilePreview()
   // Editing starts from the photo's saved values; the dialog is keyed by item
   // id, so these are read once per item.
@@ -116,7 +116,6 @@ export default function UploadModal({
     setIsUploading(true)
     setError(null)
 
-    const connector = browserConnector()
     try {
       let finalPath = initialData
         ? initialData.storage_path ||
@@ -144,7 +143,7 @@ export default function UploadModal({
 
       // 2. Save to database (removes the new file if this fails, and the
       // replaced file once it succeeds)
-      const { data: userData } = await createClient().auth.getUser()
+      const session = await connector.session.current()
 
       const savedId = await saveGalleryItem(connector, {
         initialData,
@@ -155,7 +154,7 @@ export default function UploadModal({
         },
         imagePath: finalPath,
         uploadedPath: file ? finalPath : null,
-        createdBy: userData?.user?.id
+        createdBy: session?.user.id
       })
 
       // 3. Tags: only when they changed, so a photo without tags never

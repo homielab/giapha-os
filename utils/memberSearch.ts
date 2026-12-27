@@ -1,8 +1,18 @@
+import type { PersonRow } from '@/core'
 import { searchPersons } from '@/utils/search'
 
 /** Columns the global member search loads (name, generation, birth and death year). */
-export const GLOBAL_SEARCH_COLUMNS =
-  'id, full_name, gender, birth_year, death_year, death_lunar_year, is_deceased, other_names, generation'
+export const GLOBAL_SEARCH_FIELDS = [
+  'id',
+  'full_name',
+  'gender',
+  'birth_year',
+  'death_year',
+  'death_lunar_year',
+  'is_deceased',
+  'other_names',
+  'generation'
+] as const satisfies readonly (keyof PersonRow)[]
 
 /** The year fields a life span is shown from. */
 export interface LifeYearsPerson {

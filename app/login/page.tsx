@@ -22,10 +22,10 @@ import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { Seal } from '@/components/ui/seal'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { buttonProps } from '@/components/ui/vui'
+import { browserAccounts } from '@/connectors/cloud/browserConnector'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { authErrorKey } from '@/utils/authErrors'
 import { oauthRedirectTo, safeNextPath } from '@/utils/safeNextPath'
-import { createClient } from '@/utils/supabase/client'
 
 export default function LoginPage() {
   const { t } = useI18n()
@@ -45,7 +45,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
 
   const router = useRouter()
-  const supabase = useMemo(() => createClient(), [])
+  const accounts = useMemo(() => browserAccounts(), [])
 
   const [isLogin, setIsLogin] = useState(true)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
@@ -66,12 +66,10 @@ export default function LoginPage() {
     setSsoError(false)
 
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
+      const { error } = await accounts.signInWith(
         provider,
-        options: {
-          redirectTo: oauthRedirectTo(window.location.origin, nextPath())
-        }
-      })
+        oauthRedirectTo(window.location.origin, nextPath())
+      )
 
       if (error) {
         setSsoError(true)
@@ -107,10 +105,7 @@ export default function LoginPage() {
 
     try {
       if (isLogin) {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password
-        })
+        const { error } = await accounts.signIn(email, password)
 
         if (error) {
           setError(t(authErrorKey(error)))
@@ -127,13 +122,11 @@ export default function LoginPage() {
         }
 
         // 1. Try to sign up
-        const { data, error } = await supabase.auth.signUp({
+        const { signedIn, error } = await accounts.signUp(
           email,
           password,
-          options: {
-            emailRedirectTo: `${window.location.origin}/auth/callback`
-          }
-        })
+          `${window.location.origin}/auth/callback`
+        )
 
         if (error) {
           // Check if error is related to missing database schema/tables
@@ -147,19 +140,15 @@ export default function LoginPage() {
 
           setError(t(authErrorKey(error)))
         } else {
-          if (data.session) {
+          if (signedIn) {
             await notifyIfPending()
             router.push(nextPath())
             router.refresh()
           } else {
             // Attempt to sign in immediately (catches auto-confirmed first admin)
-            const { data: signInData, error: signInError } =
-              await supabase.auth.signInWithPassword({
-                email,
-                password
-              })
+            const retry = await accounts.signIn(email, password)
 
-            if (!signInError && signInData.session) {
+            if (retry.signedIn) {
               await notifyIfPending()
               router.push(nextPath())
               router.refresh()

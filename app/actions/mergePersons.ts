@@ -3,14 +3,14 @@
 import { revalidatePath } from 'next/cache'
 
 import { ConnectorError, type MergeSummary } from '@/connectors'
+import { getConnector, getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import {
   loadMergePreview as loadPreview,
   mergeMembers
 } from '@/services/members'
 import { mergeIdsProblem, type MergePreview } from '@/utils/mergePersons'
-import { getConnector, getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin } from '@/utils/supabase/queries'
 
 export type { MergeSummary }
 

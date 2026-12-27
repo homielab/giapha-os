@@ -17,6 +17,8 @@ import {
 } from '@/components/hall/HallSections'
 import HallTabs from '@/components/hall/HallTabs'
 import { EmptyState } from '@/components/ui/empty-state'
+import { getConnector, getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin, getUser } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { signGalleryRows } from '@/services/gallery'
 import {
@@ -41,8 +43,6 @@ import {
   type CeremonyView,
   type HallPerson
 } from '@/utils/hall'
-import { getConnector, getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin, getUser } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 
 export async function generateMetadata(): Promise<Metadata> {

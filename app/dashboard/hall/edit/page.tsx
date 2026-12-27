@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 
 import HallEditForm from '@/components/hall/HallEditForm'
+import { getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { personsRepository } from '@/repositories'
 import { loadHalls } from '@/services/hall'
 import type { Person } from '@/types'
 import { emptyHallInput } from '@/utils/hall'
-import { PERSON_PICKER_COLUMNS } from '@/utils/personColumns'
-import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
+import { PERSON_PICKER_FIELDS } from '@/utils/personColumns'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()
@@ -16,9 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HallEditPage() {
-  const [{ t }, supabase, isAdmin] = await Promise.all([
+  const [{ t }, isAdmin] = await Promise.all([
     getServerTranslations(),
-    getSupabase(),
     getIsAdmin()
   ])
   const main = 'mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6 lg:px-8'
@@ -34,7 +33,8 @@ export default async function HallEditPage() {
       </main>
     )
 
-  const { halls, status } = await loadHalls(await getGateway())
+  const gateway = await getGateway()
+  const { halls, status } = await loadHalls(gateway)
   if (status !== 'ok')
     return (
       <main className={main}>
@@ -48,14 +48,8 @@ export default async function HallEditPage() {
       </main>
     )
 
-  const { data: persons } = await fetchAllRowsOrThrow((from, to) =>
-    supabase
-      .from('persons')
-      .select(PERSON_PICKER_COLUMNS)
-      .order('birth_year', { ascending: true, nullsFirst: false })
-      .order('id')
-      .range(from, to)
-  )
+  const persons =
+    await personsRepository(gateway).listByBirthYear(PERSON_PICKER_FIELDS)
   const hall = halls[0]
 
   return (
@@ -65,7 +59,7 @@ export default async function HallEditPage() {
       </h1>
       <HallEditForm
         initial={hall ?? emptyHallInput()}
-        persons={(persons ?? []) as unknown as Person[]}
+        persons={persons as unknown as Person[]}
       />
     </main>
   )

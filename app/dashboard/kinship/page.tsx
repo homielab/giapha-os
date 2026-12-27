@@ -2,14 +2,14 @@ import { Suspense } from 'react'
 
 import KinshipTermsEditor from '@/components/kinship/KinshipTermsEditor'
 import KinshipFinder from '@/components/KinshipFinder'
+import { getConnector } from '@/connectors/cloud/serverConnector'
+import { getProfile } from '@/connectors/cloud/serverSession'
 import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import { signAvatarUrls } from '@/services/members'
 import { loadFamilySettings } from '@/services/settings'
 import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
-import { getConnector } from '@/utils/supabase/gateway'
-import { getProfile } from '@/utils/supabase/queries'
 
 export async function generateMetadata() {
   const { t } = await getServerTranslations()

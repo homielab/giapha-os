@@ -37,9 +37,11 @@ Arrows point down only, and only `connectors/` knows which database is in use:
 
 1. `core/` imports nothing outside `core/`.
 2. `repositories/` and `services/` never import `@supabase/*`, `connectors/cloud` or `connectors/local`. They receive a connector as an argument, so the same code runs on Supabase and on SQLite.
-3. `app/` and `components/` never import `@supabase/*`.
+3. Nothing outside `connectors/cloud/` imports `@supabase/*`.
 
-`bun run lint` fails when a file breaks one of these (`no-restricted-imports` in `eslint.config.mjs`; `eslint.config.test.ts` tests the rules). Files that broke rule 3 before it existed are listed in `SUPABASE_IMPORT_ALLOWLIST` in `eslint.config.mjs`. That list only shrinks: don't add to it.
+`bun run lint` fails when a file breaks one of these (`no-restricted-imports` in `eslint.config.mjs`; `eslint.config.test.ts` tests the rules).
+
+Everything that exists only on the web version lives in `connectors/cloud/` too: the Supabase clients and their environment names, the session check of each request (`middleware.ts`, called by `proxy.ts`), the per-request session of the server (`serverSession.ts`), the sign-in callback, the approval email and link, and the health check.
 
 ## The gateway
 
@@ -64,7 +66,7 @@ gateway.select('relationships', {
 
   ```bash
   CONTRACT_SUPABASE_URL=https://<project>.supabase.co CONTRACT_SUPABASE_KEY=<key> \
-    bun test connectors/contract/cloud.test.ts
+    bun test connectors/cloud/contract.test.ts
   ```
 
   A change to the gateway or to a scenario must pass on both.
@@ -74,10 +76,16 @@ A `Connector` (`connectors/types.ts`) is the gateway plus what is not one table:
 - `queries`: the few reads that join tables, each written once per data source (the links of a person with the related person, the marriages of a set of people, how many children a person has, a gallery page filtered by tagged member with its total). `connectors/contract/queries.ts` is their shared set of scenarios; it runs on SQLite and on a stand-in for Supabase with `bun run test`, and on a real Supabase project with the command above.
 - `files`: `upload`, `remove`, `urls` (addresses a browser can load, with the time they stop working) and `download`. Cloud is Supabase Storage with signed URLs, cached for avatars; local keeps files behind a `FileDriver` (`connectors/local/files.ts`; `memoryFileDriver` for tests) whose addresses never expire.
 - `procedures`: the writes that must happen completely or not at all: `updateGenerations`, `restoreBackup`, `appendImport`, `mergePersons`. Each is written twice: a plpgsql function in `docs/migrations/` that cloud calls, and TypeScript in `connectors/local/procedures.ts` that sends one batch of statements to the driver, which runs it in one transaction. A statement of a batch may say how many rows it must change (`changes`); another number fails the whole batch, which is how a local procedure notices a row that changed after it was read. `connectors/contract/procedures.test.ts` keeps the two versions the same: it runs each case through the plpgsql function on an in-process Postgres (as a signed-in admin, never as superuser) and through the SQLite version, then compares the answers and the tables. Its rows are built from `core/schema.ts`, so a new column is in every case from the day it is added. Change both versions together and add the case there.
+- `session` and `accounts`: who is using the app, and sign-in with user management (see "Session and accounts").
 
 A service takes the parts it uses, a repository takes the gateway.
 
-In a server component or a server action of the web version, `getGateway()` and `getConnector()` (`utils/supabase/gateway.ts`) give those of the signed-in user; in a client component under the dashboard layout, `useConnector()` (see "Data in the browser"); `browserConnector()` (`utils/supabase/browserConnector.ts`) only where no provider is above, because the screens do not hear of a write made through it.
+In a server component or a server action of the web version, `getGateway()` and `getConnector()` (`connectors/cloud/serverConnector.ts`) give those of the signed-in user, and `getUser()`, `getProfile()` and `getIsAdmin()` (`connectors/cloud/serverSession.ts`) say who that is, read once per request; in a client component, `useConnector()` (see "Data in the browser"). The login page has no provider above it and takes `browserAccounts()` (`connectors/cloud/browserConnector.ts`).
+
+## Session and accounts
+
+- `connector.session.current()` answers who is using the app: the user and their profile (role, active), or `null` when nobody is signed in. On the device it is always the same active administrator (`LOCAL_USER_ID`).
+- `connector.accounts` is sign-in (`signIn`, `signUp`, `signInWith`, `signOut`) and the administrator's user management (`list`, `create`, `setRole`, `setActive`, `remove`). It is `null` when `capabilities.accounts` is false: a screen checks it and shows nothing (the sign-out button), a server action refuses. A refused sign-in is an answer (`error` with the code `utils/authErrors.ts` reads), not a rejection; the other methods reject with a `ConnectorError`.
 
 ## Writes
 
@@ -90,7 +98,7 @@ In a server component or a server action of the web version, `getGateway()` and 
 
 Screens load their data in the browser, through the connector, so the same screen works on Supabase and on the device's database. `lib/data/` holds the three pieces:
 
-- `ConnectorProvider` gives the screens below their data source; whoever starts the app chooses it (the web mounts `CloudConnectorProvider` in the dashboard layout). `useConnector()` returns it. `connector.capabilities` says at run time what this data source can do (`accounts`: sign-in, roles and approval), never the build or an environment variable.
+- `ConnectorProvider` gives the screens below their data source; whoever starts the app chooses it (the web mounts `CloudConnectorProvider` from `connectors/cloud/` in the dashboard layout). `useConnector()` returns it. `connector.capabilities` says at run time what this data source can do (`accounts`: sign-in, roles and approval), never the build or an environment variable.
 - A **resource** (`lib/data/resources.ts`) is a constant: a `key`, the `tables` it reads and `load(connector)`, which calls a service. `useData(resource)` returns `{ data, error, loading }`: no `data` yet, show the loading state; an `error` without `data`, throw it so the route's `error.tsx` shows (its "try again" loads afresh). A screen that is opened again shows what it had while it loads the new state.
 - **Refreshing after a write needs no code.** The provider's connector reports every `insert`, `update`, `remove` and `upsert`: the resources that read that table load again if a screen shows them, and are forgotten otherwise; a procedure refreshes all of them. So write through `useConnector()`, and never call `router.refresh()` or `revalidatePath` for a screen that loads with `useData`. Only a write the connector cannot see (a server action) says what it changed: `useInvalidate()('custom_events')`.
 - **Server-rendered pages on the web.** Next keeps the pages it rendered on the server in the browser, for Back and Forward. `CloudConnectorProvider` passes `onWrite` to the provider and calls `router.refresh()` there once the writes have settled (`lib/data/settled.ts`: one request for a save of several writes), which drops those copies; so no component calls it after writing through `useConnector()`. A refresh also renders the page behind an open form again, so a form keeps the data it was opened with for the whole edit (`saveBaseline` in `utils/memberForm/`) instead of following its props. The cache itself knows nothing of Next.
@@ -125,8 +133,8 @@ Gia Phả OS là một bộ mã cho hai sản phẩm: bản **web** tự host (N
 - `services/`: nghiệp vụ nhiều bước, viết một lần.
 - `app/`, `components/`: giao diện, gọi service và repository.
 
-Gateway (`connectors/types.ts`) là giao diện chung của hai nguồn dữ liệu: đọc ghi từng bảng với bộ lọc có cấu trúc, không có chuỗi SQL hay PostgREST đi qua. `core/schema.ts` mô tả mọi bảng; database viết tay hai lần (Postgres ở `docs/`, SQLite ở `connectors/local/migrations/`) và test `connectors/contract/schemaParity.test.ts` báo lỗi khi ba nơi lệch nhau; `connectors/contract` là bộ kịch bản mà cả hai gateway phải qua (`bun run test` chạy trên SQLite; trước khi phát hành chạy thêm trên Supabase thử nghiệm, lệnh ở phần tiếng Anh). Ngoài gateway, connector còn có `queries` (vài truy vấn nối bảng, mỗi nguồn dữ liệu viết một lần), `files` (tải lên, xoá, lấy địa chỉ và tải về ảnh) và `procedures` (thao tác ghi trọn vẹn trong một transaction: cập nhật đời, khôi phục sao lưu, nhập thêm, gộp hai thành viên; mỗi thao tác viết hai lần, plpgsql cho Supabase và TypeScript cho SQLite, và `connectors/contract/procedures.test.ts` so kết quả của hai bản).
+Gateway (`connectors/types.ts`) là giao diện chung của hai nguồn dữ liệu: đọc ghi từng bảng với bộ lọc có cấu trúc, không có chuỗi SQL hay PostgREST đi qua. `core/schema.ts` mô tả mọi bảng; database viết tay hai lần (Postgres ở `docs/`, SQLite ở `connectors/local/migrations/`) và test `connectors/contract/schemaParity.test.ts` báo lỗi khi ba nơi lệch nhau; `connectors/contract` là bộ kịch bản mà cả hai gateway phải qua (`bun run test` chạy trên SQLite; trước khi phát hành chạy thêm trên Supabase thử nghiệm, lệnh ở phần tiếng Anh). Ngoài gateway, connector còn có `queries` (vài truy vấn nối bảng, mỗi nguồn dữ liệu viết một lần), `files` (tải lên, xoá, lấy địa chỉ và tải về ảnh), `session` (ai đang dùng), `accounts` (đăng nhập và quản lý người dùng) và `procedures` (thao tác ghi trọn vẹn trong một transaction: cập nhật đời, khôi phục sao lưu, nhập thêm, gộp hai thành viên; mỗi thao tác viết hai lần, plpgsql cho Supabase và TypeScript cho SQLite, và `connectors/contract/procedures.test.ts` so kết quả của hai bản).
 
-Quy tắc: `repositories/` và `services/` không import `@supabase/*`, `connectors/cloud` hay `connectors/local`; `app/` và `components/` không import `@supabase/*`. `bun run lint` báo lỗi khi vi phạm. Danh sách miễn `SUPABASE_IMPORT_ALLOWLIST` trong `eslint.config.mjs` chỉ được rút ngắn, không thêm mới.
+Quy tắc: `repositories/` và `services/` không import `@supabase/*`, `connectors/cloud` hay `connectors/local`; ngoài `connectors/cloud/` không tệp nào import `@supabase/*`. `bun run lint` báo lỗi khi vi phạm. Mọi thứ chỉ bản web có (client Supabase, kiểm tra phiên đăng nhập, đăng nhập, duyệt tài khoản, quản lý người dùng, kiểm tra sức khoẻ) nằm trong `connectors/cloud/`; màn hình dùng `connector.session` và `connector.accounts` (`null` khi nguồn dữ liệu không có tài khoản).
 
 Thêm mã mới: hàm thuần vào `core/`; truy vấn mới vào `repositories/`; quy tắc nghiệp vụ hoặc thao tác nhiều bước vào `services/`; màn hình vào `app/` và `components/`. Dữ liệu màn hình hiển thị: khai một resource trong `lib/data/resources.ts`, đọc bằng `useData`; ghi qua `useConnector()` thì danh sách tự tải lại, không gọi `router.refresh()` hay `revalidatePath`.

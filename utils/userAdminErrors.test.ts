@@ -9,16 +9,16 @@ import {
 } from 'bun:test'
 
 import {
+  fakeSupabase,
+  type FakeCall,
+  type FakeResult
+} from '@/connectors/cloud/testing/fakeSupabase'
+import {
   getMessages,
   type TranslationKey,
   type TranslationValues
 } from '@/lib/i18n/messages'
 
-import {
-  fakeSupabase,
-  type FakeCall,
-  type FakeResult
-} from './testing/fakeSupabase'
 import { knownUserAdminErrorKey, userAdminErrorKey } from './userAdminErrors'
 
 const vi = getMessages('vi')
@@ -90,7 +90,7 @@ const revalidatePath = mock((path: string) => {
 let currentUser: { id: string; email: string } | null = null
 let currentProfile: { role: string; is_active: boolean } | null = null
 
-mock.module('@/utils/supabase/queries', () => ({
+mock.module('@/connectors/cloud/serverSession', () => ({
   getIsAdmin: async () => isAdmin,
   getUser: async () => currentUser,
   getProfile: async () => currentProfile,
@@ -110,7 +110,7 @@ const adminRespond = (call: FakeCall): FakeResult => {
   }
   return { data: [{ id: 'req1' }] }
 }
-mock.module('@/utils/supabase/admin', () => ({
+mock.module('@/connectors/cloud/admin', () => ({
   getAdminSupabase: () => ({
     from: (table: string) => fakeSupabase(adminRespond).client.from(table),
     auth: {

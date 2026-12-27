@@ -23,10 +23,13 @@ export {
   or
 } from './query'
 export type {
+  AccountFailure,
+  Accounts,
   All,
   Capabilities,
   Condition,
   Connector,
+  CurrentSession,
   FileRef,
   FileStore,
   FileUrls,
@@ -37,6 +40,7 @@ export type {
   LinkedPerson,
   Marriage,
   MergeSummary,
+  NewAccount,
   Order,
   PersonLink,
   Procedures,
@@ -47,6 +51,9 @@ export type {
   RestoreResult,
   Scalar,
   SelectQuery,
+  Session,
+  SessionUser,
+  SignInResult,
   UpsertOptions,
   Where,
   WriteOptions

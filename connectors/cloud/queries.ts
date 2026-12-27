@@ -2,10 +2,10 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Row } from '@/core'
 import { PERSON_LIST_COLUMNS } from '@/utils/personColumns'
-import { fetchAllRows, fetchInChunks } from '@/utils/supabase/fetchAll'
 
 import type { LinkedPerson, Marriage, PersonLink, Queries } from '../types'
 import { toConnectorError } from './errors'
+import { fetchAllRows, fetchInChunks } from './fetchAll'
 
 // The link, its note and when it was added (spouse order); the member at the other end is
 // embedded with the list columns only.

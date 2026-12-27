@@ -32,8 +32,15 @@ export const PERSON_LIST_FIELDS = [
 export const PERSON_LIST_COLUMNS = PERSON_LIST_FIELDS.join(', ')
 
 /** Columns of the relationship picker's name list. */
-export const PERSON_PICKER_COLUMNS =
-  'id, full_name, gender, birth_year, birth_month, birth_day, other_names'
+export const PERSON_PICKER_FIELDS = [
+  'id',
+  'full_name',
+  'gender',
+  'birth_year',
+  'birth_month',
+  'birth_day',
+  'other_names'
+] as const satisfies readonly (keyof PersonRow)[]
 
 /**
  * Relationship columns the members and lineage views read: only the links.

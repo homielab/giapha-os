@@ -9,7 +9,9 @@ import {
 import GalleryGrid from '@/components/GalleryGrid'
 import GalleryLightbox from '@/components/GalleryLightbox'
 import GalleryViewSwitcher from '@/components/GalleryViewSwitcher'
+import type { Connector } from '@/connectors'
 import { useGalleryView } from '@/hooks/useGalleryView'
+import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
@@ -21,15 +23,17 @@ const noop = () => {}
 function render(node: ReactNode) {
   const dict = messages.vi
   return renderToStaticMarkup(
-    <I18nContext.Provider
-      value={{
-        locale: 'vi',
-        messages: dict,
-        setLocale: noop,
-        t: (key, values) => interpolate(dict[key], values)
-      }}>
-      {node}
-    </I18nContext.Provider>
+    <ConnectorProvider connector={{ gateway: {}, procedures: {} } as Connector}>
+      <I18nContext.Provider
+        value={{
+          locale: 'vi',
+          messages: dict,
+          setLocale: noop,
+          t: (key, values) => interpolate(dict[key], values)
+        }}>
+        {node}
+      </I18nContext.Provider>
+    </ConnectorProvider>
   )
 }
 

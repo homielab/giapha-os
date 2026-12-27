@@ -20,7 +20,7 @@ import {
 import type { Filter, Gateway } from '../types'
 
 // What every gateway must do, written once. A data source is ready when these pass on it:
-// local.test.ts runs them on SQLite with every `bun test`, cloud.test.ts on a Supabase
+// local.test.ts runs them on SQLite with every `bun test`, connectors/cloud/contract.test.ts on a Supabase
 // project before a release.
 //
 // The scenarios own only the rows they create (members named with the run's prefix) and

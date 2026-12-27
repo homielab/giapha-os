@@ -1,9 +1,8 @@
-import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
-import { notifyAdminIfPending } from '@/utils/approval-notification'
+import { notifyAdminIfPending } from '@/connectors/cloud/approvalNotification'
+import { signInWithCode } from '@/connectors/cloud/authCallback'
 import { safeNextPath } from '@/utils/safeNextPath'
-import { createClient } from '@/utils/supabase/server'
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url)
@@ -17,28 +16,16 @@ export async function GET(request: Request) {
   }
 
   if (code) {
-    const cookieStore = await cookies()
-    const supabase = createClient(cookieStore)
-    const { error } = await supabase.auth.exchangeCodeForSession(code)
+    const session = await signInWithCode(code)
 
-    if (error) {
+    if (!session) {
       return NextResponse.redirect(
         new URL('/login?error=auth_callback_failed', requestUrl.origin)
       )
     }
 
-    const {
-      data: { user }
-    } = await supabase.auth.getUser()
-
-    if (user?.email) {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role, is_active')
-        .eq('id', user.id)
-        .maybeSingle()
-
-      await notifyAdminIfPending(user, profile)
+    if (session.user) {
+      await notifyAdminIfPending(session.user, session.profile)
     }
   }
 

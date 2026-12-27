@@ -8,9 +8,10 @@ import AddRelationshipForm, {
 import RelationshipErrorBanner from '@/components/relationship/RelationshipErrorBanner'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { personsRepository } from '@/repositories'
 import { addRelationshipWithTargetSync } from '@/services/relationships'
 import { Person, RelationshipType } from '@/types'
-import { PERSON_PICKER_COLUMNS } from '@/utils/personColumns'
+import { PERSON_PICKER_FIELDS } from '@/utils/personColumns'
 import {
   RELATIONSHIP_WARNING_KEYS,
   relationshipErrorKey,
@@ -18,8 +19,6 @@ import {
   RelationshipWarningError
 } from '@/utils/relationshipValidation'
 import { searchPersons } from '@/utils/search'
-import { createClient } from '@/utils/supabase/client'
-import { fetchAllRows } from '@/utils/supabase/fetchAll'
 import { PersonNotUpdatedError } from '@/utils/writeErrors'
 
 interface AddRelationshipSectionProps {
@@ -38,7 +37,6 @@ export default function AddRelationshipSection({
 }: AddRelationshipSectionProps) {
   const { t } = useI18n()
   const connector = useConnector()
-  const supabase = createClient()
   const personId = person.id
 
   const [newRelType, setNewRelType] =
@@ -70,37 +68,27 @@ export default function AddRelationshipSection({
     let cancelled = false
     const load = async () => {
       setLoadError(null)
-      const [all, recent] = await Promise.all([
-        fetchAllRows<PickerPerson>((from, to) =>
-          supabase
-            .from('persons')
-            .select(PERSON_PICKER_COLUMNS)
-            .neq('id', personId) // Exclude self
-            .order('full_name')
-            .order('id')
-            .range(from, to)
-        ),
-        supabase
-          .from('persons')
-          .select(PERSON_PICKER_COLUMNS)
-          .neq('id', personId)
-          .order('created_at', { ascending: false })
-          .limit(10)
-      ])
-      if (cancelled) return
-      const failure = all.error ?? recent.error
-      if (failure) {
-        setLoadError(failure.message)
-        return
+      const persons = personsRepository(connector.gateway)
+      try {
+        const [all, recent] = await Promise.all([
+          persons.listByName(PERSON_PICKER_FIELDS, personId), // Exclude self
+          persons.listNewest(10, PERSON_PICKER_FIELDS, personId)
+        ])
+        if (cancelled) return
+        setAllPersons(all)
+        setRecentMembers(recent)
+      } catch (failure) {
+        if (cancelled) return
+        setLoadError(
+          failure instanceof Error ? failure.message : String(failure)
+        )
       }
-      setAllPersons(all.data)
-      setRecentMembers((recent.data ?? []) as PickerPerson[])
     }
     load()
     return () => {
       cancelled = true
     }
-  }, [open, personId, supabase, reloadKey])
+  }, [open, personId, connector, reloadKey])
 
   const searchResults = useMemo(
     () => (searchTerm.length < 2 ? [] : searchPersons(allPersons, searchTerm)),

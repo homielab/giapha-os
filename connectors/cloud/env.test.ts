@@ -4,7 +4,7 @@ import {
   databaseUrl,
   supabasePublishableKey,
   supabaseSecretKey
-} from '@/utils/supabase/env'
+} from '@/connectors/cloud/env'
 
 const NAMES = [
   'NEXT_PUBLIC_SUPABASE_URL',

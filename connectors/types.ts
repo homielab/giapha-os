@@ -7,6 +7,7 @@ import type {
   Row,
   TableName
 } from '@/core'
+import type { AdminUserData, Profile, UserRole } from '@/types'
 import type { PERSON_LIST_FIELDS } from '@/utils/personColumns'
 
 // The interface every data source implements. It speaks in tables, columns and structured
@@ -306,11 +307,82 @@ export interface Capabilities {
   accounts: boolean
 }
 
+/** Who is using the app. */
+export interface SessionUser {
+  id: string
+  email: string | null
+}
+
+export interface CurrentSession {
+  user: SessionUser
+  /** `null`: the account has no profile yet, or it could not be read. */
+  profile: Profile | null
+}
+
+export interface Session {
+  /** The signed-in user, checked with the data source; `null` when nobody is signed in. */
+  current(): Promise<CurrentSession | null>
+}
+
+/**
+ * Why a sign-in or sign-up was refused, as the data source says it (`utils/authErrors.ts`
+ * turns it into a message).
+ */
+export interface AccountFailure {
+  code?: string
+  message: string
+}
+
+export interface SignInResult {
+  /** True when the user is signed in now. A sign-up may still wait for the email's link. */
+  signedIn: boolean
+  error: AccountFailure | null
+}
+
+export interface NewAccount {
+  email: string
+  password: string
+  role: UserRole
+  active: boolean
+}
+
+/**
+ * Sign-in and the accounts of the people who may. Only a data source with
+ * `capabilities.accounts` has it. A refused sign-in is an answer (`error`), not a rejection;
+ * `signOut` and the administrator's methods reject with a `ConnectorError`.
+ */
+export interface Accounts {
+  signIn(email: string, password: string): Promise<SignInResult>
+  /** `confirmUrl`: where the link of the confirmation email leads. */
+  signUp(
+    email: string,
+    password: string,
+    confirmUrl: string
+  ): Promise<SignInResult>
+  /** Leaves the page for the provider's sign-in, which comes back to `redirectTo`. */
+  signInWith(
+    provider: 'google' | 'facebook',
+    redirectTo: string
+  ): Promise<{ error: AccountFailure | null }>
+  signOut(): Promise<void>
+
+  /** Every account; administrators only, like the methods below. */
+  list(): Promise<AdminUserData[]>
+  create(account: NewAccount): Promise<void>
+  setRole(userId: string, role: UserRole): Promise<void>
+  /** An inactive account signs in but sees nothing. */
+  setActive(userId: string, active: boolean): Promise<void>
+  remove(userId: string): Promise<void>
+}
+
 /** Everything one data source offers. */
 export interface Connector {
   gateway: Gateway
   queries: Queries
   files: FileStore
   procedures: Procedures
+  session: Session
+  /** `null` exactly when `capabilities.accounts` is false. */
+  accounts: Accounts | null
   capabilities: Capabilities
 }

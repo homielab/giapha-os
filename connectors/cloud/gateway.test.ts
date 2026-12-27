@@ -4,7 +4,7 @@ import {
   fakeSupabase,
   type FakeCall,
   type FakeResult
-} from '@/utils/testing/fakeSupabase'
+} from '@/connectors/cloud/testing/fakeSupabase'
 
 import { ConnectorError } from '../errors'
 import {

@@ -2,6 +2,8 @@
 
 import { revalidatePath } from 'next/cache'
 
+import { getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import {
   applyLunarRecompute as applyRecompute,
@@ -11,8 +13,6 @@ import {
   parseRecomputeIds,
   type LunarRecomputeRow
 } from '@/utils/lunarRecompute'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin } from '@/utils/supabase/queries'
 
 export interface LunarRecomputeApplyResult {
   /** Rows whose lunar death date was replaced. */

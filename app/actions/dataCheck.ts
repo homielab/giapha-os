@@ -1,5 +1,7 @@
 'use server'
 
+import { getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import {
@@ -12,8 +14,6 @@ import {
   type DataCheckRelationship
 } from '@/utils/dataChecks'
 import { RELATIONSHIP_FIELDS } from '@/utils/personColumns'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin } from '@/utils/supabase/queries'
 
 /** Findings of one kind returned to the page; the rest are only counted. */
 const MAX_FINDINGS_PER_KIND = 200

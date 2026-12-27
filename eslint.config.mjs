@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 const SUPABASE = {
   group: ['@supabase/*'],
   message:
-    'Only connectors/cloud and utils/supabase talk to Supabase. Use a repository or a service (docs/architecture.md).'
+    'Only connectors/cloud talks to Supabase. Use a repository or a service (docs/architecture.md).'
 }
 const CONCRETE_CONNECTORS = {
   group: [
@@ -18,8 +18,7 @@ const CONCRETE_CONNECTORS = {
     '**/connectors/cloud',
     '**/connectors/cloud/**',
     '**/connectors/local',
-    '**/connectors/local/**',
-    '@/utils/supabase/**'
+    '**/connectors/local/**'
   ],
   message:
     'Repositories and services are written once for every data source: take the connector as an argument (docs/architecture.md).'
@@ -39,17 +38,15 @@ const OUTSIDE_CORE = {
     'core/ is pure logic and imports only from core/ (docs/architecture.md).'
 }
 
-// Files that broke a layer rule before the rules existed. Move their database access behind a
-// repository, then delete the line: this list only shrinks, never add to it.
-const SUPABASE_IMPORT_ALLOWLIST = [
-  'app/api/health/route.ts',
-  'components/UserProvider.tsx'
-]
-
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   prettier,
+  // Everywhere but connectors/cloud; the layers below add their own rules to it.
+  {
+    ignores: ['connectors/cloud/**'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [SUPABASE] }] }
+  },
   {
     files: ['core/**'],
     rules: {
@@ -64,11 +61,6 @@ const eslintConfig = defineConfig([
         { patterns: [SUPABASE, CONCRETE_CONNECTORS] }
       ]
     }
-  },
-  {
-    files: ['app/**', 'components/**'],
-    ignores: SUPABASE_IMPORT_ALLOWLIST,
-    rules: { 'no-restricted-imports': ['error', { patterns: [SUPABASE] }] }
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([

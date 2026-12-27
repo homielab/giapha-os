@@ -4,6 +4,8 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { ConnectorError, MEMBER_HAS_RELATIONSHIPS } from '@/connectors'
+import { getConnector } from '@/connectors/cloud/serverConnector'
+import { getProfile, getUser } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import { applyGenerationUpdates, deleteMember } from '@/services/members'
@@ -11,8 +13,6 @@ import {
   buildDescendantGenerationUpdates,
   collectDescendants
 } from '@/utils/generationUpdates'
-import { getConnector } from '@/utils/supabase/gateway'
-import { getProfile, getUser } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 import { PersonNotDeletedError } from '@/utils/writeErrors'
 

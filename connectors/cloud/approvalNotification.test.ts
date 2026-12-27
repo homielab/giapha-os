@@ -23,7 +23,7 @@ let calls: FakeCall[] = []
 let adminEmailsById: Record<string, string | null> = {}
 let adminClientThrows = false
 
-mock.module('@/utils/supabase/admin', () => ({
+mock.module('@/connectors/cloud/admin', () => ({
   getAdminSupabase: () => {
     if (adminClientThrows) throw new Error('no service key')
     const fake = fakeSupabase((call) => respond(call))
@@ -42,7 +42,7 @@ mock.module('@/utils/supabase/admin', () => ({
 }))
 
 const { notifyAdminIfPending, notifyAdminOfPendingUser } =
-  await import('./approval-notification')
+  await import('./approvalNotification')
 
 const ENV_KEYS = [
   'RESEND_API_KEY',

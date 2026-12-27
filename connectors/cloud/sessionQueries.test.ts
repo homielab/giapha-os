@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { describe, expect, test } from 'bun:test'
 
-import { fakeSupabase } from '@/utils/testing/fakeSupabase'
+import { fakeSupabase } from '@/connectors/cloud/testing/fakeSupabase'
 
 import { createSessionQueries, type RequestCache } from './sessionQueries'
 

@@ -4,14 +4,14 @@ import { LogOut } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 import { clearRecentMembers } from '@/utils/recentMembers'
-import { createClient } from '@/utils/supabase/client'
 
 export default function LogoutButton() {
   const router = useRouter()
-  const supabase = createClient()
+  const { accounts } = useConnector()
   const { t } = useI18n()
   const [isLoggingOut, setIsLoggingOut] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -20,9 +20,7 @@ export default function LogoutButton() {
     setIsLoggingOut(true)
     setError(null)
     try {
-      // signOut reports failure in `error` instead of throwing
-      const { error: signOutError } = await supabase.auth.signOut()
-      if (signOutError) throw signOutError
+      await accounts?.signOut()
       // The next account on this browser must not see this tree's names.
       memberSearchCache.clear()
       clearRecentMembers()
@@ -34,6 +32,9 @@ export default function LogoutButton() {
       setIsLoggingOut(false)
     }
   }
+
+  // One user on the device: nothing to sign out of.
+  if (!accounts) return null
 
   return (
     <>

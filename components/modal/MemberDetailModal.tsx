@@ -24,7 +24,7 @@ import { useMemberListView } from '@/context/useMemberListView'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { privateDetailsRepository } from '@/repositories'
+import { personsRepository, privateDetailsRepository } from '@/repositories'
 import { Person } from '@/types'
 import { createLatestGuard } from '@/utils/latestOnly'
 import { shouldCloseMemberModalOnEscape } from '@/utils/memberModalEscape'
@@ -184,7 +184,7 @@ export default function MemberDetailModal() {
     showCreateMember,
     setShowCreateMember
   } = useMemberListView()
-  const { isAdmin, isEditor: canEdit, supabase } = useUser()
+  const { isAdmin, isEditor: canEdit } = useUser()
   const connector = useConnector()
   const [isEditing, setIsEditing] = useState(false)
 
@@ -233,7 +233,12 @@ export default function MemberDetailModal() {
       try {
         // Public and (admin-only) private data are fetched in parallel
         const [personRes, privateRes] = await Promise.all([
-          supabase.from('persons').select('*').eq('id', id).single(),
+          personsRepository(connector.gateway)
+            .get(id)
+            .catch((err: unknown) => {
+              console.error('Error fetching member:', err)
+              return null
+            }),
           isAdmin
             ? privateDetailsRepository(connector.gateway)
                 .get(id)
@@ -248,10 +253,10 @@ export default function MemberDetailModal() {
         ])
 
         if (!fetchGuard.isCurrent(token)) return
-        if (personRes.error || !personRes.data) {
+        if (!personRes) {
           throw new Error(t('memberLoadError'))
         }
-        setPerson(personRes.data)
+        setPerson(personRes as Person)
         setPrivateData(isAdmin ? (privateRes?.data ?? {}) : null)
         setPrivateLoaded(!privateRes?.failed)
       } catch (err) {
@@ -264,7 +269,7 @@ export default function MemberDetailModal() {
         if (fetchGuard.isCurrent(token)) setLoading(false)
       }
     },
-    [connector, fetchGuard, isAdmin, supabase, t]
+    [connector, fetchGuard, isAdmin, t]
   )
 
   // Sync state with URL parameter or create mode

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { PARALLEL_PAGES } from '@/utils/supabase/fetchAll'
-import { fakeSupabase } from '@/utils/testing/fakeSupabase'
+import { createCloudGateway } from '@/connectors/cloud'
+import { PARALLEL_PAGES } from '@/connectors/cloud/fetchAll'
+import { fakeSupabase } from '@/connectors/cloud/testing/fakeSupabase'
 
 import { loadAllPersons } from './useAllPersons'
 
@@ -12,19 +13,19 @@ describe('loadAllPersons', () => {
   test('pages past 1000 rows', async () => {
     // the fake answers each page with its range of the 1005 rows
     const { client, calls } = fakeSupabase(() => ({ data: rows(1005) }))
-    const { data, error } = await loadAllPersons(client as never)
-    expect(error).toBeNull()
-    expect(data).toHaveLength(1005)
+    const persons = await loadAllPersons(createCloudGateway(client))
+    expect(persons).toHaveLength(1005)
     // The full first page, then one parallel batch.
     expect(calls).toHaveLength(1 + PARALLEL_PAGES)
   })
 
-  test('reports the error when a later page fails', async () => {
+  test('rejects when a later page fails, so no partial list is shown', async () => {
     let page = 0
     const { client } = fakeSupabase(() =>
       page++ === 0 ? { data: rows(1000) } : { error: { message: 'boom' } }
     )
-    const { error } = await loadAllPersons(client as never)
-    expect(error?.message).toBe('boom')
+    await expect(loadAllPersons(createCloudGateway(client))).rejects.toThrow(
+      'boom'
+    )
   })
 })

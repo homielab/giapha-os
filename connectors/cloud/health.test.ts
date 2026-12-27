@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { describe, expect, test } from 'bun:test'
 
-import { checkHealth } from '@/utils/health'
+import { checkHealth } from '@/connectors/cloud/health'
 
 function clientReturning(
   result: { error: { code: string; message: string } | null } | Error

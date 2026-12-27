@@ -2,6 +2,8 @@
 
 import { revalidatePath } from 'next/cache'
 
+import { getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { saveFamilySettings } from '@/services/settings'
 import { MAX_INTRODUCTION } from '@/utils/familySettings'
@@ -9,8 +11,6 @@ import {
   parseKinshipTerms,
   type KinshipTermMap
 } from '@/utils/kinshipCustomTerms'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin } from '@/utils/supabase/queries'
 
 type SaveResult = { error?: string }
 

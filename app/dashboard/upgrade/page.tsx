@@ -3,8 +3,8 @@ import { redirect } from 'next/navigation'
 
 import { getMigrationStatus } from '@/app/actions/migrations'
 import UpgradeManager from '@/components/UpgradeManager'
+import { getProfile } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { getProfile } from '@/utils/supabase/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()

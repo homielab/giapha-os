@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, mock, test } from 'bun:test'
 let exchangeError: { message: string } | null = null
 
 mock.module('next/headers', () => ({ cookies: async () => ({}) }))
-mock.module('@/utils/supabase/server', () => ({
+mock.module('@/connectors/cloud/server', () => ({
   createClient: () => ({
     auth: {
       exchangeCodeForSession: async () => ({ error: exchangeError }),

@@ -9,12 +9,12 @@ import {
 } from 'bun:test'
 
 import config from '@/app/config'
-import { createApprovalToken, hashApprovalToken } from '@/utils/approval'
 import {
   fakeSupabase,
   type FakeCall,
   type FakeResult
-} from '@/utils/testing/fakeSupabase'
+} from '@/connectors/cloud/testing/fakeSupabase'
+import { createApprovalToken, hashApprovalToken } from '@/utils/approval'
 
 // A tiny in-memory stand-in for the two tables the approval route touches,
 // applying the same filters PostgREST would. POST goes through the
@@ -103,7 +103,7 @@ function respond(call: FakeCall): FakeResult {
   throw new Error(`Unexpected call ${call.op} ${call.table}`)
 }
 
-mock.module('@/utils/supabase/admin', () => ({
+mock.module('@/connectors/cloud/admin', () => ({
   getAdminSupabase: () => fakeSupabase(respond).client
 }))
 

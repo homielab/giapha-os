@@ -9,7 +9,7 @@ import type { Gateway, Queries } from '../types'
 
 // What the named queries must answer, written once: local.test.ts runs it on SQLite and
 // cloudFake.test.ts on the Supabase requests (answered by a stand-in for PostgREST) with
-// every `bun test`, cloud.test.ts on a Supabase project before a release.
+// every `bun test`, connectors/cloud/contract.test.ts on a Supabase project before a release.
 //
 // The scenarios own only the rows of `Family` and count nothing else, so they also pass on
 // a database that already holds a family.

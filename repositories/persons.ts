@@ -5,6 +5,7 @@ import {
   isIn,
   isNull,
   like,
+  neq,
   notNull,
   or,
   type Gateway,
@@ -52,6 +53,35 @@ export function personsRepository(gateway: Gateway) {
       return gateway.select('persons', {
         columns,
         orderBy: [{ column: 'birth_year', nulls: 'last' }]
+      })
+    },
+
+    /**
+     * Everyone by name, optionally without one member. Names come in the database's own
+     * order of text, which differs between data sources: sort in code where it matters.
+     */
+    listByName<K extends Column = Column>(
+      columns?: readonly K[],
+      exceptId?: string
+    ) {
+      return gateway.select('persons', {
+        columns,
+        where: exceptId ? [neq('id', exceptId)] : undefined,
+        orderBy: [{ column: 'full_name' }]
+      })
+    },
+
+    /** The members added last, newest first, optionally without one member. */
+    listNewest<K extends Column = Column>(
+      limit: number,
+      columns?: readonly K[],
+      exceptId?: string
+    ) {
+      return gateway.select('persons', {
+        columns,
+        where: exceptId ? [neq('id', exceptId)] : undefined,
+        orderBy: [{ column: 'created_at', descending: true }],
+        limit
       })
     },
 

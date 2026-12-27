@@ -9,10 +9,10 @@ import LanguageSwitcher from '@/components/LanguageSwitcher'
 import LogoutButton from '@/components/LogoutButton'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { UserProvider } from '@/components/UserProvider'
+import { CloudConnectorProvider } from '@/connectors/cloud/CloudConnectorProvider'
+import { getProfile, getUser } from '@/connectors/cloud/serverSession'
 import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { CloudConnectorProvider } from '@/utils/supabase/CloudConnectorProvider'
-import { getProfile, getUser } from '@/utils/supabase/queries'
 
 export default async function DashboardLayout({
   children
@@ -50,7 +50,9 @@ export default async function DashboardLayout({
                 toLightLabel={t('themeToLight')}
               />
               <div className='w-32'>
-                <LogoutButton />
+                <CloudConnectorProvider>
+                  <LogoutButton />
+                </CloudConnectorProvider>
               </div>
             </div>
           </div>
@@ -101,7 +103,9 @@ export default async function DashboardLayout({
         }
       }}>
       <CloudConnectorProvider>
-        <UserProvider user={user} profile={profile}>
+        <UserProvider
+          user={{ id: user.id, email: user.email }}
+          profile={profile}>
           <div className='flex min-h-screen flex-col bg-canvas font-sans text-ink print:bg-transparent'>
             <DashboardHeader />
             {children}

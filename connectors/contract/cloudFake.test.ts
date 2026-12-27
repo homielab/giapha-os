@@ -1,9 +1,9 @@
-import { PERSON_LIST_FIELDS } from '@/utils/personColumns'
 import {
   fakeSupabase,
   type FakeCall,
   type FakeResult
-} from '@/utils/testing/fakeSupabase'
+} from '@/connectors/cloud/testing/fakeSupabase'
+import { PERSON_LIST_FIELDS } from '@/utils/personColumns'
 
 import { createCloudQueries } from '../cloud/queries'
 import { describeQueriesContract, type Family } from './queries'
@@ -11,7 +11,7 @@ import { describeQueriesContract, type Family } from './queries'
 // The named queries of connectors/cloud against a stand-in for PostgREST: it answers the
 // requests they send (embeds, filters, order, range, counts) from the family's rows, the
 // way PostgREST does. It proves the requests ask for the right thing; that Supabase answers
-// them this way is checked by cloud.test.ts on a real project before a release.
+// them this way is checked by connectors/cloud/contract.test.ts on a real project before a release.
 
 type Rows = Record<string, unknown>[]
 

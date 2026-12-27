@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 
 import LineageBookView from '@/components/lineage/LineageBookView'
+import { getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import { loadFamilySettings } from '@/services/settings'
@@ -8,8 +10,6 @@ import { Relationship } from '@/types'
 import { vnToday } from '@/utils/dateHelpers'
 import { buildLineageBook, type LineageBookPerson } from '@/utils/lineageBook'
 import { RELATIONSHIP_FIELDS } from '@/utils/personColumns'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin } from '@/utils/supabase/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()

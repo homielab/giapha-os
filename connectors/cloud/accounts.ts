@@ -1,0 +1,84 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+
+import type { AdminUserData } from '@/types'
+
+import type { AccountFailure, Accounts } from '../types'
+import { toConnectorError } from './errors'
+
+function failure(
+  error: { code?: string; message: string } | null
+): AccountFailure | null {
+  return error ? { code: error.code, message: error.message } : null
+}
+
+/**
+ * Supabase Auth for signing in, and the user management functions of docs/schema.sql
+ * (each checks `is_admin()` itself), called as the signed-in user.
+ */
+export function createCloudAccounts(client: SupabaseClient): Accounts {
+  async function call<T>(name: string, args?: Record<string, unknown>) {
+    const { data, error } = await client.rpc(name, args)
+    if (error) throw toConnectorError(error)
+    return data as T
+  }
+
+  return {
+    async signIn(email, password) {
+      const { data, error } = await client.auth.signInWithPassword({
+        email,
+        password
+      })
+      return {
+        signedIn: !error && Boolean(data?.session),
+        error: failure(error)
+      }
+    },
+    async signUp(email, password, confirmUrl) {
+      const { data, error } = await client.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: confirmUrl }
+      })
+      return {
+        signedIn: !error && Boolean(data?.session),
+        error: failure(error)
+      }
+    },
+    async signInWith(provider, redirectTo) {
+      const { error } = await client.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo }
+      })
+      return { error: failure(error) }
+    },
+    async signOut() {
+      // signOut reports failure in `error` instead of throwing.
+      const { error } = await client.auth.signOut()
+      if (error) throw toConnectorError(error)
+    },
+
+    async list() {
+      return (await call<AdminUserData[] | null>('get_admin_users')) ?? []
+    },
+    async create({ email, password, role, active }) {
+      await call('admin_create_user', {
+        new_email: email,
+        new_password: password,
+        new_role: role,
+        new_active: active
+      })
+    },
+    async setRole(userId, role) {
+      await call('set_user_role', { target_user_id: userId, new_role: role })
+    },
+    async setActive(userId, active) {
+      await call('set_user_active_status', {
+        target_user_id: userId,
+        new_status: active
+      })
+    },
+    async remove(userId) {
+      await call('delete_user', { target_user_id: userId })
+    }
+  }
+}

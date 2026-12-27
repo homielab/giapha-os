@@ -1,5 +1,7 @@
 'use server'
 
+import { getGateway } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import {
@@ -10,8 +12,6 @@ import {
   type DuplicateScanRelationship
 } from '@/utils/duplicatePeople'
 import { RELATIONSHIP_FIELDS } from '@/utils/personColumns'
-import { getGateway } from '@/utils/supabase/gateway'
-import { getIsAdmin } from '@/utils/supabase/queries'
 
 /** Groups returned to the page; the rest are only counted. */
 const MAX_DUPLICATE_GROUPS = 200

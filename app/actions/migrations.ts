@@ -5,10 +5,10 @@ import path from 'node:path'
 
 import postgres from 'postgres'
 
+import { databaseUrl as readDatabaseUrl } from '@/connectors/cloud/env'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import packageJson from '@/package.json'
-import { databaseUrl as readDatabaseUrl } from '@/utils/supabase/env'
-import { getIsAdmin } from '@/utils/supabase/queries'
 import { compareVersions, parseVersion } from '@/utils/version'
 
 const SOURCE_REPOSITORY = 'homielab/giapha-os'

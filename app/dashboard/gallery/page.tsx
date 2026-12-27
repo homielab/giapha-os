@@ -1,14 +1,14 @@
 import GalleryClient from '@/components/GalleryClient'
+import { getConnector } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
+import { personsRepository } from '@/repositories'
 import { attachGalleryTags, loadGalleryPage } from '@/services/gallery'
 import { loadHalls } from '@/services/hall'
 import type { Person } from '@/types'
 import { GallerySigningError, parseGalleryPage } from '@/utils/gallery'
 import { parseGalleryMember, parseGalleryPhoto } from '@/utils/galleryTags'
-import { PERSON_PICKER_COLUMNS } from '@/utils/personColumns'
-import { fetchAllRowsOrThrow } from '@/utils/supabase/fetchAll'
-import { getConnector } from '@/utils/supabase/gateway'
-import { getIsAdmin, getSupabase } from '@/utils/supabase/queries'
+import { PERSON_PICKER_FIELDS } from '@/utils/personColumns'
 
 export async function generateMetadata() {
   const { t } = await getServerTranslations()
@@ -27,8 +27,7 @@ export default async function GalleryPage({
     photo?: string | string[]
   }>
 }) {
-  const [supabase, connector, isAdmin, params] = await Promise.all([
-    getSupabase(),
+  const [connector, isAdmin, params] = await Promise.all([
     getConnector(),
     getIsAdmin(),
     searchParams
@@ -59,21 +58,10 @@ export default async function GalleryPage({
     )
   }
   const { page, pageCount, total } = gallery
-  const [items, { data: persons }, { halls }] = await Promise.all([
+  const [items, persons, { halls }] = await Promise.all([
     attachGalleryTags(gateway, gallery.items),
     // Names for the member filter, the tags and the tag picker.
-    fetchAllRowsOrThrow<Person>(
-      (from, to) =>
-        supabase
-          .from('persons')
-          .select(PERSON_PICKER_COLUMNS)
-          .order('full_name')
-          .order('id')
-          .range(from, to) as unknown as PromiseLike<{
-          data: Person[] | null
-          error: { message: string } | null
-        }>
-    ),
+    personsRepository(gateway).listByName(PERSON_PICKER_FIELDS),
     loadHalls(gateway)
   ])
 
@@ -85,7 +73,7 @@ export default async function GalleryPage({
         pageCount={pageCount}
         total={total}
         isAdmin={isAdmin}
-        persons={persons}
+        persons={persons as unknown as Person[]}
         hallId={halls[0]?.id ?? null}
         memberId={memberId}
         photoId={photoId}

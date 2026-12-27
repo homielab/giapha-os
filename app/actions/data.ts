@@ -3,6 +3,8 @@
 import { revalidatePath } from 'next/cache'
 
 import { ConnectorError } from '@/connectors'
+import { getConnector } from '@/connectors/cloud/serverConnector'
+import { getIsAdmin } from '@/connectors/cloud/serverSession'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { getServerTranslations } from '@/lib/i18n/server'
 import {
@@ -17,8 +19,6 @@ import {
   type BackupPayload,
   type ImportPayload
 } from '@/utils/backupPayload'
-import { getConnector } from '@/utils/supabase/gateway'
-import { getIsAdmin } from '@/utils/supabase/queries'
 
 const messageOf = (error: unknown) =>
   error instanceof Error ? error.message : String(error)

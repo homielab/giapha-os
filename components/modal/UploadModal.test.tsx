@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import UploadModal from '@/components/modal/UploadModal'
+import type { Connector } from '@/connectors'
+import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
@@ -13,15 +15,17 @@ const noop = () => {}
 function render(node: ReactNode) {
   const dict = messages.vi
   return renderToStaticMarkup(
-    <I18nContext.Provider
-      value={{
-        locale: 'vi',
-        messages: dict,
-        setLocale: noop,
-        t: (key, values) => interpolate(dict[key], values)
-      }}>
-      {node}
-    </I18nContext.Provider>
+    <ConnectorProvider connector={{ gateway: {}, procedures: {} } as Connector}>
+      <I18nContext.Provider
+        value={{
+          locale: 'vi',
+          messages: dict,
+          setLocale: noop,
+          t: (key, values) => interpolate(dict[key], values)
+        }}>
+        {node}
+      </I18nContext.Provider>
+    </ConnectorProvider>
   )
 }
 

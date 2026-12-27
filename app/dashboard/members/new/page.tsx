@@ -4,8 +4,8 @@ import Link from 'next/link'
 
 import MemberForm from '@/components/MemberForm'
 import { buttonProps } from '@/components/ui/vui'
+import { getProfile } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { getProfile } from '@/utils/supabase/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()

@@ -1,18 +1,17 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 
 import {
+  fakeSupabase,
+  type FakeCall,
+  type FakeResult
+} from '@/connectors/cloud/testing/fakeSupabase'
+import {
   getMessages,
   type TranslationKey,
   type TranslationValues
 } from '@/lib/i18n/messages'
 import packageJson from '@/package.json'
 import { BACKUP_VERSION } from '@/utils/backupPayload'
-
-import {
-  fakeSupabase,
-  type FakeCall,
-  type FakeResult
-} from './testing/fakeSupabase'
 
 // Admin-only server actions in app/actions/ (data, mergePersons, dataCheck,
 // duplicateScan, lunarRecompute, migrations) with Supabase, the database
@@ -64,7 +63,7 @@ const postgres = mock((url: string, options: unknown) => {
   return database
 })
 
-mock.module('@/utils/supabase/queries', () => ({
+mock.module('@/connectors/cloud/serverSession', () => ({
   getIsAdmin: async () => isAdmin,
   // Not used here; mock.module outlives the file, so keep every export.
   getUser: async () => currentUser,

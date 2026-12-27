@@ -13,11 +13,21 @@ async function restricted(filePath: string, code: string) {
 const supabase = `import { createClient } from '@supabase/supabase-js'\nexport const c = createClient\n`
 
 describe('layer import rules', () => {
-  test('app and components cannot import Supabase', async () => {
-    expect(
-      await restricted('app/dashboard/layer-rule/page.tsx', supabase)
-    ).toBe(1)
-    expect(await restricted('components/LayerRule.tsx', supabase)).toBe(1)
+  test('nothing outside connectors/cloud imports Supabase', async () => {
+    for (const file of [
+      'app/dashboard/layer-rule/page.tsx',
+      'app/api/health/route.ts',
+      'components/LayerRule.tsx',
+      'components/UserProvider.tsx',
+      'hooks/useLayerRule.ts',
+      'lib/layerRule.ts',
+      'utils/layerRule.ts',
+      'connectors/local/layerRule.ts',
+      'connectors/contract/layerRule.test.ts',
+      'proxy.ts'
+    ]) {
+      expect(await restricted(file, supabase)).toBe(1)
+    }
   })
 
   test('repositories and services cannot import Supabase or a concrete connector', async () => {
@@ -27,7 +37,7 @@ describe('layer import rules', () => {
       '@/connectors/cloud',
       '@/connectors/local/db',
       '../connectors/cloud',
-      '@/utils/supabase/client'
+      '@/connectors/cloud/client'
     ]) {
       const code = `import * as x from '${source}'\nexport default x\n`
       expect(await restricted('repositories/layerRule.ts', code)).toBe(1)
