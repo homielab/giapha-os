@@ -203,6 +203,212 @@ describe('backup', () => {
     ])
   })
 
+  const ACCOUNT = {
+    bin: '970436',
+    account: '0123456789',
+    holder: 'AN',
+    note: ''
+  }
+
+  /** The seed with an account on the main hall and two entries, one anonymous. */
+  async function seedMerit() {
+    const ids = await seed()
+    const halls = hallsRepository(db.gateway)
+    await halls.update(ids.main, { merit_account: ACCOUNT })
+    const entry = {
+      hall_id: ids.main,
+      amount: 100,
+      contributed_on: '2026-01-02'
+    }
+    await halls.createMeritEntry({ ...entry, contributor_name: 'An' })
+    const hidden = (await halls.createMeritEntry({
+      ...entry,
+      anonymous: true
+    }))!
+    await halls.setMeritPrivate({
+      entry_id: hidden,
+      contributor_name: 'Binh',
+      person_id: ids.child
+    })
+    return ids
+  }
+
+  const meritRows = async () => ({
+    entries: (await hallsRepository(db.gateway).listMeritEntries())
+      .map((row) => [row.contributor_name, row.anonymous, Number(row.amount)])
+      .sort(),
+    hidden: (await hallsRepository(db.gateway).listMeritPrivate()).map(
+      (row) => [row.contributor_name, row.person_id]
+    )
+  })
+
+  test.each([
+    ['in one transaction', () => db],
+    ['written apart', () => stepByStep()]
+  ])(
+    'a restore brings the merit book and the account back, %s',
+    async (_name, source) => {
+      const { main, child } = await seedMerit()
+      const file = asFile(await exportBackup(db.gateway))
+      const before = await meritRows()
+      expect(before.hidden).toEqual([['Binh', child]])
+
+      const halls = hallsRepository(db.gateway)
+      await halls.update(main, { merit_account: {}, merit_enabled: false })
+      for (const row of await halls.listMeritEntries())
+        await halls.removeMeritEntry(row.id)
+      await halls.createMeritEntry({
+        hall_id: main,
+        amount: 5,
+        contributed_on: '2026-03-04',
+        contributor_name: 'Added later'
+      })
+
+      expect((await restoreBackup(source(), file)).extrasRestored).toBe(true)
+      expect(await meritRows()).toEqual(before)
+      expect(await halls.get(main)).toMatchObject({
+        merit_enabled: true,
+        merit_account: ACCOUNT
+      })
+    }
+  )
+
+  test('a merit book of many entries is restored where the halls are written apart', async () => {
+    const { main, child } = await seedMerit()
+    const halls = hallsRepository(db.gateway)
+    const many = 450
+    for (let i = 0; i < many; i++) {
+      const id = (await halls.createMeritEntry({
+        hall_id: main,
+        amount: i,
+        contributed_on: '2026-01-03',
+        anonymous: true
+      }))!
+      await halls.setMeritPrivate({
+        entry_id: id,
+        contributor_name: `Giver ${i}`,
+        person_id: child
+      })
+    }
+    const file = asFile(await exportBackup(db.gateway))
+    const before = await meritRows()
+    expect(before.entries).toHaveLength(many + 2)
+
+    // Since the backup: as many entries again, which the restore must delete.
+    for (let i = 0; i < many; i++)
+      await halls.createMeritEntry({
+        hall_id: main,
+        amount: 1,
+        contributed_on: '2026-03-04',
+        contributor_name: 'Added later'
+      })
+
+    // No filter may carry the ids of the whole book: the address of the request has a limit.
+    let longest = 0
+    const watched = new Proxy(db.gateway, {
+      get(target, operation: keyof Connector['gateway']) {
+        return (table: string, ...rest: unknown[]) => {
+          if (operation === 'remove' || operation === 'select')
+            longest = Math.max(longest, JSON.stringify(rest).length)
+          return (target[operation] as (...args: unknown[]) => unknown)(
+            table,
+            ...rest
+          )
+        }
+      }
+    })
+    const restored = await restoreBackup(stepByStep(false, watched), file)
+    expect(restored.extrasRestored).toBe(true)
+    const after = await meritRows()
+    expect(after.entries).toEqual(before.entries)
+    expect(after.hidden.sort()).toEqual(before.hidden.sort())
+    expect(longest).toBeLessThan(6000)
+  })
+
+  test('a backup made while the halls cannot be read holds no merit book and still restores', async () => {
+    await seedMerit()
+    const noHalls = intercept(db.gateway, (_operation, table) =>
+      table === 'ancestral_halls' ? 'fail' : undefined
+    )
+    const file = asFile(await exportBackup(noHalls))
+    expect(file.ancestral_halls).toBeUndefined()
+    expect(file.hall_merit_entries).toBeUndefined()
+
+    const before = await meritRows()
+    expect((await restoreBackup(db, file)).extrasRestored).toBe(true)
+    expect(await meritRows()).toEqual(before)
+  })
+
+  test('a backup with the merit book restored into a database older than the book brings the halls back', async () => {
+    const { main } = await seedMerit()
+    const file = asFile(await exportBackup(db.gateway))
+    const names = async () =>
+      (await hallsRepository(db.gateway).list()).map((row) => row.name).sort()
+    const before = await names()
+    await hallsRepository(db.gateway).update(main, { name: 'Changed' })
+
+    const older = new Proxy(db.gateway, {
+      get(target, operation: keyof Connector['gateway']) {
+        return async (table: string, ...rest: unknown[]) => {
+          if (table.startsWith('hall_merit'))
+            throw new ConnectorError('missing_table', table)
+          if (
+            operation === 'upsert' &&
+            JSON.stringify(rest[0]).includes('merit_account')
+          )
+            throw new ConnectorError('missing_column', 'merit_account')
+          return (target[operation] as (...args: unknown[]) => unknown)(
+            table,
+            ...rest
+          )
+        }
+      }
+    })
+    const restored = await restoreBackup(stepByStep(false, older), file)
+    expect(await names()).toEqual(before)
+    // The file's entries had nowhere to go, and the caller is told.
+    expect(restored.extrasRestored).toBe(false)
+
+    // So is it when only the receiving account of a hall is left out.
+    delete file.hall_merit_entries
+    expect(
+      (await restoreBackup(stepByStep(false, older), file)).extrasRestored
+    ).toBe(false)
+    // Halls that never used the book lose nothing there.
+    for (const row of file.ancestral_halls as Record<string, unknown>[]) {
+      row.merit_enabled = true
+      row.merit_account = {}
+    }
+    expect(
+      (await restoreBackup(stepByStep(false, older), file)).extrasRestored
+    ).toBe(true)
+  })
+
+  test('a backup from before the merit book restores and leaves the book and the account alone', async () => {
+    for (const source of [() => db, () => stepByStep()]) {
+      const { main } = await seedMerit()
+      const file = asFile(await exportBackup(db.gateway))
+      // As the previous version wrote it: no book, halls without its columns.
+      delete file.hall_merit_entries
+      for (const row of file.ancestral_halls as Record<string, unknown>[]) {
+        delete row.merit_enabled
+        delete row.merit_account
+      }
+      const before = await meritRows()
+      await hallsRepository(db.gateway).update(main, { name: 'Renamed' })
+
+      expect((await restoreBackup(source(), file)).extrasRestored).toBe(true)
+      const restored = await hallsRepository(db.gateway).get(main)
+      expect(restored).toMatchObject({
+        name: 'Main hall',
+        merit_account: ACCOUNT
+      })
+      expect(await meritRows()).toEqual(before)
+      db.close()
+      db = await openSqlite()
+    }
+  })
+
   test('a file without halls or settings leaves those alone', async () => {
     await seed()
     const file = asFile(await exportBackup(db.gateway))

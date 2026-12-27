@@ -9,6 +9,7 @@ import {
   relationshipsRepository
 } from '@/repositories'
 import {
+  meritToExport,
   toHallExport,
   toSettingsExport,
   type BackupExtras
@@ -24,6 +25,7 @@ import {
   type PersonExport
 } from '@/utils/backupPayload'
 import { filterBranch } from '@/utils/branchExport'
+import { meritEntryFromRow } from '@/utils/hall/merit'
 
 /**
  * The backup file of the whole tree, or of the branch under `rootId`. Rejects when the tree
@@ -122,6 +124,23 @@ async function loadExtras(gateway: Gateway): Promise<BackupExtras> {
     )
   } catch (error) {
     console.error('Halls not exported:', error)
+  }
+  try {
+    // An entry needs its hall in the same file (a restore refuses the file otherwise): no
+    // halls read, no book.
+    const exported = extras.ancestral_halls
+    if (exported) {
+      const hallIds = new Set(exported.map((hall) => hall.id))
+      const halls = hallsRepository(gateway)
+      const hidden = new Map(
+        (await halls.listMeritPrivate()).map((row) => [row.entry_id, row])
+      )
+      extras.hall_merit_entries = (await halls.listMeritEntries())
+        .filter((row) => hallIds.has(row.hall_id))
+        .map((row) => meritToExport(meritEntryFromRow(row, hidden.get(row.id))))
+    }
+  } catch (error) {
+    console.error('Merit book not exported:', error)
   }
   try {
     const settings = toSettingsExport(

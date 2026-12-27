@@ -30,6 +30,8 @@ Admin có thể mở mục **Nâng cấp hệ thống** trong menu quản trị 
 
 **Gộp hồ sơ giữ đúng trang nhà thờ nhờ migration `20261227120000_merge_persons_keeps_hall_links.sql`.** Migration thay hàm `merge_persons`: nhà thờ đang ghi hồ sơ bị gộp là trưởng họ, người trông nom hay vị được thờ sẽ ghi hồ sơ giữ, mỗi vị một lần. Migration cũng cập nhật `schema_version()`. Không đổi bảng, không đổi dữ liệu, chạy lại nhiều lần không lỗi. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, gộp hồ sơ hoạt động như cũ và nhà thờ có thể còn tên của hồ sơ đã gộp nhưng mất liên kết.
 
+**Sổ công đức cần migration `20261227180000_add_hall_merit_book.sql`.** Migration thêm hai cột vào `ancestral_halls` (`merit_enabled`, `merit_account`) và hai bảng: `hall_merit_entries` (sổ mà mọi thành viên đã duyệt đọc được, quản trị viên ghi) và `hall_merit_private` (tên người đóng góp ẩn danh; chỉ quản trị viên đọc). Migration thay hàm `merge_persons` để khoản công đức của hồ sơ bị gộp chuyển sang hồ sơ giữ, và cập nhật `schema_version()`. Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, trang nhà thờ hoạt động như cũ: sổ công đức trống, chưa ghi được khoản nào và nhà thờ được lưu không kèm tài khoản.
+
 **Giới thiệu dòng họ và cách gọi riêng cần migration `20261223120000_add_family_settings.sql`.** Migration thêm bảng `family_settings` (một dòng: lời giới thiệu và bảng cách gọi; thành viên đã duyệt xem được, chỉ admin sửa). Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, ứng dụng hoạt động như cũ, chỉ chưa viết được lời giới thiệu và chưa đổi được cách gọi.
 
 ## Hướng dẫn cập nhật source code

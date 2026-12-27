@@ -28,11 +28,24 @@ export async function saveHall(
   try {
     const last = async () =>
       Math.max(-1, ...(await halls.list()).map((row) => row.sort_order))
-    const savedId = id
-      ? (await halls.update(id, parsed.row))
-        ? id
-        : null
-      : await halls.create({ ...parsed.row, sort_order: (await last()) + 1 })
+    const write = async (row: typeof parsed.row) =>
+      id
+        ? (await halls.update(id, row))
+          ? id
+          : null
+        : await halls.create({ ...row, sort_order: (await last()) + 1 })
+    let savedId: string | null
+    try {
+      savedId = await write(parsed.row)
+    } catch (error) {
+      if (!(error instanceof ConnectorError && error.code === 'missing_column'))
+        throw error
+      // A database older than the merit book: the rest of the hall is still saved.
+      const row = { ...parsed.row }
+      delete row.merit_enabled
+      delete row.merit_account
+      savedId = await write(row)
+    }
     return savedId ? { status: 'saved', id: savedId } : { status: 'refused' }
   } catch (error) {
     if (error instanceof ConnectorError && error.code === 'missing_table')

@@ -42,7 +42,9 @@ const TABLES = [
   'gallery_items',
   'gallery_item_persons',
   'ancestral_halls',
-  'family_settings'
+  'family_settings',
+  'hall_merit_entries',
+  'hall_merit_private'
 ] as const satisfies readonly TableName[]
 type Name = (typeof TABLES)[number]
 type Json = Record<string, unknown>
@@ -913,6 +915,40 @@ describe('mergePersons', () => {
       [idOf('persons', 3), KEEP],
       [KEEP, null],
       [KEEP, null]
+    ])
+  })
+
+  test('the merit book names the kept member, also where an anonymous name is kept', async () => {
+    const entry = (n: number, overrides: Json) =>
+      fixture('hall_merit_entries', n, {
+        hall_id: idOf('ancestral_halls', 1),
+        anonymous: false,
+        ...overrides
+      })
+    const done = await onBoth(
+      {
+        persons: [person(1), person(2), person(3)],
+        ancestral_halls: [fixture('ancestral_halls', 1)],
+        hall_merit_entries: [
+          entry(1, { person_id: DROP }),
+          entry(2, { person_id: idOf('persons', 3) }),
+          entry(3, { anonymous: true, contributor_name: '' }),
+          entry(4, { person_id: KEEP })
+        ],
+        hall_merit_private: [
+          fixture('hall_merit_private', 3, { person_id: DROP })
+        ]
+      },
+      (p) => p.mergePersons(KEEP, DROP)
+    )
+    expect(done.tables.hall_merit_entries.map((row) => row.person_id)).toEqual([
+      KEEP,
+      idOf('persons', 3),
+      null,
+      KEEP
+    ])
+    expect(done.tables.hall_merit_private.map((row) => row.person_id)).toEqual([
+      KEEP
     ])
   })
 

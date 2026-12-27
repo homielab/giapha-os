@@ -5,7 +5,7 @@ import {
   type RestoreCounts,
   type RestoreExtras
 } from '@/connectors'
-import type { NewRow, TableName } from '@/core'
+import type { NewRow, Row, TableName } from '@/core'
 import {
   customEventsRepository,
   familySettingsRepository,
@@ -15,7 +15,12 @@ import {
   relationshipsRepository
 } from '@/repositories'
 import { remapImportIds } from '@/utils/appendImport'
-import { toHallExport, toSettingsExport } from '@/utils/backupExtras'
+import {
+  meritStoredRows,
+  toHallExport,
+  toMeritExport,
+  toSettingsExport
+} from '@/utils/backupExtras'
 import {
   buildRestorePayload,
   legacyCustomEventRows,
@@ -23,6 +28,7 @@ import {
   type ImportPayload,
   type RestorePayload
 } from '@/utils/backupPayload'
+import { hasMeritAccount, meritAccountFromRow } from '@/utils/hall'
 
 type TreeTable =
   'persons' | 'relationships' | 'person_details_private' | 'custom_events'
@@ -104,6 +110,15 @@ function extrasOf(file: ImportPayload): RestoreExtras {
       const row = toHallExport(hall)
       return row ? [row] : []
     })
+  if (extras.halls && Array.isArray(file.hall_merit_entries)) {
+    const hallIds = new Set(extras.halls.map((hall) => hall.id))
+    extras.merit = meritStoredRows(
+      file.hall_merit_entries.flatMap((entry) => {
+        const row = toMeritExport(entry)
+        return row && hallIds.has(row.hall_id) ? [row] : []
+      })
+    )
+  }
   const settings =
     file.family_settings === undefined
       ? null
@@ -123,9 +138,53 @@ async function writeExtras(gateway: Gateway, extras: RestoreExtras) {
       const rows = extras.halls as unknown as (NewRow<'ancestral_halls'> & {
         id: string
       })[]
-      if (!(await hallsRepository(gateway).replaceAll(rows))) fail('Halls')
+      const halls = hallsRepository(gateway)
+      let done: boolean
+      try {
+        done = await halls.replaceAll(rows)
+      } catch (error) {
+        if (!(
+          error instanceof ConnectorError && error.code === 'missing_column'
+        ))
+          throw error
+        // A database older than the merit book: the halls come back without it, and a
+        // receiving account or a book turned off in the file is reported as not restored.
+        if (
+          rows.some(
+            (row) =>
+              row.merit_enabled === false ||
+              hasMeritAccount(meritAccountFromRow(row.merit_account))
+          )
+        )
+          fail('Merit settings of the halls')
+        done = await halls.replaceAll(
+          rows.map((row) => {
+            const older = { ...row }
+            delete older.merit_enabled
+            delete older.merit_account
+            return older
+          })
+        )
+      }
+      if (!done) fail('Halls')
     } catch (error) {
       fail('Halls', error)
+    }
+  }
+  if (extras.merit) {
+    try {
+      const { entries, hidden } = extras.merit
+      const done = await hallsRepository(gateway).replaceAllMerit(
+        entries as unknown as (NewRow<'hall_merit_entries'> & { id: string })[],
+        hidden as unknown as Row<'hall_merit_private'>[]
+      )
+      if (!done) fail('Merit book')
+    } catch (error) {
+      // A database older than the merit book has nowhere to put it; an empty book of the
+      // file is then nothing lost.
+      const noBook =
+        error instanceof ConnectorError && error.code === 'missing_table'
+      if (!noBook || extras.merit.entries.length > 0) fail('Merit book', error)
     }
   }
   if (extras.settings) {

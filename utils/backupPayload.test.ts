@@ -691,7 +691,7 @@ describe('gallery tags in backups', () => {
     ({ ...validPayload(), gallery_item_persons: tags }) as ImportPayload
 
   test('the backup version counts photo tags and gallery rows', () => {
-    expect(BACKUP_VERSION).toBe(8)
+    expect(BACKUP_VERSION).toBeGreaterThanOrEqual(8)
   })
 
   test('accepts gallery rows and refuses a row that cannot be restored', () => {

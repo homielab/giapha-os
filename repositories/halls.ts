@@ -1,8 +1,15 @@
-import { eq, gte, notIn, notNull, type Gateway } from '@/connectors'
+import { eq, gte, isIn, notIn, notNull, type Gateway } from '@/connectors'
 import type { NewRow, Row } from '@/core'
 
 export type HallRow = Row<'ancestral_halls'>
 export type OfferingRow = Row<'hall_incense_offerings'>
+export type MeritEntryRow = Row<'hall_merit_entries'>
+export type MeritPrivateRow = Row<'hall_merit_private'>
+
+// Rows per write and ids per filter: a filter travels in the address of the request, which
+// a data source refuses when it gets long.
+const WRITE_CHUNK = 500
+const ID_CHUNK = 100
 
 const OFFERING_COLUMNS = [
   'id',
@@ -131,6 +138,94 @@ export function hallsRepository(gateway: Gateway) {
         columns: ['offering_id', 'prayer'],
         limit
       })
+    },
+
+    /** The merit book of a hall, or of every hall. */
+    listMeritEntries(hallId?: string): Promise<MeritEntryRow[]> {
+      return gateway.select('hall_merit_entries', {
+        ...(hallId && { where: [eq('hall_id', hallId)] }),
+        orderBy: [
+          { column: 'contributed_on', descending: true },
+          { column: 'created_at', descending: true }
+        ]
+      })
+    },
+
+    /**
+     * Who gave the anonymous contributions, as far as the user may read it: the data
+     * source answers administrators only.
+     */
+    listMeritPrivate(): Promise<MeritPrivateRow[]> {
+      return gateway.select('hall_merit_private', {})
+    },
+
+    /** The new entry's id, or `null` when nothing was stored. */
+    async createMeritEntry(row: NewRow<'hall_merit_entries'>) {
+      const rows = await gateway.insert('hall_merit_entries', [row])
+      return rows[0]?.id ?? null
+    },
+
+    /** `false`: no such entry, or the user may not change it. */
+    async updateMeritEntry(id: string, changes: Partial<MeritEntryRow>) {
+      const rows = await gateway.update('hall_merit_entries', changes, [
+        eq('id', id)
+      ])
+      return rows.length > 0
+    },
+
+    /** `false`: no such entry, or the user may not delete it. */
+    async removeMeritEntry(id: string) {
+      const rows = await gateway.remove('hall_merit_entries', [eq('id', id)])
+      return rows.length > 0
+    },
+
+    /** Stores who gave an anonymous entry. `false`: nothing was written. */
+    async setMeritPrivate(row: MeritPrivateRow) {
+      const rows = await gateway.upsert('hall_merit_private', [row], {
+        onConflict: ['entry_id']
+      })
+      return rows.length > 0
+    },
+
+    async removeMeritPrivate(entryId: string) {
+      await gateway.remove('hall_merit_private', [eq('entry_id', entryId)])
+    },
+
+    /**
+     * Makes the merit book of every hall exactly these entries, with who gave the
+     * anonymous ones. Not one transaction: when an entry was not written, nothing is
+     * deleted and the answer is `false`. Written and deleted in chunks, so a book of any
+     * size is restored.
+     */
+    async replaceAllMerit(
+      entries: readonly (NewRow<'hall_merit_entries'> & { id: string })[],
+      hidden: readonly MeritPrivateRow[]
+    ) {
+      for (let i = 0; i < entries.length; i += WRITE_CHUNK) {
+        const chunk = entries.slice(i, i + WRITE_CHUNK)
+        const written = await gateway.upsert('hall_merit_entries', chunk, {
+          onConflict: ['id']
+        })
+        if (written.length !== chunk.length) return false
+      }
+      const kept = new Set(entries.map((row) => row.id))
+      const stored = await gateway.select('hall_merit_entries', {
+        columns: ['id']
+      })
+      const surplus = stored.map((row) => row.id).filter((id) => !kept.has(id))
+      for (let i = 0; i < surplus.length; i += ID_CHUNK) {
+        await gateway.remove('hall_merit_entries', [
+          isIn('id', surplus.slice(i, i + ID_CHUNK))
+        ])
+      }
+      // A name kept apart from an entry that is no longer anonymous must go.
+      await gateway.remove('hall_merit_private', [notNull('entry_id')])
+      for (let i = 0; i < hidden.length; i += WRITE_CHUNK) {
+        const chunk = hidden.slice(i, i + WRITE_CHUNK)
+        const written = await gateway.insert('hall_merit_private', chunk)
+        if (written.length !== chunk.length) return false
+      }
+      return true
     }
   }
 }

@@ -8,6 +8,7 @@ import { useMemo } from 'react'
 import HallExperience, {
   type HallTablet
 } from '@/components/hall/HallExperience'
+import HallMerit from '@/components/hall/HallMerit'
 import HallPhotos from '@/components/hall/HallPhotos'
 import {
   HallAbout,
@@ -33,6 +34,7 @@ import {
   groupOfferings,
   hallEditHref,
   hallHref,
+  hasMeritAccount,
   MAX_TABLETS,
   offeringDay,
   sceneOccasion,
@@ -63,8 +65,18 @@ export default function HallView() {
 
   // The loader never fails: what it could not read is empty, and `status` says so.
   if (!data) return <LoadingComponent />
-  const { hall, halls, status, persons, offerings, photos, prayers, visited } =
-    data
+  const {
+    hall,
+    halls,
+    status,
+    persons,
+    offerings,
+    photos,
+    prayers,
+    merit,
+    meritUnreadable,
+    visited
+  } = data
 
   if (!hall)
     return (
@@ -195,6 +207,7 @@ export default function HallView() {
   const head = linked(hall.headPersonId, hall.headName)
   const keeper = linked(hall.keeperPersonId, hall.keeperName)
   const directions = directionsUrl(hall)
+  const linkable = new Set(persons.keys())
   const subtitle = [
     hall.formalName,
     t(`hallKind_${hall.kind}`),
@@ -352,6 +365,26 @@ export default function HallView() {
                   id: 'offerings',
                   label: t('hallTabOfferings'),
                   content: <HallOfferingBook days={bookDays} t={t} />
+                }
+              ]
+            : []),
+          // Members get the tab once there is something to read in it.
+          ...(hall.meritEnabled &&
+          (isAdmin || merit.length > 0 || hasMeritAccount(hall.meritAccount))
+            ? [
+                {
+                  id: 'merit',
+                  label: t('hallTabMerit'),
+                  content: (
+                    <HallMerit
+                      hallId={hall.id}
+                      account={hall.meritAccount}
+                      entries={merit}
+                      unreadable={meritUnreadable}
+                      linkable={linkable}
+                      isAdmin={isAdmin}
+                    />
+                  )
                 }
               ]
             : [])

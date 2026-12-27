@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The hall's yearly ceremonies appear on the Events page, the dashboard and in the calendar file (.ics).
 - Gallery: a photo can be marked as a photo of the ancestral hall.
 - Several ancestral halls (main hall, branch halls, family shrine): an administrator adds halls, sets their order and can delete one (its offering book and prayers go with it, its photos stay in the gallery). With more than one hall the page lets visitors pick, each hall has its own link, and incense, the offering book, ceremonies and photos are per hall.
+- Merit book (sổ công đức) for each ancestral hall: an administrator records contributions (who, amount, day, purpose, optionally anonymous), members read them by year with totals, and the hall can show a VietQR code and the receiving account to copy. A record only: the app never talks to a bank, and the code is drawn on the device. JSON and Zip backups (version 9) include the book and the account. Needs the migration `20261227180000_add_hall_merit_book.sql`.
 - Full backup with photos: one Zip holds the whole tree, every profile photo and the gallery, and restoring it brings the photos back too, even on a new install.
 
 ### Changed

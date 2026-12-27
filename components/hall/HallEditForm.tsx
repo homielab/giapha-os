@@ -18,9 +18,13 @@ import { useI18n } from '@/lib/i18n/useI18n'
 import { saveHall } from '@/services/hall'
 import type { Person } from '@/types'
 import { hallHref } from '@/utils/hall/links'
+import { MERIT_LIMITS } from '@/utils/hall/merit'
 import { hallErrorMessage } from '@/utils/hall/messages'
 import { HALL_LIMITS } from '@/utils/hall/parse'
 import { HALL_KINDS, type HallInput, type HallKind } from '@/utils/hall/types'
+import { BANKS, TRANSFER_NOTE_MAX } from '@/utils/hall/vietqr'
+
+const OTHER_BANK = 'other'
 
 function Section({
   title,
@@ -56,6 +60,18 @@ export default function HallEditForm({
   const [error, setError] = useState<string | null>(null)
   const set = (patch: Partial<HallInput>) =>
     setHall((current) => ({ ...current, ...patch }))
+  const setAccount = (patch: Partial<HallInput['meritAccount']>) =>
+    setHall((current) => ({
+      ...current,
+      meritAccount: { ...current.meritAccount, ...patch }
+    }))
+  // A bank the list does not know is entered by its code.
+  const [otherBank, setOtherBank] = useState(
+    () =>
+      initial.meritAccount.bin !== '' &&
+      !BANKS.some((bank) => bank.bin === initial.meritAccount.bin)
+  )
+  const bankChoice = otherBank ? OTHER_BANK : hall.meritAccount.bin
 
   const save = async () => {
     setIsSaving(true)
@@ -235,6 +251,80 @@ export default function HallEditForm({
               </span>
             </span>
           </label>
+        </div>
+      </Section>
+
+      <Section title={t('hallSectionMerit')}>
+        <label className='flex cursor-pointer items-start gap-3'>
+          <input
+            type='checkbox'
+            className='vui-checkbox mt-0.5'
+            checked={hall.meritEnabled}
+            onChange={(e) => set({ meritEnabled: e.target.checked })}
+          />
+          <span>
+            <span className='block text-sm font-medium text-ink'>
+              {t('hallMeritToggle')}
+            </span>
+            <span className='block text-sm text-ink-muted'>
+              {t('hallMeritToggleHint')}
+            </span>
+          </span>
+        </label>
+        <p className='mt-4 text-sm text-ink-muted'>
+          {t('hallMeritAccountHint')}
+        </p>
+        <div className='mt-3 grid gap-3 sm:grid-cols-2'>
+          <label className='vui-field'>
+            <span className='vui-label'>{t('hallMeritBank')}</span>
+            <span className='vui-select-wrap'>
+              <select
+                className='vui-select'
+                value={bankChoice}
+                onChange={(e) => {
+                  const choice = e.target.value
+                  setOtherBank(choice === OTHER_BANK)
+                  setAccount({ bin: choice === OTHER_BANK ? '' : choice })
+                }}>
+                <option value=''>{t('hallMeritBankNone')}</option>
+                {BANKS.map((bank) => (
+                  <option key={bank.bin} value={bank.bin}>
+                    {bank.name}
+                  </option>
+                ))}
+                <option value={OTHER_BANK}>{t('hallMeritBankOther')}</option>
+              </select>
+            </span>
+          </label>
+          {bankChoice === OTHER_BANK && (
+            <Field
+              label={t('hallMeritBankCode')}
+              value={hall.meritAccount.bin}
+              inputMode='numeric'
+              maxLength={6}
+              onChange={(bin) => setAccount({ bin })}
+            />
+          )}
+          <Field
+            label={t('hallMeritAccountNumber')}
+            value={hall.meritAccount.account}
+            maxLength={24}
+            onChange={(account) => setAccount({ account })}
+          />
+          <Field
+            label={t('hallMeritAccountHolder')}
+            value={hall.meritAccount.holder}
+            maxLength={MERIT_LIMITS.holder}
+            onChange={(holder) => setAccount({ holder })}
+          />
+          <Field
+            className='sm:col-span-2'
+            label={t('hallMeritTransferNote')}
+            value={hall.meritAccount.note}
+            maxLength={TRANSFER_NOTE_MAX}
+            hint={t('hallMeritTransferNoteHint')}
+            onChange={(note) => setAccount({ note })}
+          />
         </div>
       </Section>
 

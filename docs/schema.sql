@@ -691,6 +691,11 @@ CREATE TABLE IF NOT EXISTS public.ancestral_halls (
   keeper_name text NOT NULL DEFAULT '' CHECK (char_length(keeper_name) <= 200),
   keeper_contact text NOT NULL DEFAULT '' CHECK (char_length(keeper_contact) <= 200),
   incense_enabled boolean NOT NULL DEFAULT true,
+  -- The merit book is shown; the account contributions are sent to
+  -- ({"bin", "account", "holder", "note"}, {} = none).
+  merit_enabled boolean NOT NULL DEFAULT true,
+  merit_account jsonb NOT NULL DEFAULT '{}'::jsonb
+    CHECK (jsonb_typeof(merit_account) = 'object' AND char_length(merit_account::text) <= 2000),
   -- Lists edited as a whole with the hall; the app validates their items.
   milestones jsonb NOT NULL DEFAULT '[]'::jsonb
     CHECK (jsonb_typeof(milestones) = 'array' AND char_length(milestones::text) <= 60000),
@@ -801,6 +806,84 @@ ALTER TABLE public.gallery_items
 CREATE INDEX IF NOT EXISTS gallery_items_hall_id_idx
   ON public.gallery_items (hall_id) WHERE hall_id IS NOT NULL;
 
+-- The merit book of a hall (sổ công đức): a record book, nothing here talks
+-- to a bank.
+-- One contribution, typed in by an administrator. `person_id` is a plain id
+-- like the hall's own (see 20261224120000_add_ancestral_halls.sql). An
+-- anonymous entry carries no name here: who gave it is in hall_merit_private.
+CREATE TABLE IF NOT EXISTS public.hall_merit_entries (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  hall_id uuid NOT NULL REFERENCES public.ancestral_halls(id) ON DELETE CASCADE,
+  contributor_name text NOT NULL DEFAULT '' CHECK (char_length(contributor_name) <= 200),
+  person_id uuid,
+  anonymous boolean NOT NULL DEFAULT false,
+  -- Vietnamese đồng, whole numbers.
+  amount bigint NOT NULL CHECK (amount BETWEEN 0 AND 1000000000000),
+  contributed_on date NOT NULL,
+  purpose text NOT NULL DEFAULT '' CHECK (char_length(purpose) <= 200),
+  note text NOT NULL DEFAULT '' CHECK (char_length(note) <= 1000),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT hall_merit_entries_anonymous_has_no_name
+    CHECK (NOT anonymous OR (contributor_name = '' AND person_id IS NULL))
+);
+
+CREATE INDEX IF NOT EXISTS hall_merit_entries_hall_day_idx
+  ON public.hall_merit_entries (hall_id, contributed_on DESC);
+
+ALTER TABLE public.hall_merit_entries ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Active users can view merit entries" ON public.hall_merit_entries;
+CREATE POLICY "Active users can view merit entries"
+ON public.hall_merit_entries FOR SELECT TO authenticated
+USING (public.is_active_user());
+
+DROP POLICY IF EXISTS "Admins can insert merit entries" ON public.hall_merit_entries;
+CREATE POLICY "Admins can insert merit entries"
+ON public.hall_merit_entries FOR INSERT TO authenticated
+WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can update merit entries" ON public.hall_merit_entries;
+CREATE POLICY "Admins can update merit entries"
+ON public.hall_merit_entries FOR UPDATE TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can delete merit entries" ON public.hall_merit_entries;
+CREATE POLICY "Admins can delete merit entries"
+ON public.hall_merit_entries FOR DELETE TO authenticated
+USING (public.is_admin());
+
+-- Who gave an anonymous contribution: administrators only, no policy lets a
+-- member read it through the API.
+CREATE TABLE IF NOT EXISTS public.hall_merit_private (
+  entry_id uuid PRIMARY KEY REFERENCES public.hall_merit_entries(id) ON DELETE CASCADE,
+  contributor_name text NOT NULL DEFAULT '' CHECK (char_length(contributor_name) <= 200),
+  person_id uuid
+);
+
+ALTER TABLE public.hall_merit_private ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Admins can view merit contributors" ON public.hall_merit_private;
+CREATE POLICY "Admins can view merit contributors"
+ON public.hall_merit_private FOR SELECT TO authenticated
+USING (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can insert merit contributors" ON public.hall_merit_private;
+CREATE POLICY "Admins can insert merit contributors"
+ON public.hall_merit_private FOR INSERT TO authenticated
+WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can update merit contributors" ON public.hall_merit_private;
+CREATE POLICY "Admins can update merit contributors"
+ON public.hall_merit_private FOR UPDATE TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can delete merit contributors" ON public.hall_merit_private;
+CREATE POLICY "Admins can delete merit contributors"
+ON public.hall_merit_private FOR DELETE TO authenticated
+USING (public.is_admin());
+
 -- ========================================================
 -- 10. STORAGE BUCKETS
 -- ========================================================
@@ -905,6 +988,14 @@ GRANT ALL ON public.hall_incense_offerings TO service_role;
 REVOKE ALL ON public.hall_incense_prayers FROM anon, authenticated;
 GRANT SELECT, INSERT, DELETE ON public.hall_incense_prayers TO authenticated;
 GRANT ALL ON public.hall_incense_prayers TO service_role;
+
+REVOKE ALL ON public.hall_merit_entries FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.hall_merit_entries TO authenticated;
+GRANT ALL ON public.hall_merit_entries TO service_role;
+
+REVOKE ALL ON public.hall_merit_private FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.hall_merit_private TO authenticated;
+GRANT ALL ON public.hall_merit_private TO service_role;
 
 -- Server-only table: the deny-by-default RLS policy keeps clients out, but
 -- the one-time approval links read and claim rows through service_role.

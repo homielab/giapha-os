@@ -116,6 +116,8 @@ export function hallPage(
       'ancestral_halls',
       'hall_incense_offerings',
       'hall_incense_prayers',
+      'hall_merit_entries',
+      'hall_merit_private',
       'gallery_items',
       'persons'
     ],

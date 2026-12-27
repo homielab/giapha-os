@@ -226,6 +226,11 @@ export const SCHEMA = {
       keeper_name: textOrEmpty(),
       keeper_contact: textOrEmpty(),
       incense_enabled: flag(true),
+      merit_enabled: flag(true),
+      merit_account: withDefault(json<Record<string, unknown>>(), {
+        kind: 'json',
+        value: {}
+      }),
       milestones: list(),
       worshipped: list(),
       inscriptions: list(),
@@ -256,6 +261,31 @@ export const SCHEMA = {
       prayer: text()
     },
     primaryKey: ['offering_id']
+  },
+  hall_merit_entries: {
+    columns: {
+      id: id(),
+      hall_id: references(uuid(), 'ancestral_halls'),
+      /** Empty on an anonymous entry: the name is in `hall_merit_private`. */
+      contributor_name: textOrEmpty(),
+      person_id: nullable(uuid()),
+      anonymous: flag(),
+      /** Vietnamese đồng. */
+      amount: integer(),
+      contributed_on: date(),
+      purpose: textOrEmpty(),
+      note: textOrEmpty(),
+      created_at: now()
+    },
+    primaryKey: ['id']
+  },
+  hall_merit_private: {
+    columns: {
+      entry_id: references(uuid(), 'hall_merit_entries'),
+      contributor_name: textOrEmpty(),
+      person_id: nullable(uuid())
+    },
+    primaryKey: ['entry_id']
   }
 } as const satisfies Record<string, Table>
 

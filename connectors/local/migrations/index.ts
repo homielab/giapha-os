@@ -1,5 +1,6 @@
 import initial from './0001_initial'
 import enforceRules from './0002_enforce_rules'
+import hallMeritBook from './0003_hall_merit_book'
 
 /**
  * One change to the SQLite database: its statements, run in one transaction.
@@ -24,4 +25,8 @@ export type Migration = readonly string[] | { rebuild: readonly string[] }
  * in this list, and a database remembers the last one it ran in `PRAGMA user_version`: add
  * a file and append it, never edit or reorder one that was released.
  */
-export const MIGRATIONS: readonly Migration[] = [initial, enforceRules]
+export const MIGRATIONS: readonly Migration[] = [
+  initial,
+  enforceRules,
+  hallMeritBook
+]

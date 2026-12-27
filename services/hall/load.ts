@@ -15,12 +15,14 @@ import {
   type Hall,
   type HallInput,
   type HallPerson,
-  type IncenseOffering
+  type IncenseOffering,
+  type MeritEntry
 } from '@/utils/hall'
 import { PERSON_PICKER_FIELDS } from '@/utils/personColumns'
 import { isUuid } from '@/utils/uuid'
 
 import { signGalleryRows } from '../gallery/items'
+import { loadMeritBook } from './merit'
 
 export interface HallsResult {
   halls: Hall[]
@@ -139,6 +141,33 @@ export async function loadMyPrayers(
   return prayers
 }
 
+/** Adds the members the merit book names that still exist, so their names can link. */
+async function addMeritPersons(
+  gateway: Gateway,
+  page: Pick<HallPage, 'merit' | 'persons'>
+) {
+  const ids = [
+    ...new Set(
+      page.merit.flatMap((entry) =>
+        entry.personId && !page.persons.has(entry.personId)
+          ? [entry.personId]
+          : []
+      )
+    )
+  ]
+  try {
+    for (let from = 0; from < ids.length; from += 100) {
+      const rows = await personsRepository(gateway).listByIds(
+        ids.slice(from, from + 100),
+        HALL_PERSON_FIELDS
+      )
+      for (const row of rows) page.persons.set(row.id, row)
+    }
+  } catch (error) {
+    console.error('Failed to load the members of the merit book:', error)
+  }
+}
+
 /** A hall as the pickers name it. */
 export type HallLink = Pick<Hall, 'id' | 'name'>
 
@@ -160,6 +189,10 @@ export interface HallPage {
   photos: GalleryItem[]
   /** The reader's own prayers, by offering id. */
   prayers: Map<string, string>
+  /** The hall's merit book, newest first; empty when the book is turned off. */
+  merit: MeritEntry[]
+  /** The merit book could not be read: `merit` is empty without the book being so. */
+  meritUnreadable: boolean
   /** The member whose death anniversary brought the visitor here, when they exist. */
   visited: HallPerson | null
   /** When this was read: burn progress is counted from here on every screen. */
@@ -187,6 +220,8 @@ export async function loadHallPage(
     offerings: [],
     photos: [],
     prayers: new Map(),
+    merit: [],
+    meritUnreadable: false,
     visited: null,
     loadedAt: Date.now()
   }
@@ -202,13 +237,18 @@ export async function loadHallPage(
       return []
     }
   }
-  ;[page.persons, page.offerings, page.photos, page.prayers] =
+  let book: MeritEntry[] | null
+  ;[page.persons, page.offerings, page.photos, page.prayers, book] =
     await Promise.all([
       loadHallPersons(gateway, hall),
       loadOfferings(gateway, hall.id),
       photos(),
-      loadMyPrayers(gateway)
+      loadMyPrayers(gateway),
+      hall.meritEnabled ? loadMeritBook(gateway, hall.id) : []
     ])
+  page.merit = book ?? []
+  page.meritUnreadable = book === null
+  await addMeritPersons(gateway, page)
   if (visitedId && isUuid(visitedId))
     page.visited =
       page.persons.get(visitedId) ?? (await loadHallPerson(gateway, visitedId))

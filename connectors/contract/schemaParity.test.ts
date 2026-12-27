@@ -28,6 +28,7 @@ const POSTGRES_TYPES: Record<string, ColumnType> = {
   text: 'text',
   int2: 'integer',
   int4: 'integer',
+  int8: 'integer',
   bool: 'boolean',
   jsonb: 'json',
   timestamptz: 'timestamp',

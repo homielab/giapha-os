@@ -17,21 +17,25 @@ import {
   INCENSE_BURN_MS,
   MAX_OFFERED_BY,
   MAX_PRAYER,
-  type HallInput
+  type HallInput,
+  type MeritEntryInput
 } from '@/utils/hall'
 
 import {
   deleteHall,
+  deleteMeritEntry,
   loadCeremonyEvents,
   loadHallForEdit,
   loadHallPage,
   loadHallPersons,
   loadHalls,
+  loadMeritBook,
   loadMyPrayers,
   loadOfferings,
   offerIncense,
   reorderHalls,
   saveHall,
+  saveMeritEntry,
   type OfferIncenseInput
 } from '.'
 
@@ -561,5 +565,226 @@ describe('deleting a hall', () => {
     }) as Gateway
     expect(await deleteHall(older, id)).toBe('missing')
     expect((await loadHalls(db.gateway)).halls).toHaveLength(1)
+  })
+})
+
+describe('the merit book', () => {
+  const entry = (
+    hallId: string,
+    more: Partial<MeritEntryInput> = {}
+  ): MeritEntryInput => ({
+    hallId,
+    name: 'Vạn Trí Minh',
+    personId: null,
+    anonymous: false,
+    amount: 500_000,
+    day: '2026-02-17',
+    purpose: '',
+    note: '',
+    ...more
+  })
+  const record = async (
+    hallId: string,
+    more: Partial<MeritEntryInput> = {}
+  ) => {
+    const saved = await saveMeritEntry(db.gateway, entry(hallId, more))
+    if (saved.status !== 'saved') throw new Error(saved.status)
+    return saved.id
+  }
+  const account = {
+    bin: '970436',
+    account: '0123456789',
+    holder: 'VAN TRI MINH',
+    note: ''
+  }
+
+  test('a contribution is recorded, edited and deleted; the book reads newest first, each hall its own', async () => {
+    const main = await hall()
+    const branch = await hall({ name: 'Chi hai', sort_order: 1 })
+    const first = await record(main, { day: '2025-03-01' })
+    const second = await record(main, { name: 'Vạn Thị Hoa', amount: 0 })
+    await record(branch, { name: 'Chi hai' })
+
+    expect(
+      ((await loadMeritBook(db.gateway, main)) ?? []).map((e) => [
+        e.id,
+        e.name,
+        e.amount
+      ])
+    ).toEqual([
+      [second, 'Vạn Thị Hoa', 0],
+      [first, 'Vạn Trí Minh', 500_000]
+    ])
+
+    expect(
+      await saveMeritEntry(
+        db.gateway,
+        entry(main, { id: first, amount: 700_000, purpose: 'Giỗ tổ' })
+      )
+    ).toEqual({ status: 'saved', id: first })
+    expect(await deleteMeritEntry(db.gateway, second)).toBe(true)
+    expect(await loadMeritBook(db.gateway, main)).toMatchObject([
+      { id: first, amount: 700_000, purpose: 'Giỗ tổ', day: '2026-02-17' }
+    ])
+    expect(
+      ((await loadMeritBook(db.gateway, branch)) ?? []).map((e) => e.name)
+    ).toEqual(['Chi hai'])
+  })
+
+  test('an anonymous entry keeps its name out of the row members read', async () => {
+    const main = await hall()
+    const giver = (await personsRepository(db.gateway).create({
+      full_name: 'Vạn Trí Minh',
+      gender: 'male'
+    }))!
+    const id = await record(main, { anonymous: true, personId: giver.id })
+    const publicRows = () => db.gateway.select('hall_merit_entries', {})
+    const hiddenRows = () => db.gateway.select('hall_merit_private', {})
+
+    expect(await publicRows()).toMatchObject([
+      { contributor_name: '', person_id: null, anonymous: true }
+    ])
+    expect(await hiddenRows()).toMatchObject([
+      { entry_id: id, contributor_name: 'Vạn Trí Minh', person_id: giver.id }
+    ])
+    // Who may read the name kept apart (an administrator) sees who gave it.
+    expect(await loadMeritBook(db.gateway, main)).toMatchObject([
+      { name: 'Vạn Trí Minh', personId: giver.id, anonymous: true }
+    ])
+
+    await saveMeritEntry(db.gateway, entry(main, { id, anonymous: false }))
+    expect(await publicRows()).toMatchObject([
+      { contributor_name: 'Vạn Trí Minh', anonymous: false }
+    ])
+    expect(await hiddenRows()).toEqual([])
+
+    await saveMeritEntry(db.gateway, entry(main, { id, anonymous: true }))
+    expect(await publicRows()).toMatchObject([{ contributor_name: '' }])
+    expect(await hiddenRows()).toHaveLength(1)
+  })
+
+  test('names that cannot be read are not taken for no names: the book stays closed and they are kept', async () => {
+    const main = await hall()
+    const id = await record(main, { anonymous: true })
+    const unreadable = intercept(db.gateway, (operation, table) =>
+      operation === 'select' && table === 'hall_merit_private'
+        ? 'fail'
+        : undefined
+    )
+    expect(await loadMeritBook(unreadable, main)).toBeNull()
+    // The page says the book could not be read instead of showing an empty one.
+    const page = await loadHallPage({ ...db, gateway: unreadable }, null, main)
+    expect(page).toMatchObject({ merit: [], meritUnreadable: true })
+    expect((await loadHallPage(db, null, main)).meritUnreadable).toBe(false)
+    expect(await db.gateway.select('hall_merit_private', {})).toMatchObject([
+      { entry_id: id }
+    ])
+  })
+
+  test.each(['fail', 'refuse'] as const)(
+    'an anonymous entry whose name cannot be stored (%s) is not recorded at all',
+    async (verdict) => {
+      const main = await hall()
+      const gateway = intercept(db.gateway, (operation, table) =>
+        operation === 'upsert' && table === 'hall_merit_private'
+          ? verdict
+          : undefined
+      )
+      expect(
+        await saveMeritEntry(gateway, entry(main, { anonymous: true }))
+      ).toEqual({ status: 'refused' })
+      expect(await db.gateway.select('hall_merit_entries', {})).toEqual([])
+    }
+  )
+
+  test('an entry that cannot be stored writes nothing and says what is wrong', async () => {
+    const main = await hall()
+    const save = (more: Partial<MeritEntryInput>) =>
+      saveMeritEntry(db.gateway, entry(main, more))
+    expect(await save({ name: ' ' })).toEqual({
+      status: 'invalid',
+      error: { code: 'nameRequired' }
+    })
+    expect(await save({ amount: -1 })).toMatchObject({
+      error: { code: 'badAmount' }
+    })
+    expect(await save({ day: '2026-02-30' })).toMatchObject({
+      error: { code: 'badDay' }
+    })
+    expect(await save({ id: crypto.randomUUID() })).toEqual({
+      status: 'refused'
+    })
+    expect(await deleteMeritEntry(db.gateway, crypto.randomUUID())).toBe(false)
+    expect(await deleteMeritEntry(db.gateway, 'not-an-id')).toBe(false)
+    expect(await loadMeritBook(db.gateway, main)).toEqual([])
+  })
+
+  test('the hall keeps its account; an account that cannot be one is not saved', async () => {
+    const input = { name: 'Nhà thờ họ Vạn' } as HallInput
+    const saved = await saveHall(db.gateway, {
+      ...input,
+      meritAccount: account
+    })
+    expect(saved.status).toBe('saved')
+    const page = await loadHallPage(db)
+    expect(page.hall).toMatchObject({
+      meritEnabled: true,
+      meritAccount: account
+    })
+
+    expect(
+      await saveHall(db.gateway, {
+        ...input,
+        meritAccount: { ...account, account: '0123-456' }
+      })
+    ).toEqual({ status: 'invalid', error: { code: 'badMeritAccount' } })
+  })
+
+  test('the page shows the book until it is turned off; deleting the hall removes it', async () => {
+    const main = await hall()
+    const other = await hall({ name: 'Chi hai', sort_order: 1 })
+    await record(main, { anonymous: true })
+    await record(other)
+    expect((await loadHallPage(db, main)).merit).toHaveLength(1)
+
+    await halls().update(main, { merit_enabled: false })
+    expect((await loadHallPage(db, main)).merit).toEqual([])
+
+    expect(await deleteHall(db.gateway, main)).toBe('deleted')
+    expect(await db.gateway.select('hall_merit_entries', {})).toMatchObject([
+      { hall_id: other }
+    ])
+    expect(await db.gateway.select('hall_merit_private', {})).toEqual([])
+  })
+
+  test('a database older than the book: an empty book, the hall saved without its account', async () => {
+    const main = await hall()
+    const older = new Proxy(db.gateway, {
+      get(target, operation: keyof Gateway) {
+        return async (table: string, ...rest: unknown[]) => {
+          if (table.startsWith('hall_merit'))
+            throw new ConnectorError('missing_table', table)
+          const row = (operation === 'update' ? rest[1] : rest[0]) as unknown
+          if (JSON.stringify(row ?? '').includes('merit_account'))
+            throw new ConnectorError('missing_column', 'merit_account')
+          return (target[operation] as (...args: unknown[]) => unknown)(
+            table,
+            ...rest
+          )
+        }
+      }
+    }) as Gateway
+    expect(await loadMeritBook(older, main)).toEqual([])
+    expect(await saveMeritEntry(older, entry(main))).toEqual({
+      status: 'missing'
+    })
+    expect(
+      await saveHall(older, {
+        name: 'Từ đường',
+        id: main,
+        meritAccount: account
+      } as HallInput)
+    ).toEqual({ status: 'saved', id: main })
+    expect((await loadHalls(db.gateway)).halls[0].name).toBe('Từ đường')
   })
 })

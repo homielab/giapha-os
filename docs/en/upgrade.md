@@ -30,6 +30,8 @@ Administrators can open **System upgrade** from the administration menu to check
 
 **Merging profiles keeps the ancestral halls right with the migration `20261227120000_merge_persons_keeps_hall_links.sql`.** It replaces the function `merge_persons`: a hall that names the merged profile as head of the family, caretaker or among the ancestors worshipped names the kept profile instead, once. It also updates `schema_version()`. No table or row changes, safe to run again. The **System upgrade** page lists it. Until it runs, merging works as before and a hall may keep the name of a merged profile without its link.
 
+**The merit book needs the migration `20261227180000_add_hall_merit_book.sql`.** It adds two columns to `ancestral_halls` (`merit_enabled`, `merit_account`) and two tables: `hall_merit_entries` (the book every approved member reads, administrators write) and `hall_merit_private` (who gave an anonymous entry; administrators only). It replaces `merge_persons` so a merged profile's contributions follow the kept profile, and updates `schema_version()`. Additive, safe to run again, deletes no data. The **System upgrade** page lists it. Until it runs, the hall page works as before: the merit book is empty, entries cannot be recorded and the hall is saved without its account.
+
 **The family introduction and custom kinship terms need the migration `20261223120000_add_family_settings.sql`.** It adds the table `family_settings` (one row: the introduction and the custom terms; approved members read it, only admins edit it). Additive, safe to run again, deletes no data. The **System upgrade** page lists this migration by itself. Until it runs, the app works as before; the introduction and the terms just cannot be edited.
 
 ## Source code updates

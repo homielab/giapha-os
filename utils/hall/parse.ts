@@ -1,6 +1,7 @@
 import { isValidSolarDate } from '@/utils/lunarCalendar'
 import { isUuid } from '@/utils/uuid'
 
+import { parseMeritAccount } from './merit'
 import {
   HALL_KINDS,
   type HallCeremony,
@@ -35,6 +36,7 @@ export type HallError =
   | { code: 'tooMany'; field: string; max: number }
   | { code: 'badYear' }
   | { code: 'badMapUrl' }
+  | { code: 'badMeritAccount' }
   | { code: 'badCeremonyDate'; name: string }
 
 class Refused extends Error {
@@ -190,6 +192,8 @@ export function parseHallInput(
   try {
     const name = text(src.name, 'name', HALL_LIMITS.name)
     if (!name) return { error: { code: 'nameRequired' } }
+    const meritAccount = parseMeritAccount(src.meritAccount)
+    if (!meritAccount) return { error: { code: 'badMeritAccount' } }
     const kind: HallKind = HALL_KINDS.includes(src.kind as HallKind)
       ? (src.kind as HallKind)
       : 'main'
@@ -226,7 +230,9 @@ export function parseHallInput(
         milestones: parseMilestones(src.milestones),
         worshipped: parseWorshipped(src.worshipped),
         inscriptions: parseInscriptions(src.inscriptions),
-        ceremonies: parseCeremonies(src.ceremonies)
+        ceremonies: parseCeremonies(src.ceremonies),
+        merit_enabled: src.meritEnabled !== false,
+        merit_account: meritAccount
       }
     }
   } catch (err) {

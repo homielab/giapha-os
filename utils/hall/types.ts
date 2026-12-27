@@ -1,6 +1,8 @@
 import type { PersonRow } from '@/core'
 import { EVENT_PERSON_FIELDS } from '@/utils/eventPersons'
 
+import type { MeritAccount } from './merit'
+
 export const HALL_KINDS = ['main', 'branch', 'family'] as const
 export type HallKind = (typeof HALL_KINDS)[number]
 
@@ -62,6 +64,9 @@ export interface Hall {
   keeperName: string
   keeperContact: string
   incenseEnabled: boolean
+  /** The merit book is shown on the hall's page. */
+  meritEnabled: boolean
+  meritAccount: MeritAccount
   milestones: HallMilestone[]
   worshipped: HallWorshipped[]
   inscriptions: HallInscription[]
@@ -93,6 +98,12 @@ export interface HallRow {
   worshipped: HallWorshipped[]
   inscriptions: HallInscription[]
   ceremonies: HallCeremony[]
+  /**
+   * The merit book and its account. Left out of a row read from a backup made before
+   * they existed, so restoring it leaves them as they are.
+   */
+  merit_enabled?: boolean
+  merit_account?: Partial<MeritAccount>
 }
 
 export interface IncenseOffering {

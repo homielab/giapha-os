@@ -18,5 +18,11 @@ export {
   type OfferIncenseInput,
   type OfferIncenseResult
 } from './offer'
+export {
+  deleteMeritEntry,
+  loadMeritBook,
+  saveMeritEntry,
+  type SaveMeritResult
+} from './merit'
 export { deleteHall, reorderHalls, type DeleteHallResult } from './manage'
 export { saveHall, type SaveHallResult } from './save'

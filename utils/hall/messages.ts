@@ -19,6 +19,8 @@ export function hallErrorMessage(error: HallError, t: Translate): string {
       return t('hallErrBadYear')
     case 'badMapUrl':
       return t('hallErrBadMapUrl')
+    case 'badMeritAccount':
+      return t('hallErrBadMeritAccount')
     case 'badCeremonyDate':
       return t('hallErrBadCeremonyDate', { name: error.name })
   }

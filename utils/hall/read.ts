@@ -1,3 +1,4 @@
+import { meritAccountFromRow, NO_MERIT_ACCOUNT } from './merit'
 import {
   parseCeremonies,
   parseInscriptions,
@@ -43,6 +44,8 @@ export function hallFromRow(row: Record<string, unknown>): Hall {
     keeperName: str(row.keeper_name),
     keeperContact: str(row.keeper_contact),
     incenseEnabled: row.incense_enabled !== false,
+    meritEnabled: row.merit_enabled !== false,
+    meritAccount: meritAccountFromRow(row.merit_account),
     milestones: safe(() => parseMilestones(row.milestones)),
     worshipped: safe(() => parseWorshipped(row.worshipped)),
     inscriptions: safe(() => parseInscriptions(row.inscriptions)),
@@ -69,6 +72,8 @@ export function emptyHallInput(): Omit<Hall, 'id'> {
     keeperName: '',
     keeperContact: '',
     incenseEnabled: true,
+    meritEnabled: true,
+    meritAccount: NO_MERIT_ACCOUNT,
     milestones: [],
     worshipped: [],
     inscriptions: [],

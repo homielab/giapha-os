@@ -284,6 +284,31 @@ function extrasStatements(extras: RestoreExtras): SqlStatement[] {
       params: ids
     })
   }
+  if (extras.merit) {
+    // After the halls: an entry belongs to one of them.
+    statements.push({ sql: 'DELETE FROM hall_merit_entries', params: [] })
+    const insert = (
+      name: 'hall_merit_entries' | 'hall_merit_private',
+      row: Json
+    ) => {
+      const table: Table = SCHEMA[name]
+      const columns = Object.keys(row).filter((c) => row[c] !== undefined)
+      const unknown = columns.find((c) => !(c in table.columns))
+      if (unknown)
+        throw new ConnectorError(
+          'missing_column',
+          `${name} has no column "${unknown}"`
+        )
+      statements.push({
+        sql: `INSERT INTO ${name} (${columns.map(quote).join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`,
+        params: columns.map((c) => toSql(c, table.columns[c], row[c]))
+      })
+    }
+    for (const row of extras.merit.entries as readonly Json[])
+      insert('hall_merit_entries', row)
+    for (const row of extras.merit.hidden as readonly Json[])
+      insert('hall_merit_private', row)
+  }
   if (extras.settings) {
     statements.push({
       sql: `INSERT INTO family_settings (id, introduction, kinship_terms) VALUES (1, ?, ?)
@@ -707,6 +732,15 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
         },
         // Halls that name the merged member name the kept one.
         ...hallStatements(halls, String(keep), String(drop)),
+        // Contributions in the merit book given by the merged member are the kept one's.
+        {
+          sql: 'UPDATE hall_merit_entries SET person_id = ? WHERE person_id = ?',
+          params: [keep, drop]
+        },
+        {
+          sql: 'UPDATE hall_merit_private SET person_id = ? WHERE person_id = ?',
+          params: [keep, drop]
+        },
         // 6. The merged member leaves; the cascade clears the rest of its rows.
         {
           sql: 'DELETE FROM persons WHERE id = ? AND updated_at = ?',
