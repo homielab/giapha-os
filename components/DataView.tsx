@@ -1,0 +1,29 @@
+'use client'
+
+import DataCheck from '@/components/DataCheck'
+import DataImportExport from '@/components/DataImportExport'
+import DuplicateScan from '@/components/DuplicateScan'
+import LunarRecompute from '@/components/LunarRecompute'
+import { useAppConfig } from '@/lib/data/AppConfigProvider'
+import { useI18n } from '@/lib/i18n/useI18n'
+
+/** The tools of the data page, for administrators. Everything runs in the browser. */
+export default function DataView() {
+  const { t } = useI18n()
+  const { session } = useAppConfig()
+
+  if (!session.isAdmin)
+    return (
+      <p role='alert' className='vui-alert text-sm' data-tone='danger'>
+        {t('dataAccessDenied')}
+      </p>
+    )
+  return (
+    <div className='space-y-6'>
+      <DataImportExport />
+      <LunarRecompute />
+      <DuplicateScan />
+      <DataCheck />
+    </div>
+  )
+}

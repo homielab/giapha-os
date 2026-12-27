@@ -1,13 +1,7 @@
 import type { Metadata } from 'next'
-import { redirect } from 'next/navigation'
 
-import DataCheck from '@/components/DataCheck'
-import DataImportExport from '@/components/DataImportExport'
-import DuplicateScan from '@/components/DuplicateScan'
-import LunarRecompute from '@/components/LunarRecompute'
-import { getProfile } from '@/connectors/cloud/serverSession'
+import DataView from '@/components/DataView'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { restoreMaxBytes } from '@/utils/restoreLimit'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()
@@ -15,15 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('backupTitle') }
 }
 
+// The page loads and writes its data in the browser (components/DataView.tsx).
 export default async function DataManagementPage() {
-  const [{ t }, profile] = await Promise.all([
-    getServerTranslations(),
-    getProfile()
-  ])
-
-  if (profile?.role !== 'admin' || !profile.is_active) {
-    redirect('/dashboard')
-  }
+  const { t } = await getServerTranslations()
 
   return (
     <main className='flex w-full flex-1 flex-col overflow-auto pt-8'>
@@ -39,12 +27,7 @@ export default async function DataManagementPage() {
           </div>
         </div>
 
-        <div className='space-y-6'>
-          <DataImportExport restoreMaxBytes={restoreMaxBytes()} />
-          <LunarRecompute />
-          <DuplicateScan />
-          <DataCheck />
-        </div>
+        <DataView />
       </div>
     </main>
   )

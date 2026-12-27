@@ -4,22 +4,24 @@ import { CopyCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
-import {
-  scanPossibleDuplicates,
-  type DuplicateScanResult
-} from '@/app/actions/duplicateScan'
-import type { MergeSummary } from '@/app/actions/mergePersons'
 import DataCard from '@/components/DataCard'
 import ImportStatusMessage from '@/components/ImportStatusMessage'
 import MergePersonsModal from '@/components/MergePersonsModal'
 import { Table } from '@/components/ui/table'
+import type { MergeSummary } from '@/connectors'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import {
+  scanPossibleDuplicates,
+  type DuplicateScanResult
+} from '@/services/checks'
 import { onDuplicateScanRequest } from '@/utils/duplicateScanTrigger'
 import { memberHref } from '@/utils/memberLinks'
 import { deathYearOf } from '@/utils/memberSearch'
 
 export default function DuplicateScan() {
   const { t } = useI18n()
+  const { gateway } = useConnector()
   const [result, setResult] = useState<DuplicateScanResult | null>(null)
   const [isScanning, setIsScanning] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -32,14 +34,9 @@ export default function DuplicateScan() {
     setError(null)
     setMergedNotice(null)
     try {
-      const res = await scanPossibleDuplicates()
-      if ('error' in res) {
-        setResult(null)
-        setError(res.error)
-        return
-      }
-      setResult(res)
-    } catch {
+      setResult(await scanPossibleDuplicates(gateway))
+    } catch (error: unknown) {
+      console.error('Cannot scan for duplicates:', error)
       setResult(null)
       setError(t('duplicateScanFailed'))
     } finally {

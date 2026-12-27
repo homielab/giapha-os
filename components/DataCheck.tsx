@@ -4,11 +4,12 @@ import { ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 
-import { checkTreeData, type DataCheckResult } from '@/app/actions/dataCheck'
 import DataCard from '@/components/DataCard'
 import ImportStatusMessage from '@/components/ImportStatusMessage'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { checkTreeData, type DataCheckResult } from '@/services/checks'
 import { DATA_CHECK_KINDS, type DataCheckFinding } from '@/utils/dataChecks'
 import { memberHref } from '@/utils/memberLinks'
 
@@ -93,6 +94,7 @@ function messageKey(f: DataCheckFinding): TranslationKey {
 
 export default function DataCheck() {
   const { t } = useI18n()
+  const { gateway } = useConnector()
   const [result, setResult] = useState<DataCheckResult | null>(null)
   const [isRunning, setIsRunning] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -101,14 +103,9 @@ export default function DataCheck() {
     setIsRunning(true)
     setError(null)
     try {
-      const res = await checkTreeData()
-      if ('error' in res) {
-        setResult(null)
-        setError(res.error)
-        return
-      }
-      setResult(res)
-    } catch {
+      setResult(await checkTreeData(gateway))
+    } catch (error: unknown) {
+      console.error('Cannot check the tree:', error)
       setResult(null)
       setError(t('dataCheckFailed'))
     } finally {

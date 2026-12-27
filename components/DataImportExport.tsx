@@ -4,7 +4,6 @@ import { AnimatePresence, m } from 'framer-motion'
 import { Download, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 
-import { appendImportData, exportData, importData } from '@/app/actions/data'
 import DataCard from '@/components/DataCard'
 import ExportActions, { type ExportFormat } from '@/components/ExportActions'
 import ImportConfirmModal from '@/components/ImportConfirmModal'
@@ -13,8 +12,13 @@ import { useAllPersons } from '@/hooks/useAllPersons'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { buildBackupArchive } from '@/services/backup/archive'
-import { restorePhotos } from '@/services/backup/photos'
+import {
+  appendImport,
+  buildBackupArchive,
+  exportBackup,
+  restoreBackup,
+  restorePhotos
+} from '@/services/backup'
 import type { ImportMode } from '@/utils/appendImport'
 import { openBackupArchive, type BackupArchive } from '@/utils/backupArchive'
 import {
@@ -29,11 +33,16 @@ import {
   type RestoreWarning
 } from '@/utils/backupSummary'
 import { CsvParseError, CsvZipInvalidError } from '@/utils/csvErrors'
+import {
+  appendFailureMessage,
+  exportFailureMessage,
+  restoreFailureMessage,
+  restoreWarningMessage
+} from '@/utils/dataMessages'
 import { formatIsoDay } from '@/utils/dateHelpers'
 import { requestDuplicateScan } from '@/utils/duplicateScanTrigger'
 import type { GedcomImportStats } from '@/utils/gedcom'
 import { memberSearchCache } from '@/utils/memberSearchCache'
-import { restorePayloadTooLarge } from '@/utils/restoreLimit'
 import { ZipFormatError } from '@/utils/zipArchive'
 
 import PersonSelector from './PersonSelector'
@@ -44,12 +53,12 @@ const CSV_PROBLEM_MESSAGES = {
   brokenQuotes: 'csvBrokenQuotes'
 } as const
 
-/** Largest restore file without photos: all of it goes to the server in one request. */
+/** Largest restore file without photos: all of it goes to the database in one request. */
 const MAX_RESTORE_FILE_BYTES = 25 * 1024 * 1024
 /** File names listed in a message before "and N more". */
 const LISTED_FILES = 10
 
-/** What the server restores: the tree. The photos of a backup go from the browser. */
+/** What the restore sends as one request: the tree. The photos follow one by one. */
 const treeOf = (payload: ImportPayload) => ({
   version: payload.version,
   persons: payload.persons,
@@ -73,12 +82,7 @@ function saveFile(blob: Blob, name: string) {
   URL.revokeObjectURL(url)
 }
 
-export default function DataImportExport({
-  restoreMaxBytes = null
-}: {
-  /** Largest restore payload the host accepts (Vercel), or null. */
-  restoreMaxBytes?: number | null
-} = {}) {
+export default function DataImportExport() {
   const { t, locale } = useI18n()
   const connector = useConnector()
   const { session } = useAppConfig()
@@ -133,16 +137,17 @@ export default function DataImportExport({
       setIsExporting(true)
       if (format === 'zip') setExportWarning(null)
       const rootParam = rootId || undefined
-      const data = await exportData(rootParam)
-
-      if ('error' in data) {
-        setExportError(data.error)
+      let data: Awaited<ReturnType<typeof exportBackup>>
+      try {
+        data = await exportBackup(connector.gateway, rootParam)
+      } catch (error: unknown) {
+        setExportError(exportFailureMessage(error, t))
         setTimeout(() => setExportError(null), 5000)
         return
       }
 
       if (format === 'zip') {
-        // The photos are read here, one request each, never through the server action.
+        // The photos are read one request each.
         const built = await buildBackupArchive(
           connector.files,
           data,
@@ -233,7 +238,7 @@ export default function DataImportExport({
     let zipProblem = false
     try {
       // A backup with photos is read entry by entry, so it may be any size; of it only
-      // the tree goes to the server.
+      // the tree is sent in one request.
       let archive: BackupArchive | null = null
       if (fileName.endsWith('.zip')) {
         try {
@@ -261,9 +266,6 @@ export default function DataImportExport({
       if (!summary) return fail(t('invalidBackupFile'))
       const invalid = validateImportPayload(payload, t)
       if (invalid) return fail(invalid)
-      if (restorePayloadTooLarge(treeOf(payload), restoreMaxBytes)) {
-        return fail(t('restoreTooLargeForHost'))
-      }
       setSelectedFile(file)
       setParsedBackup({
         payload,
@@ -326,14 +328,36 @@ export default function DataImportExport({
       const payload = parsedBackup.payload
       const append = importMode === 'append'
 
-      const result = await (append ? appendImportData : importData)(
-        treeOf(payload)
-      )
+      // Checked again: the GEDCOM name order may have changed the payload since it was read.
+      const invalid = validateImportPayload(payload, t)
+      if (invalid) {
+        setImportStatus({ type: 'error', message: invalid })
+        resetFile()
+        return
+      }
 
-      if ('error' in result) {
+      // One transaction in the data source, which also checks who may restore.
+      let result: {
+        imported: { persons: number; relationships: number }
+        warning?: string
+      }
+      try {
+        if (append) {
+          result = { imported: await appendImport(connector, treeOf(payload)) }
+        } else {
+          const outcome = await restoreBackup(connector, treeOf(payload))
+          result = {
+            imported: outcome.imported,
+            warning: restoreWarningMessage(outcome, t)
+          }
+        }
+      } catch (error: unknown) {
         setImportStatus({
           type: 'error',
-          message: result.error
+          message: (append ? appendFailureMessage : restoreFailureMessage)(
+            error,
+            t
+          )
         })
         resetFile()
         return
@@ -388,7 +412,7 @@ export default function DataImportExport({
         message: [
           [
             t(append ? 'appendSuccess' : 'restoreSuccess', counts),
-            'warning' in result ? result.warning : undefined
+            result.warning
           ]
             .filter(Boolean)
             .join(' '),

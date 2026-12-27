@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - A member who still has relationships can no longer be deleted by any route, and incense is limited to one offering per member an hour at a hall even when two requests arrive together. Needs the migration `20261224180000_enforce_rules_in_database.sql`.
+- Restoring a backup on Vercel is no longer limited to 4.5 MB of data.
 - The dashboard, the members list and tree, a member's page and forms, the lineage tools, the family book, the statistics, the kinship page, the gallery, the ancestral hall and the family introduction now load their data in the browser, so they show a short loading state first. A member's page moved to `/dashboard/members/detail?id=…` and the edit form to `/dashboard/members/edit?id=…`; old links and bookmarks are redirected.
 - JSON backups (version 8) now include the ancestral hall, the family introduction and the family's own kinship terms. Incense offerings are not part of a backup.
 

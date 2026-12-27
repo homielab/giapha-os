@@ -4,19 +4,22 @@ import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 import { useId, useState } from 'react'
 
-import {
-  loadMergePreview,
-  mergePersons,
-  type MergeSummary
-} from '@/app/actions/mergePersons'
 import ImportStatusMessage from '@/components/ImportStatusMessage'
 import MergeWarnings from '@/components/MergeWarnings'
+import type { MergeSummary } from '@/connectors'
 import { useModalA11y } from '@/hooks/useModalA11y'
+import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { loadMergePreview, mergeMembers } from '@/services/members'
+import { mergeFailureMessage } from '@/utils/dataMessages'
 import type { DuplicateGroupMember } from '@/utils/duplicatePeople'
 import { deathYearOf } from '@/utils/memberSearch'
 import { memberSearchCache } from '@/utils/memberSearchCache'
-import { canConfirmMerge, type MergePreview } from '@/utils/mergePersons'
+import {
+  canConfirmMerge,
+  mergeIdsProblem,
+  type MergePreview
+} from '@/utils/mergePersons'
 
 interface MergePersonsModalProps {
   members: DuplicateGroupMember[]
@@ -35,6 +38,7 @@ export default function MergePersonsModal({
   onCancel
 }: MergePersonsModalProps) {
   const { t } = useI18n()
+  const connector = useConnector()
   const titleId = useId()
   const [keepId, setKeepId] = useState(members[0]?.id ?? '')
   const [dropId, setDropId] = useState(members[1]?.id ?? '')
@@ -81,14 +85,17 @@ export default function MergePersonsModal({
   }
 
   const loadPreview = async () => {
-    if (!keepId || !dropId || keepId === dropId) return
+    const problem = mergeIdsProblem(keepId, dropId)
+    if (problem === 'same') return
+    if (problem === 'invalid') return setPreviewError(t('mergeInvalidMember'))
     setIsLoadingPreview(true)
     setPreviewError(null)
     try {
-      const res = await loadMergePreview(keepId, dropId)
-      if ('error' in res) setPreviewError(res.error)
-      else setPreview(res)
-    } catch {
+      const found = await loadMergePreview(connector.gateway, keepId, dropId)
+      if (found) setPreview(found)
+      else setPreviewError(t('mergeMemberMissing'))
+    } catch (error: unknown) {
+      console.error('Cannot preview the merge:', error)
       setPreviewError(t('mergePreviewFailed'))
     } finally {
       setIsLoadingPreview(false)
@@ -100,15 +107,12 @@ export default function MergePersonsModal({
     setIsMerging(true)
     setError(null)
     try {
-      const res = await mergePersons(keepId, dropId)
-      if ('error' in res) {
-        setError(res.error)
-        return
-      }
+      // One transaction in the data source, which also checks who may merge.
+      const summary = await mergeMembers(connector, keepId, dropId)
       memberSearchCache.clear()
-      onMerged([keepId, dropId], res.summary)
-    } catch {
-      setError(t('mergeFailedGeneric'))
+      onMerged([keepId, dropId], summary)
+    } catch (error: unknown) {
+      setError(mergeFailureMessage(error, t))
     } finally {
       setIsMerging(false)
     }

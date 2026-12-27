@@ -11,14 +11,6 @@ const nextConfig: NextConfig = {
     '/setup': ['./docs/schema.sql', './docs/migrations/*.sql'],
     '/dashboard/upgrade': ['./docs/schema.sql', './docs/migrations/*.sql']
   },
-  experimental: {
-    serverActions: {
-      // Restoring a backup sends the whole family tree to a server action;
-      // the 1 MB default rejects a few thousand members. Matches the 25 MB
-      // limit of the restore file picker.
-      bodySizeLimit: '25mb'
-    }
-  },
   // A member's page and edit form are /dashboard/members/detail?id= and /edit?id=;
   // links saved or shared before that keep working.
   async redirects() {
