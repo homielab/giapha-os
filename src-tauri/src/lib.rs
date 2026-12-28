@@ -1,31 +1,27 @@
 //! The desktop shell of Gia Phả OS: a window on the pages built by `bun run build:app`,
-//! a SQLite file and a photo folder on this device. No network code.
+//! a SQLite file and a photo folder on this device for each family tree. No network code.
 
 mod db;
 mod failure;
 mod files;
 mod links;
+mod trees;
 
-use std::{env, fs, path::PathBuf};
+use std::{env, path::PathBuf};
 
 use tauri::{Builder, Manager, Runtime};
 
-/// Set to keep the family tree somewhere else than the system's folder for app data.
+/// Set to keep the family trees somewhere else than the system's folder for app data.
 const DATA_DIR_VARIABLE: &str = "GIAPHA_OS_DATA_DIR";
 
-/// Opens the data folder for the commands: the database file and the photo folder.
+/// Opens the data folder for the commands: the family trees in it.
 pub fn open_data<R: Runtime>(app: &impl Manager<R>) -> tauri::Result<()> {
   let data = match env::var_os(DATA_DIR_VARIABLE) {
     Some(folder) if !folder.is_empty() => PathBuf::from(folder),
     _ => app.path().app_data_dir()?,
   };
-  let files = data.join("files");
-  // A folder that cannot be made shows as the first command's error on the screen.
-  let _ = fs::create_dir_all(&files);
-  // Photos are shown straight from the folder; nothing else on the disk is readable.
-  app.asset_protocol_scope().allow_directory(&files, true)?;
-  app.manage(db::Db::new(data.join("giapha.db")));
-  app.manage(files::FilesDir(files));
+  app.manage(trees::Trees::open(&data));
+  app.manage(db::Db::default());
   Ok(())
 }
 
@@ -41,7 +37,10 @@ pub fn with_commands<R: Runtime>(builder: Builder<R>) -> Builder<R> {
     files::files_dir,
     files::save_file,
     files::print_page,
-    links::open_link
+    links::open_link,
+    trees::tree_list,
+    trees::tree_create,
+    trees::tree_remove
   ])
 }
 

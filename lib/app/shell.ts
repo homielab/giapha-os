@@ -13,17 +13,38 @@ export const inShell = () =>
 
 const api = () => import('@tauri-apps/api/core')
 
-/** The database file and the photo folder of this device. */
-export async function openShellDrivers() {
+/** A family tree kept on this device. */
+export interface Tree {
+  id: string
+  /** Empty for a tree made before trees had names. */
+  name: string
+}
+
+/** The database file and the photo folder of one family tree of this device. */
+export async function openShellDrivers(tree: string) {
   const { invoke, convertFileSrc } = await api()
   const call = invoke as Invoke
-  const folder = await invoke<string>('files_dir')
+  const folder = await invoke<string>('files_dir', { tree })
   const separator = folder.includes('\\') ? '\\' : '/'
   return {
-    sql: shellSqlDriver(call),
-    files: shellFileDriver(call, (path) =>
+    sql: shellSqlDriver(call, tree),
+    files: shellFileDriver(call, tree, (path) =>
       convertFileSrc(`${folder}${separator}${path.split('/').join(separator)}`)
     )
+  }
+}
+
+/** The family trees of this device (`src-tauri/src/trees.rs`). */
+export const shellTrees = {
+  async list() {
+    return (await api()).invoke<Tree[]>('tree_list')
+  },
+  async create(name: string) {
+    return (await api()).invoke<Tree>('tree_create', { name })
+  },
+  /** Deletes the tree's database and photos for good. */
+  async remove(tree: string) {
+    await (await api()).invoke('tree_remove', { tree })
   }
 }
 

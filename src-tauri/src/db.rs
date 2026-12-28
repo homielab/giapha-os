@@ -1,5 +1,5 @@
 use std::{
-  path::PathBuf,
+  collections::HashMap,
   sync::{Mutex, MutexGuard},
 };
 
@@ -8,32 +8,44 @@ use serde::Deserialize;
 use serde_json::{Map, Value};
 use tauri::State;
 
-use crate::failure::{Failure, bad_request};
+use crate::{
+  failure::{Failure, bad_request},
+  trees::Trees,
+};
 
-/// The family tree's database: one file, one connection for the whole run, so a `PRAGMA`
-/// set by one command holds for the next (migrations switch foreign keys off and on).
-pub struct Db {
-  path: PathBuf,
-  connection: Mutex<Option<Connection>>,
-}
+/// The databases of the trees opened in this run: one connection per tree, kept, so a
+/// `PRAGMA` set by one command holds for the next (migrations switch foreign keys off and on).
+#[derive(Default)]
+pub struct Db(Mutex<HashMap<String, Connection>>);
 
 impl Db {
-  pub fn new(path: PathBuf) -> Self {
-    Db { path, connection: Mutex::new(None) }
+  fn connections(&self) -> MutexGuard<'_, HashMap<String, Connection>> {
+    self.0.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
   }
 
-  /// Opens the file at the first command, so a file that cannot be opened is an error the
-  /// screen shows instead of an app that does not start.
-  fn with<T>(&self, work: impl FnOnce(&mut Connection) -> Result<T, Failure>) -> Result<T, Failure> {
-    let mut guard: MutexGuard<Option<Connection>> =
-      self.connection.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-    if guard.is_none() {
-      let connection = Connection::open(&self.path)?;
+  /// Opens the file at the tree's first command, so a file that cannot be opened is an
+  /// error the screen shows instead of an app that does not start.
+  fn with<T>(
+    &self,
+    trees: &Trees,
+    tree: &str,
+    work: impl FnOnce(&mut Connection) -> Result<T, Failure>,
+  ) -> Result<T, Failure> {
+    let mut connections = self.connections();
+    // Asked every time: a tree removed meanwhile is refused, not made again.
+    let path = trees.database(tree)?;
+    if !connections.contains_key(tree) {
+      let connection = Connection::open(path)?;
       // SQLite leaves both off; the gateway counts on them (connectors/local/driver.ts).
       connection.execute_batch("PRAGMA foreign_keys = ON; PRAGMA case_sensitive_like = ON;")?;
-      *guard = Some(connection);
+      connections.insert(tree.to_owned(), connection);
     }
-    work(guard.as_mut().expect("opened above"))
+    work(connections.get_mut(tree).expect("opened above"))
+  }
+
+  /// Closes the tree's file, before it is deleted.
+  pub fn close(&self, tree: &str) {
+    self.connections().remove(tree);
   }
 }
 
@@ -89,15 +101,26 @@ fn run(connection: &Connection, sql: &str, params: &[Value]) -> Result<Vec<Row>,
 
 /// Runs one statement and returns its rows.
 #[tauri::command(async)]
-pub fn sql_query(db: State<Db>, sql: String, params: Vec<Value>) -> Result<Vec<Row>, Failure> {
-  db.with(|connection| run(connection, &sql, &params))
+pub fn sql_query(
+  db: State<Db>,
+  trees: State<Trees>,
+  tree: String,
+  sql: String,
+  params: Vec<Value>,
+) -> Result<Vec<Row>, Failure> {
+  db.with(&trees, &tree, |connection| run(connection, &sql, &params))
 }
 
 /// Runs the statements in order inside one transaction: all of them, or none. The SQL
 /// plugin of Tauri cannot do this (each of its calls may run on another connection).
 #[tauri::command(async)]
-pub fn sql_batch(db: State<Db>, statements: Vec<Statement>) -> Result<(), Failure> {
-  db.with(|connection| {
+pub fn sql_batch(
+  db: State<Db>,
+  trees: State<Trees>,
+  tree: String,
+  statements: Vec<Statement>,
+) -> Result<(), Failure> {
+  db.with(&trees, &tree, |connection| {
     // Rolled back when dropped before the commit.
     let transaction = connection.transaction()?;
     for (index, statement) in statements.iter().enumerate() {

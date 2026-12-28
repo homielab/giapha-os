@@ -98,6 +98,7 @@ export default async function DashboardLayout({
         locale,
         upgradePage: true,
         backupReminder: false,
+        treesPage: false,
         session: {
           userId: user.id,
           isAdmin,

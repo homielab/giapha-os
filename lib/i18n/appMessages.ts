@@ -1,0 +1,161 @@
+/**
+ * Texts of the app's start screen: where a family tree lives, "My family trees", the
+ * comparison of the two ways and the promise about data. Spread into `messages`.
+ */
+export const appMessages = {
+  vi: {
+    myTreesTitle: 'Gia phả của tôi',
+    myTreesHint:
+      'Mỗi gia phả là một bộ dữ liệu riêng. Hãy mở gia phả bạn muốn xem hoặc sửa.',
+    treesLoadFailed:
+      'Không đọc được danh sách gia phả trên máy này. Vui lòng thử lại.',
+    treeUntitled: 'Gia phả chưa đặt tên',
+    treeOnDevice: 'Trên máy này',
+    treeCurrent: 'Đang dùng',
+    treeOpen: 'Mở',
+    treeOpenNamed: 'Mở {name}',
+    treeRemoveNamed: 'Xoá {name}',
+    treesAddHeading: 'Thêm gia phả',
+    startTitle: 'Gia phả của bạn sẽ nằm ở đâu?',
+    startText:
+      'Có hai cách dùng {siteName}. Hãy chọn cách hợp với gia đình bạn; sau này bạn vẫn thêm được gia phả khác.',
+    sourceLocalTitle: 'Gia phả trên máy này',
+    sourceLocalText:
+      'Thành viên, ảnh và mọi dữ liệu nằm trong một thư mục trên máy của bạn. Không cần tài khoản, không cần Internet, và chỉ người dùng máy này xem được.',
+    treeNameLabel: 'Tên gia phả',
+    treeNamePlaceholder: 'Ví dụ: Gia phả họ Nguyễn',
+    treeCreate: 'Tạo gia phả',
+    treeCreateFailed: 'Không tạo được gia phả. Vui lòng thử lại.',
+    sourceCloudTitle: 'Kết nối gia phả của dòng họ',
+    sourceCloudText:
+      'Dùng chung gia phả mà dòng họ đã cài trên máy chủ riêng (bản web): bạn đăng nhập bằng tài khoản của mình, cả họ cùng xem và cùng cập nhật một gia phả.',
+    comingSoon: 'Sắp ra mắt',
+    sourceNoSync:
+      'Hai cách này không đồng bộ với nhau: gia phả trên máy và gia phả của dòng họ là hai bộ dữ liệu riêng. Muốn chuyển dữ liệu từ bên này sang bên kia, hãy sao lưu ở một bên rồi phục hồi ở bên còn lại.',
+    compareTitle: 'So sánh hai cách',
+    compareTopic: 'Điểm khác nhau',
+    compareLocal: 'Trên máy này',
+    compareCloud: 'Kết nối dòng họ',
+    compareWhere: 'Dữ liệu nằm ở đâu',
+    compareWhereLocal: 'Trong một thư mục trên máy của bạn',
+    compareWhereCloud: 'Trên máy chủ do chính dòng họ cài đặt và quản lý',
+    compareWho: 'Ai xem và sửa được',
+    compareWhoLocal: 'Người dùng máy này',
+    compareWhoCloud:
+      'Cả dòng họ, mỗi người một tài khoản với quyền xem hoặc sửa',
+    compareAccount: 'Tài khoản',
+    compareAccountLocal: 'Không cần',
+    compareAccountCloud:
+      'Email và mật khẩu, do quản trị viên của dòng họ duyệt',
+    compareInternet: 'Internet',
+    compareInternetLocal: 'Không cần',
+    compareInternetCloud: 'Cần có',
+    compareSetup: 'Bắt đầu',
+    compareSetupLocal: 'Đặt tên gia phả là dùng được ngay',
+    compareSetupCloud: 'Dòng họ cần một người cài bản web trước',
+    compareBackup: 'Sao lưu',
+    compareBackupLocal:
+      'Bạn tự sao lưu ra file; app nhắc khi đã lâu chưa sao lưu',
+    compareBackupCloud:
+      'Người quản trị máy chủ của dòng họ lo; quản trị viên vẫn tải được bản sao lưu',
+    promiseTitle: 'Dữ liệu là của bạn',
+    promiseNoSending:
+      'App không gửi dữ liệu gia phả đi đâu cả. Gia phả trên máy này chỉ nằm trên máy này.',
+    promiseNoTracking:
+      'Không quảng cáo, không theo dõi, không thu thập thống kê về cách bạn dùng app.',
+    promiseNetwork:
+      'App chỉ kết nối tới nguồn dữ liệu bạn đã chọn (máy chủ của dòng họ, nếu bạn kết nối) và tới GitHub để kiểm tra bản mới.',
+    promiseExport:
+      'Lúc nào bạn cũng lấy được toàn bộ dữ liệu ra: bản sao lưu đầy đủ kèm ảnh, GEDCOM hoặc CSV.',
+    promiseLink: 'Đọc cam kết về quyền riêng tư',
+    treeRemoveTitle: 'Xoá "{name}"?',
+    treeRemoveText:
+      'Mọi thành viên, ảnh và dữ liệu khác của gia phả này sẽ bị xoá khỏi máy và không lấy lại được. Hãy lưu một bản sao lưu trước khi xoá.',
+    treeRemoveBackup: 'Lưu bản sao lưu',
+    treeRemoveBackupSaved:
+      'Đã lưu bản sao lưu. Hãy giữ file này ở nơi an toàn.',
+    treeRemoveBackupMissing:
+      'Đã lưu bản sao lưu, nhưng thiếu {count} ảnh không đọc được.',
+    treeRemoveBackupFailed:
+      'Không tạo được bản sao lưu của gia phả này. Nếu vẫn xoá, dữ liệu sẽ mất hẳn.',
+    treeRemoveConfirm: 'Xoá gia phả',
+    treeRemoveFailed: 'Không xoá được gia phả. Vui lòng thử lại.'
+  },
+  en: {
+    myTreesTitle: 'My family trees',
+    myTreesHint:
+      'Each family tree is a set of data of its own. Open the one you want to read or edit.',
+    treesLoadFailed:
+      'Could not read the family trees on this device. Please try again.',
+    treeUntitled: 'Untitled family tree',
+    treeOnDevice: 'On this device',
+    treeCurrent: 'In use',
+    treeOpen: 'Open',
+    treeOpenNamed: 'Open {name}',
+    treeRemoveNamed: 'Delete {name}',
+    treesAddHeading: 'Add a family tree',
+    startTitle: 'Where will your family tree live?',
+    startText:
+      'There are two ways to use {siteName}. Choose the one that suits your family; you can add another family tree later.',
+    sourceLocalTitle: 'A family tree on this device',
+    sourceLocalText:
+      'Members, photos and everything else stay in a folder on your own device. No account, no Internet, and only people using this device can see it.',
+    treeNameLabel: 'Name of the family tree',
+    treeNamePlaceholder: 'For example: The Nguyễn family',
+    treeCreate: 'Create family tree',
+    treeCreateFailed: 'Could not create the family tree. Please try again.',
+    sourceCloudTitle: "Connect to my family's tree",
+    sourceCloudText:
+      'Share the tree your family set up on its own server (the web version): you sign in with your account, and the whole family reads and updates the same tree.',
+    comingSoon: 'Coming soon',
+    sourceNoSync:
+      "The two ways do not sync with each other: a tree on this device and your family's shared tree are separate sets of data. To move data from one to the other, back up on one side and restore on the other.",
+    compareTitle: 'The two ways compared',
+    compareTopic: 'What differs',
+    compareLocal: 'On this device',
+    compareCloud: "Connected to my family's tree",
+    compareWhere: 'Where the data is',
+    compareWhereLocal: 'In a folder on your own device',
+    compareWhereCloud: 'On a server your family set up and runs itself',
+    compareWho: 'Who can read and edit',
+    compareWhoLocal: 'Whoever uses this device',
+    compareWhoCloud:
+      'The whole family, each person with an account that may read or edit',
+    compareAccount: 'Account',
+    compareAccountLocal: 'None',
+    compareAccountCloud:
+      "Email and password, approved by your family's administrator",
+    compareInternet: 'Internet',
+    compareInternetLocal: 'Not needed',
+    compareInternetCloud: 'Needed',
+    compareSetup: 'Getting started',
+    compareSetupLocal: 'Name the tree and start right away',
+    compareSetupCloud: 'Someone in the family sets up the web version first',
+    compareBackup: 'Backups',
+    compareBackupLocal:
+      'You save backups to a file; the app reminds you when it has been a while',
+    compareBackupCloud:
+      "Whoever runs the family's server takes care of them; administrators can still download a backup",
+    promiseTitle: 'Your data is yours',
+    promiseNoSending:
+      'The app sends your family data nowhere. A tree on this device stays on this device.',
+    promiseNoTracking:
+      'No ads, no tracking, no statistics about how you use the app.',
+    promiseNetwork:
+      "The app only contacts the data source you chose (your family's server, if you connect to one) and GitHub, to check for a new version.",
+    promiseExport:
+      'You can take all your data out at any time: a full backup with photos, GEDCOM or CSV.',
+    promiseLink: 'Read the privacy promise',
+    treeRemoveTitle: 'Delete "{name}"?',
+    treeRemoveText:
+      'Every member, photo and all other data of this family tree will be deleted from this device and cannot be brought back. Save a backup before you delete it.',
+    treeRemoveBackup: 'Save a backup',
+    treeRemoveBackupSaved: 'Backup saved. Keep the file somewhere safe.',
+    treeRemoveBackupMissing:
+      'Backup saved, but {count} photos could not be read and are missing from it.',
+    treeRemoveBackupFailed:
+      'Could not make a backup of this family tree. If you delete it anyway, its data is gone for good.',
+    treeRemoveConfirm: 'Delete family tree',
+    treeRemoveFailed: 'Could not delete the family tree. Please try again.'
+  }
+}

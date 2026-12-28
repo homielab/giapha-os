@@ -1,0 +1,95 @@
+'use client'
+
+import { ShieldCheck } from 'lucide-react'
+
+import { Table } from '@/components/ui/table'
+import type { TranslationKey } from '@/lib/i18n/messages'
+import { useI18n } from '@/lib/i18n/useI18n'
+
+const PRIVACY_URL = 'https://github.com/homielab/giapha-os/blob/main/PRIVACY.md'
+
+/** One row per difference: the topic, then the same key with `Local` and `Cloud`. */
+const ROWS = [
+  'compareWhere',
+  'compareWho',
+  'compareAccount',
+  'compareInternet',
+  'compareSetup',
+  'compareBackup'
+] as const satisfies readonly TranslationKey[]
+
+const PROMISES = [
+  'promiseNoSending',
+  'promiseNoTracking',
+  'promiseNetwork',
+  'promiseExport'
+] as const satisfies readonly TranslationKey[]
+
+/**
+ * The two ways to keep a family tree side by side, that they do not sync, and the promise
+ * about the family's data.
+ */
+export default function SourceComparison() {
+  const { t } = useI18n()
+  return (
+    <>
+      <section className='space-y-3'>
+        <h2 className='font-display text-lg font-semibold text-ink'>
+          {t('compareTitle')}
+        </h2>
+        <Table label={t('compareTitle')}>
+          <thead>
+            <tr>
+              <th scope='col' className='whitespace-normal'>
+                {t('compareTopic')}
+              </th>
+              <th scope='col' className='w-2/5 whitespace-normal'>
+                {t('compareLocal')}
+              </th>
+              <th scope='col' className='w-2/5 whitespace-normal'>
+                {t('compareCloud')}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((row) => (
+              <tr key={row}>
+                <th scope='row' className='align-top whitespace-normal'>
+                  {t(row)}
+                </th>
+                <td className='align-top whitespace-normal'>
+                  {t(`${row}Local`)}
+                </td>
+                <td className='align-top whitespace-normal'>
+                  {t(`${row}Cloud`)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+        <p className='vui-alert' data-tone='info'>
+          {t('sourceNoSync')}
+        </p>
+      </section>
+
+      <section className='vui-card space-y-3 p-5 sm:p-6'>
+        <h2 className='flex items-center gap-2 font-display text-lg font-semibold text-ink'>
+          <ShieldCheck className='size-5 text-success' aria-hidden='true' />
+          {t('promiseTitle')}
+        </h2>
+        <ul className='list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink'>
+          {PROMISES.map((promise) => (
+            <li key={promise}>{t(promise)}</li>
+          ))}
+        </ul>
+        <a
+          href={PRIVACY_URL}
+          target='_blank'
+          rel='noreferrer'
+          className='inline-block text-sm font-medium text-primary hover:underline'>
+          {t('promiseLink')}
+        </a>
+      </section>
+    </>
+  )
+}

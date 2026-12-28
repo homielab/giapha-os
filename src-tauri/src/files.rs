@@ -5,25 +5,24 @@ use std::{
 
 use percent_encoding::percent_decode_str;
 use tauri::{
-  AppHandle, Runtime, State, WebviewWindow,
+  AppHandle, Manager, Runtime, State, WebviewWindow,
   ipc::{InvokeBody, Request, Response},
 };
 use tauri_plugin_dialog::DialogExt;
 
-use crate::failure::{Failure, bad_request};
+use crate::{
+  failure::{Failure, bad_request},
+  trees::Trees,
+};
 
-/// The folder of the photos, beside the database.
-pub struct FilesDir(pub PathBuf);
-
-impl FilesDir {
-  /// The file of `bucket/path`; refused when a part of it could leave the folder.
-  fn locate(&self, relative: &str) -> Result<PathBuf, Failure> {
-    let path = Path::new(relative);
-    let plain = !relative.is_empty()
-      && !relative.contains('\\')
-      && path.components().all(|part| matches!(part, Component::Normal(_)));
-    if plain { Ok(self.0.join(path)) } else { Err(bad_request(format!("not a file path: {relative}"))) }
-  }
+/// The file `bucket/path` of the tree's photos; refused when a part of it could leave the
+/// folder.
+fn locate(trees: &Trees, tree: &str, relative: &str) -> Result<PathBuf, Failure> {
+  let path = Path::new(relative);
+  let plain = !relative.is_empty()
+    && !relative.contains('\\')
+    && path.components().all(|part| matches!(part, Component::Normal(_)));
+  if plain { Ok(trees.files(tree)?.join(path)) } else { Err(bad_request(format!("not a file path: {relative}"))) }
 }
 
 /// A header carrying text that may not be ASCII, percent-encoded by the sender.
@@ -46,11 +45,11 @@ fn body<'a>(request: &'a Request) -> Result<&'a [u8], Failure> {
   }
 }
 
-/// Stores the request body as `x-path`, replacing a file already there. Written beside the
+/// Stores the request body as `x-path` of the tree `x-tree`, replacing a file already there. Written beside the
 /// target first, so a crash never leaves half a photo under its name.
 #[tauri::command(async)]
-pub fn file_write(dir: State<FilesDir>, request: Request) -> Result<(), Failure> {
-  let target = dir.locate(&header(&request, "x-path")?)?;
+pub fn file_write(trees: State<Trees>, request: Request) -> Result<(), Failure> {
+  let target = locate(&trees, &header(&request, "x-tree")?, &header(&request, "x-path")?)?;
   if let Some(folder) = target.parent() {
     fs::create_dir_all(folder)?;
   }
@@ -62,23 +61,29 @@ pub fn file_write(dir: State<FilesDir>, request: Request) -> Result<(), Failure>
 }
 
 #[tauri::command(async)]
-pub fn file_read(dir: State<FilesDir>, path: String) -> Result<Response, Failure> {
-  Ok(Response::new(fs::read(dir.locate(&path)?)?))
+pub fn file_read(trees: State<Trees>, tree: String, path: String) -> Result<Response, Failure> {
+  Ok(Response::new(fs::read(locate(&trees, &tree, &path)?)?))
 }
 
 /// Deletes the file; one that is not there is no error.
 #[tauri::command(async)]
-pub fn file_remove(dir: State<FilesDir>, path: String) -> Result<(), Failure> {
-  match fs::remove_file(dir.locate(&path)?) {
+pub fn file_remove(trees: State<Trees>, tree: String, path: String) -> Result<(), Failure> {
+  match fs::remove_file(locate(&trees, &tree, &path)?) {
     Err(error) if error.kind() != std::io::ErrorKind::NotFound => Err(error.into()),
     _ => Ok(()),
   }
 }
 
-/// Where the photos are, for the addresses the pages load them from.
+/// Where the tree's photos are, for the addresses the pages load them from. Photos are
+/// shown straight from that folder; nothing else on the disk is readable.
 #[tauri::command]
-pub fn files_dir(dir: State<FilesDir>) -> String {
-  dir.0.to_string_lossy().into_owned()
+pub fn files_dir<R: Runtime>(app: AppHandle<R>, trees: State<Trees>, tree: String) -> Result<String, Failure> {
+  let files = trees.files(&tree)?;
+  app
+    .asset_protocol_scope()
+    .allow_directory(&files, true)
+    .map_err(|error| bad_request(error.to_string()))?;
+  Ok(files.to_string_lossy().into_owned())
 }
 
 /// Asks where to save a file named `x-name` and writes the request body there; `false`

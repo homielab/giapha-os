@@ -104,6 +104,8 @@ Dự án hoan nghênh mọi báo lỗi (issues) và pull request. Xem hướng d
 - **Bạn kiểm soát dữ liệu của bạn:** bạn có thể xoá, xuất hoặc di chuyển dữ liệu bất cứ lúc nào.
 - **Demo công khai:** trang demo `giapha-os.homielab.com` dùng dữ liệu mẫu hư cấu. Không nhập thông tin cá nhân thật vào trang demo.
 
+Cam kết đầy đủ, gồm cả app trên máy tính: [PRIVACY.md](PRIVACY.md).
+
 ## Giấy phép
 
 Dự án được phân phối dưới [giấy phép MIT](LICENSE). Copyright (c) 2026 HomieLab.

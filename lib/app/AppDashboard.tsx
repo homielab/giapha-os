@@ -1,5 +1,6 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
 import BackupNotice from '@/components/data/BackupNotice'
@@ -11,29 +12,13 @@ import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 import { noteChange } from './backupLog'
-import { inShell, openLink } from './shell'
 import { openSource, type Source } from './source'
-
-/** In the desktop app a link to a website opens in the system's browser. */
-function useWebLinksInBrowser() {
-  useEffect(() => {
-    if (!inShell()) return
-    const onClick = (event: MouseEvent) => {
-      const link =
-        event.target instanceof Element ? event.target.closest('a') : null
-      const href = link?.getAttribute('href')
-      if (!href || !/^https?:\/\//i.test(href)) return
-      event.preventDefault()
-      void openLink(href)
-    }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
-  }, [])
-}
+import { currentTree, listTrees } from './trees'
 
 /**
- * What the web's server layout does, done in the browser: opens the data source, asks it
- * who is using the app and mounts the providers of the dashboard screens.
+ * What the web's server layout does, done in the browser: opens the family tree in use,
+ * asks it who is using the app and mounts the providers of the dashboard screens. With no
+ * tree yet, or one that is gone, it goes to the start screen (`/trees`).
  */
 export default function AppDashboard({
   siteName,
@@ -47,18 +32,27 @@ export default function AppDashboard({
   const { locale } = useI18n()
   const [source, setSource] = useState<Source>()
   const [failure, setFailure] = useState<unknown>()
-  useWebLinksInBrowser()
+  const router = useRouter()
 
   useEffect(() => {
     let left = false
-    openSource().then(
-      (opened) => left || setSource(opened),
+    const open = async () => {
+      const tree = currentTree()
+      const known = tree && (await listTrees()).some(({ id }) => id === tree)
+      return known ? openSource(tree) : undefined
+    }
+    open().then(
+      (opened) => {
+        if (left) return
+        if (opened) setSource(opened)
+        else router.replace('/trees')
+      },
       (error) => left || setFailure(error ?? new Error('no data source'))
     )
     return () => {
       left = true
     }
-  }, [])
+  }, [router])
 
   const config = useMemo<AppConfig | undefined>(() => {
     if (!source) return undefined
@@ -70,6 +64,7 @@ export default function AppDashboard({
       locale,
       upgradePage: false,
       backupReminder: true,
+      treesPage: true,
       session: {
         userId: user.id,
         isAdmin,

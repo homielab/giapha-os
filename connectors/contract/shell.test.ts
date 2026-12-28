@@ -1,3 +1,6 @@
+import { renameSync, rmSync } from 'node:fs'
+import { join } from 'node:path'
+
 import { afterAll, describe, expect, test } from 'bun:test'
 
 import { openBackupArchive } from '@/core/backup/backupArchive'
@@ -42,8 +45,16 @@ if (!binary) {
     folders.forEach((folder) => folder.remove())
   })
 
-  /** The shell on a data folder: a new one, or one a closed shell left. */
-  const openShell = (path?: string) => {
+  interface Tree {
+    id: string
+    name: string
+  }
+
+  /**
+   * The shell on a data folder: a new one with one family tree, or the first tree of a
+   * folder a closed shell left.
+   */
+  const openShell = async (path?: string) => {
     let folder = path
     if (!folder) {
       const made = temporaryDataFolder()
@@ -52,17 +63,20 @@ if (!binary) {
     }
     const bridge = openBridge(binary, folder)
     bridges.push(bridge)
-    return { bridge, folder, sql: shellSqlDriver(bridge.invoke) }
+    const tree = path
+      ? (await bridge.invoke<Tree[]>('tree_list'))[0]
+      : await bridge.invoke<Tree>('tree_create', { name: 'Họ Nguyễn' })
+    return { bridge, folder, tree, sql: shellSqlDriver(bridge.invoke, tree.id) }
   }
 
   describeGatewayContract('desktop shell (Tauri commands)', async () => {
-    const { bridge, sql } = openShell()
+    const { bridge, sql } = await openShell()
     await migrate(sql)
     return { gateway: createLocalGateway(sql), close: () => bridge.close() }
   })
 
   describeQueriesContract('desktop shell (Tauri commands)', async (family) => {
-    const { bridge, sql } = openShell()
+    const { bridge, sql } = await openShell()
     await migrate(sql)
     await storeFamily(createLocalGateway(sql), family)
     return { queries: createLocalQueries(sql), close: () => bridge.close() }
@@ -70,12 +84,17 @@ if (!binary) {
 
   describe('desktop shell: the data on the device', () => {
     const connect = async (path?: string) => {
-      const { bridge, folder, sql } = openShell(path)
+      const { bridge, folder, tree, sql } = await openShell(path)
       await migrate(sql)
-      const files = shellFileDriver(bridge.invoke, (file) => `asset://${file}`)
+      const files = shellFileDriver(
+        bridge.invoke,
+        tree.id,
+        (file) => `asset://${file}`
+      )
       return {
         bridge,
         folder,
+        tree,
         sql,
         connector: createLocalConnector(sql, files)
       }
@@ -123,12 +142,108 @@ if (!binary) {
     })
 
     test('a path out of the photo folder is refused by the shell itself', async () => {
-      const { bridge } = await connect()
+      const { bridge, tree } = await connect()
       for (const path of ['../giapha.db', '/etc/hosts', 'avatars/../../x']) {
         await expect(
-          bridge.invoke('file_read', { path })
+          bridge.invoke('file_read', { tree: tree.id, path })
         ).rejects.toMatchObject({ kind: 'io' })
       }
+    })
+
+    test('a tree id that is not one of the trees is refused', async () => {
+      const { bridge } = await connect()
+      for (const tree of ['..', '../..', '', 'A', 'none', 'a/b']) {
+        await expect(
+          bridge.invoke('sql_query', { tree, sql: 'SELECT 1', params: [] })
+        ).rejects.toMatchObject({ kind: 'io' })
+        await expect(
+          bridge.invoke('file_read', { tree, path: 'avatars/a.jpg' })
+        ).rejects.toMatchObject({ kind: 'io' })
+        await expect(
+          bridge.invoke('tree_remove', { tree })
+        ).rejects.toMatchObject({ kind: 'io' })
+      }
+    })
+
+    test('each tree has its own members and photos; removing one leaves the other', async () => {
+      const first = await connect()
+      const { bridge } = first
+      const other = await bridge.invoke<Tree>('tree_create', {
+        name: ' Họ Trần '
+      })
+      expect(other.name).toBe('Họ Trần')
+      expect(await bridge.invoke<Tree[]>('tree_list')).toEqual([
+        first.tree,
+        other
+      ])
+      const sql = shellSqlDriver(bridge.invoke, other.id)
+      await migrate(sql)
+      const second = createLocalConnector(
+        sql,
+        shellFileDriver(bridge.invoke, other.id, (file) => `asset://${file}`)
+      )
+
+      const [kept] = await first.connector.gateway.insert('persons', [
+        { full_name: 'Nguyễn Văn Ấn', gender: 'male' }
+      ])
+      await second.gateway.insert('persons', [
+        { full_name: 'Trần Thị Bình', gender: 'female' }
+      ])
+      await first.connector.files.upload('avatars', 'a.jpg', photo, {
+        contentType: 'image/jpeg'
+      })
+      expect(await second.files.download('avatars', 'a.jpg')).toBeNull()
+      await second.files.upload('avatars', 'b.jpg', photo, {
+        contentType: 'image/jpeg'
+      })
+
+      await bridge.invoke('tree_remove', { tree: other.id })
+      expect(await bridge.invoke<Tree[]>('tree_list')).toEqual([first.tree])
+      // A page still open on the removed tree cannot bring it back.
+      await expect(second.gateway.select('persons', {})).rejects.toThrow()
+      await expect(
+        second.files.upload('avatars', 'c.jpg', photo, {
+          contentType: 'image/jpeg'
+        })
+      ).rejects.toThrow()
+      const stored = await first.connector.gateway.select('persons', {})
+      expect(stored.map((row) => row.id)).toEqual([kept.id])
+      expect(
+        await bytes(await first.connector.files.download('avatars', 'a.jpg'))
+      ).toEqual(await bytes(photo))
+    })
+
+    test('a tree needs a name', async () => {
+      const { bridge } = await connect()
+      for (const name of ['', '   ', 'x'.repeat(101)]) {
+        await expect(
+          bridge.invoke('tree_create', { name })
+        ).rejects.toMatchObject({ kind: 'io' })
+      }
+    })
+
+    test('a database left by an app from before there were several trees becomes the first tree', async () => {
+      const old = await connect()
+      const [member] = await old.connector.gateway.insert('persons', [
+        { full_name: 'Lê Văn Cường', gender: 'male' }
+      ])
+      await old.connector.files.upload('avatars', 'c.jpg', photo, {
+        contentType: 'image/jpeg'
+      })
+      await old.bridge.close()
+      // The old layout: the database and the photos in the data folder itself.
+      const tree = join(old.folder, 'trees', old.tree.id)
+      renameSync(join(tree, 'giapha.db'), join(old.folder, 'giapha.db'))
+      renameSync(join(tree, 'files'), join(old.folder, 'files'))
+      rmSync(join(old.folder, 'trees'), { recursive: true })
+
+      const now = await connect(old.folder)
+      expect(now.tree).toEqual({ id: '0', name: '' })
+      const stored = await now.connector.gateway.select('persons', {})
+      expect(stored.map((row) => row.id)).toEqual([member.id])
+      expect(
+        await bytes(await now.connector.files.download('avatars', 'c.jpg'))
+      ).toEqual(await bytes(photo))
     })
 
     test('a backup with photos restores into a new data folder', async () => {

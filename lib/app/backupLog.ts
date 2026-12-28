@@ -10,29 +10,37 @@ import {
   type BackupLog
 } from '@/core/backup/reminder'
 
-// The backup reminder's memory on this device (core/backup/reminder.ts), kept by the web
-// view beside the language choice. It is a reminder only: losing it loses no data.
+import { backupLogKey, currentTree } from './trees'
 
-const KEY = 'backupLog'
+// The backup reminder's memory on this device (core/backup/reminder.ts), kept by the web
+// view beside the language choice, one per family tree. It is a reminder only: losing it
+// loses no data.
+
 const listeners = new Set<() => void>()
-let seen: { text: string | null; log: BackupLog } | undefined
+let seen: { key: string; text: string | null; log: BackupLog } | undefined
 
 function read(): BackupLog {
+  const key = backupLogKey(currentTree())
   let text: string | null = null
   try {
-    text = window.localStorage.getItem(KEY)
+    text = window.localStorage.getItem(key)
   } catch {
     // No storage: no reminder.
   }
   // The same object for the same stored text, as useSyncExternalStore needs.
-  if (seen?.text !== text) seen = { text, log: parseBackupLog(text) }
+  if (seen?.key !== key || seen.text !== text) {
+    seen = { key, text, log: parseBackupLog(text) }
+  }
   return seen.log
 }
 
 function write(log: BackupLog) {
   if (log === read()) return
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(log))
+    window.localStorage.setItem(
+      backupLogKey(currentTree()),
+      JSON.stringify(log)
+    )
   } catch {
     return
   }

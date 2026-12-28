@@ -10,30 +10,39 @@ export interface Source {
   session: CurrentSession
 }
 
-let opened: Promise<Source> | undefined
+const opened = new Map<string, Promise<Source>>()
 
 /**
- * Opens the app's data source, once per run.
+ * Opens a family tree of this device (`lib/app/trees.ts` lists them), once per run.
  *
- * In the desktop shell that is the database file and the photo folder of this device; a new
- * file gets the schema, one written by an older app is brought up to date, one written by
- * a newer app is refused untouched.
+ * In the desktop shell that is the tree's database file and photo folder; a new file gets
+ * the schema, one written by an older app is brought up to date, one written by a newer
+ * app is refused untouched.
  *
- * Outside the desktop shell there is no database file: the family tree lives in the
- * browser's memory and is gone when the page is reloaded. That is the preview used to
+ * Outside the desktop shell there is no database file: each tree lives in the browser's
+ * memory and is empty again when the page is reloaded. That is the preview used to
  * develop and check the app build in a browser.
  */
-export function openSource(): Promise<Source> {
-  opened ??= (inShell() ? openDevice() : openPreview()).catch((error) => {
-    // A failed start may be tried again.
-    opened = undefined
-    throw error
-  })
-  return opened
+export function openSource(tree: string): Promise<Source> {
+  let source = opened.get(tree)
+  if (!source) {
+    source = (inShell() ? openDevice(tree) : openPreview()).catch((error) => {
+      // A failed start may be tried again.
+      opened.delete(tree)
+      throw error
+    })
+    opened.set(tree, source)
+  }
+  return source
 }
 
-async function openDevice(): Promise<Source> {
-  const { sql, files } = await openShellDrivers()
+/** The tree was removed: nothing of it stays in this run. */
+export function forgetSource(tree: string) {
+  opened.delete(tree)
+}
+
+async function openDevice(tree: string): Promise<Source> {
+  const { sql, files } = await openShellDrivers(tree)
   await migrate(sql)
   return withSession(createLocalConnector(sql, files))
 }

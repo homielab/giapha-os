@@ -36,17 +36,22 @@ function toError(failure: unknown): Error {
   )
 }
 
-/** The driver on the app's database file, through the shell's two SQL commands. */
-export function shellSqlDriver(invoke: Invoke): SqlDriver {
+/**
+ * The driver on the database file of one family tree of the device (`tree`: its id),
+ * through the shell's two SQL commands.
+ */
+export function shellSqlDriver(invoke: Invoke, tree: string): SqlDriver {
   return {
     query: (sql, params) =>
-      invoke<Record<string, SqlValue>[]>('sql_query', { sql, params }).catch(
-        (failure) => {
-          throw toError(failure)
-        }
-      ),
+      invoke<Record<string, SqlValue>[]>('sql_query', {
+        tree,
+        sql,
+        params
+      }).catch((failure) => {
+        throw toError(failure)
+      }),
     async batch(statements) {
-      await invoke('sql_batch', { statements }).catch((failure) => {
+      await invoke('sql_batch', { tree, statements }).catch((failure) => {
         throw toError(failure)
       })
     }
@@ -54,32 +59,35 @@ export function shellSqlDriver(invoke: Invoke): SqlDriver {
 }
 
 /**
- * Files in the app's photo folder. `address` turns `bucket/path` into what an `<img>` of
+ * Files in the photo folder of the family tree `tree`. `address` turns `bucket/path` into what an `<img>` of
  * the app can load.
  */
 export function shellFileDriver(
   invoke: Invoke,
+  tree: string,
   address: (path: string) => string
 ): FileDriver {
   return {
     async write(path, data) {
       await invoke('file_write', new Uint8Array(await data.arrayBuffer()), {
         // Headers carry ASCII only.
-        headers: { 'x-path': encodeURIComponent(path) }
+        headers: { 'x-tree': tree, 'x-path': encodeURIComponent(path) }
       }).catch((failure) => {
         throw toError(failure)
       })
     },
     async read(path) {
       try {
-        return new Blob([await invoke<ArrayBuffer>('file_read', { path })])
+        return new Blob([
+          await invoke<ArrayBuffer>('file_read', { tree, path })
+        ])
       } catch (failure) {
         if (isFailure(failure) && failure.kind === 'not_found') return null
         throw toError(failure)
       }
     },
     async remove(path) {
-      await invoke('file_remove', { path }).catch((failure) => {
+      await invoke('file_remove', { tree, path }).catch((failure) => {
         throw toError(failure)
       })
     },

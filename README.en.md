@@ -104,6 +104,8 @@ Issue reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.
 - **You control your data:** you can delete, export or move it at any time.
 - **Public demo:** the demo at `giapha-os.homielab.com` uses fictional sample data. Do not enter real personal information on the demo site.
 
+The full promise, including the desktop app: [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 This project is distributed under the [MIT License](LICENSE). Copyright (c) 2026 HomieLab.

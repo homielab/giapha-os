@@ -30,6 +30,7 @@ const page = (
         locale: 'vi',
         upgradePage: true,
         backupReminder: false,
+        treesPage: false,
         session: { userId: 'u1', isAdmin: false, isEditor: false }
       }}>
       <EventsView />

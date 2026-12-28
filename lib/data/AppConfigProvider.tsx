@@ -20,6 +20,11 @@ export interface AppConfig {
    * they last did. Not on the web: the family's server is backed up by whoever hosts it.
    */
   backupReminder: boolean
+  /**
+   * The app keeps several family trees and has a page to switch between them (`/trees`).
+   * The web serves one family.
+   */
+  treesPage: boolean
   session: {
     userId: string
     isAdmin: boolean

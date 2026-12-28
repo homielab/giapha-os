@@ -2,6 +2,7 @@ import type { Viewport } from 'next'
 
 import config from '@/app/config'
 import AppTitle from '@/lib/app/AppTitle'
+import WebLinks from '@/lib/app/WebLinks'
 import { AppI18nProvider } from '@/lib/i18n/AppI18nProvider'
 import { defaultLocale } from '@/lib/i18n/locales'
 import { MANIFEST_THEME_COLOR, MANIFEST_THEME_COLOR_DARK } from '@/lib/manifest'
@@ -26,6 +27,7 @@ export default function RootLayout({
     <RootDocument lang={defaultLocale}>
       <AppI18nProvider>
         <AppTitle siteName={config.siteName} />
+        <WebLinks />
         {children}
       </AppI18nProvider>
     </RootDocument>

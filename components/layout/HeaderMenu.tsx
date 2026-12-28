@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { ChevronDown, Info, UserCircle } from 'lucide-react'
+import { ChevronDown, FolderTree, Info, UserCircle } from 'lucide-react'
 import Link from 'next/link'
 
 import { adminLinks, MENU_LINKS } from '@/components/layout/dashboardLinks'
@@ -111,6 +111,12 @@ export default function HeaderMenu() {
                 <Info className='size-4' aria-hidden='true' />
                 {t('about')}
               </Link>
+              {config.treesPage && (
+                <Link href='/trees' onClick={close} className='vui-menu-item'>
+                  <FolderTree className='size-4' aria-hidden='true' />
+                  {t('myTreesTitle')}
+                </Link>
+              )}
               <LogoutButton />
             </div>
           </m.div>
