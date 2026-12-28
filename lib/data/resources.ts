@@ -79,12 +79,27 @@ export const familySettings: Resource<Loaded<typeof loadFamilySettings>> = {
   load: (connector) => loadFamilySettings(connector.gateway)
 }
 
-/** The members and the hall the gallery's pickers offer. */
-export const galleryPickers: Resource<Loaded<typeof loadGalleryPickers>> = {
+type GalleryPickers = Resource<Loaded<typeof loadGalleryPickers>>
+
+const galleryPickersPlain: GalleryPickers = {
   key: 'galleryPickers',
   tables: ['persons', 'ancestral_halls'],
   load: (connector) => loadGalleryPickers(connector.gateway)
 }
+
+const galleryPickersWithPhotos: GalleryPickers = {
+  key: 'galleryPickers:photos',
+  tables: ['persons', 'ancestral_halls'],
+  load: (connector) => loadGalleryPickers(connector.gateway, { photos: true })
+}
+
+/**
+ * The members and the halls the gallery's pickers offer. With the members' photos where
+ * there is no `/api/avatar` (`useAvatarRoute()` is false): there the pickers ask for the
+ * addresses of their list in one request. The same object on every call.
+ */
+export const galleryPickers = (avatarRoute: boolean): GalleryPickers =>
+  avatarRoute ? galleryPickersPlain : galleryPickersWithPhotos
 
 /**
  * One page of the gallery, of everyone or of one member. Loading it again signs the

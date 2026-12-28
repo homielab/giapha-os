@@ -9,12 +9,58 @@ import {
 import { NO_SIGNED_AVATAR_URLS } from '@/core/members/avatar'
 import { useAvatarRoute } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
-import { signAvatarUrls } from '@/services/members'
+import { signAvatarUrlsWhereNeeded, type AvatarRef } from '@/services/members'
+
+/** The photos to ask for, as text: the same photos give the same text on every render. */
+const photosKey = (members: readonly AvatarRef[]) =>
+  JSON.stringify(
+    members
+      .filter((member) => member.avatar_url)
+      .map((member) => [member.avatar_url, member.updated_at ?? null])
+  )
 
 /**
- * Gives the photo below it its address on a member's own page and edit form, where no list
- * asked for it. Only the app needs this: on the web `/api/avatar` answers.
+ * Gives the photos below it their addresses where no screen loader asked for them: a person
+ * picker's list. They are asked for in one request, and again only when the photos change.
+ * Only the app needs this, and only outside an `AvatarUrlProvider`: on the web `/api/avatar`
+ * answers.
  */
+export function MemberAvatarUrls({
+  members,
+  children
+}: {
+  members: readonly AvatarRef[]
+  children: ReactNode
+}) {
+  const { files } = useConnector()
+  const avatarRoute = useAvatarRoute()
+  const inProvider = useInAvatarUrlProvider()
+  const needed = !avatarRoute && !inProvider
+  const photos = needed ? photosKey(members) : ''
+  const [signedUrls, setSignedUrls] = useState(NO_SIGNED_AVATAR_URLS)
+
+  useEffect(() => {
+    if (!photos) return
+    let current = true
+    const refs = (JSON.parse(photos) as [string, string | null][]).map(
+      ([avatar_url, updated_at]) => ({ avatar_url, updated_at })
+    )
+    void signAvatarUrlsWhereNeeded(files, refs, {
+      avatarRoute,
+      inProvider
+    }).then((signed) => current && setSignedUrls(signed))
+    return () => {
+      current = false
+    }
+  }, [photos, files, avatarRoute, inProvider])
+
+  if (!needed) return children
+  return (
+    <AvatarUrlProvider signedUrls={signedUrls}>{children}</AvatarUrlProvider>
+  )
+}
+
+/** The same for one photo: a member's own page and edit form. */
 export default function MemberAvatarUrl({
   avatar,
   children
@@ -23,24 +69,9 @@ export default function MemberAvatarUrl({
   avatar: string | null | undefined
   children: ReactNode
 }) {
-  const { files } = useConnector()
-  const inProvider = useInAvatarUrlProvider()
-  const needed = !useAvatarRoute() && !inProvider
-  const [signedUrls, setSignedUrls] = useState(NO_SIGNED_AVATAR_URLS)
-
-  useEffect(() => {
-    if (!needed || !avatar) return
-    let current = true
-    void signAvatarUrls(files, [{ avatar_url: avatar }]).then(
-      (signed) => current && setSignedUrls(signed)
-    )
-    return () => {
-      current = false
-    }
-  }, [avatar, files, needed])
-
-  if (!needed) return children
   return (
-    <AvatarUrlProvider signedUrls={signedUrls}>{children}</AvatarUrlProvider>
+    <MemberAvatarUrls members={[{ avatar_url: avatar }]}>
+      {children}
+    </MemberAvatarUrls>
   )
 }

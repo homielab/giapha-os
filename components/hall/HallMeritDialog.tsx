@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 
 import { Field, PersonPick } from '@/components/hall/HallEditLists'
 import { useModalA11y } from '@/hooks/useModalA11y'
+import { useAvatarRoute } from '@/lib/data/AppConfigProvider'
 import { useConnector, useData } from '@/lib/data/ConnectorProvider'
 import { galleryPickers } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -30,7 +31,7 @@ export default function HallMeritDialog({
   const { t } = useI18n()
   const { gateway } = useConnector()
   // The members the picker offers; the form works without them while they load.
-  const { data: pickers } = useData(galleryPickers)
+  const { data: pickers } = useData(galleryPickers(useAvatarRoute()))
   const titleId = useId()
   const [name, setName] = useState(entry?.name ?? '')
   const [personId, setPersonId] = useState(entry?.personId ?? null)

@@ -10,7 +10,7 @@ import {
   parseGalleryMember,
   parseGalleryPhoto
 } from '@/core/gallery/galleryTags'
-import { useAppConfig } from '@/lib/data/AppConfigProvider'
+import { useAppConfig, useAvatarRoute } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { galleryPage, galleryPickers } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -31,7 +31,7 @@ export default function GalleryView() {
 
   const resource = useMemo(() => galleryPage(page, memberId), [page, memberId])
   const gallery = useData(resource)
-  const pickers = useData(galleryPickers)
+  const pickers = useData(galleryPickers(useAvatarRoute()))
 
   // No address could be made for any photo: say what to check, the rest of the app works.
   if (!gallery.data && gallery.error instanceof GallerySigningError)

@@ -43,6 +43,20 @@ export const PERSON_PICKER_FIELDS = [
 ] as const satisfies readonly (keyof PersonRow)[]
 
 /**
+ * The same with the member's photo, for a picker that shows it: `updated_at` changes with
+ * the photo and is part of its address.
+ */
+export const PERSON_PICKER_PHOTO_FIELDS = [
+  ...PERSON_PICKER_FIELDS,
+  'avatar_url',
+  'updated_at'
+] as const satisfies readonly (keyof PersonRow)[]
+
+/** What a picker reads of a member, with the photo only where the picker can show it. */
+export const personPickerFields = (photos: boolean) =>
+  photos ? PERSON_PICKER_PHOTO_FIELDS : PERSON_PICKER_FIELDS
+
+/**
  * Relationship columns the members and lineage views read: only the links.
  * `note`, `created_at` and `updated_at` are left out (the detail modal, the
  * member page and the edit form still load the whole row).

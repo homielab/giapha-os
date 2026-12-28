@@ -42,6 +42,20 @@ export async function signAvatarUrls(
 }
 
 /**
+ * The same for a part of a screen that no loader signed for, such as a person picker. It
+ * asks only where a photo would otherwise have no address: the data source has no
+ * `/api/avatar` route (the app) and nothing above already holds the addresses.
+ */
+export async function signAvatarUrlsWhereNeeded(
+  files: FileStore,
+  avatars: Iterable<AvatarRef>,
+  screen: { avatarRoute: boolean; inProvider: boolean }
+): Promise<SignedAvatarUrls> {
+  if (screen.avatarRoute || screen.inProvider) return NO_SIGNED_AVATAR_URLS
+  return signAvatarUrls(files, avatars)
+}
+
+/**
  * Removes the avatar file of a member that was merged away, once the merge has committed.
  * The merge only moves the row reference: when the kept member had a photo of their own,
  * the dropped member's file is left in the avatars bucket with nothing pointing to it.

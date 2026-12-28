@@ -8,7 +8,11 @@ import {
 } from '@/connectors/testing/sqlite'
 import { NO_SIGNED_AVATAR_URLS } from '@/core/members/avatar'
 
-import { removeMergedAvatar, signAvatarUrls } from '.'
+import {
+  removeMergedAvatar,
+  signAvatarUrls,
+  signAvatarUrlsWhereNeeded
+} from '.'
 
 let db: TestConnector
 
@@ -91,6 +95,55 @@ describe('signAvatarUrls', () => {
     expect(
       await quietly(() => signAvatarUrls(down, [{ avatar_url: 'a.png' }]))
     ).toBe(NO_SIGNED_AVATAR_URLS)
+  })
+})
+
+describe('signAvatarUrlsWhereNeeded', () => {
+  const members = [{ avatar_url: 'p1_an.jpg' }, { avatar_url: 'p3_chi.webp' }]
+  const counting = () => {
+    const asked: number[] = []
+    const files: FileStore = {
+      ...db.files,
+      urls: async (_bucket, refs) => {
+        asked.push(refs.length)
+        return { urls: { 'p1_an.jpg': 'local://1' }, expiresAt: 9 }
+      }
+    }
+    return { asked, files }
+  }
+
+  test('with the avatar route (the web) nothing is asked', async () => {
+    const { asked, files } = counting()
+    for (const inProvider of [false, true]) {
+      expect(
+        await signAvatarUrlsWhereNeeded(files, members, {
+          avatarRoute: true,
+          inProvider
+        })
+      ).toBe(NO_SIGNED_AVATAR_URLS)
+    }
+    expect(asked).toEqual([])
+  })
+
+  test('below addresses a screen already holds nothing is asked again', async () => {
+    const { asked, files } = counting()
+    expect(
+      await signAvatarUrlsWhereNeeded(files, members, {
+        avatarRoute: false,
+        inProvider: true
+      })
+    ).toBe(NO_SIGNED_AVATAR_URLS)
+    expect(asked).toEqual([])
+  })
+
+  test('without the route and alone, the whole list is asked for at once', async () => {
+    const { asked, files } = counting()
+    const result = await signAvatarUrlsWhereNeeded(files, members, {
+      avatarRoute: false,
+      inProvider: false
+    })
+    expect(asked).toEqual([members.length])
+    expect(result.urls).toEqual({ 'p1_an.jpg': 'local://1' })
   })
 })
 

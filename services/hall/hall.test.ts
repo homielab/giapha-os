@@ -420,6 +420,20 @@ describe('the hall screen', () => {
       )
     ).toEqual({ status: 'error' })
   })
+
+  test('the form’s pickers read a member’s photo only when asked for it', async () => {
+    await db.gateway.insert('persons', [
+      { full_name: 'Trưởng', gender: 'male', avatar_url: 'p1_truong.jpg' }
+    ])
+    const plain = await loadHallForEdit(db.gateway)
+    const shown = await loadHallForEdit(db.gateway, { photos: true })
+    if (!('persons' in plain) || !('persons' in shown))
+      throw new Error('the form did not open')
+    expect(plain.persons[0]).not.toHaveProperty('avatar_url')
+    expect(plain.persons[0]).not.toHaveProperty('updated_at')
+    expect(shown.persons[0].avatar_url).toBe('p1_truong.jpg')
+    expect(shown.persons[0].updated_at).toBeTruthy()
+  })
 })
 
 describe('several halls', () => {

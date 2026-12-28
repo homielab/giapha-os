@@ -1,6 +1,6 @@
 import type { Connector, Gateway } from '@/connectors'
 import type { GalleryPage } from '@/core/gallery/gallery'
-import { PERSON_PICKER_FIELDS } from '@/core/members/personColumns'
+import { personPickerFields } from '@/core/members/personColumns'
 import type { Person } from '@/core/types'
 import { personsRepository } from '@/repositories'
 
@@ -26,15 +26,20 @@ export async function loadGalleryScreen(
 
 /**
  * What the gallery's pickers offer: every member by name (the filter, the tags) and the
- * ancestral halls a photo can be marked as showing, in the family's order.
+ * ancestral halls a photo can be marked as showing, in the family's order. `photos` adds
+ * what a member's photo needs; ask for it only where the pickers get the addresses in one
+ * request (the app), not where each photo shown would be a request to `/api/avatar`.
  */
-export async function loadGalleryPickers(gateway: Gateway) {
+export async function loadGalleryPickers(
+  gateway: Gateway,
+  { photos = false }: { photos?: boolean } = {}
+) {
   const [persons, { halls }] = await Promise.all([
-    personsRepository(gateway).listByName(PERSON_PICKER_FIELDS),
+    personsRepository(gateway).listByName(personPickerFields(photos)),
     loadHalls(gateway)
   ])
   return {
-    // PERSON_PICKER_FIELDS is what the pickers read of a member.
+    // These columns are what the pickers read of a member.
     persons: persons as unknown as Person[],
     halls: halls.map(({ id, name }) => ({ id, name }))
   }

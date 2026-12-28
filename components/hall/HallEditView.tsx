@@ -7,7 +7,7 @@ import HallEditForm from '@/components/hall/HallEditForm'
 import HallManage from '@/components/hall/HallManage'
 import LoadingComponent from '@/components/layout/LoadingComponent'
 import { isUuid } from '@/core/uuid'
-import { useAppConfig } from '@/lib/data/AppConfigProvider'
+import { useAppConfig, useAvatarRoute } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { loadHallForEdit } from '@/services/hall'
@@ -46,20 +46,22 @@ export default function HallEditView() {
 function HallEdit({ id, isNew }: { id: string | null; isNew: boolean }) {
   const { t } = useI18n()
   const { gateway } = useConnector()
+  // Without `/api/avatar` the pickers ask for the photos of their list themselves.
+  const photos = !useAvatarRoute()
   // Read once, when the form opens, and not through the cache: the form edits the hall as
   // stored now, and nothing replaces what is being typed.
   const [loaded, setLoaded] = useState<Loaded | null>(null)
 
   useEffect(() => {
     let current = true
-    loadHallForEdit(gateway, { id, isNew }).then(
+    loadHallForEdit(gateway, { id, isNew, photos }).then(
       (found) => current && setLoaded(found),
       (error: unknown) => current && setLoaded({ error })
     )
     return () => {
       current = false
     }
-  }, [gateway, id, isNew])
+  }, [gateway, id, isNew, photos])
 
   if (!loaded) return <LoadingComponent />
   // The route's error screen; its "try again" opens the form afresh.

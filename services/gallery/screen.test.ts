@@ -89,4 +89,18 @@ describe('the gallery screen', () => {
       { id: branch!, name: 'Nhà thờ chi' }
     ])
   })
+
+  test('the pickers read a member’s photo only when asked for it', async () => {
+    await db.gateway.insert('persons', [
+      { full_name: 'An', gender: 'male', avatar_url: 'p1_an.jpg' }
+    ])
+    const [plain] = (await loadGalleryPickers(db.gateway)).persons
+    expect(plain).not.toHaveProperty('avatar_url')
+    expect(plain).not.toHaveProperty('updated_at')
+
+    const [shown] = (await loadGalleryPickers(db.gateway, { photos: true }))
+      .persons
+    expect(shown.avatar_url).toBe('p1_an.jpg')
+    expect(shown.updated_at).toBeTruthy()
+  })
 })

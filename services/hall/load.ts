@@ -1,5 +1,5 @@
 import { ConnectorError, type Connector, type Gateway } from '@/connectors'
-import { PERSON_PICKER_FIELDS } from '@/core/members/personColumns'
+import { personPickerFields } from '@/core/members/personColumns'
 import type { GalleryItem, Person } from '@/core/types'
 import { isUuid } from '@/core/uuid'
 import {
@@ -275,11 +275,12 @@ export async function loadHallPage(
  * `which.id` names the hall, `which.isNew` asks for an empty one to add; neither is the
  * first hall, or an empty one when there is none yet. `missing` / `error`: the halls could
  * not be read, so there is nothing to edit; `gone`: the hall asked for does not exist. A
- * failed read of the members rejects.
+ * failed read of the members rejects. `which.photos` adds what a member's photo needs, for
+ * pickers that get the addresses in one request (the app).
  */
 export async function loadHallForEdit(
   gateway: Gateway,
-  which: { id?: string | null; isNew?: boolean } = {}
+  which: { id?: string | null; isNew?: boolean; photos?: boolean } = {}
 ): Promise<
   | { status: 'missing' | 'error' | 'gone' }
   | {
@@ -299,14 +300,15 @@ export async function loadHallForEdit(
       ? halls.find((h) => h.id === which.id)
       : halls[0]
   if (which.id && !which.isNew && !stored) return { status: 'gone' }
-  const persons =
-    await personsRepository(gateway).listByBirthYear(PERSON_PICKER_FIELDS)
+  const persons = await personsRepository(gateway).listByBirthYear(
+    personPickerFields(which.photos ?? false)
+  )
   return {
     status,
     hall: stored ?? emptyHallInput(),
     isNew: !stored,
     halls: halls.map(toLink),
-    // PERSON_PICKER_FIELDS is what the pickers read of a member.
+    // These columns are what the pickers read of a member.
     persons: persons as unknown as Person[]
   }
 }
