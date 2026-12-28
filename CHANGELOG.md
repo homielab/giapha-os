@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.12.1] - 2026-12-28
+
+### Fixed
+
+- Editing a member who has contact details (phone, job, address) no longer stops with "someone else has just changed this person" when nobody did.
+- A family tree exported to PDF in the dark theme shows the names clearly again.
+
 ## [2.12.0] - 2026-12-23
 
 ### Added
