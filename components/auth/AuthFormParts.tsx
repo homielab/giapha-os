@@ -1,12 +1,13 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { UserPlus } from 'lucide-react'
-import { ReactNode } from 'react'
+import { Eye, EyeOff, UserPlus } from 'lucide-react'
+import { ReactNode, useState } from 'react'
 
 import { buttonProps, cx } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
+/** A labelled field; a password field gets a button that shows what was typed. */
 export function AuthField({
   id,
   label,
@@ -28,6 +29,10 @@ export function AuthField({
   value: string
   onChange: (value: string) => void
 }) {
+  const { t } = useI18n()
+  const [shown, setShown] = useState(false)
+  const isPassword = type === 'password'
+  const toggleLabel = t(shown ? 'hidePassword' : 'showPassword')
   return (
     <div className='vui-field'>
       <label htmlFor={id} className='vui-label'>
@@ -44,15 +49,41 @@ export function AuthField({
         <input
           id={id}
           name={id}
-          type={type}
+          type={isPassword && shown ? 'text' : type}
           autoComplete={autoComplete}
           required={required}
           data-size='lg'
-          className={cx('vui-input w-full', Boolean(icon) && 'pl-11')}
+          className={cx(
+            'vui-input w-full',
+            Boolean(icon) && 'pl-11',
+            isPassword && 'pr-12'
+          )}
+          // Shown as text, a password must not be corrected or capitalised.
+          {...(isPassword && {
+            autoCapitalize: 'none',
+            autoCorrect: 'off',
+            spellCheck: false
+          })}
           placeholder={placeholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}
         />
+        {isPassword && (
+          <button
+            type='button'
+            onClick={() => setShown(!shown)}
+            aria-label={toggleLabel}
+            title={toggleLabel}
+            aria-controls={id}
+            {...buttonProps({ variant: 'quiet', iconOnly: true })}
+            className='vui-btn absolute right-1'>
+            {shown ? (
+              <EyeOff className='size-5' aria-hidden='true' />
+            ) : (
+              <Eye className='size-5' aria-hidden='true' />
+            )}
+          </button>
+        )}
       </div>
     </div>
   )
