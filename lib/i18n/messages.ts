@@ -43,6 +43,14 @@ export const messages = {
     adminSection: 'Quản trị viên',
     adminAddUser: 'Thêm người dùng',
     adminEmail: 'Email',
+    usernameOrEmail: 'Tên đăng nhập hoặc email',
+    adminUsernameHint:
+      'Người không có email: đặt một tên đăng nhập không dấu, ví dụ bactu.',
+    usernameInvalid:
+      'Tên đăng nhập gồm 3–30 ký tự: chữ không dấu (a–z), số, dấu chấm, gạch ngang hoặc gạch dưới.',
+    usernameInvalidTry:
+      'Tên đăng nhập không có dấu và khoảng trắng. Hãy thử: {suggestion}',
+    usernameTaken: 'Tên đăng nhập này đã có người dùng.',
     adminRole: 'Vai trò',
     adminStatus: 'Trạng thái',
     adminCreatedAt: 'Ngày tạo',
@@ -93,7 +101,7 @@ export const messages = {
     adminCreating: 'Đang tạo...',
     adminCreateUser: 'Tạo người dùng',
     invalidUserRole: 'Vai trò không hợp lệ.',
-    emailPasswordRequired: 'Email và mật khẩu là bắt buộc.',
+    emailPasswordRequired: 'Cần có tên đăng nhập (hoặc email) và mật khẩu.',
     dataAccessDenied: 'Từ chối truy cập. Chỉ admin mới có quyền này.',
     invalidData: 'Dữ liệu không hợp lệ.',
     invalidDataStructure:
@@ -600,7 +608,7 @@ export const messages = {
     signupSuccess:
       'Đăng ký thành công! Vui lòng chờ admin kích hoạt tài khoản để xem nội dung.',
     passwordMismatch: 'Mật khẩu xác nhận không khớp.',
-    authInvalidCredentials: 'Email hoặc mật khẩu không đúng.',
+    authInvalidCredentials: 'Tên đăng nhập, email hoặc mật khẩu không đúng.',
     authEmailNotConfirmed:
       'Email chưa được xác nhận. Vui lòng mở thư xác nhận trong hộp thư của bạn.',
     authUserExists: 'Email này đã được đăng ký. Vui lòng đăng nhập.',
@@ -1574,6 +1582,14 @@ export const messages = {
     adminSection: 'Administrator',
     adminAddUser: 'Add user',
     adminEmail: 'Email',
+    usernameOrEmail: 'Username or email',
+    adminUsernameHint:
+      'For someone without an email: choose a username, for example bactu.',
+    usernameInvalid:
+      'A username has 3 to 30 characters: letters a–z without marks, digits, dot, dash or underscore.',
+    usernameInvalidTry:
+      'A username has no accent marks or spaces. Try: {suggestion}',
+    usernameTaken: 'This username is already taken.',
     adminRole: 'Role',
     adminStatus: 'Status',
     adminCreatedAt: 'Created',
@@ -1621,7 +1637,7 @@ export const messages = {
     adminCreating: 'Creating...',
     adminCreateUser: 'Create user',
     invalidUserRole: 'Invalid user role.',
-    emailPasswordRequired: 'Email and password are required.',
+    emailPasswordRequired: 'A username (or email) and a password are required.',
     dataAccessDenied: 'Access denied. Only admins can perform this action.',
     invalidData: 'Invalid data.',
     invalidDataStructure: 'Invalid data. Please check the JSON file again.',
@@ -2138,7 +2154,7 @@ export const messages = {
     signupSuccess:
       'Registration successful! Please wait for an administrator to activate your account.',
     passwordMismatch: 'The confirmation password does not match.',
-    authInvalidCredentials: 'The email or password is incorrect.',
+    authInvalidCredentials: 'The username, email or password is incorrect.',
     authEmailNotConfirmed:
       'Your email is not confirmed yet. Please open the confirmation email in your inbox.',
     authUserExists: 'This email is already registered. Please sign in.',

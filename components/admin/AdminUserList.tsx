@@ -159,7 +159,12 @@ export default function AdminUserList({
       })
 
       if (result.error) {
-        showNotification(t(result.error), 'error')
+        showNotification(
+          result.suggestion
+            ? t(result.error, { suggestion: result.suggestion })
+            : t(result.error),
+          'error'
+        )
         return
       }
 

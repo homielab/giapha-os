@@ -14,6 +14,7 @@ import {
   TranslationValues
 } from '@/lib/i18n/messages'
 import { hashApprovalToken } from '@/utils/approval'
+import { accountName } from '@/utils/username'
 
 export const runtime = 'nodejs'
 
@@ -159,7 +160,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
     return htmlResponse(
       `<h1 style="margin-top:0;font-weight:600;color:#1e211b">${t('approvalTitle')}</h1>
       <p>${t('approvalPendingText')}</p>
-      <p style="font-weight:600">${escapeHtml(request.email)}</p>
+      <p style="font-weight:600">${escapeHtml(accountName(request.email))}</p>
       <form method="post">
         <button type="submit" style="border:0;border-radius:8px;background:#a8231a;color:#fbf3ea;cursor:pointer;font:inherit;font-size:16px;font-weight:600;padding:12px 20px">
           ${t('approvalConfirm')}
@@ -219,7 +220,7 @@ export async function POST(_request: Request, { params }: RouteContext) {
     switch (result.status) {
       case 'approved':
         return htmlResponse(
-          `<h1 style="margin-top:0;font-weight:600;color:#3d6829">${t('approvalSuccessTitle')}</h1><p>${t('approvalSuccessText', { email: `<strong>${escapeHtml(result.email ?? '')}</strong>` })}</p>`,
+          `<h1 style="margin-top:0;font-weight:600;color:#3d6829">${t('approvalSuccessTitle')}</h1><p>${t('approvalSuccessText', { email: `<strong>${escapeHtml(accountName(result.email ?? ''))}</strong>` })}</p>`,
           200,
           locale
         )

@@ -11,6 +11,7 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { accountName } from '@/utils/username'
 
 import LogoutButton from './LogoutButton'
 import { useUser } from './UserProvider'
@@ -28,7 +29,7 @@ export default function HeaderMenu({
   const { user, isAdmin } = useUser()
   const { t } = useI18n()
   const config = useAppConfig()
-  const userEmail = user?.email
+  const userEmail = user?.email ? accountName(user.email) : null
   const {
     isOpen,
     close,

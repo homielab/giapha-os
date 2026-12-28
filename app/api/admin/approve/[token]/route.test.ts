@@ -201,6 +201,15 @@ describe('POST /api/admin/approve/[token]', () => {
     expect(html).toContain('<strong>a&lt;b&gt;@example.com</strong>')
   })
 
+  test('the success page shows a username account by its username', async () => {
+    approvalRow!.email = 'bactu@username.invalid'
+
+    const html = await (await post()).text()
+
+    expect(html).toContain('<strong>bactu</strong>')
+    expect(html).not.toContain('username.invalid')
+  })
+
   test('a used link reports it was already processed', async () => {
     approvalRow!.used_at = new Date().toISOString()
     profile = { id: 'u1', is_active: true }

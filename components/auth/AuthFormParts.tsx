@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { Eye, EyeOff, UserPlus } from 'lucide-react'
+import { Eye, EyeOff, Mail, UserPlus } from 'lucide-react'
 import { ReactNode, useState } from 'react'
 
 import { buttonProps, cx } from '@/components/ui/vui'
@@ -51,6 +51,9 @@ export function AuthField({
           name={id}
           type={isPassword && shown ? 'text' : type}
           autoComplete={autoComplete}
+          // A username is typed as it is: no capital first letter, no spelling fixes.
+          autoCapitalize={autoComplete === 'username' ? 'none' : undefined}
+          spellCheck={autoComplete === 'username' ? false : undefined}
           required={required}
           data-size='lg'
           className={cx(
@@ -86,6 +89,43 @@ export function AuthField({
         )}
       </div>
     </div>
+  )
+}
+
+/**
+ * Who signs in: a username or an e-mail, as plain text that password managers
+ * fill. Signing up by oneself needs an e-mail.
+ */
+export function AccountField({
+  isLogin,
+  value,
+  onChange
+}: {
+  isLogin: boolean
+  value: string
+  onChange: (value: string) => void
+}) {
+  const { t } = useI18n()
+  return (
+    <AuthField
+      id='email-address'
+      {...(isLogin
+        ? {
+            label: t('usernameOrEmail'),
+            type: 'text',
+            autoComplete: 'username'
+          }
+        : {
+            label: 'Email',
+            type: 'email',
+            autoComplete: 'email',
+            placeholder: 'name@example.com'
+          })}
+      icon={<Mail className='size-5' />}
+      required
+      value={value}
+      onChange={onChange}
+    />
   )
 }
 

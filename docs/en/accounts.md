@@ -6,6 +6,14 @@
 - The first registered account automatically receives the **admin** role.
 - Later registrations default to **member** and remain **pending admin approval**.
 
+## Accounts for relatives without an email
+
+An administrator can create an account with a **username** instead of an email, on the Users page: type the username (3 to 30 characters: letters a–z without accent marks, digits, dot, dash or underscore) and a password, then pass both on to the relative. They sign in by typing the username in the "Username or email" field, on the website and in the app; capitals do not matter.
+
+- Only an administrator creates username accounts; signing up by oneself still needs an email.
+- No email is ever sent to a username account. Supabase stores it as `<username>@username.invalid`, an address that cannot receive mail; the site shows the username alone.
+- An administrator who signs in with a username gets no approval emails: set `ADMIN_NOTIFICATION_EMAIL`, or keep one administrator with a real email.
+
 ## Notifications and approving new accounts
 
 A new account stays **pending approval** until an administrator approves it. The system emails administrators a one-time approval link, valid for 7 days, as soon as the account first signs in:
@@ -36,4 +44,4 @@ The login screen supports Google and Facebook through Supabase Auth. To enable t
 
 Accounts registered through SSO are also created as **pending admin approval**, just like email registrations. See the official guides for [Google](https://supabase.com/docs/guides/auth/social-login/auth-google) and [Facebook](https://supabase.com/docs/guides/auth/social-login/auth-facebook).
 
-If SSO is not configured, set `NEXT_PUBLIC_DISABLE_SSO=true` in Vercel and deploy again. If the variable is omitted, the application also hides SSO by default to avoid displaying an unavailable feature. The login screen then shows only email and password. When SSO is on but the Google/Facebook sign-in cannot be opened, users see a notice with a link to this guide. Because this is a `NEXT_PUBLIC_*` variable, you must rebuild and redeploy after changing it.
+If SSO is not configured, set `NEXT_PUBLIC_DISABLE_SSO=true` in Vercel and deploy again. If the variable is omitted, the application also hides SSO by default to avoid displaying an unavailable feature. The login screen then shows only the username or email and the password. When SSO is on but the Google/Facebook sign-in cannot be opened, users see a notice with a link to this guide. Because this is a `NEXT_PUBLIC_*` variable, you must rebuild and redeploy after changing it.

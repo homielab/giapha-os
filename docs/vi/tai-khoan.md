@@ -6,6 +6,14 @@
 - Người đăng ký đầu tiên sẽ tự động có quyền **admin**.
 - Các tài khoản đăng ký sau sẽ mặc định là **member** và ở trạng thái **chờ admin duyệt**.
 
+## Tài khoản cho người không có email
+
+Quản trị viên có thể tạo tài khoản bằng **tên đăng nhập** thay cho email, ở trang Người dùng: nhập tên đăng nhập (3 đến 30 ký tự: chữ không dấu a–z, số, dấu chấm, gạch ngang hoặc gạch dưới) và mật khẩu, rồi đưa cả hai cho người thân. Họ đăng nhập bằng cách gõ tên đăng nhập vào ô "Tên đăng nhập hoặc email", trên website và trong ứng dụng; viết hoa hay viết thường đều được.
+
+- Chỉ quản trị viên tạo được tài khoản bằng tên đăng nhập; tự đăng ký vẫn cần email.
+- Không có thư nào gửi tới tài khoản bằng tên đăng nhập. Supabase lưu nó dưới dạng `<tên đăng nhập>@username.invalid`, một địa chỉ không thể nhận thư; website chỉ hiện tên đăng nhập.
+- Quản trị viên đăng nhập bằng tên đăng nhập sẽ không nhận được thư duyệt tài khoản: hãy đặt `ADMIN_NOTIFICATION_EMAIL`, hoặc giữ một quản trị viên có email thật.
+
 ## Thông báo và duyệt tài khoản mới
 
 Tài khoản mới giữ trạng thái **chờ duyệt** cho tới khi admin duyệt. Hệ thống gửi email cho admin kèm liên kết duyệt một lần, có hiệu lực 7 ngày, ngay khi tài khoản đăng nhập lần đầu:
@@ -36,4 +44,4 @@ Màn hình đăng nhập đã hỗ trợ Google và Facebook thông qua Supabase
 
 Tài khoản đăng ký bằng SSO cũng được tạo ở trạng thái **chờ admin duyệt**, giống đăng ký bằng email. Xem thêm hướng dẫn chính thức cho [Google](https://supabase.com/docs/guides/auth/social-login/auth-google) và [Facebook](https://supabase.com/docs/guides/auth/social-login/auth-facebook).
 
-Nếu chưa cấu hình SSO, đặt `NEXT_PUBLIC_DISABLE_SSO=true` trong biến môi trường của Vercel rồi deploy lại. Nếu không khai báo biến này, ứng dụng cũng mặc định ẩn SSO để tránh hiển thị chức năng chưa sẵn sàng. Khi đó màn hình đăng nhập chỉ có email và mật khẩu. Nếu đã bật SSO mà không mở được trang đăng nhập của Google/Facebook, người dùng sẽ thấy thông báo kèm link tới phần hướng dẫn này. Vì đây là biến `NEXT_PUBLIC_*`, cần build/deploy lại sau khi thay đổi.
+Nếu chưa cấu hình SSO, đặt `NEXT_PUBLIC_DISABLE_SSO=true` trong biến môi trường của Vercel rồi deploy lại. Nếu không khai báo biến này, ứng dụng cũng mặc định ẩn SSO để tránh hiển thị chức năng chưa sẵn sàng. Khi đó màn hình đăng nhập chỉ có tên đăng nhập hoặc email và mật khẩu. Nếu đã bật SSO mà không mở được trang đăng nhập của Google/Facebook, người dùng sẽ thấy thông báo kèm link tới phần hướng dẫn này. Vì đây là biến `NEXT_PUBLIC_*`, cần build/deploy lại sau khi thay đổi.

@@ -5,6 +5,7 @@ import { Trash } from 'lucide-react'
 
 import { AdminUserData, UserRole } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { accountName } from '@/utils/username'
 
 interface AdminUserRowProps {
   user: AdminUserData
@@ -48,7 +49,7 @@ function RoleSelect({
   return (
     <div className='vui-select-wrap inline-grid'>
       <select
-        aria-label={`${t('adminRole')} — ${user.email}`}
+        aria-label={`${t('adminRole')} — ${accountName(user.email)}`}
         value={user.role}
         onChange={(e) => onRoleChange(user.id, e.target.value as UserRole)}
         disabled={disabled}
@@ -145,7 +146,7 @@ export default function AdminUserRow({
     // Phones: each row is a card (email and actions, role and status, date)
     <tr className='max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:gap-y-2 max-md:p-4'>
       <td className='font-medium max-md:grow max-md:basis-[calc(100%-3.5rem)] max-md:border-0 max-md:p-0 max-md:break-all max-md:whitespace-normal'>
-        {user.email}
+        {accountName(user.email)}
       </td>
       <td className='max-md:order-2 max-md:border-0 max-md:p-0'>
         {isSelf ? (

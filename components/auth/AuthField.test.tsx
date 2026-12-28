@@ -5,7 +5,7 @@ import { AuthField } from '@/components/auth/AuthFormParts'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
 
-const render = (type: string) =>
+const render = (type: string, autoComplete = 'current-password') =>
   renderToStaticMarkup(
     <I18nContext.Provider
       value={{
@@ -18,7 +18,7 @@ const render = (type: string) =>
         id='field'
         label='Field'
         type={type}
-        autoComplete='current-password'
+        autoComplete={autoComplete}
         value='typed'
         onChange={() => {}}
       />
@@ -35,5 +35,13 @@ describe('AuthField', () => {
 
   test('other fields have no such button', () => {
     expect(render('email')).not.toContain('<button')
+  })
+
+  test('a username field is plain text that is not capitalised or corrected', () => {
+    const html = render('text', 'username')
+    expect(html).toContain('type="text"')
+    expect(html).toContain('autoComplete="username"')
+    expect(html).toContain('autoCapitalize="none"')
+    expect(html).toContain('spellCheck="false"')
   })
 })

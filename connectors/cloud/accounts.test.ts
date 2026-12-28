@@ -36,6 +36,22 @@ describe('cloud accounts: signing in', () => {
     expect(seen).toEqual([{ email: 'a@x.com', password: 'secret' }])
   })
 
+  test('a username signs in as its internal address, whatever the capitals', async () => {
+    const seen: unknown[] = []
+    const { accounts } = setup({
+      signInWithPassword: async (credentials) => {
+        seen.push(credentials)
+        return { data: { session: {} }, error: null }
+      }
+    })
+    await accounts.signIn(' BacTu ', 'secret')
+    await accounts.signIn('Lan@Example.com', 'secret')
+    expect(seen).toEqual([
+      { email: 'bactu@username.invalid', password: 'secret' },
+      { email: 'lan@example.com', password: 'secret' }
+    ])
+  })
+
   test('a refusal is answered with its code and message, not thrown', async () => {
     const { accounts } = setup({
       signInWithPassword: async () => ({
@@ -67,6 +83,24 @@ describe('cloud accounts: signing in', () => {
         options: { emailRedirectTo: 'https://x/auth/callback' }
       }
     ])
+  })
+
+  test('nobody signs up as a username account', async () => {
+    const seen: unknown[] = []
+    const { accounts } = setup({
+      signUp: async (request) => {
+        seen.push(request)
+        return { data: { session: {} }, error: null }
+      }
+    })
+    const refused = await accounts.signUp(
+      ' BacTu@Username.Invalid ',
+      'secret',
+      'https://x/auth/callback'
+    )
+    expect(refused.signedIn).toBe(false)
+    expect(refused.error?.code).toBe('email_address_invalid')
+    expect(seen).toEqual([])
   })
 
   test('signing out rejects when the server refuses', async () => {

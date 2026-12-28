@@ -6,6 +6,7 @@ import {
   getApprovalTokenExpiry,
   hashApprovalToken
 } from '@/utils/approval'
+import { accountName, mailable } from '@/utils/username'
 
 import { getAdminSupabase } from './admin'
 
@@ -53,7 +54,7 @@ function getConfiguredAdminEmails() {
 
 async function getAdminEmails(supabase: ReturnType<typeof getAdminSupabase>) {
   const configuredEmails = getConfiguredAdminEmails()
-  if (configuredEmails.length > 0) return configuredEmails
+  if (configuredEmails.length > 0) return mailable(configuredEmails)
 
   const { data: admins, error: adminsError } = await supabase
     .from('profiles')
@@ -70,9 +71,12 @@ async function getAdminEmails(supabase: ReturnType<typeof getAdminSupabase>) {
     (admins || []).map(({ id }) => supabase.auth.admin.getUserById(id))
   )
 
-  return adminUsers
-    .map(({ data }) => data.user?.email)
-    .filter((email): email is string => Boolean(email))
+  // An administrator signed in by username has no mailbox.
+  return mailable(
+    adminUsers
+      .map(({ data }) => data.user?.email)
+      .filter((email): email is string => Boolean(email))
+  )
 }
 
 // Mails the administrators when a signed-in user still waits for approval:
@@ -191,12 +195,13 @@ export async function notifyAdminOfPendingUser({
   }
 
   const approveUrl = `${appUrl}/api/admin/approve/${token}`
-  const safeEmail = escapeHtml(email)
+  const name = accountName(email)
+  const safeEmail = escapeHtml(name)
   const t = (
     key: Parameters<typeof translate>[1],
     values?: Record<string, string | number>
   ) => translate(defaultLocale, key, values)
-  const subject = t('approvalEmailSubject', { email })
+  const subject = t('approvalEmailSubject', { email: name })
   const html = `
     <div style="font-family:Arial,sans-serif;line-height:1.6;color:#292524;max-width:640px">
       <h2 style="color:#b45309">${escapeHtml(t('approvalEmailTitle'))}</h2>
@@ -210,7 +215,7 @@ export async function notifyAdminOfPendingUser({
       <p style="color:#78716c;font-size:13px">${escapeHtml(t('approvalEmailExpiry', { days: APPROVAL_TOKEN_TTL_DAYS }))}</p>
     </div>
   `
-  const text = t('approvalEmailText', { email, url: approveUrl })
+  const text = t('approvalEmailText', { email: name, url: approveUrl })
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',

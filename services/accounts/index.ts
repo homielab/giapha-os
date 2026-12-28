@@ -7,6 +7,7 @@ import {
   type UserAdminAction,
   type UserAdminDatabaseError
 } from '@/utils/userAdminErrors'
+import { isUsernameAccount, newAccountName } from '@/utils/username'
 
 /** The same minimum as `admin_create_user` in docs/schema.sql and the form. */
 export const MIN_PASSWORD_LENGTH = 8
@@ -14,6 +15,8 @@ export const MIN_PASSWORD_LENGTH = 8
 /** `error`: the message to show, `null` when the change was made. */
 export interface AccountChangeResult {
   error: TranslationKey | null
+  /** With `usernameInvalidTry`: the username to offer instead. */
+  suggestion?: string
 }
 
 /** What the "add a user" form holds, as typed. */
@@ -88,12 +91,24 @@ export async function createAccount(
     return { error: 'userAdminPasswordTooShort' }
   }
 
-  return change(accounts, 'create', (source) =>
-    source.create({
-      email,
+  const name = newAccountName(email)
+  if ('error' in name) return name
+
+  const result = await change(accounts, 'create', async (source) => {
+    // Older accounts are kept as they were typed, and the database tells
+    // "Lan@Example.com" from "lan@example.com": the same person must not get two.
+    const existing = await source.list()
+    if (existing.some((user) => user.email?.toLowerCase() === name.email)) {
+      throw { code: 'unique', message: 'This account already exists.' }
+    }
+    await source.create({
+      email: name.email,
       password,
       role: role as UserRole,
       active: input.active
     })
-  )
+  })
+  return result.error === 'userAdminEmailTaken' && isUsernameAccount(name.email)
+    ? { error: 'usernameTaken' }
+    : result
 }

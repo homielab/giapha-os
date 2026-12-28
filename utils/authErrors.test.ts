@@ -39,11 +39,8 @@ describe('authErrorKey', () => {
   })
 
   test('has Vietnamese and English text', () => {
-    expect(translate('vi', authErrorKey({ code: 'invalid_credentials' }))).toBe(
-      'Email hoặc mật khẩu không đúng.'
-    )
-    expect(translate('en', 'unexpectedError')).toBe(
-      'An unexpected error occurred'
-    )
+    const key = authErrorKey({ code: 'invalid_credentials' })
+    expect(translate('vi', key)).toContain('mật khẩu')
+    expect(translate('en', key)).toContain('password')
   })
 })

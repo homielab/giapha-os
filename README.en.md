@@ -20,14 +20,14 @@ There are two ways to use Gia Pha OS. "The app" is installed on a computer or a 
 | --------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | Where the data is     | In a folder on your own device                                           | On a server your family set up and runs itself                                                  |
 | Who can read and edit | Whoever uses that device                                                 | The whole family, each person with an account that may read or edit                             |
-| Account               | None                                                                     | Email and password, approved by your family's administrator                                     |
+| Account               | None                                                                     | Email (or a username) and password, approved by your family's administrator                     |
 | Internet              | Not needed                                                               | Needed                                                                                          |
 | Getting started       | Name the tree and start right away                                       | Someone in the family sets up the web version first ([Installation](docs/en/install.md))        |
 | Backups               | You save backups to a file; the app reminds you when it has been a while | Whoever runs the family's server takes care of them; administrators can still download a backup |
 
 - **The app** is made for Windows and Mac; iPhone, iPad and Android are coming soon. [Download the app](https://github.com/homielab/giapha-os/releases/latest): the `.dmg` file for a Mac, `setup.exe` for Windows 10 and 11. The Windows installer is not signed, so Windows shows a warning when you open it: choose "More info", then "Run anyway".
 - **The web** is what the rest of this document covers: installed once for the whole family, and everyone signs in with a browser.
-- **The app can also open your family's shared tree**: choose "Connect" on the app's start screen, type the address of the family's website (the one you open in your browser), check the name it shows, then sign in with your usual email and password. Rights are the same as on the web. Google and Facebook sign-in, setup and upgrades stay on the website.
+- **The app can also open your family's shared tree**: choose "Connect" on the app's start screen, type the address of the family's website (the one you open in your browser), check the name it shows, then sign in with your usual email or username and password. Rights are the same as on the web. Google and Facebook sign-in, setup and upgrades stay on the website.
 - The two ways do not sync with each other: a tree on a device and a family's shared tree are separate sets of data. To move data from one to the other, back up on one side and restore on the other.
 - The app sends your family data nowhere: [PRIVACY.md](PRIVACY.md).
 

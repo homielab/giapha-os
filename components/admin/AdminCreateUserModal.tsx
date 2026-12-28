@@ -45,17 +45,24 @@ export default function AdminCreateUserModal({
           <div className='space-y-4'>
             <div className='vui-field'>
               <label htmlFor='admin-create-email' className='vui-label'>
-                {t('adminEmail')} <span className='vui-required'>*</span>
+                {t('usernameOrEmail')} <span className='vui-required'>*</span>
               </label>
               <input
                 id='admin-create-email'
                 data-autofocus
-                type='email'
+                type='text'
                 name='email'
                 required
+                autoComplete='off'
+                autoCapitalize='none'
+                spellCheck={false}
+                aria-describedby='admin-create-email-hint'
                 className='vui-input w-full'
-                placeholder='email@example.com'
+                placeholder='bactu'
               />
+              <p id='admin-create-email-hint' className='vui-hint'>
+                {t('adminUsernameHint')}
+              </p>
             </div>
 
             <div className='vui-field'>

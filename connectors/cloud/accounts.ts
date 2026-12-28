@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { AdminUserData } from '@/core/types'
+import { isUsernameAccount, toAccountEmail } from '@/utils/username'
 
 import type { AccountFailure, Accounts } from '../types'
 import { toConnectorError } from './errors'
@@ -23,9 +24,10 @@ export function createCloudAccounts(client: SupabaseClient): Accounts {
   }
 
   return {
+    // `email` is what was typed in a sign-in form: a username or an e-mail.
     async signIn(email, password) {
       const { data, error } = await client.auth.signInWithPassword({
-        email,
+        email: toAccountEmail(email),
         password
       })
       return {
@@ -34,6 +36,16 @@ export function createCloudAccounts(client: SupabaseClient): Accounts {
       }
     },
     async signUp(email, password, confirmUrl) {
+      // Usernames are the administrator's to give: nobody signs up as one.
+      if (isUsernameAccount(email.trim())) {
+        return {
+          signedIn: false,
+          error: {
+            code: 'email_address_invalid',
+            message: 'Email address is invalid'
+          }
+        }
+      }
       const { data, error } = await client.auth.signUp({
         email,
         password,

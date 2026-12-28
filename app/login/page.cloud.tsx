@@ -1,13 +1,14 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { ArrowLeft, Info, KeyRound, Mail } from 'lucide-react'
+import { ArrowLeft, Info, KeyRound } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState, useSyncExternalStore } from 'react'
 
 import config from '@/app/config'
 import {
+  AccountField,
   AuthAlerts,
   AuthField,
   AuthModeToggle,
@@ -226,14 +227,8 @@ export default function LoginPage() {
 
           <form className='space-y-5' onSubmit={handleSubmit}>
             <div className='space-y-4'>
-              <AuthField
-                id='email-address'
-                label='Email'
-                icon={<Mail className='size-5' />}
-                type='email'
-                autoComplete='email'
-                required
-                placeholder='name@example.com'
+              <AccountField
+                isLogin={isLogin}
                 value={email}
                 onChange={setEmail}
               />

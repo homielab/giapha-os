@@ -153,6 +153,19 @@ describe('notifyAdminOfPendingUser recipients', () => {
     ])
   })
 
+  test('never mails an administrator who signs in with a username', async () => {
+    adminEmailsById = { a1: 'one@example.com', a2: 'bactu@username.invalid' }
+    await notifyAdminOfPendingUser(user)
+    expect(sent[0].body.to).toEqual(['one@example.com'])
+
+    adminEmailsById = { a1: 'bactu@username.invalid', a2: null }
+    sent.length = 0
+    expect((await notifyAdminOfPendingUser(user)).reason).toBe(
+      'missing_admin_email'
+    )
+    expect(sent).toEqual([])
+  })
+
   test('reports when there is nobody to notify', async () => {
     adminEmailsById = { a1: null, a2: null }
     expect(await notifyAdminOfPendingUser(user)).toEqual({

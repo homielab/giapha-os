@@ -1,10 +1,11 @@
 'use client'
 
-import { KeyRound, Mail } from 'lucide-react'
+import { KeyRound } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 
 import {
+  AccountField,
   AuthAlerts,
   AuthField,
   AuthModeToggle,
@@ -17,7 +18,7 @@ import { useI18n } from '@/lib/i18n/useI18n'
 import { authErrorKey } from '@/utils/authErrors'
 
 /**
- * Signs in to a family's site from the app, with email and password, or creates an
+ * Signs in to a family's site from the app, with a username or an email and the password, or creates an
  * account there. The password goes to the site's own Supabase and is not kept; once
  * signed in the site joins "My family trees" and its dashboard opens.
  */
@@ -83,17 +84,7 @@ export default function ConnectLogin({ source }: { source: CloudSource }) {
         {isLogin ? t('connectLoginDescription') : t('connectSignUpDescription')}
       </p>
       <div className='space-y-4'>
-        <AuthField
-          id='email-address'
-          label='Email'
-          icon={<Mail className='size-5' />}
-          type='email'
-          autoComplete='email'
-          required
-          placeholder='name@example.com'
-          value={email}
-          onChange={setEmail}
-        />
+        <AccountField isLogin={isLogin} value={email} onChange={setEmail} />
         <AuthField
           id='password'
           label={t('password')}

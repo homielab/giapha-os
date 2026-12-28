@@ -10,11 +10,18 @@ import {
 } from './index'
 
 // The administrator's half of a data source's accounts; `failure` is what it rejects with.
-function stubAccounts(failure?: { code?: string; message: string }) {
+function stubAccounts(
+  failure?: { code?: string; message: string },
+  existing: string[] = []
+) {
   const answer = async () => {
     if (failure) throw failure
   }
   const calls = {
+    list: mock(async () => {
+      if (failure) throw failure
+      return existing.map((email) => ({ email }))
+    }),
     create: mock(answer),
     setRole: mock(answer),
     setActive: mock(answer),
@@ -50,6 +57,50 @@ describe('account changes', () => {
       role: 'member',
       active: true
     })
+  })
+
+  test('a username becomes an internal address; a bad one is refused with a suggestion', async () => {
+    const { accounts, calls } = stubAccounts()
+    expect(
+      await createAccount(accounts, { ...form, email: 'BacTu', active: true })
+    ).toEqual({ error: null })
+    expect(calls.create).toHaveBeenCalledWith({
+      email: 'bactu@username.invalid',
+      password: form.password,
+      role: 'member',
+      active: true
+    })
+    expect(
+      await createAccount(accounts, { ...form, email: 'bác Tú', active: true })
+    ).toEqual({ error: 'usernameInvalidTry', suggestion: 'bactu' })
+  })
+
+  test('a taken username says so, a taken e-mail as before', async () => {
+    const { accounts } = stubAccounts({ code: '23505', message: 'duplicate' })
+    expect(
+      await createAccount(accounts, { ...form, email: 'bactu', active: true })
+    ).toEqual({ error: 'usernameTaken' })
+    expect(await createAccount(accounts, { ...form, active: true })).toEqual({
+      error: 'userAdminEmailTaken'
+    })
+  })
+
+  test('an account that exists in other capitals is not created again', async () => {
+    const { accounts, calls } = stubAccounts(undefined, [
+      'Lan@Example.com',
+      'BacTu@username.invalid'
+    ])
+    expect(
+      await createAccount(accounts, {
+        ...form,
+        email: 'lan@example.com',
+        active: true
+      })
+    ).toEqual({ error: 'userAdminEmailTaken' })
+    expect(
+      await createAccount(accounts, { ...form, email: 'bactu', active: true })
+    ).toEqual({ error: 'usernameTaken' })
+    expect(calls.create).not.toHaveBeenCalled()
   })
 
   test('answer access denied on a data source without accounts', async () => {
