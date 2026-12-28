@@ -9,13 +9,13 @@ import { isOutsidePopup, shouldClosePopupOnKey } from '@/utils/popupMenu'
  *
  * Attach `containerRef` to the element wrapping the button and the panel,
  * `buttonRef` to the button, spread `buttonProps` on the button and give the
- * panel `id={menuId}`.
+ * panel `id={menuId}`. `defaultOpen` starts with the panel shown.
  */
 export function usePopupMenu<
   C extends HTMLElement = HTMLDivElement,
   B extends HTMLElement = HTMLButtonElement
->() {
-  const [isOpen, setIsOpen] = useState(false)
+>(defaultOpen = false) {
+  const [isOpen, setIsOpen] = useState(defaultOpen)
   const containerRef = useRef<C>(null)
   const buttonRef = useRef<B>(null)
   const menuId = useId()
