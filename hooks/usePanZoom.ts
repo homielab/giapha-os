@@ -16,7 +16,13 @@ import {
   pointerDistance,
   pointerMidpoint
 } from '@/utils/pinchZoom'
-import { scrollAfterZoomAround, treeKeyAction } from '@/utils/treeKeyboard'
+import {
+  pagePointer,
+  pageScrollAfterZoom,
+  scrollAfterZoomAround,
+  treeKeyAction,
+  type PagePointer
+} from '@/utils/treeKeyboard'
 
 export function usePanZoom(
   containerRef: React.RefObject<HTMLDivElement | null>
@@ -36,6 +42,9 @@ export function usePanZoom(
   const touchesRef = useRef(new Map<number, Point>())
   const pinchRef = useRef<PinchStart | null>(null)
   const pendingScrollRef = useRef<{ left: number; top: number } | null>(null)
+  // Set by a wheel zoom only: when the tree is shown at its full height the page
+  // scrolls, not the frame, so the page has to follow the pointer.
+  const pagePointerRef = useRef<PagePointer | null>(null)
 
   // Zoom to `next` keeping the content under `anchor` (container pixels;
   // default: the centre of the viewport) where it is on screen. Several zooms
@@ -80,11 +89,20 @@ export function usePanZoom(
   useLayoutEffect(() => {
     scaleRef.current = scale
     const pending = pendingScrollRef.current
+    const pointer = pagePointerRef.current
+    pagePointerRef.current = null
     const el = containerRef.current
     if (!pending || !el) return
     pendingScrollRef.current = null
     el.scrollLeft = pending.left
     el.scrollTop = pending.top
+    if (pointer && el.scrollHeight <= el.clientHeight) {
+      const { top } = el.getBoundingClientRect()
+      window.scrollBy({
+        top: pageScrollAfterZoom(pointer, scale, top),
+        behavior: 'instant'
+      })
+    }
   }, [scale, containerRef])
 
   useEffect(() => {
@@ -97,7 +115,16 @@ export function usePanZoom(
       if (!e.ctrlKey && !e.metaKey) return
       e.preventDefault()
       const rect = el.getBoundingClientRect()
-      zoomTo(clampScale(scaleRef.current * Math.exp(-e.deltaY * 0.01)), {
+      const current = scaleRef.current
+      const next = clampScale(current * Math.exp(-e.deltaY * 0.01))
+      if (next === current) return
+      pagePointerRef.current = pagePointer(
+        e.clientY,
+        current,
+        { top: rect.top, scrollTop: el.scrollTop },
+        pagePointerRef.current
+      )
+      zoomTo(next, {
         x: e.clientX - rect.left,
         y: e.clientY - rect.top
       })

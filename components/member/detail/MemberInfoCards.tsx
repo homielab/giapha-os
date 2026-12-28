@@ -32,7 +32,7 @@ function BirthCard({ person }: { person: Person }) {
   const { t } = useI18n()
   return (
     <m.div variants={itemVariants} className='vui-card p-4'>
-      <div className='mb-2 flex items-center justify-between'>
+      <div className='mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1'>
         <div className='flex items-center gap-2'>
           <span
             className='size-2 rounded-full bg-success'
@@ -41,7 +41,7 @@ function BirthCard({ person }: { person: Person }) {
             {t('birth')}
           </h3>
         </div>
-        <div className='flex items-center gap-1'>
+        <div className='flex flex-wrap items-center gap-1'>
           {person.birth_year &&
             getZodiacAnimal(
               person.birth_year,

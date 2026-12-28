@@ -63,3 +63,36 @@ export function scrollAfterZoomAround(
   if (from <= 0) return scroll
   return Math.max(0, ((scroll + anchor) * to) / from - anchor)
 }
+
+/** The pointer of a wheel zoom, along the vertical axis. */
+export interface PagePointer {
+  /** Where it is in the window. */
+  clientY: number
+  /** The point of the tree under it, in px of the tree at scale 1. */
+  contentY: number
+}
+
+/**
+ * The pointer of the next wheel event. `pending` is a pointer whose zoom is not on
+ * screen yet: the frame can't be measured then, so the new one is found from it.
+ */
+export function pagePointer(
+  clientY: number,
+  scale: number,
+  frame: { top: number; scrollTop: number },
+  pending: PagePointer | null
+): PagePointer {
+  const contentY = pending
+    ? pending.contentY + (clientY - pending.clientY) / scale
+    : (clientY - frame.top + frame.scrollTop) / scale
+  return { clientY, contentY }
+}
+
+/** How far the page must scroll to put the point back under the pointer. */
+export function pageScrollAfterZoom(
+  { clientY, contentY }: PagePointer,
+  scale: number,
+  frameTop: number
+): number {
+  return frameTop + contentY * scale - clientY
+}

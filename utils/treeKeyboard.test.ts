@@ -3,6 +3,8 @@ import { describe, expect, test } from 'bun:test'
 import { MAX_SCALE, MIN_SCALE } from './pinchZoom'
 import {
   KEYBOARD_SCROLL_STEP,
+  pagePointer,
+  pageScrollAfterZoom,
   scrollAfterZoomAround,
   treeKeyAction
 } from './treeKeyboard'
@@ -107,5 +109,30 @@ describe('scrollAfterZoomAround', () => {
 
   test('is unchanged for an invalid starting scale', () => {
     expect(scrollAfterZoomAround(50, 400, 0, 1)).toBe(50)
+  })
+})
+
+describe('pageScrollAfterZoom', () => {
+  // The page scrolls: the frame moves with it, the frame's own scroll stays 0.
+  const zoomAt = (clientY: number, from: number, to: number, top: number) =>
+    pageScrollAfterZoom(
+      pagePointer(clientY, from, { top, scrollTop: 0 }, null),
+      to,
+      top
+    )
+
+  test('scrolls the page by what the point under the pointer moved', () => {
+    // 400 px below the frame's top at scale 1, 800 px at scale 2.
+    expect(zoomAt(300, 1, 2, -100)).toBe(400)
+    expect(zoomAt(300, 2, 1, -100)).toBe(-200)
+    expect(zoomAt(300, 1, 1, -100)).toBe(0)
+  })
+
+  test('wheel events before the next render add up, also when the pointer moves', () => {
+    const frame = { top: -100, scrollTop: 0 }
+    const first = pagePointer(300, 1, frame, null)
+    // At scale 2 with the first point held at 300, 20 px lower is 10 px of tree.
+    const second = pagePointer(320, 2, frame, first)
+    expect(second).toEqual({ clientY: 320, contentY: 410 })
   })
 })

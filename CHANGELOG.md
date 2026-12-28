@@ -39,6 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Editing a member who has a phone number, job or address saves again, instead of saying that someone else had changed them.
 - Tree, mind map and bubble map: a PDF made in the dark theme has clear, dark names, and the export menu stays inside the screen.
+- Family tree: zooming with Ctrl/⌘ and the mouse wheel keeps the person under the pointer in place, also when the whole page scrolls.
+- Printing a member's page no longer cuts off the zodiac sign next to the birth date.
 
 ## [2.12.0] - 2026-12-23
 
