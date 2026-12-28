@@ -22,7 +22,9 @@ export const STATS_PERSON_COLUMNS = [
   'death_year',
   'death_month',
   'death_day',
-  'full_name'
+  'full_name',
+  'avatar_url',
+  'updated_at'
 ] as const satisfies readonly (keyof PersonRow)[]
 
 /** Relationship columns the stats need (only marriages are counted). */
@@ -47,6 +49,8 @@ export type StatsPerson = Pick<
   | 'death_month'
   | 'death_day'
   | 'full_name'
+  | 'avatar_url'
+  | 'updated_at'
 >
 
 export type StatsRelationship = Pick<
@@ -72,11 +76,17 @@ export interface FamilyStatsResult {
   lifespan: LifespanStats
 }
 
-export interface LifespanPerson {
-  id: string
+export interface LifespanPerson extends Pick<
+  StatsPerson,
+  'id' | 'gender' | 'avatar_url' | 'updated_at'
+> {
   name: string
   age: number
 }
+
+/** A count as a whole percent of the family; 0 for an empty family. */
+export const percentOf = (count: number, total: number) =>
+  total > 0 ? Math.round((count / total) * 100) : 0
 
 export interface LifespanStats {
   /** Deceased people with both a birth and a death year. */
@@ -93,6 +103,15 @@ export interface LifespanStats {
 const MAX_LIVING_AGE = 120
 
 const round1 = (n: number) => Math.round(n * 10) / 10
+
+const lifespanPerson = (p: StatsPerson, age: number): LifespanPerson => ({
+  id: p.id,
+  name: p.full_name,
+  age,
+  gender: p.gender,
+  avatar_url: p.avatar_url,
+  updated_at: p.updated_at
+})
 
 export function computeLifespan(
   persons: StatsPerson[],
@@ -120,7 +139,7 @@ export function computeLifespan(
       sum += result.age
       counted++
       if (!longestLived || result.age > longestLived.age) {
-        longestLived = { id: p.id, name: p.full_name, age: result.age }
+        longestLived = lifespanPerson(p, result.age)
       }
       const decade = Math.floor(p.birth_year / 10) * 10
       const d = decades.get(decade) ?? { sum: 0, count: 0 }
@@ -140,7 +159,7 @@ export function computeLifespan(
       )
       if (!result || result.age < 0 || result.age > MAX_LIVING_AGE) continue
       if (!oldestLiving || result.age > oldestLiving.age) {
-        oldestLiving = { id: p.id, name: p.full_name, age: result.age }
+        oldestLiving = lifespanPerson(p, result.age)
       }
     }
   }

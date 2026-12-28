@@ -26,6 +26,8 @@ function person(
     death_month: null,
     death_day: null,
     full_name: id,
+    avatar_url: null,
+    updated_at: '',
     ...extra
   }
 }
@@ -199,8 +201,8 @@ describe('computeLifespan', () => {
   })
 
   test('longest-lived and oldest living', () => {
-    expect(s.longestLived).toEqual({ id: 'b', name: 'b', age: 95 })
-    expect(s.oldestLiving).toEqual({ id: 'f', name: 'f', age: 86 })
+    expect(s.longestLived).toMatchObject({ id: 'b', name: 'b', age: 95 })
+    expect(s.oldestLiving).toMatchObject({ id: 'f', name: 'f', age: 86 })
   })
 
   test('average by birth decade, ascending', () => {
