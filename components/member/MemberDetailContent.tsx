@@ -16,6 +16,7 @@ import MemberNotesSection from '@/components/member/detail/MemberNotesSection'
 import MemberPrivateInfo from '@/components/member/detail/MemberPrivateInfo'
 import MemberAvatarUrl from '@/components/member/MemberAvatarUrl'
 import RelationshipManager from '@/components/relationship/RelationshipManager'
+import { withPrivateDetails } from '@/core/members/privateDetails'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -39,8 +40,8 @@ export default function MemberDetailContent({
     setRelStats(stats)
   }, [])
 
-  const fullPerson = { ...person, ...privateData }
-  const note = (fullPerson.note as string) || ''
+  const fullPerson = withPrivateDetails(person, privateData)
+  const note = fullPerson.note || ''
 
   const isDeceased =
     person.is_deceased ||

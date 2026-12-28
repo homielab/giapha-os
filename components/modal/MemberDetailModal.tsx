@@ -21,6 +21,7 @@ import {
 } from '@/components/modal/MemberDetailModalPanels'
 import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
 import { useMemberListView } from '@/context/useMemberListView'
+import { withPrivateDetails } from '@/core/members/privateDetails'
 import { Person } from '@/core/types'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useConnector } from '@/lib/data/ConnectorProvider'
@@ -328,7 +329,7 @@ export default function MemberDetailModal() {
 
   // initialData for MemberForm — merge public + private
   const formInitialData = shownPerson
-    ? { ...shownPerson, ...(privateData ?? {}) }
+    ? withPrivateDetails(shownPerson, privateData)
     : undefined
 
   return (

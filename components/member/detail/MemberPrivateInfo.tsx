@@ -4,11 +4,12 @@ import { m } from 'framer-motion'
 import { Briefcase, Lock, MapPin, Phone } from 'lucide-react'
 
 import { itemVariants } from '@/components/member/detail/memberDetailShared'
+import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface MemberPrivateInfoProps {
   isAdmin: boolean
-  fullPerson: Record<string, unknown>
+  fullPerson: Person
 }
 
 export default function MemberPrivateInfo({
@@ -31,7 +32,7 @@ export default function MemberPrivateInfo({
                 {t('phoneNumber')}
               </dt>
               <dd className='rounded-md bg-ink/5 px-3 py-2 font-medium text-ink'>
-                {(fullPerson.phone_number as string) || (
+                {fullPerson.phone_number || (
                   <span className='font-normal text-ink-muted'>
                     {t('notUpdated')}
                   </span>
@@ -44,7 +45,7 @@ export default function MemberPrivateInfo({
                 {t('occupation')}
               </dt>
               <dd className='rounded-md bg-ink/5 px-3 py-2 font-medium text-ink'>
-                {(fullPerson.occupation as string) || (
+                {fullPerson.occupation || (
                   <span className='font-normal text-ink-muted'>
                     {t('notUpdated')}
                   </span>
@@ -57,7 +58,7 @@ export default function MemberPrivateInfo({
                 {t('currentResidence')}
               </dt>
               <dd className='rounded-md bg-ink/5 px-3 py-2 font-medium text-ink'>
-                {(fullPerson.current_residence as string) || (
+                {fullPerson.current_residence || (
                   <span className='font-normal text-ink-muted'>
                     {t('notUpdated')}
                   </span>

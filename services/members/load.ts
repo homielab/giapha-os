@@ -1,4 +1,5 @@
 import type { Connector, Gateway } from '@/connectors'
+import { withPrivateDetails } from '@/core/members/privateDetails'
 import type { Person } from '@/core/types'
 import { personsRepository, privateDetailsRepository } from '@/repositories'
 
@@ -37,5 +38,5 @@ export async function loadMemberForEdit(
     withPrivate ? privateDetailsRepository(gateway).get(id) : null
   ])
   if (!person) return null
-  return { ...person, ...privateData } as Person
+  return withPrivateDetails(person as Person, privateData)
 }
