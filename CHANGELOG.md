@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Login page: tidier, with one clear Log in button, no notice about sign-in methods your site doesn't use, and error messages you can select and copy.
 - A member's page on phones: the buttons fit on one row, with Print and Delete tucked into a "⋯" menu, away from a hurried thumb.
 - Lineage order: numbering a family again by birth date is now a choice of its own, off until you turn it on.
+- Lineage order says in one line what it does and has one "Preview changes" button; how it works is under "Details", in plain words.
 
 ### Fixed
 

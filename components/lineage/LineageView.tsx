@@ -1,6 +1,5 @@
 'use client'
 
-import { Baby, HeartHandshake, Network } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
@@ -24,6 +23,50 @@ export default function LineageView() {
   return session.isAdmin ? <LineageTools /> : null
 }
 
+/** What the tool does, one group of short sentences per column it fills. */
+const RULES = [
+  {
+    title: 'lineageRulesGenerationTitle',
+    rules: ['lineageRuleGenerationRoots', 'lineageRuleGenerationInLaw']
+  },
+  {
+    title: 'lineageRulesOrderTitle',
+    rules: [
+      'lineageRuleOrderKept',
+      'lineageRuleOrderFilled',
+      'lineageRuleOrderOpen',
+      'lineageRuleOrderInLaw'
+    ]
+  },
+  {
+    title: 'lineageRulesInLawTitle',
+    rules: ['lineageRuleInLawWho', 'lineageRuleInLawTag']
+  }
+] as const
+
+function LineageRules() {
+  const { t } = useI18n()
+  return (
+    <details className='vui-collapsible mt-1 max-w-2xl'>
+      <summary className='vui-collapsible-trigger text-sm'>
+        {t('lineageDetails')}
+      </summary>
+      <div className='space-y-3 pb-2 text-sm text-ink-muted'>
+        {RULES.map((group) => (
+          <section key={group.title}>
+            <h2 className='font-semibold text-ink'>{t(group.title)}</h2>
+            <ul className='mt-1 list-disc space-y-1 pl-5'>
+              {group.rules.map((rule) => (
+                <li key={rule}>{t(rule)}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </details>
+  )
+}
+
 function LineageTools() {
   const { t } = useI18n()
   const { data, error } = useData(familyTree)
@@ -45,6 +88,7 @@ function LineageTools() {
           <p className='mt-2 max-w-2xl text-sm text-ink-muted'>
             {t('lineagePageDescription')}
           </p>
+          <LineageRules />
           <p className='mt-3 text-sm print:hidden'>
             <Link
               href='/dashboard/lineage/book'
@@ -52,56 +96,6 @@ function LineageTools() {
               {t('lineageBookOpen')} →
             </Link>
           </p>
-        </div>
-
-        {/* Info cards */}
-        <div className='mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2'>
-          <div className='vui-card p-5'>
-            <div className='flex items-start gap-3'>
-              <Network
-                className='mt-0.5 size-4 shrink-0 text-primary'
-                aria-hidden='true'
-              />
-              <div>
-                <h3 className='mb-1 text-base font-semibold text-ink'>
-                  {t('lineageGenerationCardTitle')}
-                </h3>
-                <p className='text-sm leading-relaxed text-ink-muted'>
-                  {t('lineageGenerationCardText')}
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className='vui-card flex flex-col gap-4 p-5'>
-            <div className='flex items-start gap-3'>
-              <Baby
-                className='mt-0.5 size-4 shrink-0 text-primary'
-                aria-hidden='true'
-              />
-              <div>
-                <h3 className='mb-1 text-base font-semibold text-ink'>
-                  {t('lineageBirthOrderCardTitle')}
-                </h3>
-                <p className='text-sm leading-relaxed text-ink-muted'>
-                  {t('lineageBirthOrderCardText')}
-                </p>
-              </div>
-            </div>
-            <div className='flex items-start gap-3'>
-              <HeartHandshake
-                className='mt-0.5 size-4 shrink-0 text-primary'
-                aria-hidden='true'
-              />
-              <div>
-                <h3 className='mb-1 text-base font-semibold text-ink'>
-                  {t('lineageInLawCardTitle')}
-                </h3>
-                <p className='text-sm leading-relaxed text-ink-muted'>
-                  {t('lineageInLawCardText')}
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Manager */}

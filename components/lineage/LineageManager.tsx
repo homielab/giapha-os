@@ -49,7 +49,7 @@ function LineageActionButtons({
         ) : (
           <Sparkles className='size-4' aria-hidden='true' />
         )}
-        {computing ? t('calculating') : t('calculate')}
+        {computing ? t('lineagePreviewing') : t('lineagePreview')}
       </button>
 
       {hasChanges && (

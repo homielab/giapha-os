@@ -206,7 +206,7 @@ export const messages = {
       'Chọn hai thành viên để tự động tính cách gọi theo quan hệ gia phả',
     lineagePageTitle: 'Thứ tự gia phả',
     lineagePageDescription:
-      'Tính thế hệ, điền thứ tự sinh còn trống và xác định Dâu/Rể cho tất cả thành viên. Thứ tự sinh bạn đã nhập được giữ nguyên. Xem trước rồi mới áp dụng.',
+      'Tự điền đời, thứ tự con và dâu/rể cho cả gia phả. Bạn xem trước rồi mới lưu.',
     familyIntroTitle: 'Giới thiệu dòng họ',
     familyIntroDescription: 'Nguồn gốc, lịch sử và truyền thống của dòng họ.',
     familyIntroDescriptionShort: 'Nguồn gốc, lịch sử và truyền thống dòng họ',
@@ -274,12 +274,22 @@ export const messages = {
     lineageBookAdopted: '(con nuôi)',
     lineageBookOtherNames: 'Tên khác: {names}',
     lineageBookEmpty: 'Chưa có thành viên nào.',
-    lineageGenerationCardTitle: 'Thế hệ (Generation)',
-    lineageGenerationCardText:
-      'Dùng thuật toán BFS từ các tổ tiên gốc (người chưa có thông tin bố/mẹ trong hệ thống). Tổ tiên = Đời 1, con = Đời 2, cháu = Đời 3... Con dâu/rể kế thừa đời của người bạn đời.',
-    lineageBirthOrderCardTitle: 'Thứ tự sinh (Birth Order)',
-    lineageBirthOrderCardText:
-      'Số đã nhập được giữ nguyên. Ai chưa có số thì được điền theo ngày sinh trong hàng anh chị em; ngày sinh chưa đủ để biết thứ tự thì để trống và liệt kê để bạn nhập. Con dâu/rể không được tính thứ tự.',
+    lineageDetails: 'Chi tiết',
+    lineageRulesGenerationTitle: 'Đời',
+    lineageRuleGenerationRoots:
+      'Người chưa ghi cha mẹ trong gia phả là đời 1. Con của họ là đời 2, cháu là đời 3, cứ thế tiếp xuống.',
+    lineageRuleGenerationInLaw: 'Dâu, rể cùng đời với vợ hoặc chồng mình.',
+    lineageRulesOrderTitle: 'Thứ tự con',
+    lineageRuleOrderKept: 'Số bạn đã nhập được giữ nguyên.',
+    lineageRuleOrderFilled:
+      'Ai chưa có số thì được điền theo ngày sinh, so với anh chị em trong nhà.',
+    lineageRuleOrderOpen:
+      'Ngày sinh chưa đủ để biết thứ tự thì để trống. Những người đó được liệt kê để bạn tự nhập.',
+    lineageRuleOrderInLaw: 'Dâu, rể không có thứ tự con.',
+    lineageRulesInLawTitle: 'Dâu, rể',
+    lineageRuleInLawWho:
+      'Người có vợ hoặc chồng trong gia phả nhưng chưa ghi cha mẹ được tính là dâu hoặc rể.',
+    lineageRuleInLawTag: 'Nhờ vậy danh sách thành viên ghi đúng ai là dâu, rể.',
     lineageRenumber: 'Đánh số lại theo ngày sinh',
     lineageRenumberHint:
       'Thay cả số đã nhập, chỉ ở gia đình mà mọi người con đều có ngày sinh đủ để xếp thứ tự và có cùng cha mẹ đã ghi trong gia phả. Các gia đình khác giữ nguyên.',
@@ -287,9 +297,6 @@ export const messages = {
     lineageOpenOrdersTitle_one: 'Cần bạn nhập thứ tự sinh: {count} người',
     lineageOpenOrdersHint:
       'Ngày sinh hiện có chưa đủ để biết thứ tự của những người này. Bấm vào tên để mở hồ sơ và nhập số.',
-    lineageInLawCardTitle: 'Dâu / Rể (In-Law Status)',
-    lineageInLawCardText:
-      'Tự động xác định là dâu/rể nếu thành viên có vợ/chồng trong hệ thống nhưng không có thông tin bố/mẹ. Giúp hiển thị đúng thẻ phân loại ngoài danh sách.',
     unknownGeneration: 'Chưa xác định đời',
     generationOf: 'Đời thứ {generation}',
     childOf: 'Con của: {parents}',
@@ -495,16 +502,15 @@ export const messages = {
       'Có lỗi xảy ra khi cập nhật một số thế hệ sau.',
     generationTransactionError: 'không có thay đổi nào được lưu ({error})',
     generationUpgradeDatabase:
-      'Database chưa được nâng cấp nên thế hệ được cập nhật từng người một, không trong một giao dịch (lỗi giữa chừng có thể để lại thế hệ cập nhật dở). Hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade).',
-    lineageTransactionError: 'Chưa áp dụng thay đổi nào: {error}',
+      'Trang web chưa được nâng cấp nên đời được lưu từng người một; nếu có lỗi giữa chừng, có thể chỉ một phần được lưu. Hãy nâng cấp ở trang Nâng cấp hệ thống (/dashboard/upgrade).',
+    lineageTransactionError: 'Chưa lưu thay đổi nào: {error}',
     lineagePartialUpdateError:
       'Không cập nhật được {failed}/{total} thành viên ({error}); các thành viên còn lại đã được lưu.',
-    calculating: 'Đang tính...',
-    calculate: 'Tính toán',
+    lineagePreviewing: 'Đang tính...',
+    lineagePreview: 'Xem trước thay đổi',
     updating: 'Đang cập nhật...',
-    applyChangesCount: 'Áp dụng ({count} thay đổi)',
-    lineageApplied:
-      'Đã áp dụng thành công {count} thay đổi! Tải lại trang để xem kết quả.',
+    applyChangesCount: 'Lưu {count} thay đổi',
+    lineageApplied: 'Đã lưu {count} thay đổi. Tải lại trang để xem kết quả.',
     membersWillUpdate: 'thành viên sẽ được cập nhật',
     total: 'tổng',
     name: 'Tên',
@@ -1751,7 +1757,7 @@ export const messages = {
       'Choose two members to automatically calculate how they address each other based on family relationships',
     lineagePageTitle: 'Lineage order',
     lineagePageDescription:
-      'Work out generations, fill in missing birth orders and set the in-law status for all members. Birth orders you entered are kept. Preview the changes before applying them.',
+      'Fills in the generation, birth order and in-law mark for the whole family tree. You see the changes before anything is saved.',
     familyIntroTitle: 'About our family',
     familyIntroDescription:
       'The origins, history and traditions of the family.',
@@ -1822,12 +1828,23 @@ export const messages = {
     lineageBookAdopted: '(adopted)',
     lineageBookOtherNames: 'Other names: {names}',
     lineageBookEmpty: 'No members yet.',
-    lineageGenerationCardTitle: 'Generation',
-    lineageGenerationCardText:
-      'Uses BFS from root ancestors (people without parent information in the system). Ancestors are Generation 1, children Generation 2, grandchildren Generation 3, and so on. Children-in-law inherit their spouse’s generation.',
-    lineageBirthOrderCardTitle: 'Birth order',
-    lineageBirthOrderCardText:
-      'Numbers already entered are kept. Missing ones are filled in by birth date among the siblings; where the dates do not settle the order, the number stays empty and the person is listed for you to enter it. Children-in-law are not assigned a birth order.',
+    lineageDetails: 'Details',
+    lineageRulesGenerationTitle: 'Generation',
+    lineageRuleGenerationRoots:
+      'People with no parents recorded in the family tree are generation 1. Their children are generation 2, their grandchildren generation 3, and so on.',
+    lineageRuleGenerationInLaw:
+      'A husband or wife who married in has the same generation as their spouse.',
+    lineageRulesOrderTitle: 'Birth order',
+    lineageRuleOrderKept: 'Numbers you entered are kept.',
+    lineageRuleOrderFilled:
+      'A missing number is filled in by birth date, among brothers and sisters.',
+    lineageRuleOrderOpen:
+      'Where the birth dates do not settle the order, the number stays empty. Those people are listed for you to enter it.',
+    lineageRuleOrderInLaw: 'People who married in get no birth order.',
+    lineageRulesInLawTitle: 'Married in',
+    lineageRuleInLawWho:
+      'Someone with a husband or wife in the family tree but no parents recorded counts as married in.',
+    lineageRuleInLawTag: 'The member list then marks them as in-laws.',
     lineageRenumber: 'Number again by birth date',
     lineageRenumberHint:
       'Replaces numbers already entered, only in families where every child has a birth date that settles the order and all have the same recorded parents. Other families stay as they are.',
@@ -1835,9 +1852,6 @@ export const messages = {
     lineageOpenOrdersTitle_one: 'Birth order needed from you: {count} person',
     lineageOpenOrdersHint:
       'The birth dates on record do not settle the order of these people. Click a name to open the profile and enter the number.',
-    lineageInLawCardTitle: 'In-law status',
-    lineageInLawCardText:
-      'Automatically identifies in-laws when a member has a spouse in the system but no parent information. This keeps in-law badges separate from the main family list.',
     unknownGeneration: 'Generation unknown',
     generationOf: 'Generation {generation}',
     childOf: 'Children of: {parents}',
@@ -2046,16 +2060,16 @@ export const messages = {
       'Some descendant generations could not be updated.',
     generationTransactionError: 'nothing was saved ({error})',
     generationUpgradeDatabase:
-      'The database is not upgraded, so generations are updated one member at a time, not in a single transaction (a failure halfway can leave generations partly updated). Run the migrations on the System upgrade page (/dashboard/upgrade).',
-    lineageTransactionError: 'No changes were applied: {error}',
+      'The website is not upgraded yet, so generations are saved one member at a time; if something fails halfway, only part may be saved. Upgrade it on the System upgrade page (/dashboard/upgrade).',
+    lineageTransactionError: 'Nothing was saved: {error}',
     lineagePartialUpdateError:
       'Could not update {failed} of {total} members ({error}); the other members were saved.',
-    calculating: 'Calculating...',
-    calculate: 'Calculate',
+    lineagePreviewing: 'Working it out...',
+    lineagePreview: 'Preview changes',
     updating: 'Updating...',
-    applyChangesCount: 'Apply ({count} changes)',
+    applyChangesCount: 'Save {count} changes',
     lineageApplied:
-      'Successfully applied {count} changes! Reload the page to view the results.',
+      'Saved {count} changes. Reload the page to see the results.',
     membersWillUpdate: 'members will be updated',
     total: 'total',
     name: 'Name',
