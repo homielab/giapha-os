@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - JSON backups (version 8) now include the ancestral hall, the family introduction and the family's own kinship terms. Incense offerings are not part of a backup.
 - Merging two profiles updates the ancestral halls: a hall naming the merged profile (head of the family, caretaker, an ancestor worshipped) names the kept one, once. Needs the migration `20261227120000_merge_persons_keeps_hall_links.sql`.
 - Family tree: a large tree with every branch open (thousands of people) zooms and scrolls smoothly; people off screen are no longer drawn until they come into view.
+- Internal (for forks): files moved, no behaviour change. The shared types are in `core/types.ts` (was `types/index.ts`; import `@/core/types`). Pure logic left `utils/` for `core/kinship/`, `core/lunar/` (`lunar-vn.ts` is now `lunarVn.ts`), `core/gedcom/`, `core/tree/`, `core/members/`, `core/gallery/`, `core/backup/` and `core/uuid.ts`. The components at the root of `components/` are grouped by area (`tree/`, `member/`, `gallery/`, `data/`, `stats/`, `family/`, `home/`, `layout/`…), the member page components moved from `context/` to `components/member/`, and `components/ui/empty-state.tsx`, `theme-toggle.tsx` and `lotus-paths.ts` are `EmptyState.tsx`, `ThemeToggle.tsx` and `lotusPaths.ts`. `git log --follow <file>` shows a moved file's history.
 
 ## [2.12.0] - 2026-12-23
 

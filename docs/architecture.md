@@ -2,7 +2,7 @@
 
 Gia Phả OS is one codebase for two products: the **web** version a family hosts itself (Next.js + Supabase), and the desktop and mobile **app** that keeps the data on the user's own device (SQLite). To keep one codebase from splitting in two, the code is cut into layers with one dependency rule, and ESLint enforces it.
 
-The layers are being filled step by step: part of the logic still lives in `utils/`. New code follows this page; existing code moves over time. The members and relationships lists of the tree, lineage, family book, statistics and kinship pages and of the data checks are the first to read through a repository.
+The layers are being filled step by step. The pure logic of kinship, the lunar calendar, GEDCOM, the tree and lineage, members, the gallery and the backup formats lives in `core/<area>/`, with the shared types in `core/types.ts`. What is left in `utils/` is on its way: helpers of the screens (keyboard, zoom, export sizes, links), code that reads the browser (`localStorage`, `window`), and logic that still takes the translation types of `lib/i18n` (dates, events, the backup validation, `utils/hall/`, `utils/memberForm/`), which `core/` may not import. New code follows this page; existing code moves over time. The members and relationships lists of the tree, lineage, family book, statistics and kinship pages and of the data checks are the first to read through a repository.
 
 ## Layers
 
@@ -148,12 +148,12 @@ Outside the desktop shell the app build has no database file: `lib/app/source.ts
 
 ## Where does my code go?
 
-- **A pure function** (format a date, compute a kinship term, validate a form value): `core/`, with its test next to it. If it needs data, it takes the data as an argument.
+- **A pure function** (format a date, compute a kinship term, validate a form value): the area's folder in `core/` (`core/kinship/`, `core/lunar/`, `core/members/`…), with its test next to it; a test that needs code outside `core/` goes next to that code. If it needs data, it takes the data as an argument.
 - **A new query** (read or write rows): a function in the area's module in `repositories/`, using the connector it is given. If the connector interface can't express it, extend the interface, implement it in both `connectors/cloud` and `connectors/local`, and add a scenario to `connectors/contract`. A read that joins tables is a named query in `connector.queries`, with a scenario in `connectors/contract/queries.ts`.
 - **Data a screen shows**: a resource in `lib/data/resources.ts` that calls a service, read with `useData`.
 - **A business rule or an operation of several steps** (check, then write to two tables): `services/`. The check itself, when it is pure, lives in `core/`. A rule that must hold even when someone calls the database directly also belongs in the database, once per data source: a trigger in `docs/migrations/` (Postgres) and its twin in `connectors/local/migrations/` (SQLite), both answering with the same `GP…` code, plus a case in `connectors/contract/rules.test.ts`, which runs the same writes on both. On SQLite the triggers read the switch `database_rules.enforced`; a local procedure that must work outside the rules (restore, merge) wraps its batch in `outsideRules()`, so a failed batch rolls the switch back too.
 - **Something only one data source can do** (sign-in by email, sharing with relatives): behind a capability the connector reports at run time; the screen asks the capability, never which connector it is.
-- **A screen**: `app/` and `components/`, as before.
+- **A screen**: the page in `app/`, its components in the area's folder in `components/` (`components/member/`, `components/tree/`, `components/layout/` for the frame every page shares…).
 
 ## Tiếng Việt (tóm tắt)
 
