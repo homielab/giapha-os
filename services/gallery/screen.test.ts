@@ -2,12 +2,12 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
 import { ConnectorError, type FileStore } from '@/connectors'
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
+import { GallerySigningError } from '@/core/gallery/gallery'
 import {
   galleryRepository,
   hallsRepository,
   personsRepository
 } from '@/repositories'
-import { GallerySigningError } from '@/utils/gallery'
 
 import { loadGalleryPickers, loadGalleryScreen } from '.'
 

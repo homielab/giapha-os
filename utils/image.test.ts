@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { jpegWithOrientation } from './exifOrientation.fixture'
+import { jpegWithOrientation } from '@/core/gallery/exifOrientation.fixture'
+
 import { resizeAvatar, resizeGalleryImage, resizeImage } from './image'
 
 type Globals = {

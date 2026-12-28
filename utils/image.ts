@@ -2,7 +2,7 @@ import {
   orientationTransform,
   readJpegOrientation,
   swapsSides
-} from './exifOrientation'
+} from '@/core/gallery/exifOrientation'
 
 const AVATAR_MAX_DIMENSION = 512
 const GALLERY_MAX_DIMENSION = 2048

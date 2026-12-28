@@ -6,13 +6,13 @@ import {
   openSqlite,
   type TestConnector
 } from '@/connectors/testing/sqlite'
-import { galleryRepository } from '@/repositories'
 import {
   GALLERY_PAGE_SIZE,
   GalleryItemNotDeletedError,
   GallerySigningError,
   MEMBER_PHOTOS_SHOWN
-} from '@/utils/gallery'
+} from '@/core/gallery/gallery'
+import { galleryRepository } from '@/repositories'
 import { GalleryItemNotUpdatedError } from '@/utils/writeErrors'
 
 import {

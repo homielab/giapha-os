@@ -1,8 +1,8 @@
 import type { Connector } from '@/connectors'
+import { IMAGE_EXTENSIONS, readImageType } from '@/core/gallery/imageUpload'
 import { getAvatarStoragePath } from '@/core/members/avatar'
 import { Person } from '@/core/types'
 import { personsRepository, privateDetailsRepository } from '@/repositories'
-import { IMAGE_EXTENSIONS, readImageType } from '@/utils/imageUpload'
 import {
   buildPersonData,
   MemberFormFields,

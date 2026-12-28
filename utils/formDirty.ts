@@ -1,10 +1,10 @@
+import { sameIds } from '@/core/gallery/galleryTags'
 import {
   CustomEventRecord,
   CustomEventRecurrence,
   defaultEventDate,
   toRecurrence
 } from '@/utils/eventHelpers'
-import { sameIds } from '@/utils/galleryTags'
 
 export interface CustomEventFormValues {
   name: string

@@ -3,9 +3,9 @@
 import Link from 'next/link'
 
 import GalleryImage from '@/components/GalleryImage'
+import { galleryHref } from '@/core/gallery/galleryTags'
 import type { GalleryItem } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { galleryHref } from '@/utils/galleryTags'
 
 // Photos the member is tagged in. Each opens in the gallery lightbox, which
 // is filtered to this member so Previous / Next stay within their photos.

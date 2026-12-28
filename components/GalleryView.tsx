@@ -5,12 +5,15 @@ import { useMemo } from 'react'
 
 import GalleryClient from '@/components/GalleryClient'
 import LoadingComponent from '@/components/LoadingComponent'
+import { GallerySigningError, parseGalleryPage } from '@/core/gallery/gallery'
+import {
+  parseGalleryMember,
+  parseGalleryPhoto
+} from '@/core/gallery/galleryTags'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { galleryPage, galleryPickers } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { GallerySigningError, parseGalleryPage } from '@/utils/gallery'
-import { parseGalleryMember, parseGalleryPhoto } from '@/utils/galleryTags'
 
 const MAIN = 'mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'
 

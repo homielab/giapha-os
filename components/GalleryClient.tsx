@@ -6,12 +6,15 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { EmptyState } from '@/components/ui/empty-state'
+import {
+  GALLERY_RESIGN_AFTER_MS,
+  shouldResignGallery
+} from '@/core/gallery/gallery'
+import { galleryHref } from '@/core/gallery/galleryTags'
 import { GalleryItem, Person } from '@/core/types'
 import { useGalleryView } from '@/hooks/useGalleryView'
 import { useInvalidate } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { GALLERY_RESIGN_AFTER_MS, shouldResignGallery } from '@/utils/gallery'
-import { galleryHref } from '@/utils/galleryTags'
 import { writeGalleryView } from '@/utils/galleryView'
 
 import GalleryGrid from './GalleryGrid'

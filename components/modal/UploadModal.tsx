@@ -9,6 +9,9 @@ import UploadDropzone from '@/components/modal/UploadDropzone'
 import UploadFormFields from '@/components/modal/UploadFormFields'
 import UploadModalActions from '@/components/modal/UploadModalActions'
 import UploadTagField from '@/components/modal/UploadTagField'
+import { getGalleryStoragePath } from '@/core/gallery/galleryPath'
+import { sameIds } from '@/core/gallery/galleryTags'
+import { validateGallerySource } from '@/core/gallery/imageUpload'
 import type { GalleryItem, Person } from '@/core/types'
 import { useFilePreview } from '@/hooks/useFilePreview'
 import { useModalA11y } from '@/hooks/useModalA11y'
@@ -23,10 +26,7 @@ import {
   uploadGalleryImage
 } from '@/services/gallery'
 import { isUploadFormDirty, uploadFormValuesFrom } from '@/utils/formDirty'
-import { getGalleryStoragePath } from '@/utils/galleryPath'
-import { sameIds } from '@/utils/galleryTags'
 import { resizeGalleryImage } from '@/utils/image'
-import { validateGallerySource } from '@/utils/imageUpload'
 import { GalleryItemNotUpdatedError } from '@/utils/writeErrors'
 
 interface UploadModalProps {

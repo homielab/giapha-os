@@ -1,6 +1,4 @@
 import type { Connector, FileStore } from '@/connectors'
-import type { GalleryItem } from '@/core/types'
-import { galleryRepository, type GalleryItemRow } from '@/repositories'
 import {
   GALLERY_BUCKET,
   GALLERY_PAGE_SIZE,
@@ -10,9 +8,11 @@ import {
   MEMBER_PHOTOS_SHOWN,
   type GalleryItemFields,
   type GalleryPage
-} from '@/utils/gallery'
-import { getGalleryStoragePath } from '@/utils/galleryPath'
-import { validateImageFile } from '@/utils/imageUpload'
+} from '@/core/gallery/gallery'
+import { getGalleryStoragePath } from '@/core/gallery/galleryPath'
+import { validateImageFile } from '@/core/gallery/imageUpload'
+import type { GalleryItem } from '@/core/types'
+import { galleryRepository, type GalleryItemRow } from '@/repositories'
 import { GalleryItemNotUpdatedError } from '@/utils/writeErrors'
 
 type Stored = Pick<GalleryItem, 'id' | 'image_url' | 'storage_path'>
