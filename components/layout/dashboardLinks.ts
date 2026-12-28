@@ -39,6 +39,8 @@ export const MENU_LINKS: DashboardLink[] = [
 ]
 
 export const UPGRADE_HREF = '/dashboard/upgrade'
+/** The web's page about the app; `useAppPage` of `useAppConfig()` says whether it exists. */
+export const USE_APP_HREF = '/dashboard/app'
 
 const ADMIN_LINKS: DashboardLink[] = [
   { href: '/dashboard/users', icon: Users, labelKey: 'manageUsers' },

@@ -6,14 +6,17 @@ import Link from 'next/link'
 
 import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
+import TwoWays from '@/components/sources/TwoWays'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface AboutContentProps {
   siteName: string
+  /** The web explains the app and links to it; the app's own start screen does that. */
+  twoWays: boolean
 }
 
-export default function AboutContent({ siteName }: AboutContentProps) {
+export default function AboutContent({ siteName, twoWays }: AboutContentProps) {
   const { t } = useI18n()
 
   return (
@@ -117,6 +120,7 @@ export default function AboutContent({ siteName }: AboutContentProps) {
               </p>
             </div>
           </div>
+          {twoWays && <TwoWays />}
         </m.div>
       </div>
       <Footer className='relative z-10' />

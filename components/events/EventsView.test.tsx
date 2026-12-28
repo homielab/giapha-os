@@ -31,6 +31,7 @@ const page = (
         upgradePage: true,
         backupReminder: false,
         treesPage: false,
+        useAppPage: true,
         session: { userId: 'u1', isAdmin: false, isEditor: false }
       }}>
       <EventsView />

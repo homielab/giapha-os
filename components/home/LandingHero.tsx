@@ -4,6 +4,7 @@ import { m, Variants } from 'framer-motion'
 import { ArrowRight, Network, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import Link from 'next/link'
 
+import TwoWays from '@/components/sources/TwoWays'
 import { buttonProps } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -97,6 +98,10 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
           </m.li>
         ))}
       </m.ul>
+
+      <m.div className='max-w-3xl' variants={fadeIn}>
+        <TwoWays />
+      </m.div>
     </m.div>
   )
 }

@@ -1,11 +1,11 @@
 'use client'
 
 import { Check, Copy, Pencil, Plus, Trash2 } from 'lucide-react'
-import qrcode from 'qrcode-generator'
 import { useMemo, useState } from 'react'
 
 import HallMeritDialog from '@/components/hall/HallMeritDialog'
 import { PersonName } from '@/components/hall/HallSections'
+import { QrCode } from '@/components/ui/QrCode'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { deleteMeritEntry } from '@/services/hall'
@@ -18,22 +18,6 @@ import {
   type MeritAccount,
   type MeritEntry
 } from '@/utils/hall'
-
-/** Light modules around the code, which scanners need. */
-const QUIET = 4
-
-/** The QR code of a text as one SVG path, drawn here: no image service is asked. */
-function qrPath(text: string): { size: number; path: string } {
-  const qr = qrcode(0, 'M')
-  qr.addData(text)
-  qr.make()
-  const count = qr.getModuleCount()
-  let path = ''
-  for (let row = 0; row < count; row++)
-    for (let col = 0; col < count; col++)
-      if (qr.isDark(row, col)) path += `M${col + QUIET},${row + QUIET}h1v1h-1z`
-  return { size: count + QUIET * 2, path }
-}
 
 function CopyRow({ label, value }: { label: string; value: string }) {
   const { t } = useI18n()
@@ -78,8 +62,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 function MeritAccountCard({ account }: { account: MeritAccount }) {
   const { t } = useI18n()
   const payload = vietQrPayload(account)
-  const qr = useMemo(() => (payload ? qrPath(payload) : null), [payload])
-  if (!qr) return null
+  if (!payload) return null
   const bank = bankName(account.bin)
   const note = transferNote(account.note)
   return (
@@ -88,16 +71,10 @@ function MeritAccountCard({ account }: { account: MeritAccount }) {
         {t('hallMeritSend')}
       </h2>
       <div className='mt-4 flex flex-wrap items-start gap-6'>
-        {/* Black on white whatever the theme: that is what scanners read. */}
-        <svg
-          role='img'
-          aria-label={t('hallMeritQrAlt', { bank, account: account.account })}
-          viewBox={`0 0 ${qr.size} ${qr.size}`}
-          shapeRendering='crispEdges'
-          className='size-48 shrink-0 rounded-md'>
-          <rect width={qr.size} height={qr.size} fill='white' />
-          <path d={qr.path} fill='black' />
-        </svg>
+        <QrCode
+          text={payload}
+          label={t('hallMeritQrAlt', { bank, account: account.account })}
+        />
         <div className='min-w-0 flex-1 basis-64'>
           <dl className='divide-y divide-line'>
             <CopyRow label={t('hallMeritBank')} value={bank} />

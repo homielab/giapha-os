@@ -25,6 +25,11 @@ export interface AppConfig {
    * The web serves one family.
    */
   treesPage: boolean
+  /**
+   * The web has a page that sends its members to the app (`/dashboard/app`): where to get
+   * it and this site's address. The app has no use for it.
+   */
+  useAppPage: boolean
   session: {
     userId: string
     isAdmin: boolean

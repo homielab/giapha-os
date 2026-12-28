@@ -36,6 +36,7 @@ const page = (view: ReactNode) => (
         upgradePage: true,
         backupReminder: false,
         treesPage: false,
+        useAppPage: true,
         session: { userId: 'u1', isAdmin: true, isEditor: true }
       }}>
       {view}

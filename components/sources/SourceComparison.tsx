@@ -27,10 +27,16 @@ const PROMISES = [
 
 /**
  * The two ways to keep a family tree side by side, that they do not sync, and the promise
- * about the family's data.
+ * about the family's data. The app names the columns from where its user sits ("on this
+ * device"); the web names them "app" and "web".
  */
-export default function SourceComparison() {
+export default function SourceComparison({
+  view = 'app'
+}: {
+  view?: 'app' | 'web'
+}) {
   const { t } = useI18n()
+  const web = view === 'web'
   return (
     <>
       <section className='space-y-3'>
@@ -44,10 +50,10 @@ export default function SourceComparison() {
                 {t('compareTopic')}
               </th>
               <th scope='col' className='w-2/5 whitespace-normal'>
-                {t('compareLocal')}
+                {t(web ? 'compareApp' : 'compareLocal')}
               </th>
               <th scope='col' className='w-2/5 whitespace-normal'>
-                {t('compareCloud')}
+                {t(web ? 'compareWeb' : 'compareCloud')}
               </th>
             </tr>
           </thead>

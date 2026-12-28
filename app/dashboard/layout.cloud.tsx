@@ -99,6 +99,7 @@ export default async function DashboardLayout({
         upgradePage: true,
         backupReminder: false,
         treesPage: false,
+        useAppPage: true,
         session: {
           userId: user.id,
           isAdmin,

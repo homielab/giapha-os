@@ -65,6 +65,7 @@ export default function AppDashboard({
       upgradePage: false,
       backupReminder: true,
       treesPage: true,
+      useAppPage: false,
       session: {
         userId: user.id,
         isAdmin,

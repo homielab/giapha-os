@@ -2,7 +2,7 @@
 
 [English](install.md) | [Tiếng Việt](../vi/cai-dat.md) · [← README](../../README.en.md)
 
-You can set up a family genealogy system in about 5 minutes.
+This guide installs **the web version**: one tree shared by the whole family on its own server, in about 5 minutes. If you only want to keep a family tree on your own device, use **the app** instead and skip this guide: see [Two ways to use it](../../README.en.md#two-ways-to-use-it-the-app-and-the-web).
 
 ## Option 1: One-click install on Vercel (recommended)
 

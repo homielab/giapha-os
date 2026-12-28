@@ -12,6 +12,24 @@ The project was created to solve a practical need: a cloud-based system that all
 
 Designed primarily for Vietnamese families.
 
+## Two ways to use it: the app and the web
+
+There are two ways to use Gia Pha OS. "The app" is installed on a computer or a phone; "the web" is the cloud version a family hosts for itself.
+
+|                       | App: a tree on your device                                               | Web: your family's shared tree                                                                  |
+| --------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Where the data is     | In a folder on your own device                                           | On a server your family set up and runs itself                                                  |
+| Who can read and edit | Whoever uses that device                                                 | The whole family, each person with an account that may read or edit                             |
+| Account               | None                                                                     | Email and password, approved by your family's administrator                                     |
+| Internet              | Not needed                                                               | Needed                                                                                          |
+| Getting started       | Name the tree and start right away                                       | Someone in the family sets up the web version first ([Installation](docs/en/install.md))        |
+| Backups               | You save backups to a file; the app reminds you when it has been a while | Whoever runs the family's server takes care of them; administrators can still download a backup |
+
+- **The app** is made for Windows and Mac; iPhone, iPad and Android are coming soon. The download links are on the web version's home and About pages once the app is released.
+- **The web** is what the rest of this document covers: installed once for the whole family, and everyone signs in with a browser.
+- The two ways do not sync with each other: a tree on a device and a family's shared tree are separate sets of data. To move data from one to the other, back up on one side and restore on the other.
+- The app sends your family data nowhere: [PRIVACY.md](PRIVACY.md).
+
 ## Documentation
 
 | Document                                    | What it covers                                                              |

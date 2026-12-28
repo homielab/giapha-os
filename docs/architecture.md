@@ -142,6 +142,8 @@ What differs between the builds sits in one module each:
 | Page title              | `generateMetadata` from `pageMetadata(route)` (`lib/pageMetadata.ts`)                      | `lib/app/AppTitle.tsx`; both read `lib/pageTitles.ts`                                                                   |
 | Session and data source | `app/dashboard/layout.cloud.tsx`: the signed-in user, the cloud connector                  | `app/dashboard/layout.app.tsx` → `lib/app/AppDashboard.tsx`: the local connector and its one user                       |
 
+The web tells its visitors about the app: the landing page and `/about` (`components/sources/TwoWays.tsx`) and the dashboard's `/dashboard/app` (a web-only page, behind `useAppPage` of `useAppConfig()`). Every download address is in `lib/appLinks.ts`; an empty one shows "coming soon" instead of a link. The QR code on `/dashboard/app` holds `siteAddress()` of the page: the site's origin and nothing else.
+
 A new shared page needs its title in `lib/pageTitles.ts` (`lib/pageTitles.test.ts` fails without it) and `export const generateMetadata = pageMetadata('<route>')`.
 
 Outside the desktop shell the app build has no database file: `lib/app/source.ts` opens SQLite compiled to WebAssembly in memory (`connectors/local/wasmSqliteDriver.ts`), so the family tree is empty and gone on reload. That is the preview for developing and checking the app build in a browser (CONTRIBUTING, "Checks"). The response headers of `next.config.ts` belong to the web server; the shell sets its own.

@@ -68,6 +68,22 @@ export const appMessages = {
     promiseExport:
       'Lúc nào bạn cũng lấy được toàn bộ dữ liệu ra: bản sao lưu đầy đủ kèm ảnh, GEDCOM hoặc CSV.',
     promiseLink: 'Đọc cam kết về quyền riêng tư',
+    twoWaysTitle: 'Hai cách dùng: app và web',
+    twoWaysText:
+      'Bản web là gia phả dùng chung của cả dòng họ: dữ liệu nằm trên máy chủ do dòng họ tự cài đặt, mỗi người một tài khoản. App (cho máy tính và điện thoại) giữ gia phả ngay trên máy của bạn, không cần tài khoản hay Internet.',
+    compareApp: 'App: gia phả trên máy của bạn',
+    compareWeb: 'Web: gia phả của dòng họ',
+    appGetTitle: 'Tải app',
+    appFromMicrosoftStore: 'Tải từ Microsoft Store',
+    appFromGithub: 'Tải từ GitHub',
+    useAppTitle: 'Dùng app',
+    useAppDescriptionShort: 'Tải app và xem địa chỉ gia phả này',
+    useAppText:
+      'Ngoài bản web này còn có app cho máy tính và điện thoại. App giữ được một gia phả riêng ngay trên máy của bạn; kết nối app tới gia phả này của dòng họ là tính năng sắp ra mắt.',
+    appAddressTitle: 'Địa chỉ gia phả của dòng họ',
+    appAddressText:
+      'Khi kết nối tới gia phả của dòng họ, app sẽ hỏi địa chỉ này: quét mã hoặc gõ lại địa chỉ. Mã chỉ chứa địa chỉ trang web, không chứa tài khoản hay mật khẩu; ai kết nối cũng phải đăng nhập bằng tài khoản của mình.',
+    appAddressQrAlt: 'Mã QR chứa địa chỉ {address}',
     treeRemoveTitle: 'Xoá "{name}"?',
     treeRemoveText:
       'Mọi thành viên, ảnh và dữ liệu khác của gia phả này sẽ bị xoá khỏi máy và không lấy lại được. Hãy lưu một bản sao lưu trước khi xoá.',
@@ -146,6 +162,22 @@ export const appMessages = {
     promiseExport:
       'You can take all your data out at any time: a full backup with photos, GEDCOM or CSV.',
     promiseLink: 'Read the privacy promise',
+    twoWaysTitle: 'Two ways to use it: the app and the web',
+    twoWaysText:
+      "The web version is a family's shared tree: the data is on a server the family set up itself, and each person has an account. The app (for desktop and mobile) keeps a family tree on your own device, with no account and no Internet.",
+    compareApp: 'App: a tree on your device',
+    compareWeb: "Web: your family's shared tree",
+    appGetTitle: 'Get the app',
+    appFromMicrosoftStore: 'Get it from Microsoft Store',
+    appFromGithub: 'Download from GitHub',
+    useAppTitle: 'Use the app',
+    useAppDescriptionShort: "Get the app and see this tree's address",
+    useAppText:
+      'Besides this website there is an app for desktop and mobile. It can keep a family tree of your own on your device; connecting it to this shared family tree is coming soon.',
+    appAddressTitle: "This family tree's address",
+    appAddressText:
+      "When it connects to your family's tree, the app asks for this address: scan the code or type the address. The code holds the website's address only, never an account or a password; everyone who connects still signs in with their own account.",
+    appAddressQrAlt: 'QR code holding the address {address}',
     treeRemoveTitle: 'Delete "{name}"?',
     treeRemoveText:
       'Every member, photo and all other data of this family tree will be deleted from this device and cannot be brought back. Save a backup before you delete it.',

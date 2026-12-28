@@ -2,6 +2,8 @@
 
 [Tiếng Việt](cai-dat.md) | [English](../en/install.md) · [← README](../../README.md)
 
+Tài liệu này cài **bản web**: gia phả dùng chung của cả dòng họ trên máy chủ riêng. Nếu bạn chỉ cần giữ gia phả trên máy của mình thì dùng **app**, không phải cài gì ở đây: xem [Hai cách dùng](../../README.md#hai-cách-dùng-app-và-web).
+
 ## Cách 1: Cài một chạm trên Vercel (khuyên dùng)
 
 Khoảng 5 phút. Vercel tự tạo database Supabase miễn phí và tự điền mọi cấu hình, bạn không phải chép key nào.

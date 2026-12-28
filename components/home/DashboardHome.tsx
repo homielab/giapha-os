@@ -16,6 +16,7 @@ import {
   ListOrdered,
   Network,
   ScrollText,
+  Smartphone,
   Star,
   Users,
   type LucideIcon
@@ -23,7 +24,7 @@ import {
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
-import { UPGRADE_HREF } from '@/components/layout/dashboardLinks'
+import { UPGRADE_HREF, USE_APP_HREF } from '@/components/layout/dashboardLinks'
 import LoadingComponent from '@/components/layout/LoadingComponent'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
@@ -69,7 +70,7 @@ const eventTypeConfig = {
  */
 export default function DashboardHome() {
   const { t } = useI18n()
-  const { session, upgradePage } = useAppConfig()
+  const { session, upgradePage, useAppPage } = useAppConfig()
   const { isAdmin } = session
   const { data, error } = useData(eventSources)
   // The route's error screen; its "try again" starts a fresh load.
@@ -145,8 +146,14 @@ export default function DashboardHome() {
       description: t('aboutDescriptionShort'),
       icon: Info,
       href: '/about'
+    },
+    {
+      title: t('useAppTitle'),
+      description: t('useAppDescriptionShort'),
+      icon: Smartphone,
+      href: USE_APP_HREF
     }
-  ]
+  ].filter((feature) => useAppPage || feature.href !== USE_APP_HREF)
 
   const adminFeatures = [
     {

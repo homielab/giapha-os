@@ -12,6 +12,24 @@ Dự án ra đời từ nhu cầu thực tế: cần một hệ thống Cloud đ
 
 Phù hợp với người Việt Nam.
 
+## Hai cách dùng: app và web
+
+Gia Phả OS có hai cách dùng. "App" là bản cài trên máy tính và điện thoại; "web" là bản cloud mà một dòng họ tự cài đặt.
+
+|                    | App: gia phả trên máy của bạn                            | Web: gia phả của dòng họ                                                      |
+| ------------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Dữ liệu nằm ở đâu  | Trong một thư mục trên máy của bạn                       | Trên máy chủ do chính dòng họ cài đặt và quản lý                              |
+| Ai xem và sửa được | Người dùng máy đó                                        | Cả dòng họ, mỗi người một tài khoản với quyền xem hoặc sửa                    |
+| Tài khoản          | Không cần                                                | Email và mật khẩu, do quản trị viên của dòng họ duyệt                         |
+| Internet           | Không cần                                                | Cần có                                                                        |
+| Bắt đầu            | Đặt tên gia phả là dùng được ngay                        | Dòng họ cần một người cài bản web trước ([Cài đặt](docs/vi/cai-dat.md))       |
+| Sao lưu            | Bạn tự sao lưu ra file; app nhắc khi đã lâu chưa sao lưu | Người quản trị máy chủ của dòng họ lo; quản trị viên vẫn tải được bản sao lưu |
+
+- **App** có cho Windows và Mac; bản cho iPhone, iPad và Android sắp ra mắt. Link tải nằm ở trang chủ và trang Giới thiệu của bản web khi app phát hành.
+- **Web** là phần còn lại của tài liệu này: cài một lần cho cả dòng họ, mỗi người đăng nhập bằng trình duyệt.
+- Hai cách này không đồng bộ với nhau: gia phả trên máy và gia phả của dòng họ là hai bộ dữ liệu riêng. Muốn chuyển dữ liệu từ bên này sang bên kia, hãy sao lưu ở một bên rồi phục hồi ở bên còn lại.
+- App không gửi dữ liệu gia phả đi đâu cả: [PRIVACY.md](PRIVACY.md).
+
 ## Tài liệu
 
 | Tài liệu                                       | Nội dung                                                                  |
