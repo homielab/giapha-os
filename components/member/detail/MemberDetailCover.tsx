@@ -3,9 +3,9 @@
 import { m } from 'framer-motion'
 import Image from 'next/image'
 
-import DefaultAvatar from '@/components/DefaultAvatar'
-import { FemaleIcon, MaleIcon } from '@/components/GenderIcons'
+import DefaultAvatar from '@/components/member/DefaultAvatar'
 import { itemVariants } from '@/components/member/detail/memberDetailShared'
+import { FemaleIcon, MaleIcon } from '@/components/member/GenderIcons'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { Person } from '@/core/types'
 

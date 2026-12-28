@@ -3,10 +3,10 @@
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 
-import LoadingComponent from '@/components/LoadingComponent'
-import MembersViews from '@/components/MembersViews'
+import LoadingComponent from '@/components/layout/LoadingComponent'
+import MembersViews from '@/components/member/MembersViews'
+import ViewToggle from '@/components/member/ViewToggle'
 import MemberDetailModal from '@/components/modal/MemberDetailModal'
-import ViewToggle from '@/components/ViewToggle'
 import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
 import { MemberListProvider } from '@/context/MemberListContext'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'

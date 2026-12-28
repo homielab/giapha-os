@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 
 import HallEditForm from '@/components/hall/HallEditForm'
 import HallManage from '@/components/hall/HallManage'
-import LoadingComponent from '@/components/LoadingComponent'
+import LoadingComponent from '@/components/layout/LoadingComponent'
 import { isUuid } from '@/core/uuid'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'

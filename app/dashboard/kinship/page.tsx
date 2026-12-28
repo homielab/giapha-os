@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 
 import KinshipView from '@/components/kinship/KinshipView'
-import T from '@/components/T'
+import T from '@/components/layout/T'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const generateMetadata = pageMetadata('/dashboard/kinship')

@@ -1,10 +1,10 @@
-import FamilyStatsView from '@/components/FamilyStatsView'
-import T from '@/components/T'
+import T from '@/components/layout/T'
+import FamilyStatsView from '@/components/stats/FamilyStatsView'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const generateMetadata = pageMetadata('/dashboard/stats')
 
-// The page loads its data in the browser (components/FamilyStatsView.tsx).
+// The page loads its data in the browser (components/stats/FamilyStatsView.tsx).
 export default function StatsPage() {
   return (
     <div className='relative flex w-full flex-1 flex-col pb-12'>

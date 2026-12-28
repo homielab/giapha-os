@@ -4,7 +4,7 @@ import path from 'path'
 import { ArrowLeft, Database, Play } from 'lucide-react'
 import Link from 'next/link'
 
-import Footer from '@/components/Footer'
+import Footer from '@/components/layout/Footer'
 import { buttonProps } from '@/components/ui/vui'
 import { databaseUrl } from '@/connectors/cloud/env'
 import { getServerTranslations } from '@/lib/i18n/server'

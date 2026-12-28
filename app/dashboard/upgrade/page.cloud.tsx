@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 
 import { getMigrationStatus } from '@/app/actions/migrations'
-import UpgradeManager from '@/components/UpgradeManager'
+import UpgradeManager from '@/components/upgrade/UpgradeManager'
 import { getProfile } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 

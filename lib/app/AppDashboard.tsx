@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
-import DashboardFrame from '@/components/DashboardFrame'
-import LoadingComponent from '@/components/LoadingComponent'
-import { UserProvider } from '@/components/UserProvider'
+import DashboardFrame from '@/components/layout/DashboardFrame'
+import LoadingComponent from '@/components/layout/LoadingComponent'
+import { UserProvider } from '@/components/layout/UserProvider'
 import { AppConfigProvider, type AppConfig } from '@/lib/data/AppConfigProvider'
 import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'

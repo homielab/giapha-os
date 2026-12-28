@@ -3,7 +3,7 @@
 import { X } from 'lucide-react'
 import { useId } from 'react'
 
-import PersonSelector from '@/components/PersonSelector'
+import PersonSelector from '@/components/member/PersonSelector'
 import type { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 

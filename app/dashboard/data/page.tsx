@@ -1,10 +1,10 @@
-import DataView from '@/components/DataView'
-import T from '@/components/T'
+import DataView from '@/components/data/DataView'
+import T from '@/components/layout/T'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const generateMetadata = pageMetadata('/dashboard/data')
 
-// The page loads and writes its data in the browser (components/DataView.tsx).
+// The page loads and writes its data in the browser (components/data/DataView.tsx).
 export default function DataManagementPage() {
   return (
     <main className='flex w-full flex-1 flex-col overflow-auto pt-8'>

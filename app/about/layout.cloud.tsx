@@ -1,4 +1,4 @@
-import JsonLd from '@/components/JsonLd'
+import JsonLd from '@/components/layout/JsonLd'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { softwareApplicationJsonLd } from '@/lib/jsonLd'
 import { publicPageMetadata } from '@/lib/metadata'

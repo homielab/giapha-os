@@ -2,8 +2,8 @@
 
 import { useMemo } from 'react'
 
-import EventsList from '@/components/EventsList'
-import LoadingComponent from '@/components/LoadingComponent'
+import EventsList from '@/components/events/EventsList'
+import LoadingComponent from '@/components/layout/LoadingComponent'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { eventSources } from '@/lib/data/resources'

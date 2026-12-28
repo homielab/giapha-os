@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-import AdminUserList from '@/components/AdminUserList'
+import AdminUserList from '@/components/admin/AdminUserList'
 import type { Accounts } from '@/connectors'
 import type { AdminUserData } from '@/core/types'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'

@@ -1,6 +1,6 @@
 'use client'
 
-import GalleryImage from '@/components/GalleryImage'
+import GalleryImage from '@/components/gallery/GalleryImage'
 import type { GalleryItem } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 

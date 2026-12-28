@@ -14,7 +14,7 @@ import MemberInfoCards from '@/components/member/detail/MemberInfoCards'
 import MemberNameHeader from '@/components/member/detail/MemberNameHeader'
 import MemberNotesSection from '@/components/member/detail/MemberNotesSection'
 import MemberPrivateInfo from '@/components/member/detail/MemberPrivateInfo'
-import RelationshipManager from '@/components/RelationshipManager'
+import RelationshipManager from '@/components/relationship/RelationshipManager'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 

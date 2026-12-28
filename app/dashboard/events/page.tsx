@@ -1,8 +1,8 @@
 import { Suspense } from 'react'
 
 import EventsView from '@/components/events/EventsView'
+import T from '@/components/layout/T'
 import MemberDetailModal from '@/components/modal/MemberDetailModal'
-import T from '@/components/T'
 import { MemberListProvider } from '@/context/MemberListContext'
 import { pageMetadata } from '@/lib/pageMetadata'
 

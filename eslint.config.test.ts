@@ -18,7 +18,7 @@ describe('layer import rules', () => {
       'app/dashboard/layer-rule/page.tsx',
       'app/api/health/route.cloud.ts',
       'components/LayerRule.tsx',
-      'components/UserProvider.tsx',
+      'components/layout/UserProvider.tsx',
       'hooks/useLayerRule.ts',
       'lib/layerRule.ts',
       'utils/layerRule.ts',

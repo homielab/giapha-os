@@ -3,11 +3,11 @@
 import { m } from 'framer-motion'
 import { Baby, UserPlus, Users } from 'lucide-react'
 
-import { FemaleIcon, MaleIcon } from '@/components/GenderIcons'
 import {
   itemVariants,
   RelationshipStats
 } from '@/components/member/detail/memberDetailShared'
+import { FemaleIcon, MaleIcon } from '@/components/member/GenderIcons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function MemberDescendantsCard({

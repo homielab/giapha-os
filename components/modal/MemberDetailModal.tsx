@@ -11,6 +11,7 @@ import {
   useState
 } from 'react'
 
+import { useUser } from '@/components/layout/UserProvider'
 import {
   CreatePanel,
   DetailPanel,
@@ -18,8 +19,7 @@ import {
   ErrorPanel,
   LoadingPanel
 } from '@/components/modal/MemberDetailModalPanels'
-import { useUser } from '@/components/UserProvider'
-import ViewOnTreeLink from '@/components/ViewOnTreeLink'
+import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
 import { useMemberListView } from '@/context/useMemberListView'
 import { Person } from '@/core/types'
 import { useModalA11y } from '@/hooks/useModalA11y'

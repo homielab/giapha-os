@@ -1,5 +1,5 @@
 import UsersView from '@/components/admin/UsersView'
-import T from '@/components/T'
+import T from '@/components/layout/T'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const generateMetadata = pageMetadata('/dashboard/users')

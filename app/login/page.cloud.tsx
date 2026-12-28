@@ -16,8 +16,8 @@ import {
   SsoNotice
 } from '@/components/auth/AuthFormParts'
 import SsoButtons from '@/components/auth/SsoButtons'
-import Footer from '@/components/Footer'
-import LanguageSwitcher from '@/components/LanguageSwitcher'
+import Footer from '@/components/layout/Footer'
+import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import { Seal } from '@/components/ui/seal'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { buttonProps } from '@/components/ui/vui'

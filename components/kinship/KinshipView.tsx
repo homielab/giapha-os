@@ -1,8 +1,8 @@
 'use client'
 
+import KinshipFinder from '@/components/kinship/KinshipFinder'
 import KinshipTermsEditor from '@/components/kinship/KinshipTermsEditor'
-import KinshipFinder from '@/components/KinshipFinder'
-import LoadingComponent from '@/components/LoadingComponent'
+import LoadingComponent from '@/components/layout/LoadingComponent'
 import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'

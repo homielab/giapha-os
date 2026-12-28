@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import PrintButton from '@/components/PrintButton'
+import PrintButton from '@/components/layout/PrintButton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Motif } from '@/components/ui/motif'
 import { Seal } from '@/components/ui/seal'

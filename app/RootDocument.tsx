@@ -1,6 +1,6 @@
 import { Alegreya, Be_Vietnam_Pro } from 'next/font/google'
 
-import MotionProvider from '@/components/MotionProvider'
+import MotionProvider from '@/components/layout/MotionProvider'
 import { THEME_INIT_SCRIPT } from '@/components/ui/vui'
 import type { Locale } from '@/lib/i18n/locales'
 

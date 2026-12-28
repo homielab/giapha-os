@@ -2,9 +2,9 @@
 
 import Image from 'next/image'
 
-import DefaultAvatar from '@/components/DefaultAvatar'
-import { FemaleIcon, MaleIcon } from '@/components/GenderIcons'
 import { PersonNode } from '@/components/kinship/kinshipTypes'
+import DefaultAvatar from '@/components/member/DefaultAvatar'
+import { FemaleIcon, MaleIcon } from '@/components/member/GenderIcons'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 
 /** Gender badge colours: male info, female highlight (DESIGN.md). */

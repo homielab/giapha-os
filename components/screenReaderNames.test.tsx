@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 
-import { FemaleIcon, MaleIcon } from '@/components/GenderIcons'
-import PersonCard from '@/components/PersonCard'
-import { PersonAvatarBadge } from '@/components/PersonSelectorParts'
+import { FemaleIcon, MaleIcon } from '@/components/member/GenderIcons'
+import PersonCard from '@/components/member/PersonCard'
+import { PersonAvatarBadge } from '@/components/member/PersonSelectorParts'
 import RelationshipList from '@/components/relationship/RelationshipList'
 import type { Person } from '@/core/types'
 import { interpolate } from '@/lib/i18n/interpolate'

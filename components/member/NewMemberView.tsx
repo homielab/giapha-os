@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 
 import MemberAccessDenied from '@/components/member/MemberAccessDenied'
-import MemberForm from '@/components/MemberForm'
+import MemberForm from '@/components/member/MemberForm'
 import { buttonProps } from '@/components/ui/vui'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useI18n } from '@/lib/i18n/useI18n'

@@ -4,7 +4,7 @@ import { m } from 'framer-motion'
 
 import { MemberDetailSkeleton } from '@/components/member/detail/MemberDetailSkeleton'
 import MemberDetailContent from '@/components/member/MemberDetailContent'
-import MemberForm from '@/components/MemberForm'
+import MemberForm from '@/components/member/MemberForm'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 

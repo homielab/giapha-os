@@ -10,7 +10,7 @@ import { select, type BaseType, type Selection } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
 import { RefObject } from 'react'
 
-import { AVATAR_VERSION } from '@/components/DefaultAvatar'
+import { AVATAR_VERSION } from '@/components/member/DefaultAvatar'
 import { GraphLink, GraphNode } from '@/core/tree/bubbleGraph'
 import {
   alphaDecayFor,

@@ -20,7 +20,7 @@ import {
   type NextCeremony
 } from '@/components/hall/HallSections'
 import HallTabs from '@/components/hall/HallTabs'
-import LoadingComponent from '@/components/LoadingComponent'
+import LoadingComponent from '@/components/layout/LoadingComponent'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { isUuid } from '@/core/uuid'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'

@@ -1,7 +1,7 @@
 import { FileQuestion } from 'lucide-react'
 import Link from 'next/link'
 
-import T from '@/components/T'
+import T from '@/components/layout/T'
 
 export default function NotFound() {
   return (

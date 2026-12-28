@@ -1,6 +1,6 @@
 'use client'
 
-import LoadingComponent from '@/components/LoadingComponent'
+import LoadingComponent from '@/components/layout/LoadingComponent'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { lineageBook } from '@/lib/data/resources'
