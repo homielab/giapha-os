@@ -88,7 +88,7 @@ export default function MindmapTree({
   }
 
   return (
-    <div className='relative flex h-full min-h-[calc(100vh-140px)] w-full justify-start overflow-x-auto p-4 sm:p-6 lg:justify-center lg:p-8'>
+    <div className='relative flex min-h-full w-full justify-start overflow-x-auto p-4 sm:p-6 lg:justify-center lg:p-8'>
       <MindmapToolbar
         hideDaughtersInLaw={hideDaughtersInLaw}
         setHideDaughtersInLaw={setHideDaughtersInLaw}

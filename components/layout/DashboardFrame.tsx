@@ -1,20 +1,21 @@
 import DashboardHeader from '@/components/layout/DashboardHeader'
 import Footer from '@/components/layout/Footer'
 
-/** Header, page and footer of every dashboard screen; the providers sit above it. */
+/**
+ * Header, page and footer of every dashboard screen; the providers sit above it.
+ * A page whose `<main>` carries `data-fill-window` (the tree views) gets exactly
+ * the window's height and no footer, so the drawing scrolls inside it.
+ */
 export default function DashboardFrame({
   children
 }: {
   children: React.ReactNode
 }) {
   return (
-    <div className='flex min-h-screen flex-col bg-canvas font-sans text-ink print:bg-transparent'>
+    <div className='group/frame flex min-h-screen flex-col bg-canvas font-sans text-ink has-[main[data-fill-window]]:h-dvh has-[main[data-fill-window]]:min-h-0 print:h-auto! print:bg-transparent [&:has(main[data-fill-window])>*]:min-h-0'>
       <DashboardHeader />
       {children}
-      <Footer
-        className='mt-auto border-t border-line bg-raised'
-        showDisclaimer={true}
-      />
+      <Footer className='mt-auto border-t border-line bg-raised group-has-[main[data-fill-window]]/frame:hidden' />
     </div>
   )
 }

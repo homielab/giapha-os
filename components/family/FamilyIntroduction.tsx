@@ -134,6 +134,7 @@ export default function FamilyIntroduction({
           <div className='vui-card p-5 text-base leading-relaxed break-words whitespace-pre-line text-ink sm:p-8'>
             {introduction}
           </div>
+          <p className='text-small text-ink-muted'>{t('footerDisclaimer')}</p>
           {editButton}
         </>
       ) : (

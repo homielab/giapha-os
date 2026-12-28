@@ -177,8 +177,14 @@ export default function LineageBookView({
         </>
       )}
 
+      {sections.length > 0 && (
+        <p className='mt-10 text-small text-ink-muted print:hidden'>
+          {t('footerDisclaimer')}
+        </p>
+      )}
+
       {isAdmin && (
-        <p className='mt-10 text-sm print:hidden'>
+        <p className='mt-4 text-sm print:hidden'>
           <Link href='/dashboard/lineage' className='vui-link font-medium'>
             {t('lineagePageTitle')}
           </Link>
