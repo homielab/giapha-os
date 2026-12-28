@@ -8,7 +8,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQzMEM3RUJBRUY3RDQ4MzgKUldRNFNIM3Z1bjRNUTZxVFByV3BBcVBvYkIvUm1lNG02SzRmRG5mSURFRTRjaGFOU0FxSWZnWFoK",
       "endpoints": [
         "https://github.com/homielab/giapha-os/releases/latest/download/latest.json"
       ],
