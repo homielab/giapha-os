@@ -8,7 +8,7 @@ import AdminNotificationToast, {
   AdminNotification
 } from '@/components/admin/AdminNotificationToast'
 import AdminUserRow from '@/components/admin/AdminUserRow'
-import { EmptyState } from '@/components/ui/empty-state'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { Table, TableEmpty } from '@/components/ui/table'
 import type { Accounts } from '@/connectors'
 import { AdminUserData, UserRole } from '@/core/types'

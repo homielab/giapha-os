@@ -6,7 +6,7 @@ import { useMemo, useState, useSyncExternalStore } from 'react'
 
 import EventCard from '@/components/events/EventCard'
 import CustomEventModal from '@/components/modal/CustomEventModal'
-import { EmptyState } from '@/components/ui/empty-state'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { toggleButtonProps } from '@/utils/a11y'

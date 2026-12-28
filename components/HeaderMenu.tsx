@@ -6,7 +6,7 @@ import Link from 'next/link'
 
 import { adminLinks, MENU_LINKS } from '@/components/dashboardLinks'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
-import { ThemeToggle } from '@/components/ui/theme-toggle'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useI18n } from '@/lib/i18n/useI18n'

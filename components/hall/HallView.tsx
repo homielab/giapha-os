@@ -21,7 +21,7 @@ import {
 } from '@/components/hall/HallSections'
 import HallTabs from '@/components/hall/HallTabs'
 import LoadingComponent from '@/components/LoadingComponent'
-import { EmptyState } from '@/components/ui/empty-state'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { isUuid } from '@/core/uuid'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'

@@ -3,7 +3,7 @@
 import { Pencil } from 'lucide-react'
 import { useState } from 'react'
 
-import { EmptyState } from '@/components/ui/empty-state'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { saveFamilyIntroduction } from '@/services/settings'

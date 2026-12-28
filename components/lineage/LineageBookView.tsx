@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import PrintButton from '@/components/PrintButton'
-import { EmptyState } from '@/components/ui/empty-state'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { Motif } from '@/components/ui/motif'
 import { Seal } from '@/components/ui/seal'
 import type { BookEntry, LineageBook } from '@/core/tree/lineageBook'

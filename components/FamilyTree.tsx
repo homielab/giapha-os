@@ -15,7 +15,7 @@ import FamilyTreeNodeRenderer, {
   TreeRenderContext
 } from '@/components/FamilyTreeNodeRenderer'
 import TreeLinesStyle from '@/components/TreeLinesStyle'
-import { EmptyState } from '@/components/ui/empty-state'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { useMemberListView } from '@/context/useMemberListView'
 import {
   buildAdjacencyLists,

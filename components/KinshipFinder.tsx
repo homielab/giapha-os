@@ -8,7 +8,7 @@ import KinshipGuideSections from '@/components/kinship/KinshipGuideSections'
 import KinshipPersonSelector from '@/components/kinship/KinshipPersonSelector'
 import KinshipResult from '@/components/kinship/KinshipResult'
 import { PersonNode, RelEdge } from '@/components/kinship/kinshipTypes'
-import { EmptyState } from '@/components/ui/empty-state'
+import { EmptyState } from '@/components/ui/EmptyState'
 import {
   withCustomTerms,
   type KinshipTermMap

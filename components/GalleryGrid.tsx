@@ -10,7 +10,7 @@ import {
 } from '@/components/galleryCardReveal'
 import GalleryImage from '@/components/GalleryImage'
 import GalleryLightbox from '@/components/GalleryLightbox'
-import { EmptyState } from '@/components/ui/empty-state'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { GalleryItemNotDeletedError } from '@/core/gallery/gallery'
 import { GalleryItem, Person } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'

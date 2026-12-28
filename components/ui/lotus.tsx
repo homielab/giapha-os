@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { LOTUS_PATHS as P } from '@/components/ui/lotus-paths'
+import { LOTUS_PATHS as P } from '@/components/ui/lotusPaths'
 import { cx } from '@/components/ui/vui'
 
 export interface LotusProps extends ComponentProps<'svg'> {
