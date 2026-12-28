@@ -625,6 +625,7 @@ export const messages = {
     hideFemales: 'Ẩn nữ',
     exportFile: 'Xuất file',
     exporting: 'Đang xuất...',
+    exportingPages: 'Đang xuất trang {done}/{total}',
     saveAsImage: 'Lưu thành ảnh (PNG)',
     saveAsPdf: 'PDF một trang',
     saveAsPdfA4: 'PDF nhiều trang A4',
@@ -633,6 +634,8 @@ export const messages = {
     exportError: 'Đã xảy ra lỗi khi xuất file. Vui lòng thử lại.',
     exportTooLarge:
       'Cây quá lớn để xuất trên thiết bị này. Hãy chọn gốc nhỏ hơn (xuất từng nhánh) hoặc xuất trên máy tính.',
+    exportTooLargeUsePages:
+      'Cây này quá lớn để lưu thành một ảnh hay một trang mà vẫn đọc được tên. Hãy xuất PDF nhiều trang rồi ghép các tờ lại, hoặc chọn gốc nhỏ hơn để xuất từng nhánh.',
     hidePhoto: 'Ẩn ảnh',
     showPhoto: 'Hiện ảnh',
     searchMembers: 'Tìm kiếm thành viên...',
@@ -2108,6 +2111,7 @@ export const messages = {
     hideFemales: 'Hide women',
     exportFile: 'Export file',
     exporting: 'Exporting...',
+    exportingPages: 'Exporting page {done} of {total}',
     saveAsImage: 'Save as image (PNG)',
     saveAsPdf: 'PDF, single page',
     saveAsPdfA4: 'PDF, multi-page A4',
@@ -2116,6 +2120,8 @@ export const messages = {
     exportError: 'An error occurred while exporting. Please try again.',
     exportTooLarge:
       'The tree is too large to export on this device. Pick a smaller root (export one branch at a time) or export on a computer.',
+    exportTooLargeUsePages:
+      'This tree is too large to save as one image or one page with names you can still read. Export it as a multi-page PDF and join the sheets, or pick a smaller root to export one branch at a time.',
     hidePhoto: 'Hide photo',
     showPhoto: 'Show photo',
     searchMembers: 'Search members...',

@@ -5,6 +5,8 @@ import {
   DESKTOP_CANVAS_LIMITS,
   MIN_PIXEL_RATIO,
   MOBILE_CANVAS_LIMITS,
+  planCapture,
+  READABLE_PIXEL_RATIO,
   safePixelRatio
 } from './exportScale'
 
@@ -104,5 +106,79 @@ describe('canvasLimitsFor', () => {
     expect(
       canvasLimitsFor('Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140')
     ).toBe(DESKTOP_CANVAS_LIMITS)
+  })
+})
+
+describe('planCapture', () => {
+  for (const limits of [DESKTOP_CANVAS_LIMITS, MOBILE_CANVAS_LIMITS]) {
+    // Widths measured against the device's own limit, so the test holds
+    // whatever the limits are.
+    const fitsAtFullSize = limits.maxSide / 2
+    const fitsWhenReduced = limits.maxSide / ((1 + READABLE_PIXEL_RATIO) / 2)
+    const unreadable = (limits.maxSide / READABLE_PIXEL_RATIO) * 2
+    const height = 1000
+    const tree = (paged: boolean) => ({ paged, sliceable: true })
+    const other = (paged: boolean) => ({ paged, sliceable: false })
+
+    test(`a tree within the limits is one picture (side ${limits.maxSide})`, () => {
+      for (const paged of [false, true]) {
+        const plan = planCapture(fitsAtFullSize, height, limits, tree(paged))
+        expect(plan.mode).toBe('whole')
+        if (plan.mode === 'whole') {
+          expect(plan.ratio).toBeGreaterThanOrEqual(1)
+          expect(fits(fitsAtFullSize, height, plan.ratio, limits)).toBe(true)
+        }
+      }
+    })
+
+    test(`a single picture shrinks only while names stay readable (side ${limits.maxSide})`, () => {
+      const reduced = planCapture(fitsWhenReduced, height, limits, tree(false))
+      expect(reduced.mode).toBe('whole')
+      if (reduced.mode === 'whole') {
+        expect(reduced.ratio).toBeLessThan(1)
+        expect(reduced.ratio).toBeGreaterThanOrEqual(READABLE_PIXEL_RATIO)
+        expect(fits(fitsWhenReduced, height, reduced.ratio, limits)).toBe(true)
+      }
+      // Past that: no file at all, never a cut or unreadable one.
+      expect(planCapture(unreadable, height, limits, tree(false))).toEqual({
+        mode: 'tooLarge'
+      })
+    })
+
+    test(`a paged PDF of a tree past full size is captured in pieces (side ${limits.maxSide})`, () => {
+      for (const width of [fitsWhenReduced, unreadable, unreadable * 100]) {
+        expect(planCapture(width, height, limits, tree(true))).toEqual({
+          mode: 'pieces'
+        })
+      }
+    })
+
+    test(`what cannot be cut in pieces keeps one picture down to the floor (side ${limits.maxSide})`, () => {
+      for (const paged of [false, true]) {
+        const plan = planCapture(unreadable, height, limits, other(paged))
+        expect(plan.mode).toBe('whole')
+        if (plan.mode === 'whole') {
+          expect(plan.ratio).toBeGreaterThanOrEqual(MIN_PIXEL_RATIO)
+          expect(plan.ratio).toBeLessThan(READABLE_PIXEL_RATIO)
+        }
+        expect(
+          planCapture(
+            (limits.maxSide / MIN_PIXEL_RATIO) * 2,
+            height,
+            limits,
+            other(paged)
+          )
+        ).toEqual({ mode: 'tooLarge' })
+      }
+    })
+  }
+
+  test('nonsense sizes are never exported as one picture', () => {
+    expect(
+      planCapture(0, Number.NaN, DESKTOP_CANVAS_LIMITS, {
+        paged: false,
+        sliceable: true
+      })
+    ).toEqual({ mode: 'tooLarge' })
   })
 })

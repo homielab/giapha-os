@@ -21,24 +21,27 @@ export const MOBILE_CANVAS_LIMITS: CanvasLimits = {
 
 /** Sharpest ratio used for small trees (retina quality). */
 export const MAX_PIXEL_RATIO = 2
-/** Below this the bitmap is unreadable, so the export is refused instead. */
+/** Below this nothing can be made out, so the export is refused instead. */
 export const MIN_PIXEL_RATIO = 0.1
+/** Below this the names in a family tree can no longer be read. */
+export const READABLE_PIXEL_RATIO = 0.5
 
 export interface PixelRatioResult {
   ratio: number
-  /** True when even MIN_PIXEL_RATIO would exceed the canvas limits. */
+  /** True when even the lowest allowed ratio would exceed the canvas limits. */
   tooLarge: boolean
 }
 
 /**
  * Pixel ratio for rasterizing a `width` x `height` CSS px element so the
  * canvas stays within `limits`: at most MAX_PIXEL_RATIO, scaled down (below 1
- * when needed) to fit the longest side and the area.
+ * when needed, never below `minRatio`) to fit the longest side and the area.
  */
 export function safePixelRatio(
   width: number,
   height: number,
-  limits: CanvasLimits = DESKTOP_CANVAS_LIMITS
+  limits: CanvasLimits = DESKTOP_CANVAS_LIMITS,
+  minRatio = MIN_PIXEL_RATIO
 ): PixelRatioResult {
   if (
     !Number.isFinite(width) ||
@@ -46,15 +49,51 @@ export function safePixelRatio(
     width <= 0 ||
     height <= 0
   ) {
-    return { ratio: MIN_PIXEL_RATIO, tooLarge: true }
+    return { ratio: minRatio, tooLarge: true }
   }
   const bySide = limits.maxSide / Math.max(width, height)
   const byArea = Math.sqrt(limits.maxArea / (width * height))
   const ratio = Math.min(MAX_PIXEL_RATIO, bySide, byArea)
-  if (ratio < MIN_PIXEL_RATIO) {
-    return { ratio: MIN_PIXEL_RATIO, tooLarge: true }
+  if (ratio < minRatio) {
+    return { ratio: minRatio, tooLarge: true }
   }
   return { ratio, tooLarge: false }
+}
+
+export type CapturePlan =
+  /** One picture of the whole element at `ratio`. */
+  | { mode: 'whole'; ratio: number }
+  /** One picture per PDF page, so no canvas has to hold the whole element. */
+  | { mode: 'pieces' }
+  /** No picture: it would come out cut, blank or unreadable. */
+  | { mode: 'tooLarge' }
+
+/**
+ * How to capture a `width` x `height` CSS px element.
+ *
+ * `sliceable` = it can be captured page by page (the family tree). Then a
+ * paged PDF is captured in pieces as soon as one picture of everything would
+ * be less than full size, and a single picture (PNG, one-page PDF) is refused
+ * once its names would be unreadable. Other elements keep one picture down to
+ * MIN_PIXEL_RATIO.
+ */
+export function planCapture(
+  width: number,
+  height: number,
+  limits: CanvasLimits,
+  { paged, sliceable }: { paged: boolean; sliceable: boolean }
+): CapturePlan {
+  if (sliceable && paged) {
+    const { ratio, tooLarge } = safePixelRatio(width, height, limits)
+    return tooLarge || ratio < 1 ? { mode: 'pieces' } : { mode: 'whole', ratio }
+  }
+  const { ratio, tooLarge } = safePixelRatio(
+    width,
+    height,
+    limits,
+    sliceable ? READABLE_PIXEL_RATIO : MIN_PIXEL_RATIO
+  )
+  return tooLarge ? { mode: 'tooLarge' } : { mode: 'whole', ratio }
 }
 
 /**
@@ -70,10 +109,22 @@ export function canvasLimitsFor(
   return mobileUa || iPadAsMac ? MOBILE_CANVAS_LIMITS : DESKTOP_CANVAS_LIMITS
 }
 
-/** Thrown before rasterizing when the tree cannot fit any canvas. */
+/** Thrown when the tree cannot be exported as one readable picture. */
 export class ExportTooLargeError extends Error {
-  constructor() {
+  /** True when the same tree can still be exported as a paged PDF. */
+  readonly pagedPdfWorks: boolean
+
+  constructor(pagedPdfWorks = false) {
     super('Export too large for a canvas')
     this.name = 'ExportTooLargeError'
+    this.pagedPdfWorks = pagedPdfWorks
+  }
+}
+
+/** Thrown when the person cancelled the export; nothing is saved. */
+export class ExportCancelledError extends Error {
+  constructor() {
+    super('Export cancelled')
+    this.name = 'ExportCancelledError'
   }
 }
