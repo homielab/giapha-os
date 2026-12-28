@@ -72,10 +72,9 @@ export type CapturePlan =
  * How to capture a `width` x `height` CSS px element.
  *
  * `sliceable` = it can be captured page by page (the family tree). Then a
- * paged PDF is captured in pieces as soon as one picture of everything would
- * be less than full size, and a single picture (PNG, one-page PDF) is refused
- * once its names would be unreadable. Other elements keep one picture down to
- * MIN_PIXEL_RATIO.
+ * paged PDF is captured in pieces, and a single picture (PNG, one-page PDF)
+ * refused, once the names in one picture of everything would be unreadable.
+ * Other elements keep one picture down to MIN_PIXEL_RATIO.
  */
 export function planCapture(
   width: number,
@@ -85,7 +84,9 @@ export function planCapture(
 ): CapturePlan {
   if (sliceable && paged) {
     const { ratio, tooLarge } = safePixelRatio(width, height, limits)
-    return tooLarge || ratio < 1 ? { mode: 'pieces' } : { mode: 'whole', ratio }
+    return tooLarge || ratio < READABLE_PIXEL_RATIO
+      ? { mode: 'pieces' }
+      : { mode: 'whole', ratio }
   }
   const { ratio, tooLarge } = safePixelRatio(
     width,
@@ -118,6 +119,17 @@ export class ExportTooLargeError extends Error {
     super('Export too large for a canvas')
     this.name = 'ExportTooLargeError'
     this.pagedPdfWorks = pagedPdfWorks
+  }
+}
+
+/**
+ * Thrown when the tree changed while its sheets were being captured (a branch
+ * folded, a filter switched): the sheets would no longer fit together.
+ */
+export class ExportChangedError extends Error {
+  constructor() {
+    super('The tree changed during the export')
+    this.name = 'ExportChangedError'
   }
 }
 

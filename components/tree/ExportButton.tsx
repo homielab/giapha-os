@@ -7,8 +7,12 @@ import { useEffect, useRef, useState } from 'react'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { noticeAria } from '@/utils/a11y'
-import { exportElement, type ExportFormat } from '@/utils/exportCapture'
-import { ExportCancelledError, ExportTooLargeError } from '@/utils/exportScale'
+import { exportElement, type ExportFormat } from '@/utils/exportFile'
+import {
+  ExportCancelledError,
+  ExportChangedError,
+  ExportTooLargeError
+} from '@/utils/exportScale'
 import { type PdfPageFormat } from '@/utils/pdfTiles'
 
 const PDF_FORMAT_KEY = 'giapha-pdf-format'
@@ -125,7 +129,14 @@ export default function ExportButton({
         })
         return
       }
-      setError({ message: t('exportError'), offerPaged: false })
+      setError({
+        message: t(
+          err instanceof ExportChangedError
+            ? 'exportTreeChanged'
+            : 'exportError'
+        ),
+        offerPaged: false
+      })
       errorTimeoutRef.current = setTimeout(() => setError(null), 5000)
     } finally {
       setIsExporting(false)

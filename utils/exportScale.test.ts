@@ -145,8 +145,12 @@ describe('planCapture', () => {
       })
     })
 
-    test(`a paged PDF of a tree past full size is captured in pieces (side ${limits.maxSide})`, () => {
-      for (const width of [fitsWhenReduced, unreadable, unreadable * 100]) {
+    test(`a paged PDF of a tree unreadable as one picture is captured in pieces (side ${limits.maxSide})`, () => {
+      // Still readable as one picture: sliced from it, as before.
+      expect(
+        planCapture(fitsWhenReduced, height, limits, tree(true)).mode
+      ).toBe('whole')
+      for (const width of [unreadable, unreadable * 100]) {
         expect(planCapture(width, height, limits, tree(true))).toEqual({
           mode: 'pieces'
         })

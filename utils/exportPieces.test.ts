@@ -1,6 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 
-import { boxTouches, pieceFilter, unitsOutside, type Box } from './exportPieces'
+import {
+  boxTouches,
+  layoutOf,
+  pieceFilter,
+  unitsOutside,
+  type Box
+} from './exportPieces'
 import { planPdfTiles } from './pdfTiles'
 
 const box = (left: number, top: number, w: number, h: number): Box => ({
@@ -68,6 +74,27 @@ describe('pieceFilter', () => {
     const filter = pieceFilter(new Set(), (node) => node !== asNode(hidden))
     expect(filter(asNode(hidden))).toBe(false)
     expect(filter(asNode(inside(child)))).toBe(true)
+  })
+})
+
+describe('layoutOf', () => {
+  const tree = (...sizes: [number, number][]) => ({
+    querySelectorAll: (() =>
+      sizes.map(([offsetWidth, offsetHeight]) => ({
+        offsetHeight,
+        offsetWidth
+      }))) as unknown as HTMLElement['querySelectorAll']
+  })
+  const before = layoutOf(tree([300, 200], [120, 80]))
+
+  test('is the same while nothing in the tree moves', () => {
+    expect(layoutOf(tree([300, 200], [120, 80]))).toBe(before)
+  })
+
+  test('differs once a branch is folded, opened or resized', () => {
+    expect(layoutOf(tree([300, 200]))).not.toBe(before)
+    expect(layoutOf(tree([300, 200], [120, 80], [120, 80]))).not.toBe(before)
+    expect(layoutOf(tree([300, 200], [90, 80]))).not.toBe(before)
   })
 })
 

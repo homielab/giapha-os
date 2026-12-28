@@ -1,9 +1,10 @@
-// Turns an element on the page (the tree, the mind map, the bubble map) into
-// a PNG or PDF file. html-to-image and jsPDF are loaded on the first export,
-// so the views don't ship them.
-import { formatIsoDay } from '@/utils/dateHelpers'
-import { EXPORTING_ATTRIBUTE, keepInExport } from '@/utils/exportFilter'
+// Pictures of an element on the page (the tree, the mind map, the bubble
+// map) for utils/exportFile.ts: the whole element at once, or one PDF sheet
+// at a time when it is too large for that. html-to-image is loaded on the
+// first export, so the views don't ship it.
+import { keepInExport } from '@/utils/exportFilter'
 import {
+  layoutOf,
   PIECE_UNIT_SELECTOR,
   pieceFilter,
   unitsOutside,
@@ -12,60 +13,34 @@ import {
 import {
   canvasLimitsFor,
   ExportCancelledError,
+  ExportChangedError,
   ExportTooLargeError,
   planCapture,
   safePixelRatio
 } from '@/utils/exportScale'
-import {
-  choosePdfLayout,
-  PDF_OVERLAP_PT,
-  planPdfTiles,
-  type PdfPageFormat,
-  type PdfTile,
-  type PdfTilePlan
-} from '@/utils/pdfTiles'
-import { saveFile } from '@/utils/saveFile'
-
-export type ExportFormat = 'png' | PdfPageFormat
-
-export interface ExportRun {
-  /** Called after each page of a paged PDF. */
-  onProgress: (done: number, total: number) => void
-  /** The word "Page" on each sheet of a paged PDF. */
-  pageLabel: string
-  /** Aborted when the person cancels: nothing is saved. */
-  signal: AbortSignal
-}
+import type { PdfTile } from '@/utils/pdfTiles'
 
 // jsPDF and canvas need literal colours: the light-theme ("Men ngọc") vui
 // token values from @homielab/vui/dist/tokens.css, used on paper whatever the
 // screen theme is, and as fallbacks when a variable can't be read.
-const LIGHT_CANVAS = '#e4e9df' // --vui-color-bg-canvas (ngoc-100)
-const LIGHT_RAISED = '#f4f6f0' // --vui-color-bg-raised (ngoc-50)
-const LIGHT_INK_MUTED = '#4b5346' // --vui-color-text-muted (ngoc-700)
+export const LIGHT_CANVAS = '#e4e9df' // --vui-color-bg-canvas (ngoc-100)
+export const LIGHT_RAISED = '#f4f6f0' // --vui-color-bg-raised (ngoc-50)
+export const LIGHT_INK_MUTED = '#4b5346' // --vui-color-text-muted (ngoc-700)
 
-// jsPDF works in points (1/72 inch). CSS px are 1/96 inch, so convert with
-// 72/96. Using unit 'px' without the px_scaling hotfix inverts the scale and
-// produces wrong-sized pages, so use 'pt' explicitly.
-const PX_TO_PT = 72 / 96
-const MAX_PDF_DIMENSION_PT = 14400 // jsPDF hard limit per page side
-
-interface Size {
+export interface Size {
   height: number
   width: number
 }
 
-type PdfPage = ReturnType<typeof choosePdfLayout>
-
 /** One sheet's picture and the size it takes on the sheet, in points. */
-interface TilePicture {
+export interface TilePicture {
   canvas: HTMLCanvasElement
   height: number
   width: number
 }
 
 /** The resolved value of a vui colour token where `element` sits. */
-function tokenColor(element: Element, name: string, fallback: string) {
+export function tokenColor(element: Element, name: string, fallback: string) {
   return getComputedStyle(element).getPropertyValue(name).trim() || fallback
 }
 
@@ -73,7 +48,7 @@ function tokenColor(element: Element, name: string, fallback: string) {
  * Switches the subtree to the light theme (vui tokens live on [data-theme]
  * selectors) and returns the function that puts the old value back.
  */
-function forceLightTheme(element: HTMLElement) {
+export function forceLightTheme(element: HTMLElement) {
   const previous = element.getAttribute('data-theme')
   const previousColor = element.style.color
   element.setAttribute('data-theme', 'light')
@@ -87,7 +62,7 @@ function forceLightTheme(element: HTMLElement) {
   }
 }
 
-function exportSize(element: HTMLElement): Size {
+export function exportSize(element: HTMLElement): Size {
   return {
     height: Math.ceil(
       Math.max(element.scrollHeight, element.offsetHeight, element.clientHeight)
@@ -105,7 +80,7 @@ const canSlice = (element: HTMLElement) =>
  * Browsers cap canvas size (Safari ~16.7M px area, mobile sides ~8192px) and
  * hand back a blank or cut picture past it, so the size is checked first.
  */
-function planFor(element: HTMLElement, size: Size, paged: boolean) {
+export function planFor(element: HTMLElement, size: Size, paged: boolean) {
   const sliceable = canSlice(element)
   const plan = planCapture(
     size.width,
@@ -117,14 +92,14 @@ function planFor(element: HTMLElement, size: Size, paged: boolean) {
   return plan
 }
 
-function stopIfCancelled(signal: AbortSignal) {
+export function stopIfCancelled(signal: AbortSignal) {
   if (signal.aborted) throw new ExportCancelledError()
 }
 
 /** Lets the page draw the progress and take a click on Cancel. */
-const breathe = () => new Promise<void>((resolve) => setTimeout(resolve))
+export const breathe = () => new Promise<void>((resolve) => setTimeout(resolve))
 
-const loadImage = (src: string) =>
+export const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image()
     img.onload = () => resolve(img)
@@ -133,7 +108,7 @@ const loadImage = (src: string) =>
   })
 
 /** One PNG (a data URL) of the whole element. */
-async function captureWhole(
+export async function captureWhole(
   element: HTMLElement,
   { height, width }: Size,
   pixelRatio: number,
@@ -156,8 +131,10 @@ async function captureWhole(
       width
     })
   } catch (err) {
-    // Too many elements for the browser to hold as one picture.
-    if (err instanceof RangeError) {
+    // Too many elements for the browser to hold as one picture: Chrome
+    // cannot build the string (RangeError), Safari refuses to load it (the
+    // image's error event).
+    if (err instanceof RangeError || err instanceof Event) {
       throw new ExportTooLargeError(canSlice(element))
     }
     throw err
@@ -167,8 +144,10 @@ async function captureWhole(
 /**
  * Captures the element one PDF sheet at a time (`tile` in points, `scale` =
  * points per CSS px), copying only the branches that reach into the sheet.
+ * The page stays usable meanwhile, so a sheet of a tree that has changed since
+ * the start throws `ExportChangedError`.
  */
-async function pieceCapturer(
+export async function pieceCapturer(
   element: HTMLElement,
   { height, width }: Size,
   scale: number,
@@ -188,6 +167,7 @@ async function pieceCapturer(
       top: (rect.top - origin.top) / zoom
     })
   })
+  const layout = layoutOf(element)
   const fontEmbedCSS = await getFontEmbedCSS(element)
   const limits = canvasLimitsFor(navigator.userAgent, navigator.maxTouchPoints)
 
@@ -217,12 +197,13 @@ async function pieceCapturer(
       },
       width: tileWidth
     })
+    if (layoutOf(element) !== layout) throw new ExportChangedError()
     return { canvas, height: tileHeight * scale, width: tileWidth * scale }
   }
 }
 
 /** Cuts the sheets out of one picture of the whole element. */
-function sliceCapturer(
+export function sliceCapturer(
   img: HTMLImageElement,
   ptPerPx: number,
   backgroundColor: string
@@ -241,175 +222,5 @@ function sliceCapturer(
     ctx.fillRect(0, 0, sw, sh)
     ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh)
     return { canvas, height: sh * ptPerPx, width: sw * ptPerPx }
-  }
-}
-
-/** A PDF with one sheet per tile, each labelled with its row and column. */
-async function pagedPdf(
-  page: PdfPage,
-  plan: PdfTilePlan,
-  capture: (tile: PdfTile) => Promise<TilePicture> | TilePicture,
-  run: ExportRun
-) {
-  const { jsPDF } = await import('jspdf')
-  const pdf = new jsPDF({
-    compress: true,
-    format: [page.width, page.height],
-    orientation: page.orientation,
-    unit: 'pt'
-  })
-  const total = plan.tiles.length
-  run.onProgress(0, total)
-  for (const [index, tile] of plan.tiles.entries()) {
-    await breathe()
-    stopIfCancelled(run.signal)
-    if (index > 0) pdf.addPage([page.width, page.height], page.orientation)
-    const picture = await capture(tile)
-    pdf.addImage(
-      picture.canvas.toDataURL('image/png'),
-      'PNG',
-      0,
-      0,
-      picture.width,
-      picture.height,
-      undefined,
-      'FAST'
-    )
-    const label = `${run.pageLabel} ${tile.row + 1},${tile.col + 1} / ${plan.rows}x${plan.cols} (${index + 1}/${total})`
-    pdf.setFontSize(8)
-    const textWidth = pdf.getTextWidth(label)
-    pdf.setFillColor(LIGHT_RAISED)
-    pdf.rect(
-      page.width - textWidth - 12,
-      page.height - 16,
-      textWidth + 8,
-      12,
-      'F'
-    )
-    pdf.setTextColor(LIGHT_INK_MUTED)
-    pdf.text(label, page.width - 8, page.height - 7, { align: 'right' })
-    run.onProgress(index + 1, total)
-  }
-  return pdf.output('blob')
-}
-
-async function pngBlob(element: HTMLElement) {
-  const size = exportSize(element)
-  const plan = planFor(element, size, false)
-  if (plan.mode !== 'whole') throw new ExportTooLargeError()
-  // The image keeps the theme on screen, on its own canvas colour.
-  const url = await captureWhole(
-    element,
-    size,
-    plan.ratio,
-    tokenColor(document.documentElement, '--vui-color-bg-canvas', LIGHT_CANVAS)
-  )
-  return (await fetch(url)).blob()
-}
-
-async function pdfBlob(
-  element: HTMLElement,
-  format: PdfPageFormat,
-  run: ExportRun
-) {
-  const size = exportSize(element)
-  const plan = planFor(element, size, format !== 'single')
-  // Paper is light: capture the tree in the light theme even when the
-  // screen is dark, so the page prints and reads well.
-  const restoreTheme = forceLightTheme(element)
-  try {
-    const paper = tokenColor(element, '--vui-color-bg-canvas', LIGHT_CANVAS)
-
-    if (plan.mode === 'pieces' && format !== 'single') {
-      // Portrait or landscape, whichever takes fewer sheets; the scale keeps
-      // the tree legible on paper.
-      const page = choosePdfLayout(size.width, size.height, format)
-      return await pagedPdf(
-        page,
-        planPdfTiles(
-          size.width * page.scale,
-          size.height * page.scale,
-          page.width,
-          page.height,
-          PDF_OVERLAP_PT
-        ),
-        await pieceCapturer(element, size, page.scale, paper),
-        run
-      )
-    }
-    if (plan.mode !== 'whole') throw new ExportTooLargeError()
-
-    const imgData = await captureWhole(element, size, plan.ratio, paper)
-    restoreTheme()
-    // Measure the rasterized image (CSS px * pixelRatio) so the PDF page
-    // matches the actual bitmap aspect ratio instead of assuming scroll size.
-    const img = await loadImage(imgData)
-    const imgWidth = img.naturalWidth || Math.round(size.width * plan.ratio)
-    const imgHeight = img.naturalHeight || Math.round(size.height * plan.ratio)
-
-    if (format !== 'single') {
-      const page = choosePdfLayout(size.width, size.height, format)
-      // Points per bitmap pixel.
-      const ptPerPx = page.scale / plan.ratio
-      return await pagedPdf(
-        page,
-        planPdfTiles(
-          imgWidth * ptPerPx,
-          imgHeight * ptPerPx,
-          page.width,
-          page.height,
-          PDF_OVERLAP_PT
-        ),
-        sliceCapturer(img, ptPerPx, paper),
-        run
-      )
-    }
-
-    let pdfWidth = imgWidth * PX_TO_PT
-    let pdfHeight = imgHeight * PX_TO_PT
-    const longestSide = Math.max(pdfWidth, pdfHeight)
-    if (longestSide > MAX_PDF_DIMENSION_PT) {
-      const scale = MAX_PDF_DIMENSION_PT / longestSide
-      pdfWidth *= scale
-      pdfHeight *= scale
-    }
-    const { jsPDF } = await import('jspdf')
-    const pdf = new jsPDF({
-      compress: true,
-      format: [pdfWidth, pdfHeight],
-      orientation: pdfWidth > pdfHeight ? 'landscape' : 'portrait',
-      unit: 'pt'
-    })
-    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST')
-    return pdf.output('blob')
-  } finally {
-    restoreTheme()
-  }
-}
-
-/**
- * Saves `element` as a PNG or PDF file. Throws `ExportTooLargeError` instead
- * of saving a picture that would be cut, blank or unreadable, and
- * `ExportCancelledError` when the person cancelled.
- */
-export async function exportElement(
-  element: HTMLElement,
-  format: ExportFormat,
-  run: ExportRun
-) {
-  // Tells the element's CSS to draw what it skips while off screen.
-  element.setAttribute(EXPORTING_ATTRIBUTE, '')
-  try {
-    const blob =
-      format === 'png'
-        ? await pngBlob(element)
-        : await pdfBlob(element, format, run)
-    stopIfCancelled(run.signal)
-    await saveFile(
-      blob,
-      `giapha-sodo-${formatIsoDay()}.${format === 'png' ? 'png' : 'pdf'}`
-    )
-  } finally {
-    element.removeAttribute(EXPORTING_ATTRIBUTE)
   }
 }

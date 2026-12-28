@@ -43,6 +43,20 @@ export function unitsOutside<T>(
   return outside
 }
 
+/** What gives the tree its layout: the branches and the row of people in each. */
+const LAYOUT_SELECTOR = 'li, .tree-row'
+
+/**
+ * The layout as text: the same text means every branch and row is still there
+ * at the same size. Zooming and scrolling don't change it.
+ */
+export function layoutOf(element: Pick<HTMLElement, 'querySelectorAll'>) {
+  return Array.from(
+    element.querySelectorAll<HTMLElement>(LAYOUT_SELECTOR),
+    (part) => `${part.offsetWidth}x${part.offsetHeight}`
+  ).join()
+}
+
 type Filter = (node: Node) => boolean
 
 /**
