@@ -4,6 +4,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { Download, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 
+import { displayDay } from '@/components/data/BackupNotice'
 import DataCard from '@/components/data/DataCard'
 import ExportActions, {
   type ExportFormat
@@ -18,6 +19,7 @@ import { CsvParseError, CsvZipInvalidError } from '@/core/backup/csvErrors'
 import { ZipFormatError } from '@/core/backup/zipArchive'
 import type { GedcomImportStats } from '@/core/gedcom'
 import { useAllPersons } from '@/hooks/useAllPersons'
+import { noteBackup, useBackupLog } from '@/lib/app/backupLog'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -49,6 +51,7 @@ import {
 import { formatIsoDay } from '@/utils/dateHelpers'
 import { requestDuplicateScan } from '@/utils/duplicateScanTrigger'
 import { memberSearchCache } from '@/utils/memberSearchCache'
+import { saveFile } from '@/utils/saveFile'
 
 import PersonSelector from '../member/PersonSelector'
 
@@ -76,21 +79,11 @@ const treeOf = (payload: ImportPayload) => ({
   family_settings: payload.family_settings
 })
 
-function saveFile(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = name
-  document.body.appendChild(a)
-  a.click()
-  document.body.removeChild(a)
-  URL.revokeObjectURL(url)
-}
-
 export default function DataImportExport() {
   const { t, locale } = useI18n()
   const connector = useConnector()
-  const { session } = useAppConfig()
+  const { session, backupReminder } = useAppConfig()
+  const { lastBackup } = useBackupLog()
   // Photos read (backup) or restored so far.
   const [photoProgress, setPhotoProgress] = useState<{
     done: number
@@ -158,7 +151,12 @@ export default function DataImportExport() {
           data,
           (done, total) => setPhotoProgress({ done, total })
         )
-        saveFile(built.archive, `giapha-backup-${formatIsoDay()}.zip`)
+        const saved = await saveFile(
+          built.archive,
+          `giapha-backup-${formatIsoDay()}.zip`
+        )
+        // The whole tree with its photos, saved: what the backup reminder waits for.
+        if (saved && !rootParam) noteBackup()
         if (built.missing.length > 0) {
           setExportWarning(
             t('backupPhotosMissing', {
@@ -172,7 +170,7 @@ export default function DataImportExport() {
 
       if (format === 'csv') {
         const { exportToCsvZip } = await import('@/core/backup/csv')
-        saveFile(
+        await saveFile(
           await exportToCsvZip(data),
           `giapha-export-${formatIsoDay()}.zip`
         )
@@ -194,7 +192,7 @@ export default function DataImportExport() {
         extension = 'ged'
       }
 
-      saveFile(
+      await saveFile(
         new Blob([content], { type }),
         `giapha-export-${formatIsoDay()}.${extension}`
       )
@@ -454,6 +452,13 @@ export default function DataImportExport() {
             </>
           }
           accent='primary'>
+          {backupReminder && (
+            <p className='mb-4 text-sm text-ink-muted'>
+              {lastBackup
+                ? t('lastBackupOnDevice', { date: displayDay(lastBackup) })
+                : t('lastBackupNone')}
+            </p>
+          )}
           <div className='mb-4'>
             {personsError ? (
               <div role='alert' className='vui-alert' data-tone='danger'>

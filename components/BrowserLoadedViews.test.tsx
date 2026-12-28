@@ -34,6 +34,7 @@ const page = (view: ReactNode) => (
         shortName: 'Vạn',
         locale: 'vi',
         upgradePage: true,
+        backupReminder: false,
         session: { userId: 'u1', isAdmin: true, isEditor: true }
       }}>
       {view}

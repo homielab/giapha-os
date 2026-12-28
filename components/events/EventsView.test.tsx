@@ -29,6 +29,7 @@ const page = (
         shortName: 'Vạn',
         locale: 'vi',
         upgradePage: true,
+        backupReminder: false,
         session: { userId: 'u1', isAdmin: false, isEditor: false }
       }}>
       <EventsView />

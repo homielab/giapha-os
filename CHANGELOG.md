@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Desktop app for Windows and Mac: your family tree and its photos live in a file on your own computer, with no account and no server. It reminds you to back up after a week of changes.
 - Ancestral hall page (Nhà thờ họ): a picture of the altar drawn from the family's own data (the board, the couplet in Hán Nôm or Vietnamese, up to five tablets) whose parts open their details, with the introduction, building milestones, the ancestors worshipped (linked to their profiles), yearly ceremonies and photos below. Administrators edit it; every approved member reads it. Needs the migration `20261224120000_add_ancestral_halls.sql`.
 - Online incense: a member offers incense in their name, with an optional prayer only they can read. The sticks burn for an hour with smoke everyone visiting the hall sees, and the offering book lists who came, day by day. An administrator can turn it off. The smoke stops when the picture is off screen, and is a still image for people who ask their device for less motion.
 - The altar follows the calendar: peach blossom and bánh chưng from 23 Chạp to the 15th of Giêng, a feast tray on a ceremony day, and a glowing tablet on that ancestor's death anniversary. On such a day the dashboard links to the hall.

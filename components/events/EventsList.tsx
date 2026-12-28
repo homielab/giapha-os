@@ -27,6 +27,7 @@ import {
   readIcsRemind,
   writeIcsRemind
 } from '@/utils/icsExport'
+import { saveFile } from '@/utils/saveFile'
 
 const noopSubscribe = () => () => {}
 
@@ -106,16 +107,10 @@ export default function EventsList({
       siteUrl: window.location.origin,
       remindDaysBefore: remindDays
     })
-    const url = URL.createObjectURL(
-      new Blob([ics], { type: 'text/calendar;charset=utf-8' })
-    )
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `giapha-events-${vnToday().getFullYear()}-${icsLastYear()}.ics`
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    URL.revokeObjectURL(url)
+    void saveFile(
+      new Blob([ics], { type: 'text/calendar;charset=utf-8' }),
+      `giapha-events-${vnToday().getFullYear()}-${icsLastYear()}.ics`
+    ).catch((error) => console.error('Calendar file not saved:', error))
   }
 
   const [todayDate] = useState(() => {

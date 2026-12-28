@@ -15,6 +15,11 @@ export interface AppConfig {
    * server. The app has no such page: it upgrades the device's database when it opens it.
    */
   upgradePage: boolean
+  /**
+   * The data is on this device only, so the app reminds its user to back up and shows when
+   * they last did. Not on the web: the family's server is backed up by whoever hosts it.
+   */
+  backupReminder: boolean
   session: {
     userId: string
     isAdmin: boolean

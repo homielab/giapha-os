@@ -1,0 +1,36 @@
+[package]
+name = "giapha-os"
+version = "0.0.0"
+description = "Gia Phả OS desktop app: the family tree in a SQLite file on this device"
+license = "MIT"
+repository = "https://github.com/homielab/giapha-os"
+edition = "2024"
+publish = false
+
+[lib]
+name = "giapha_os_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+percent-encoding = "2"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2.13", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+
+[dev-dependencies]
+base64 = "0.22"
+# The mock runtime of examples/bridge.rs.
+tauri = { version = "2.13", features = ["test"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

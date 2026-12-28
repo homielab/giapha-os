@@ -97,6 +97,7 @@ export default async function DashboardLayout({
         shortName: config.shortName,
         locale,
         upgradePage: true,
+        backupReminder: false,
         session: {
           userId: user.id,
           isAdmin,

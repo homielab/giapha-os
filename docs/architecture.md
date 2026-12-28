@@ -146,6 +146,31 @@ A new shared page needs its title in `lib/pageTitles.ts` (`lib/pageTitles.test.t
 
 Outside the desktop shell the app build has no database file: `lib/app/source.ts` opens SQLite compiled to WebAssembly in memory (`connectors/local/wasmSqliteDriver.ts`), so the family tree is empty and gone on reload. That is the preview for developing and checking the app build in a browser (CONTRIBUTING, "Checks"). The response headers of `next.config.ts` belong to the web server; the shell sets its own.
 
+## Desktop shell
+
+`src-tauri/` is the desktop app (Windows, Mac): a [Tauri 2](https://tauri.app) window on the static export, with the family tree in `giapha.db` and the photos in `files/` inside the system's folder for app data (`GIAPHA_OS_DATA_DIR` names another folder). It has no network code and the pages may not reach the network either (the content security policy in `tauri.conf.json`).
+
+The pages reach the device only through the commands of `src-tauri/src`, called from two files:
+
+| Command                                               | Used by                                                   | What it does                                                                                                                                       |
+| ----------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sql_query`, `sql_batch`                              | `connectors/local/shellDriver.ts` (`shellSqlDriver`)      | The `SqlDriver` on one connection; a batch is one transaction and checks each statement's `changes`. Tauri's SQL plugin cannot keep a transaction. |
+| `file_write`, `file_read`, `file_remove`, `files_dir` | `connectors/local/shellDriver.ts` (`shellFileDriver`)     | The `FileDriver` on `files/`; a path that would leave the folder is refused. Photos are shown through the asset protocol, scoped to that folder.   |
+| `save_file`                                           | `utils/saveFile.ts` (every backup, export, calendar file) | Opens the system's save dialog and writes the file there; the page never chooses a path.                                                           |
+| `print_page`                                          | `components/layout/PrintButton.tsx`                       | The system's print dialog (`window.print()` does nothing in the web view).                                                                         |
+| `open_link`                                           | `lib/app/AppDashboard.tsx`                                | A link to a website opens in the system's browser; the window itself never leaves the app's pages.                                                 |
+
+`lib/app/shell.ts` is the only file that imports `@tauri-apps/api`, on demand, so the web version never loads it. `lib/app/source.ts` opens the device's database when `inShell()`, runs the pending migrations of `connectors/local/migrations` and refuses a file written by a newer app.
+
+The app reminds its user to back up (`core/backup/reminder.ts`, `components/data/BackupNotice.tsx`): each day with a change is counted on the device, a saved full backup starts the count again.
+
+Run it with `bun run tauri dev`, build it with `bun run tauri build` (needs [Rust](https://rustup.rs)). Before a release, run the gateway contract through the real commands, without a window:
+
+```bash
+cargo build --manifest-path src-tauri/Cargo.toml --example bridge
+SHELL_BRIDGE=src-tauri/target/debug/examples/bridge bun test connectors/contract/shell.test.ts
+```
+
 ## Where does my code go?
 
 - **A pure function** (format a date, compute a kinship term, validate a form value): the area's folder in `core/` (`core/kinship/`, `core/lunar/`, `core/members/`…), with its test next to it; a test that needs code outside `core/` goes next to that code. If it needs data, it takes the data as an argument.

@@ -20,6 +20,7 @@ import {
   planPdfTiles,
   type PdfPageFormat
 } from '@/utils/pdfTiles'
+import { saveFile } from '@/utils/saveFile'
 
 const PDF_FORMAT_KEY = 'giapha-pdf-format'
 
@@ -126,13 +127,8 @@ export default function ExportButton({
     return ratio
   }
 
-  const downloadDataUrl = (url: string, filename: string) => {
-    const a = document.createElement('a')
-    a.href = url
-    a.download = filename
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
+  const saveDataUrl = async (url: string, filename: string) => {
+    await saveFile(await (await fetch(url)).blob(), filename)
   }
 
   const loadImage = (src: string) =>
@@ -167,7 +163,7 @@ export default function ExportButton({
       },
       width
     })
-    downloadDataUrl(url, `giapha-sodo-${formatIsoDay()}.png`)
+    await saveDataUrl(url, `giapha-sodo-${formatIsoDay()}.png`)
   }
 
   const handleExportPdf = async (
@@ -288,7 +284,7 @@ export default function ExportButton({
         tiled.setTextColor(LIGHT_INK_MUTED)
         tiled.text(label, page.width - 8, page.height - 7, { align: 'right' })
       })
-      tiled.save(filename)
+      await saveFile(tiled.output('blob'), filename)
       return
     }
 
@@ -299,7 +295,7 @@ export default function ExportButton({
       unit: 'pt'
     })
     pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST')
-    pdf.save(filename)
+    await saveFile(pdf.output('blob'), filename)
   }
 
   const handleExport = async (format: 'png' | PdfPageFormat) => {

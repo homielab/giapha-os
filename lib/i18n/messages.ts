@@ -841,6 +841,14 @@ export const messages = {
     allData: 'Toàn bộ dữ liệu',
     exportZip: 'Tải bản đầy đủ kèm ảnh (Zip)',
     backupPhotosProgress: 'Đang gom ảnh: {done}/{total}',
+    backupReminderTitle: 'Đã đến lúc sao lưu',
+    backupReminderText:
+      'Gia phả đã thay đổi trong {days} ngày kể từ lần sao lưu gần nhất ({last}). Dữ liệu chỉ nằm trên máy này: hãy lưu một bản sao lưu kèm ảnh ra nơi khác, như USB hoặc ổ cứng ngoài.',
+    backupReminderNever: 'chưa sao lưu lần nào',
+    backupReminderAction: 'Sao lưu ngay',
+    backupReminderLater: 'Nhắc sau',
+    lastBackupOnDevice: 'Lần sao lưu gần nhất trên máy này: {date}.',
+    lastBackupNone: 'Chưa sao lưu lần nào trên máy này.',
     backupPhotosMissing:
       'Bản sao lưu đã tải thiếu {count} ảnh không đọc được: {files}',
     exportJson: 'Xuất JSON',
@@ -2312,6 +2320,14 @@ export const messages = {
     allData: 'All data',
     exportZip: 'Download the full backup with photos (Zip)',
     backupPhotosProgress: 'Collecting photos: {done}/{total}',
+    backupReminderTitle: 'Time to back up',
+    backupReminderText:
+      'The family tree was changed on {days} days since the last backup ({last}). The data is only on this computer: save a backup with photos somewhere else, such as a USB stick or an external drive.',
+    backupReminderNever: 'no backup yet',
+    backupReminderAction: 'Back up now',
+    backupReminderLater: 'Remind me later',
+    lastBackupOnDevice: 'Last backup on this computer: {date}.',
+    lastBackupNone: 'No backup has been made on this computer yet.',
     backupPhotosMissing:
       'The downloaded backup lacks {count} photos that could not be read: {files}',
     exportJson: 'Export JSON',

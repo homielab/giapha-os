@@ -2,6 +2,7 @@
 
 import { Printer } from 'lucide-react'
 
+import { inShell, printPage } from '@/lib/app/shell'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface PrintButtonProps {
@@ -24,7 +25,9 @@ export default function PrintButton({ title, label }: PrintButtonProps) {
       },
       { once: true }
     )
-    window.print()
+    // The desktop app's web view has no `window.print()`: the shell opens the dialog.
+    if (inShell()) void printPage()
+    else window.print()
   }
 
   return (
