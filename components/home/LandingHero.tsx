@@ -43,7 +43,9 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
       desc: t('featureTreeDescription')
     },
     {
-      icon: <ShieldCheck className='size-6 text-ink-muted' aria-hidden='true' />,
+      icon: (
+        <ShieldCheck className='size-6 text-ink-muted' aria-hidden='true' />
+      ),
       title: t('featureSecurity'),
       desc: t('featureSecurityDescription')
     }
