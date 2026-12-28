@@ -162,7 +162,8 @@ export const messages = {
       'Phục hồi thất bại, dữ liệu hiện tại vẫn được giữ nguyên: {error}',
     restoreUpgradeDatabase:
       'Database chưa được nâng cấp nên phục hồi chưa chạy trong một giao dịch (lỗi giữa chừng có thể làm mất dữ liệu). Hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade).',
-    familyTreeDescription: 'Xem và tương tác với sơ đồ dòng họ',
+    familyTreeDescription:
+      'Xem cả dòng họ trên một sơ đồ, tìm người thân và mở trang từng người',
     approvalEmailSubject: 'Có tài khoản mới đang chờ duyệt: {email}',
     approvalEmailTitle: 'Tài khoản mới chờ duyệt',
     approvalEmailIntro:
@@ -200,7 +201,7 @@ export const messages = {
     approvalUpgradeTitle: 'Cần nâng cấp database',
     approvalUpgradeText:
       'Database chưa có hàm duyệt mới nên liên kết này chưa duyệt được tài khoản. Hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade) rồi bấm lại liên kết, hoặc đăng nhập ứng dụng và duyệt ở Quản lý người dùng.',
-    kinshipDescription: 'Hệ thống gọi tên họ hàng chuẩn xác',
+    kinshipDescription: 'Biết ai gọi ai là gì',
     kinshipPageTitle: 'Tra cứu danh xưng',
     kinshipPageDescription:
       'Chọn hai thành viên để tự động tính cách gọi theo quan hệ gia phả',
@@ -455,15 +456,15 @@ export const messages = {
     regionalTerm12Other: 'dâu',
     regionalTerm13Reference: 'Thông gia',
     regionalTerm13Other: 'sui gia',
-    statisticsDescription: 'Tổng quan dữ liệu và biểu đồ phân tích',
-    galleryDescriptionShort: 'Lưu giữ và chia sẻ hình ảnh, kỷ niệm dòng họ',
+    statisticsDescription: 'Số người, tuổi thọ, các đời',
+    galleryDescriptionShort: 'Ảnh và kỷ niệm của dòng họ',
     aboutDescriptionShort: 'Thông tin về ứng dụng và đội ngũ phát triển',
     manageUsersDescription: 'Phê duyệt tài khoản và phân quyền',
     manageUsersLoadError:
       'Không tải được danh sách người dùng. Nếu vừa cập nhật mã nguồn, hãy chạy migration ở trang Nâng cấp hệ thống (/dashboard/upgrade) rồi thử lại.',
-    lineageDescription: 'Sắp xếp và xem cấu trúc hệ thống',
-    backupDescriptionShort: 'Xuất/Nhập dữ liệu toàn hệ thống',
-    upgradeDescriptionShort: 'Kiểm tra và đồng bộ source code, database',
+    lineageDescription: 'Sắp xếp thứ tự các đời và anh em',
+    backupDescriptionShort: 'Tải về, khôi phục và kiểm tra dữ liệu',
+    upgradeDescriptionShort: 'Xem có bản mới và cập nhật cơ sở dữ liệu',
     statsPageTitle: 'Thống kê gia phả',
     statsPageDescription: 'Tổng quan số liệu về các thành viên trong dòng họ',
     totalMembers: 'Tổng thành viên',
@@ -1725,7 +1726,8 @@ export const messages = {
       'Restore failed, the current data is unchanged: {error}',
     restoreUpgradeDatabase:
       'The database is not upgraded, so the restore did not run in a single transaction (a failure halfway can lose data). Run the migrations on the System upgrade page (/dashboard/upgrade).',
-    familyTreeDescription: 'View and interact with the family tree',
+    familyTreeDescription:
+      'See the whole family on one chart, find a relative and open their page',
     approvalEmailSubject: 'A new account is waiting for approval: {email}',
     approvalEmailTitle: 'New account waiting for approval',
     approvalEmailIntro:
@@ -1765,7 +1767,7 @@ export const messages = {
     approvalUpgradeTitle: 'Database upgrade needed',
     approvalUpgradeText:
       'The database does not have the new approval function yet, so this link cannot approve the account. Run the migrations on the System upgrade page (/dashboard/upgrade) and open the link again, or sign in and approve the account in Manage users.',
-    kinshipDescription: 'Accurate family relationship terminology',
+    kinshipDescription: 'Find out what to call each relative',
     kinshipPageTitle: 'Kinship finder',
     kinshipPageDescription:
       'Choose two members to automatically calculate how they address each other based on family relationships',
@@ -2026,15 +2028,16 @@ export const messages = {
     regionalTerm12Other: 'dâu',
     regionalTerm13Reference: 'In-laws',
     regionalTerm13Other: 'sui gia',
-    statisticsDescription: 'Overview data and analytical charts',
-    galleryDescriptionShort: 'Preserve and share family photos and memories',
+    statisticsDescription: 'People, lifespans and generations',
+    galleryDescriptionShort: 'Family photos and memories',
     aboutDescriptionShort: 'Information about the app and development team',
     manageUsersDescription: 'Approve accounts and manage permissions',
     manageUsersLoadError:
       "Couldn't load the user list. If you just updated the code, run the migrations on the System upgrade page (/dashboard/upgrade), then try again.",
-    lineageDescription: 'Arrange and view the system structure',
-    backupDescriptionShort: 'Export/import all system data',
-    upgradeDescriptionShort: 'Check and synchronize source code and database',
+    lineageDescription: 'Put generations and siblings in order',
+    backupDescriptionShort: 'Download, restore and check your data',
+    upgradeDescriptionShort:
+      'See if a new version is out and update the database',
     statsPageTitle: 'Family statistics',
     statsPageDescription: 'An overview of family member data',
     totalMembers: 'Total members',
