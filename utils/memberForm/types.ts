@@ -2,6 +2,7 @@ import type { Connector } from '@/connectors'
 import { Person } from '@/core/types'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
 import type { SaveMemberOptions } from '@/services/members'
+import type { MemberErrorField } from '@/utils/memberForm/errorField'
 import { DeathDateValues, MemberFormFields } from '@/utils/memberFormHelpers'
 
 export interface MemberSaveWarning {
@@ -51,6 +52,11 @@ export interface MemberFormSubmitContext {
   updateDescendantGenerations: boolean
   setLoading: (value: boolean) => void
   setError: (value: string | null) => void
+  /**
+   * Called with the field a validation message is about, so the form can open
+   * its group and move the focus there.
+   */
+  onErrorField?: (field: MemberErrorField) => void
   /**
    * Shows "saved, but…" warnings; the form stays open until the user
    * continues (finishMemberSave).

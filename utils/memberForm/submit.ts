@@ -6,6 +6,10 @@ import {
   loadSavedRelatives,
   saveMember
 } from '@/services/members'
+import {
+  tooLongField,
+  validationErrorField
+} from '@/utils/memberForm/errorField'
 import { finishMemberSave } from '@/utils/memberForm/finish'
 import type { MemberFormSubmitContext } from '@/utils/memberForm/types'
 import {
@@ -72,6 +76,7 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
     ctx.death.currentValues
   )
   if (!normalized.ok) {
+    ctx.onErrorField?.('member-lunar-death-day')
     setError(t(normalized.errorKey))
     setLoading(false)
     return
@@ -88,6 +93,15 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
     { birthOrder: ctx.fields.birthOrder, generation: ctx.fields.generation }
   )
   if (validationError) {
+    ctx.onErrorField?.(
+      validationErrorField(validationError, {
+        birthDay: ctx.birthDay,
+        birthMonth: ctx.birthMonth,
+        birthYear: ctx.birthYear,
+        birthOrder: ctx.fields.birthOrder,
+        death: normalized.values
+      })
+    )
     setError(t(validationError))
     setLoading(false)
     return
@@ -99,6 +113,7 @@ export async function submitMemberForm(ctx: MemberFormSubmitContext) {
     burialPlace: ctx.isDeceased ? ctx.fields.burialPlace : ''
   })
   if (tooLong) {
+    ctx.onErrorField?.(tooLongField(tooLong.label))
     setError(t('textTooLong', { field: t(tooLong.label), max: tooLong.max }))
     setLoading(false)
     return

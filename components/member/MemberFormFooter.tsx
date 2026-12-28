@@ -1,9 +1,8 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { RefObject } from 'react'
+import { useEffect, useRef } from 'react'
 
-import { formSectionVariants } from '@/components/member/memberFormStyles'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface MemberFormFooterProps {
@@ -16,7 +15,6 @@ interface MemberFormFooterProps {
   /** "Save anyway?" question; the user answers with onConfirm. */
   confirmation: string | null
   onConfirm: () => void
-  errorRef: RefObject<HTMLDivElement | null>
   loading: boolean
   processingAvatar: boolean
   isEditing: boolean
@@ -30,25 +28,67 @@ export default function MemberFormFooter({
   onContinue,
   confirmation,
   onConfirm,
-  errorRef,
   loading,
   processingAvatar,
   isEditing,
   onCancel
 }: MemberFormFooterProps) {
   const { t } = useI18n()
+  const barRef = useRef<HTMLDivElement>(null)
+
+  // The bar covers the bottom of the scrolling area. Tell that area how much,
+  // so a field that gets the focus (or the caret in the note) is scrolled clear
+  // of the bar, whatever message the bar is showing.
+  useEffect(() => {
+    const bar = barRef.current
+    if (!bar) return
+    let scroller: HTMLElement = document.documentElement
+    for (let el = bar.parentElement; el; el = el.parentElement) {
+      if (/auto|scroll/.test(getComputedStyle(el).overflowY)) {
+        scroller = el
+        break
+      }
+    }
+    const before = scroller.style.scrollPaddingBottom
+    const observer = new ResizeObserver(() => {
+      scroller.style.scrollPaddingBottom = `${bar.offsetHeight + 32}px`
+    })
+    observer.observe(bar)
+    // Browsers apply that padding loosely when the field is already partly on
+    // screen, so make sure of it.
+    const form = bar.closest('form')
+    const clear = (e: FocusEvent) => {
+      const field = e.target as HTMLElement
+      if (bar.contains(field)) return
+      const over =
+        field.getBoundingClientRect().bottom -
+        bar.getBoundingClientRect().top +
+        12
+      if (over > 0) scroller.scrollBy({ top: over })
+    }
+    form?.addEventListener('focusin', clear)
+    return () => {
+      observer.disconnect()
+      form?.removeEventListener('focusin', clear)
+      scroller.style.scrollPaddingBottom = before
+    }
+  }, [])
+
+  // Stays at the bottom of the screen (or of the dialog's scroll area) while the
+  // form scrolls behind it, so Save and any message are always in reach.
   return (
-    <>
+    <div
+      ref={barRef}
+      className='sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-10 flex flex-col gap-3'>
       <AnimatePresence>
         {error && (
           <m.div
             key='error'
-            ref={errorRef}
             role='alert'
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className='vui-alert'
+            className='vui-alert shadow-md'
             data-tone='danger'>
             <p className='vui-alert-text'>{error}</p>
             {onReload && (
@@ -68,12 +108,11 @@ export default function MemberFormFooter({
         {confirmation && (
           <m.div
             key='confirmation'
-            ref={error ? undefined : errorRef}
             role='alert'
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className='vui-alert'
+            className='vui-alert shadow-md'
             data-tone='accent'>
             <p className='vui-alert-text whitespace-pre-line'>{confirmation}</p>
             <div className='vui-alert-actions'>
@@ -91,12 +130,11 @@ export default function MemberFormFooter({
         {warning && (
           <m.div
             key='warning'
-            ref={error || confirmation ? undefined : errorRef}
             role='alert'
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className='vui-alert'
+            className='vui-alert shadow-md'
             data-tone='accent'>
             <p className='vui-alert-text'>{warning}</p>
             <div className='vui-alert-actions'>
@@ -113,12 +151,7 @@ export default function MemberFormFooter({
         )}
       </AnimatePresence>
 
-      <m.div
-        variants={formSectionVariants}
-        initial='hidden'
-        animate='show'
-        transition={{ delay: 0.2 }}
-        className='flex justify-end gap-3 pt-6 sm:gap-4'>
+      <div className='vui-card flex justify-end gap-3 p-3 shadow-md sm:gap-4'>
         <button
           type='button'
           onClick={onCancel}
@@ -140,7 +173,7 @@ export default function MemberFormFooter({
               ? t('saveChanges')
               : t('addMember')}
         </button>
-      </m.div>
-    </>
+      </div>
+    </div>
   )
 }

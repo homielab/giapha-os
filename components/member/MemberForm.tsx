@@ -1,7 +1,6 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { User } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
@@ -9,9 +8,12 @@ import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
 import MemberAvatarField from '@/components/member/MemberAvatarField'
 import MemberAvatarUrl from '@/components/member/MemberAvatarUrl'
 import MemberDeathFields from '@/components/member/MemberDeathFields'
+import MemberFamilyFields from '@/components/member/MemberFamilyFields'
 import MemberFormFooter from '@/components/member/MemberFormFooter'
+import MemberFormGroup from '@/components/member/MemberFormGroup'
 import { formSectionVariants } from '@/components/member/memberFormStyles'
-import MemberGeneralFields from '@/components/member/MemberGeneralFields'
+import MemberMainFields from '@/components/member/MemberMainFields'
+import MemberMoreFields from '@/components/member/MemberMoreFields'
 import MemberPrivateFields from '@/components/member/MemberPrivateFields'
 import { Gender, Person } from '@/core/types'
 import { useDeathDates } from '@/hooks/useDeathDates'
@@ -22,6 +24,7 @@ import { shiftDescendantGenerations } from '@/services/members'
 import {
   finishMemberSave,
   isFormDirty,
+  MemberErrorField,
   MemberSaveWarning,
   saveBaseline,
   shiftGenerationsError,
@@ -122,14 +125,32 @@ export default function MemberForm({
   } = useMemberAvatar(opened)
 
   const [note, setNote] = useState(initialData?.note || '')
-  const errorRef = useRef<HTMLDivElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
 
-  // Bring validation/save errors into view on long forms
+  // Opens the group a field sits in and brings the field to the reader. The
+  // message itself is in the bar at the bottom, always on screen.
+  const showField = (field: MemberErrorField) => {
+    const control = formRef.current?.querySelector<HTMLElement>(`#${field}`)
+    if (!control) return
+    const group = control.closest('details')
+    if (group) group.open = true
+    control.focus({ preventScroll: true })
+    control.scrollIntoView({ block: 'center' })
+  }
+
+  // The browser cannot focus an invalid field inside a closed group (and then
+  // refuses to submit without saying why): open the group first. `invalid`
+  // does not bubble, so listen while it travels down.
   useEffect(() => {
-    if (error || warning || confirmation) {
-      errorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    const form = formRef.current
+    if (!form) return
+    const open = (e: Event) => {
+      const group = (e.target as Element).closest('details')
+      if (group) group.open = true
     }
-  }, [error, warning, confirmation])
+    form.addEventListener('invalid', open, true)
+    return () => form.removeEventListener('invalid', open, true)
+  }, [])
 
   // Private fields
   const [phoneNumber, setPhoneNumber] = useState(init.phoneNumber)
@@ -137,6 +158,17 @@ export default function MemberForm({
   const [currentResidence, setCurrentResidence] = useState(
     init.currentResidence
   )
+
+  // Groups open with the form when they hold something; fixed for the edit, so
+  // typing into a group never closes or reopens it.
+  const [openAtStart] = useState(() => ({
+    photo: Boolean(opened?.avatar_url),
+    family: init.birthOrder !== '' || init.generation !== '' || init.isInLaw,
+    more: Boolean(init.otherNames.trim() || opened?.note?.trim()),
+    private:
+      !privateLoaded ||
+      Boolean(init.phoneNumber || init.occupation || init.currentResidence)
+  }))
 
   const dirty = isFormDirty(
     init,
@@ -241,6 +273,7 @@ export default function MemberForm({
       updateDescendantGenerations,
       setLoading,
       setError,
+      onErrorField: showField,
       setWarning,
       setConfirmation,
       setChanged,
@@ -256,55 +289,28 @@ export default function MemberForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className='space-y-6 sm:space-y-8'>
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      className='space-y-4 sm:space-y-6'>
       <m.div
         variants={formSectionVariants}
         initial='hidden'
         animate='show'
         className='vui-card p-5 sm:p-8'>
-        <h3 className='mb-6 flex items-center gap-2 border-b border-line pb-4 font-display text-lg font-semibold text-ink sm:text-xl'>
-          <User className='size-5 text-ink-muted' aria-hidden='true' />
-          {t('generalInfo')}
-        </h3>
-        <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-          <MemberGeneralFields
+        <div className='grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6'>
+          <MemberMainFields
             fullName={fullName}
             onFullNameChange={setFullName}
-            otherNames={otherNames}
-            onOtherNamesChange={setOtherNames}
             gender={gender}
             onGenderChange={setGender}
-            isInLaw={isInLaw}
-            onIsInLawChange={setIsInLaw}
-            birthOrder={birthOrder}
-            onBirthOrderChange={setBirthOrder}
-            generation={generation}
-            onGenerationChange={setGeneration}
-            hasGenerationChanged={generationChanged}
-            updateDescendantGenerations={updateDescendantGenerations}
-            onUpdateDescendantGenerationsChange={setUpdateDescendantGenerations}
             birthDay={birthDay}
             onBirthDayChange={setBirthDay}
             birthMonth={birthMonth}
             onBirthMonthChange={setBirthMonth}
             birthYear={birthYear}
             onBirthYearChange={setBirthYear}
-            note={note}
-            onNoteChange={setNote}
           />
-
-          <MemberAvatarUrl avatar={initialData?.avatar_url}>
-            <MemberAvatarField
-              avatarPreview={avatarPreview}
-              gender={gender}
-              fullName={fullName}
-              processingAvatar={processingAvatar}
-              onProcessingChange={setProcessingAvatar}
-              onFileSelected={handleAvatarSelected}
-              onRemove={handleAvatarRemove}
-              onError={setError}
-            />
-          </MemberAvatarUrl>
 
           <MemberDeathFields
             isDeceased={isDeceased}
@@ -332,11 +338,59 @@ export default function MemberForm({
         </div>
       </m.div>
 
+      <MemberFormGroup
+        title={t('memberGroupPhoto')}
+        hint={t('avatar')}
+        defaultOpen={openAtStart.photo}>
+        <MemberAvatarUrl avatar={initialData?.avatar_url}>
+          <MemberAvatarField
+            avatarPreview={avatarPreview}
+            gender={gender}
+            fullName={fullName}
+            processingAvatar={processingAvatar}
+            onProcessingChange={setProcessingAvatar}
+            onFileSelected={handleAvatarSelected}
+            onRemove={handleAvatarRemove}
+            onError={setError}
+          />
+        </MemberAvatarUrl>
+      </MemberFormGroup>
+
+      <MemberFormGroup
+        title={t('memberGroupFamily')}
+        hint={t('memberGroupFamilyHint')}
+        defaultOpen={openAtStart.family}>
+        <MemberFamilyFields
+          isInLaw={isInLaw}
+          onIsInLawChange={setIsInLaw}
+          birthOrder={birthOrder}
+          onBirthOrderChange={setBirthOrder}
+          generation={generation}
+          onGenerationChange={setGeneration}
+          hasGenerationChanged={generationChanged}
+          updateDescendantGenerations={updateDescendantGenerations}
+          onUpdateDescendantGenerationsChange={setUpdateDescendantGenerations}
+        />
+      </MemberFormGroup>
+
+      <MemberFormGroup
+        title={t('memberGroupMore')}
+        hint={t('memberGroupMoreHint')}
+        defaultOpen={openAtStart.more}>
+        <MemberMoreFields
+          otherNames={otherNames}
+          onOtherNamesChange={setOtherNames}
+          note={note}
+          onNoteChange={setNote}
+        />
+      </MemberFormGroup>
+
       {/* Private Information Section (Admin Only) */}
       {isAdmin && (
         <MemberPrivateFields
           isDeceased={isDeceased}
           locked={!privateLoaded}
+          defaultOpen={openAtStart.private}
           phoneNumber={phoneNumber}
           onPhoneNumberChange={setPhoneNumber}
           occupation={occupation}
@@ -357,7 +411,6 @@ export default function MemberForm({
         }}
         confirmation={confirmation}
         onConfirm={() => submit(true)}
-        errorRef={errorRef}
         loading={loading}
         processingAvatar={processingAvatar}
         isEditing={isEditing}

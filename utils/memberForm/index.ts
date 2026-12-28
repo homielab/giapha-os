@@ -1,6 +1,7 @@
 export { saveBaseline } from './baseline'
 export { isFormDirty } from './dirty'
 export type { MemberFormValues } from './dirty'
+export type { MemberErrorField } from './errorField'
 export { finishMemberSave } from './finish'
 export { shiftGenerationsError } from './shiftGenerations'
 export { submitMemberForm } from './submit'

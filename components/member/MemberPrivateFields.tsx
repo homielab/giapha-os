@@ -1,10 +1,9 @@
 'use client'
 
-import { m } from 'framer-motion'
-import { Briefcase, Lock, MapPin, Phone } from 'lucide-react'
+import { Briefcase, MapPin, Phone } from 'lucide-react'
 
 import { DeceasedPhoneWarning } from '@/components/member/MemberDeathFields'
-import { formSectionVariants } from '@/components/member/memberFormStyles'
+import MemberFormGroup from '@/components/member/MemberFormGroup'
 import { MAX_PRIVATE } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -12,6 +11,8 @@ interface MemberPrivateFieldsProps {
   isDeceased: boolean
   /** The stored details could not be read: show them as unavailable. */
   locked?: boolean
+  /** Open when the form opens: the member has private details, or they are locked. */
+  defaultOpen: boolean
   phoneNumber: string
   onPhoneNumberChange: (value: string) => void
   occupation: string
@@ -23,6 +24,7 @@ interface MemberPrivateFieldsProps {
 export default function MemberPrivateFields({
   isDeceased,
   locked = false,
+  defaultOpen,
   phoneNumber,
   onPhoneNumberChange,
   occupation,
@@ -32,19 +34,15 @@ export default function MemberPrivateFields({
 }: MemberPrivateFieldsProps) {
   const { t } = useI18n()
   return (
-    <m.div
-      variants={formSectionVariants}
-      initial='hidden'
-      animate='show'
-      transition={{ delay: 0.1 }}
-      className='vui-card p-5 sm:p-8'>
-      <h3 className='mb-6 flex items-center gap-2 border-b border-line pb-4 font-display text-lg font-semibold text-ink sm:text-xl'>
-        <Lock className='size-5 text-ink-muted' aria-hidden='true' />
-        <span>{t('privateInfo')}</span>
-        <span className='vui-tag ml-auto font-sans sm:ml-2' data-tone='primary'>
+    <MemberFormGroup
+      title={t('privateInfo')}
+      hint={t('memberGroupPrivateHint')}
+      defaultOpen={defaultOpen}
+      tag={
+        <span className='vui-tag font-sans' data-tone='primary'>
           {t('adminOnly')}
         </span>
-      </h3>
+      }>
       {locked && (
         <div role='alert' className='vui-alert mb-4' data-tone='danger'>
           <p className='vui-alert-text'>{t('privateLoadFailed')}</p>
@@ -112,6 +110,6 @@ export default function MemberPrivateFields({
           />
         </div>
       </div>
-    </m.div>
+    </MemberFormGroup>
   )
 }
