@@ -1,17 +1,20 @@
 'use client'
 
-import { m } from 'framer-motion'
-import { CalendarDays, CalendarPlus, Plus } from 'lucide-react'
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { Plus } from 'lucide-react'
+import { useMemo, useState } from 'react'
 
+import CalendarExportMenu from '@/components/events/CalendarExportMenu'
 import EventCard from '@/components/events/EventCard'
+import EventFilters, {
+  type EventFilter
+} from '@/components/events/EventFilters'
 import CustomEventModal from '@/components/modal/CustomEventModal'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { toggleButtonProps } from '@/utils/a11y'
 import { canEditCustomEvent } from '@/utils/customEventMutations'
 import { vnToday } from '@/utils/dateHelpers'
+import { groupEventsByMonth, monthHeading } from '@/utils/eventGroups'
 import {
   computeEvents,
   CustomEventRecord,
@@ -19,17 +22,6 @@ import {
   filterVisibleEvents,
   isUpcomingEvent
 } from '@/utils/eventHelpers'
-import {
-  buildIcs,
-  ICS_REMIND_CHOICES,
-  ICS_REMIND_DEFAULT,
-  icsLastYear,
-  readIcsRemind,
-  writeIcsRemind
-} from '@/utils/icsExport'
-import { saveFile } from '@/utils/saveFile'
-
-const noopSubscribe = () => () => {}
 
 interface EventsListProps {
   persons: {
@@ -59,10 +51,8 @@ export default function EventsList({
   currentUserId = null,
   isAdmin = false
 }: EventsListProps) {
-  const { t } = useI18n()
-  const [filter, setFilter] = useState<
-    'all' | 'birthday' | 'death_anniversary' | 'custom_event' | 'past'
-  >('all')
+  const { t, locale } = useI18n()
+  const [filter, setFilter] = useState<EventFilter>('all')
   const [showCount, setShowCount] = useState(20)
   const [showDeceasedBirthdays, setShowDeceasedBirthdays] = useState(false)
 
@@ -89,28 +79,6 @@ export default function EventsList({
   const handleOpenCreateModal = () => {
     setEditingCustomEvent(null)
     setIsModalOpen(true)
-  }
-
-  const savedRemind = useSyncExternalStore(
-    noopSubscribe,
-    readIcsRemind,
-    () => ICS_REMIND_DEFAULT
-  )
-  const [remindChoice, setRemindChoice] = useState<number | null>(null)
-  const remindDays = remindChoice ?? savedRemind
-
-  const handleDownloadIcs = () => {
-    const ics = buildIcs({
-      persons,
-      customEvents,
-      t,
-      siteUrl: window.location.origin,
-      remindDaysBefore: remindDays
-    })
-    void saveFile(
-      new Blob([ics], { type: 'text/calendar;charset=utf-8' }),
-      `giapha-events-${vnToday().getFullYear()}-${icsLastYear()}.ics`
-    ).catch((error) => console.error('Calendar file not saved:', error))
   }
 
   const [todayDate] = useState(() => {
@@ -177,149 +145,67 @@ export default function EventsList({
     (e) => e.daysUntil > 0 && e.daysUntil <= 7
   ).length
 
-  return (
-    <div className='space-y-5'>
-      {/* Summary banner */}
-      <m.div
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className='vui-card relative mb-8 flex flex-col justify-between gap-6 overflow-hidden p-6 sm:flex-row sm:items-center sm:p-8'>
-        <div className='relative flex items-center gap-4 sm:gap-6'>
-          <div className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-fill text-ink-muted'>
-            <CalendarDays className='size-8' aria-hidden='true' />
-          </div>
-          <div>
-            <p className='text-sm font-medium text-ink'>{todayDate.solar}</p>
-            {todayDate.lunar && (
-              <div className='mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-md bg-fill px-3 py-1'>
-                <span className='text-sm font-medium text-ink-muted'>
-                  {t('lunarCalendar')}
-                </span>
-                <span className='text-sm font-medium text-ink'>
-                  {todayDate.lunar}
-                </span>
-              </div>
-            )}
-            {(todayCount > 0 || soonCount > 0) && (
-              <p className='mt-3 flex items-start gap-2.5 text-sm font-medium text-ink-muted sm:items-center'>
-                <span className='relative mt-1 flex size-2.5 shrink-0 sm:mt-0'>
-                  <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75'></span>
-                  <span className='relative inline-flex size-2.5 rounded-full bg-primary'></span>
-                </span>
-                <span className='flex flex-wrap items-center gap-1.5'>
-                  {todayCount > 0 && (
-                    <span className='font-medium text-ink'>
-                      {t('eventsToday', { count: todayCount })}
-                    </span>
-                  )}
-                  {todayCount > 0 && soonCount > 0 && (
-                    <span className='hidden sm:inline'>·</span>
-                  )}
-                  {soonCount > 0 && (
-                    <span>{t('eventsNext7Days', { count: soonCount })}</span>
-                  )}
-                </span>
-              </p>
-            )}
-          </div>
-        </div>
+  let position = 0
 
-        <div className='relative z-10 flex w-full flex-col gap-2 sm:w-auto'>
+  return (
+    <div className='space-y-4'>
+      {/* Today, and what can be done */}
+      <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
+        <div className='min-w-0'>
+          <p className='text-sm text-ink'>
+            {todayDate.solar}
+            {todayDate.lunar && (
+              <span className='whitespace-nowrap text-ink-muted'>
+                {' '}
+                · {todayDate.lunar}
+              </span>
+            )}
+          </p>
+          {(todayCount > 0 || soonCount > 0) && (
+            <p className='text-small text-ink-muted'>
+              {todayCount > 0 && (
+                <span className='font-medium text-ink'>
+                  {t('eventsToday', { count: todayCount })}
+                </span>
+              )}
+              {todayCount > 0 && soonCount > 0 && ' · '}
+              {soonCount > 0 && t('eventsNext7Days', { count: soonCount })}
+            </p>
+          )}
+        </div>
+        <div className='flex shrink-0 gap-2'>
           <button
             type='button'
             onClick={handleOpenCreateModal}
-            className='vui-btn w-full sm:w-auto'
+            className='vui-btn flex-1 whitespace-nowrap sm:flex-none'
             data-variant='primary'>
             <Plus className='size-5' aria-hidden='true' />
             <span>{t('addEvent')}</span>
           </button>
-          <button
-            type='button'
-            onClick={handleDownloadIcs}
-            title={t('addToCalendarHint')}
-            className='vui-btn w-full sm:w-auto'
-            data-variant='secondary'>
-            <CalendarPlus className='size-5' aria-hidden='true' />
-            <span>{t('addToCalendar')}</span>
-          </button>
-          <label className='flex items-center justify-center gap-2 text-sm text-ink-muted'>
-            <span>{t('icsRemindLabel')}</span>
-            <span className='vui-select-wrap'>
-              <select
-                value={remindDays}
-                onChange={(e) => {
-                  const days = Number(e.target.value)
-                  setRemindChoice(days)
-                  writeIcsRemind(days)
-                }}
-                className='vui-select text-sm'>
-                {ICS_REMIND_CHOICES.map((days) => (
-                  <option key={days} value={days}>
-                    {days === 0
-                      ? t('icsRemindNone')
-                      : t('icsRemindDays', { days })}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </label>
-          <p className='text-center text-sm text-ink-muted'>
-            {t('addToCalendarUntil', { year: icsLastYear() })}
-          </p>
+          <CalendarExportMenu persons={persons} customEvents={customEvents} />
         </div>
-      </m.div>
-
-      {/* Controls */}
-      <div className='flex flex-col gap-3'>
-        {/* Filter tabs */}
-        <div className='flex flex-wrap items-center gap-2'>
-          {(
-            [
-              { key: 'all', label: t('eventAll') },
-              { key: 'birthday', label: t('eventBirthdays') },
-              { key: 'death_anniversary', label: t('eventDeaths') },
-              { key: 'custom_event', label: t('eventCustom') },
-              { key: 'past', label: t('eventPast') }
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.key}
-              type='button'
-              {...toggleButtonProps(tab.label, filter === tab.key)}
-              onClick={() => {
-                setFilter(tab.key)
-                setShowCount(20)
-              }}
-              className='vui-toggle'>
-              {tab.label}
-            </button>
-          ))}
-          <span
-            role='status'
-            aria-live='polite'
-            className='ml-auto self-center text-sm text-ink-muted'>
-            {t('eventCount', { count: filtered.length })}
-            {filter === 'past' ? t('eventPastYear') : ''}
-          </span>
-        </div>
-
-        {/* Toggle options — hide when viewing past events */}
-        {filter !== 'past' && (
-          <div className='flex px-1'>
-            <label className='vui-check text-sm select-none'>
-              <input
-                type='checkbox'
-                checked={showDeceasedBirthdays}
-                onChange={(e) => setShowDeceasedBirthdays(e.target.checked)}
-                className='vui-checkbox'
-              />
-              {t('showDeceasedBirthdays')}
-            </label>
-          </div>
-        )}
       </div>
 
-      {/* Event list */}
+      <div>
+        <EventFilters
+          filter={filter}
+          onFilter={(next) => {
+            setFilter(next)
+            setShowCount(20)
+          }}
+          showDeceasedBirthdays={showDeceasedBirthdays}
+          onShowDeceasedBirthdays={setShowDeceasedBirthdays}
+        />
+        <p
+          role='status'
+          aria-live='polite'
+          className='mt-1 text-small text-ink-muted'>
+          {t('eventCount', { count: filtered.length })}
+          {filter === 'past' ? t('eventPastYear') : ''}
+        </p>
+      </div>
+
+      {/* Event list, month by month */}
       {visible.length === 0 ? (
         <EmptyState
           headingLevel={2}
@@ -327,17 +213,29 @@ export default function EventsList({
           description={t('noEventsHint')}
         />
       ) : (
-        <div className='space-y-2.5'>
-          {visible.map((event, i) => (
-            <EventCard
-              key={`${event.personId}-${event.type}-${event.nextOccurrence.getTime()}`}
-              event={event}
-              index={i}
-              canEdit={
-                event.type !== 'custom_event' || canEditEvent(event.personId)
-              }
-              onEditCustomEvent={handleOpenEditModal}
-            />
+        <div className='space-y-5'>
+          {groupEventsByMonth(visible).map((group) => (
+            <section key={group.key} aria-labelledby={`events-${group.key}`}>
+              <h2
+                id={`events-${group.key}`}
+                className='mb-2 font-display text-sm font-semibold text-ink'>
+                {monthHeading(group.year, group.month, locale)}
+              </h2>
+              <div className='space-y-1.5'>
+                {group.events.map((event) => (
+                  <EventCard
+                    key={`${event.personId}-${event.type}-${event.nextOccurrence.getTime()}`}
+                    event={event}
+                    index={position++}
+                    canEdit={
+                      event.type !== 'custom_event' ||
+                      canEditEvent(event.personId)
+                    }
+                    onEditCustomEvent={handleOpenEditModal}
+                  />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       )}

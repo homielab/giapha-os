@@ -11,7 +11,7 @@
 - **Quản lý quan hệ**: Quản lý các mối quan hệ trong gia phả (hỗ trợ các trường hợp đặc biệt như đa thê, đa phu,...).
 - **Kiểm tra dữ liệu**: Cảnh báo quan hệ vô lý (vòng cha–con, con sinh trước cha mẹ, mẹ mất trước khi con sinh, cha mất quá lâu trước khi con sinh) và người trùng tên + năm sinh.
 - **Thống kê & Sự kiện**: Theo dõi sinh nhật, ngày giỗ (âm lịch Việt Nam), sự kiện tuỳ chỉnh và các chỉ số nhân khẩu học của dòng họ (cả tuổi thọ: trung bình, người thọ nhất, người còn sống cao tuổi nhất, theo thập niên sinh); công cụ "Tính lại ngày giỗ âm lịch" và "Người có thể trùng" cho quản trị viên.
-- **Thêm vào lịch**: Trang Sự kiện có nút "Thêm vào lịch (.ics)" để nhập sinh nhật, ngày giỗ và sự kiện vào Google/Apple Calendar và nhận nhắc nhở trên điện thoại.
+- **Thêm vào lịch**: Trang Sự kiện có nút "Thêm vào lịch" (chọn nhắc trước mấy ngày, rồi "Tải file lịch (.ics)") để nhập sinh nhật, ngày giỗ và sự kiện vào Google/Apple Calendar và nhận nhắc nhở trên điện thoại.
 - **In hồ sơ**: Trang thành viên có nút "In hồ sơ" — bản in A4 gọn (không thanh đầu/cuối trang, không nút sửa), có ảnh, ghi chú đầy đủ và danh sách gia đình; để biếu, lưu trữ hoặc để ở nhà thờ họ.
 - **Thứ tự gia phả**: Quản trị viên mở từ menu tài khoản để tính thế hệ, dâu/rể và điền thứ tự sinh còn trống theo ngày sinh. Số đã nhập được giữ nguyên; ai chưa xếp được (thiếu ngày sinh, trùng ngày, không còn chỗ trống giữa hai số) thì để trống và được liệt kê kèm link để nhập. Muốn thay cả số đã nhập thì bật "Đánh số lại theo ngày sinh": chỉ áp dụng cho gia đình có đủ ngày sinh và các con có cùng cha mẹ đã ghi trong gia phả. Luôn xem trước số cũ → số mới rồi mới áp dụng.
 - **Phả ký**: Mở từ Dashboard, menu tài khoản hoặc trang Thứ tự gia phả — bản in gia phả dạng sách theo đời: bìa ghi họ chính, ngày in và mục lục; mỗi đời bắt đầu một trang riêng, mỗi gia đình một mục có đánh số (2.1, 2.2…): thành viên kèm tên khác, sinh–mất, ngày giỗ âm, nơi an táng, cha/mẹ và ghi chú, vợ/chồng là dâu/rể được ghi ngay trong mục đó, con ghi một lần theo thứ tự sinh, chia theo người cha/mẹ còn lại khi có nhiều cuộc hôn nhân; bấm tên cha/mẹ, vợ/chồng, con để nhảy tới mục của người đó, mục lục luôn hiện và đánh dấu đời đang đọc; người chưa rõ đời để mục riêng cuối sách.
@@ -45,7 +45,7 @@
 
 ## Thêm sự kiện vào lịch (.ics)
 
-Ở **Dashboard → Sự kiện**, nút **Thêm vào lịch (.ics)** tải file `giapha-events.ics` để nhập vào Google Calendar, Apple Calendar, Outlook…:
+Ở **Dashboard → Sự kiện**, nút **Thêm vào lịch** mở một bảng nhỏ: chọn nhắc trước mấy ngày, rồi bấm **Tải file lịch (.ics)** để tải file `giapha-events.ics` để nhập vào Google Calendar, Apple Calendar, Outlook…:
 
 - **Sinh nhật** của người còn sống: một sự kiện cả ngày lặp hằng năm (sinh nhật 29/2 rơi vào 28/2 ở năm thường).
 - **Ngày giỗ**: âm lịch không lặp hằng năm theo dương lịch được, nên mỗi năm là một sự kiện riêng — file có ngày giỗ của năm nay và năm sau (ngày dương đúng như trang Sự kiện, ghi chú "ước tính" nếu thiếu năm mất). Tải lại file khi sang năm.

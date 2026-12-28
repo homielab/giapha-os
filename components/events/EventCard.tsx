@@ -1,20 +1,11 @@
 'use client'
 
 import { m } from 'framer-motion'
-import {
-  AlignLeft,
-  Cake,
-  CalendarDays,
-  Clock,
-  Flower,
-  MapPin,
-  Star
-} from 'lucide-react'
+import { AlignLeft, Cake, Clock, Flower, MapPin, Star } from 'lucide-react'
 
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { clickableProps } from '@/utils/a11y'
-import { getZodiacSign } from '@/utils/dateHelpers'
 import {
   daysUntilLabel,
   eventTitle,
@@ -23,160 +14,148 @@ import {
 } from '@/utils/eventCardLabels'
 import { FamilyEvent } from '@/utils/eventHelpers'
 
-// Birthdays success, custom events info, death anniversaries highlight (an
-// occasion); today is the active item. Each card also has its own icon.
-const CARD_TONE_CLASSES: Record<string, string> = {
+type Tone = 'today' | 'past' | 'custom' | 'death'
+
+// Custom events info, death anniversaries highlight (an occasion); today is
+// the active item.
+const CARD_TONE_CLASSES: Record<Tone, string> = {
   today: 'border-primary bg-primary-soft',
   past: 'border-line bg-fill',
-  birthday: 'border-line bg-raised hover:border-success',
   custom: 'border-line bg-raised hover:border-info',
   death: 'border-line bg-raised hover:border-highlight'
 }
 
-function getCardTone(
-  isToday: boolean,
-  isPast: boolean,
-  isBirthday: boolean,
-  isCustom: boolean
-) {
-  if (isToday) return CARD_TONE_CLASSES.today
-  if (isPast) return CARD_TONE_CLASSES.past
-  if (isBirthday) return CARD_TONE_CLASSES.birthday
-  if (isCustom) return CARD_TONE_CLASSES.custom
-  return CARD_TONE_CLASSES.death
-}
-
-const ICON_TONE_CLASSES: Record<string, string> = {
+const ICON_TONE_CLASSES: Record<Tone, string> = {
   today: 'bg-primary-soft text-primary',
   past: 'bg-fill text-ink-muted',
-  birthday: 'bg-success-soft text-success',
   custom: 'bg-info-soft text-info',
   death: 'bg-highlight-soft text-highlight'
 }
 
-function getIconTone(
-  isToday: boolean,
-  isPast: boolean,
-  isBirthday: boolean,
-  isCustom: boolean
-) {
-  if (isToday) return ICON_TONE_CLASSES.today
-  if (isPast) return ICON_TONE_CLASSES.past
-  if (isBirthday) return ICON_TONE_CLASSES.birthday
-  if (isCustom) return ICON_TONE_CLASSES.custom
-  return ICON_TONE_CLASSES.death
+function getTone(event: FamilyEvent): Tone {
+  if (event.daysUntil === 0) return 'today'
+  if (event.daysUntil < 0) return 'past'
+  return event.type === 'custom_event' ? 'custom' : 'death'
 }
 
-/** data-tone of the days badge (a vui-tag); neutral when undefined. */
-function getDaysBadgeTone(isToday: boolean, isPast: boolean, isSoon: boolean) {
-  if (isToday) return 'primary'
-  if (isPast) return undefined
-  if (isSoon) return 'accent'
-  return undefined
-}
-
-function EventIcon({
-  isBirthday,
-  isCustom
-}: {
-  isBirthday: boolean
-  isCustom: boolean
-}) {
-  if (isBirthday)
-    return <Cake className='size-4.5 sm:size-5' aria-hidden='true' />
-  if (isCustom)
-    return <Star className='size-4.5 sm:size-5' aria-hidden='true' />
-  return <Flower className='size-4.5 sm:size-5' aria-hidden='true' />
-}
-
-export default function EventCard({
-  event,
-  index,
-  canEdit = true,
-  onEditCustomEvent
-}: {
+interface EventCardProps {
   event: FamilyEvent
   index: number
   /** Custom events open the edit form only for their creator or an admin. */
   canEdit?: boolean
   onEditCustomEvent: (e: FamilyEvent) => void
-}) {
+}
+
+interface EventLookProps {
+  event: FamilyEvent
+  index: number
+  onOpen: (() => void) | null
+}
+
+const twoDigits = (n: number) => n.toString().padStart(2, '0')
+
+/** A birthday: one line, so the anniversaries around it stay in sight. */
+function BirthdayRow({ event, index, onOpen }: EventLookProps) {
   const { t } = useI18n()
-  const isBirthday = event.type === 'birthday'
-  const isCustom = event.type === 'custom_event'
   const isToday = event.daysUntil === 0
   const isPast = event.daysUntil < 0
-  const isSoon = event.daysUntil > 0 && event.daysUntil <= 7
-
-  const { setMemberModalId } = useMemberListView()
-
-  const isClickable = isCustom ? canEdit : Boolean(event.personId)
-
-  const handleClick = () => {
-    if (isCustom) {
-      if (canEdit) onEditCustomEvent(event)
-    } else if (event.personId) {
-      setMemberModalId(event.personId)
-    }
-  }
-
-  const yearsInfo = getEventYearsInfo(event, isBirthday, t)
-  const dateLabel = formatEventDateLabel(event, t)
+  // The month heading and the date already place it: on a phone the
+  // countdown shows only within a week, so the name keeps the room.
+  const isNear = Math.abs(event.daysUntil) <= 7
+  const yearsInfo = getEventYearsInfo(event, true, t)
+  const date = event.nextOccurrence
 
   return (
     <m.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.04 }}
-      {...clickableProps(isClickable ? handleClick : null)}
-      className={`group flex w-full ${isClickable ? 'cursor-pointer active:scale-[0.98]' : ''} vui-card items-start gap-3 border p-3.5 text-left transition sm:gap-4 sm:p-4 ${getCardTone(isToday, isPast, isBirthday, isCustom)}`}>
-      {/* Icon */}
+      {...clickableProps(onOpen)}
+      className={`group flex w-full items-center gap-2.5 rounded-md px-3.5 py-2 text-left transition ${onOpen ? 'cursor-pointer hover:bg-fill' : ''}`}>
+      <span className='w-12 shrink-0 text-small text-ink-muted tabular-nums'>
+        {t('shortDayMonth', {
+          day: twoDigits(date.getDate()),
+          month: twoDigits(date.getMonth() + 1)
+        })}
+      </span>
+      <Cake className='size-4 shrink-0 text-ink-muted' aria-hidden='true' />
+      <p
+        className={`min-w-0 flex-1 truncate text-sm ${isPast ? 'text-ink-muted' : 'text-ink'}`}>
+        {eventTitle(event, t)}
+        {yearsInfo && <span className='text-ink-muted'> · {yearsInfo}</span>}
+      </p>
+      {isToday ? (
+        <span
+          className='vui-tag shrink-0 whitespace-nowrap'
+          data-tone='primary'>
+          {daysUntilLabel(0, t)}
+        </span>
+      ) : (
+        <span
+          className={`shrink-0 text-small whitespace-nowrap text-ink-muted ${isNear ? '' : 'max-sm:hidden'}`}>
+          {daysUntilLabel(event.daysUntil, t)}
+        </span>
+      )}
+    </m.div>
+  )
+}
+
+/** A death anniversary or a family event: a card with its date and notes. */
+function OccasionCard({ event, index, onOpen }: EventLookProps) {
+  const { t } = useI18n()
+  const isCustom = event.type === 'custom_event'
+  const isToday = event.daysUntil === 0
+  const isPast = event.daysUntil < 0
+  const isSoon = event.daysUntil > 0 && event.daysUntil <= 7
+  const tone = getTone(event)
+  const Icon = isCustom ? Star : Flower
+
+  const yearsInfo = getEventYearsInfo(event, false, t)
+
+  return (
+    <m.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: index * 0.04 }}
+      {...clickableProps(onOpen)}
+      className={`group flex w-full ${onOpen ? 'cursor-pointer active:scale-[0.98]' : ''} vui-card items-start gap-3 border p-3.5 text-left transition sm:gap-4 sm:p-4 ${CARD_TONE_CLASSES[tone]}`}>
       <div
-        className={`flex size-10 shrink-0 items-center justify-center rounded-md sm:size-11 ${getIconTone(isToday, isPast, isBirthday, isCustom)}`}>
-        <EventIcon isBirthday={isBirthday} isCustom={isCustom} />
+        className={`flex size-10 shrink-0 items-center justify-center rounded-md sm:size-11 ${ICON_TONE_CLASSES[tone]}`}>
+        <Icon className='size-4.5 sm:size-5' aria-hidden='true' />
       </div>
 
-      {/* Info */}
       <div className='min-w-0 flex-1'>
         {/* Top row: name + badge */}
         <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
           <p
-            className={`truncate text-sm font-medium transition-colors ${
+            className={`truncate text-sm font-semibold transition-colors ${
               isPast
                 ? 'text-ink-muted'
-                : `text-ink ${isClickable ? 'group-hover:text-primary' : ''}`
+                : `text-ink ${onOpen ? 'group-hover:text-primary' : ''}`
             }`}>
             {eventTitle(event, t)}
           </p>
-          {isBirthday &&
-            event.originDay &&
-            event.originMonth &&
-            getZodiacSign(event.originDay, event.originMonth) && (
-              <span className='vui-tag shrink-0 whitespace-nowrap'>
-                {t(getZodiacSign(event.originDay, event.originMonth)!)}
-              </span>
-            )}
-          {/* Days badge — inline with name */}
           <span
             className='vui-tag shrink-0 gap-1 whitespace-nowrap'
-            data-tone={getDaysBadgeTone(isToday, isPast, isSoon)}>
-            {isToday && (
+            data-tone={isToday ? 'primary' : isSoon ? 'accent' : undefined}>
+            {isToday ? (
               <span className='relative flex size-1.5'>
                 <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75' />
                 <span className='relative inline-flex size-1.5 rounded-full bg-primary' />
               </span>
+            ) : (
+              <Clock className='size-2.5' aria-hidden='true' />
             )}
-            {!isToday && <Clock className='size-2.5' aria-hidden='true' />}
             {daysUntilLabel(event.daysUntil, t)}
           </span>
         </div>
 
-        {/* Details */}
         <div className='mt-1 flex flex-col gap-0.5'>
-          <p className='flex items-center gap-1.5 text-sm leading-snug text-ink-muted'>
-            <CalendarDays className='size-3.5 shrink-0' aria-hidden='true' />
-            <span className='font-medium text-ink-muted'>{dateLabel}</span>
-            {yearsInfo && <span className='text-ink-muted'>· {yearsInfo}</span>}
+          <p className='text-sm leading-snug text-ink-muted'>
+            <span className='font-medium'>
+              {formatEventDateLabel(event, t)}
+            </span>
+            {yearsInfo && <span> · {yearsInfo}</span>}
           </p>
 
           {event.location && (
@@ -197,5 +176,31 @@ export default function EventCard({
         </div>
       </div>
     </m.div>
+  )
+}
+
+export default function EventCard({
+  event,
+  index,
+  canEdit = true,
+  onEditCustomEvent
+}: EventCardProps) {
+  const { setMemberModalId } = useMemberListView()
+  const isCustom = event.type === 'custom_event'
+  const isClickable = isCustom ? canEdit : Boolean(event.personId)
+
+  const handleClick = () => {
+    if (isCustom) {
+      if (canEdit) onEditCustomEvent(event)
+    } else if (event.personId) {
+      setMemberModalId(event.personId)
+    }
+  }
+  const onOpen = isClickable ? handleClick : null
+
+  return event.type === 'birthday' ? (
+    <BirthdayRow event={event} index={index} onOpen={onOpen} />
+  ) : (
+    <OccasionCard event={event} index={index} onOpen={onOpen} />
   )
 }
