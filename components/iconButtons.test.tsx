@@ -67,15 +67,18 @@ describe('tree toolbar controls', () => {
         handleZoomIn={noop}
         handleZoomOut={noop}
         handleResetZoom={noop}
-        handleCenter={noop}
+        handleFit={noop}
+        isFullscreen={false}
+        onToggleFullscreen={noop}
       />
     )
-    const found = expectNamedButtons(html, 4)
+    const found = expectNamedButtons(html, 5)
     expect(found.map((b) => b.label ?? b.text)).toEqual([
       'Thu nhỏ',
       '100%',
       'Phóng to',
-      'Căn giữa'
+      'Vừa màn hình',
+      'Toàn màn hình'
     ])
   })
 
@@ -86,7 +89,9 @@ describe('tree toolbar controls', () => {
         handleZoomIn={noop}
         handleZoomOut={noop}
         handleResetZoom={noop}
-        handleCenter={noop}
+        handleFit={noop}
+        isFullscreen={false}
+        onToggleFullscreen={noop}
       />,
       'en'
     )
@@ -94,7 +99,8 @@ describe('tree toolbar controls', () => {
       'Zoom out',
       '50%',
       'Zoom in',
-      'Center'
+      'Fit to screen',
+      'Fullscreen'
     ])
   })
 })

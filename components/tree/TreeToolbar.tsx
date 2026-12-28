@@ -1,6 +1,6 @@
 'use client'
 
-import { Crosshair, ZoomIn, ZoomOut } from 'lucide-react'
+import { Maximize2, Minimize2, Scan, ZoomIn, ZoomOut } from 'lucide-react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -11,7 +11,9 @@ interface TreeToolbarProps extends BaseToolbarProps {
   handleZoomIn: () => void
   handleZoomOut: () => void
   handleResetZoom: () => void
-  handleCenter: () => void
+  handleFit: () => void
+  isFullscreen: boolean
+  onToggleFullscreen: () => void
 }
 
 type TreeToolbarControlsProps = Pick<
@@ -20,7 +22,9 @@ type TreeToolbarControlsProps = Pick<
   | 'handleZoomIn'
   | 'handleZoomOut'
   | 'handleResetZoom'
-  | 'handleCenter'
+  | 'handleFit'
+  | 'isFullscreen'
+  | 'onToggleFullscreen'
 >
 
 export function TreeToolbarControls({
@@ -28,7 +32,9 @@ export function TreeToolbarControls({
   handleZoomIn,
   handleZoomOut,
   handleResetZoom,
-  handleCenter
+  handleFit,
+  isFullscreen,
+  onToggleFullscreen
 }: TreeToolbarControlsProps) {
   const { t } = useI18n()
 
@@ -68,16 +74,30 @@ export function TreeToolbarControls({
         </button>
       </div>
 
-      {/* Center Button */}
       <button
         type='button'
-        onClick={handleCenter}
+        onClick={handleFit}
         className='vui-btn'
         data-variant='secondary'
         data-icon
-        aria-label={t('centerTree')}
-        title={t('centerTree')}>
-        <Crosshair className='size-4' aria-hidden='true' />
+        aria-label={t('fitTree')}
+        title={t('fitTree')}>
+        <Scan className='size-4' aria-hidden='true' />
+      </button>
+
+      <button
+        type='button'
+        onClick={onToggleFullscreen}
+        className='vui-btn'
+        data-variant='secondary'
+        data-icon
+        aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
+        title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>
+        {isFullscreen ? (
+          <Minimize2 className='size-4' aria-hidden='true' />
+        ) : (
+          <Maximize2 className='size-4' aria-hidden='true' />
+        )}
       </button>
     </>
   )
@@ -88,17 +108,21 @@ export default function TreeToolbar({
   handleZoomIn,
   handleZoomOut,
   handleResetZoom,
-  handleCenter,
+  handleFit,
+  isFullscreen,
+  onToggleFullscreen,
   ...baseProps
 }: TreeToolbarProps) {
   return (
-    <BaseToolbar {...baseProps}>
+    <BaseToolbar {...baseProps} inPlace={isFullscreen}>
       <TreeToolbarControls
         scale={scale}
         handleZoomIn={handleZoomIn}
         handleZoomOut={handleZoomOut}
         handleResetZoom={handleResetZoom}
-        handleCenter={handleCenter}
+        handleFit={handleFit}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={onToggleFullscreen}
       />
     </BaseToolbar>
   )

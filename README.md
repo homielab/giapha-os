@@ -43,7 +43,7 @@ Gia Phả OS có hai cách dùng. "App" là bản cài trên máy tính và đi�
 
 ## Các tính năng chính
 
-- **Sơ đồ trực quan**: xem gia phả dạng Cây, Sơ đồ tư duy (Mindmap) và Bong bóng; kéo, phóng to/thu nhỏ bằng chuột, cảm ứng hoặc bàn phím.
+- **Sơ đồ trực quan**: xem gia phả dạng Cây, Sơ đồ tư duy (Mindmap) và Bong bóng; kéo, phóng to/thu nhỏ bằng chuột, cảm ứng hoặc bàn phím; cây mở ra vừa màn hình, xem được toàn màn hình.
 - **Xuất ảnh và PDF**: xuất cây ra ảnh, PDF một trang hoặc PDF nhiều trang A4/A3 để in và dán ghép.
 - **Tìm danh xưng**: tự động xác định cách xưng hô (Bác, Chú, Cô, Dì...) giữa hai thành viên.
 - **Quản lý thành viên và quan hệ**: thông tin, ảnh đại diện, nơi an táng, thứ tự nhánh; hỗ trợ đa thê, đa phu, con nuôi. Bấm ⌘/Ctrl + K để tìm nhanh một thành viên.

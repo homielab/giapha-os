@@ -514,7 +514,7 @@ export const messages = {
     zoomOut: 'Thu nhỏ',
     resetZoom: 'Đặt lại',
     zoomIn: 'Phóng to',
-    centerTree: 'Căn giữa',
+    fitTree: 'Vừa màn hình',
     unsupportedBrowser:
       'Tính năng này không được hỗ trợ trên trình duyệt của bạn ({error}). Vui lòng cập nhật hoặc sử dụng trình duyệt khác.',
     unsupportedBrowserNoDetails:
@@ -2044,7 +2044,7 @@ export const messages = {
     zoomOut: 'Zoom out',
     resetZoom: 'Reset',
     zoomIn: 'Zoom in',
-    centerTree: 'Center',
+    fitTree: 'Fit to screen',
     unsupportedBrowser:
       'This feature is not supported by your browser ({error}). Please update or use another browser.',
     unsupportedBrowserNoDetails:

@@ -34,6 +34,10 @@ export function createCollapseStore() {
       if (collapsed(auto).has(id)) return 'collapsed'
       return base === auto && opened === id ? 'opened' : 'expanded'
     },
+    /** Whether a branch was toggled by hand since the baseline changed. */
+    isTouched(auto: ReadonlySet<string>): boolean {
+      return base === auto
+    },
     toggle(id: string, auto: ReadonlySet<string>) {
       const next = new Set(collapsed(auto))
       if (next.delete(id)) {

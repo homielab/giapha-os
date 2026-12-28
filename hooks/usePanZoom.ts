@@ -74,6 +74,13 @@ export function usePanZoom(
     [containerRef]
   )
 
+  /** A new scale without keeping any point in place; the caller scrolls. */
+  const setScaleOnly = useCallback((next: number) => {
+    pendingScrollRef.current = null
+    scaleRef.current = next
+    setScale(next)
+  }, [])
+
   const handleZoomIn = useCallback(
     () => zoomTo(clampScale(scaleRef.current + 0.1)),
     [zoomTo]
@@ -255,6 +262,7 @@ export function usePanZoom(
 
   return {
     scale,
+    setScaleOnly,
     isPressed,
     isDragging,
     handlers: {

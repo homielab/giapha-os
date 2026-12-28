@@ -29,6 +29,8 @@ export interface BaseToolbarProps {
   autoCollapseLevel?: number
   setAutoCollapseLevel?: (val: number) => void
   canEdit?: boolean
+  /** Stay where it is rendered (full screen hides the page's toolbar row). */
+  inPlace?: boolean
   children?: React.ReactNode
 }
 
@@ -50,6 +52,7 @@ export default function BaseToolbar({
   autoCollapseLevel,
   setAutoCollapseLevel,
   canEdit,
+  inPlace = false,
   children
 }: BaseToolbarProps) {
   const { showAvatar, setShowAvatar } = useMemberListView()
@@ -80,13 +83,7 @@ export default function BaseToolbar({
 
   if (!mounted) return null
 
-  const portalNode =
-    typeof document !== 'undefined'
-      ? document.getElementById('tree-toolbar-portal')
-      : null
-  if (!portalNode) return null
-
-  return createPortal(
+  const toolbar = (
     <div
       className='flex w-max flex-wrap items-center justify-center gap-2'
       ref={filtersRef}>
@@ -219,7 +216,15 @@ export default function BaseToolbar({
 
       {/* Export Button */}
       {canEdit && <ExportButton />}
-    </div>,
-    portalNode
+    </div>
   )
+  if (inPlace) return toolbar
+
+  const portalNode =
+    typeof document !== 'undefined'
+      ? document.getElementById('tree-toolbar-portal')
+      : null
+  if (!portalNode) return null
+
+  return createPortal(toolbar, portalNode)
 }

@@ -25,13 +25,14 @@ import {
   getFilteredTreeData
 } from '@/core/tree/treeHelpers'
 import { Person, Relationship } from '@/core/types'
+import { useFullscreen } from '@/hooks/useFullscreen'
 import { usePanZoom } from '@/hooks/usePanZoom'
+import { centreOnRoot, useTreeFit } from '@/hooks/useTreeFit'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { createCollapseStore } from '@/utils/treeCollapseStore'
+import { DEFAULT_COLLAPSE_LEVEL } from '@/utils/treeFit'
 
 import TreeToolbar from './TreeToolbar'
-
-const DEFAULT_AUTO_COLLAPSE_LEVEL = 4
 
 export default function FamilyTree({
   personsMap,
@@ -54,9 +55,20 @@ export default function FamilyTree({
   const [hideFemales, setHideFemales] = useState(false)
 
   const [hideExpandButtons, setHideExpandButtons] = useState(false)
-  const [autoCollapseLevel, setAutoCollapseLevel] = useState(
-    DEFAULT_AUTO_COLLAPSE_LEVEL
-  )
+  // The generations shown open: as many as fit the screen (useTreeFit), until
+  // the user chooses a number.
+  const [chosenLevel, setChosenLevel] = useState<number | null>(null)
+  const [fittedLevel, setFittedLevel] = useState(DEFAULT_COLLAPSE_LEVEL)
+  const autoCollapseLevel = chosenLevel ?? fittedLevel
+  const rootKey = roots.map((root) => root.id).join(' ')
+  const [openedRootKey, setOpenedRootKey] = useState(rootKey)
+  if (openedRootKey !== rootKey) {
+    setOpenedRootKey(rootKey)
+    setFittedLevel(DEFAULT_COLLAPSE_LEVEL)
+  }
+
+  const frameRef = useRef<HTMLDivElement>(null)
+  const { isFullscreen, toggle: toggleFullscreen } = useFullscreen(frameRef)
 
   const treeRef = useRef<HTMLDivElement>(null)
   // Unscaled size of the tree (transforms don't change offsetWidth/Height).
@@ -70,6 +82,7 @@ export default function FamilyTree({
 
   const {
     scale,
+    setScaleOnly,
     isPressed,
     isDragging,
     handlers: {
@@ -83,23 +96,6 @@ export default function FamilyTree({
       handleResetZoom
     }
   } = usePanZoom(containerRef)
-
-  // Center the scroll area horizontally
-  const centerTree = useCallback(() => {
-    if (!containerRef.current) return
-    const el = containerRef.current
-    const inner = el.querySelector('#export-container')
-    if (inner) {
-      const innerRect = inner.getBoundingClientRect()
-      const containerRect = el.getBoundingClientRect()
-      el.scrollLeft +=
-        innerRect.left +
-        innerRect.width / 2 -
-        (containerRect.left + containerRect.width / 2)
-    } else {
-      el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2
-    }
-  }, [])
 
   const adj = useMemo(
     () => buildAdjacencyLists(relationships, personsMap),
@@ -163,11 +159,13 @@ export default function FamilyTree({
     [collapseStore, autoCollapsed]
   )
 
-  // Center once the new layout has been committed
+  // Another choice of generations: back to the root
   useEffect(() => {
-    const raf = requestAnimationFrame(centerTree)
+    const raf = requestAnimationFrame(() => {
+      if (containerRef.current) centreOnRoot(containerRef.current)
+    })
     return () => cancelAnimationFrame(raf)
-  }, [autoCollapsed, centerTree])
+  }, [autoCollapsed])
 
   // Before paint, so new rows never show at their own height first and the
   // scaled box already has the new size when the toggle anchor is applied.
@@ -198,6 +196,28 @@ export default function FamilyTree({
     hideFemales,
     collapsedNodes
   ])
+
+  const handleFit = useTreeFit({
+    containerRef,
+    treeRef,
+    naturalSize,
+    scale,
+    setScale: setScaleOnly,
+    rootKey,
+    level: autoCollapseLevel,
+    setLevel: setFittedLevel,
+    canChangeLevel: () =>
+      chosenLevel === null && !collapseStore.isTouched(autoCollapsed)
+  })
+
+  // The toolbar moves with full screen, taking the pressed button away: the
+  // canvas gets the focus, so its keys work at once.
+  const wasFullscreen = useRef(isFullscreen)
+  useEffect(() => {
+    if (wasFullscreen.current === isFullscreen) return
+    wasFullscreen.current = isFullscreen
+    containerRef.current?.focus({ preventScroll: true })
+  }, [isFullscreen])
 
   // Keep the pressed toggle where it was. Waits for the commit in which the
   // scaled box has the tree's new size, still before anything is painted.
@@ -243,8 +263,6 @@ export default function FamilyTree({
     }
   }, [])
 
-  const handleCenter = centerTree
-
   const hasTree = roots.length > 0
   useEffect(() => {
     const el = treeRef.current
@@ -265,38 +283,51 @@ export default function FamilyTree({
     return <EmptyState headingLevel={2} title={t('noTreeData')} />
 
   return (
-    <div className='relative h-full w-full'>
-      <TreeToolbar
-        scale={scale}
-        handleZoomIn={handleZoomIn}
-        handleZoomOut={handleZoomOut}
-        handleResetZoom={handleResetZoom}
-        handleCenter={handleCenter}
-        hideExpandButtons={hideExpandButtons}
-        setHideExpandButtons={setHideExpandButtons}
-        autoCollapseLevel={autoCollapseLevel}
-        setAutoCollapseLevel={setAutoCollapseLevel}
-        hideDaughtersInLaw={hideDaughtersInLaw}
-        setHideDaughtersInLaw={setHideDaughtersInLaw}
-        hideSonsInLaw={hideSonsInLaw}
-        setHideSonsInLaw={setHideSonsInLaw}
-        hideDaughters={hideDaughters}
-        setHideDaughters={setHideDaughters}
-        hideSons={hideSons}
-        setHideSons={setHideSons}
-        hideMales={hideMales}
-        setHideMales={setHideMales}
-        hideFemales={hideFemales}
-        setHideFemales={setHideFemales}
-        canEdit={canEdit}
-      />
+    <div
+      ref={frameRef}
+      className={
+        isFullscreen
+          ? 'fixed inset-0 m-0 flex h-full max-h-none w-full max-w-none flex-col border-0 bg-canvas p-0 text-ink'
+          : 'relative h-full w-full'
+      }>
+      <div
+        className={
+          isFullscreen ? 'relative z-20 flex justify-center p-2' : 'contents'
+        }>
+        <TreeToolbar
+          scale={scale}
+          handleZoomIn={handleZoomIn}
+          handleZoomOut={handleZoomOut}
+          handleResetZoom={handleResetZoom}
+          handleFit={handleFit}
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={toggleFullscreen}
+          hideExpandButtons={hideExpandButtons}
+          setHideExpandButtons={setHideExpandButtons}
+          autoCollapseLevel={autoCollapseLevel}
+          setAutoCollapseLevel={setChosenLevel}
+          hideDaughtersInLaw={hideDaughtersInLaw}
+          setHideDaughtersInLaw={setHideDaughtersInLaw}
+          hideSonsInLaw={hideSonsInLaw}
+          setHideSonsInLaw={setHideSonsInLaw}
+          hideDaughters={hideDaughters}
+          setHideDaughters={setHideDaughters}
+          hideSons={hideSons}
+          setHideSons={setHideSons}
+          hideMales={hideMales}
+          setHideMales={setHideMales}
+          hideFemales={hideFemales}
+          setHideFemales={setHideFemales}
+          canEdit={canEdit}
+        />
+      </div>
 
       <div
         ref={containerRef}
         role='group'
         aria-label={t('treeCanvasLabel')}
         aria-describedby={keyboardHintId}
-        className={`h-full w-full [touch-action:pan-x_pan-y] overflow-auto bg-canvas ${isPressed ? 'cursor-grabbing' : 'cursor-grab'}`}
+        className={`w-full ${isFullscreen ? 'min-h-0 flex-1' : 'h-full'} [touch-action:pan-x_pan-y] overflow-auto bg-canvas ${isPressed ? 'cursor-grabbing' : 'cursor-grab'}`}
         tabIndex={0}
         onKeyDown={(e) => {
           // Keyboard users get the same "release" affordance as mouse users:

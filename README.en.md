@@ -43,7 +43,7 @@ There are two ways to use Gia Pha OS. "The app" is installed on a computer or a 
 
 ## Key features
 
-- **Interactive family trees**: explore the family as a Tree, Mindmap or Bubble view; drag and zoom with a mouse, touch or the keyboard.
+- **Interactive family trees**: explore the family as a Tree, Mindmap or Bubble view; drag and zoom with a mouse, touch or the keyboard; the tree opens fitted to the screen and can go full screen.
 - **Image and PDF export**: export the tree as an image, a single-page PDF, or a multi-page A4/A3 PDF to print and glue together.
 - **Kinship finder**: work out the correct Vietnamese form of address (Bác, Chú, Cô, Dì...) between two members.
 - **Members and relationships**: details, profile photos, burial place and branch order; polygamous marriages and adopted children are supported. Press ⌘/Ctrl + K to find a member quickly.
