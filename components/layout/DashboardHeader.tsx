@@ -12,7 +12,7 @@ import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function DashboardHeader() {
   const { t } = useI18n()
-  const { siteName } = useAppConfig()
+  const { siteName, shortName } = useAppConfig()
   return (
     <header className='sticky top-0 z-30 border-b border-line bg-raised print:hidden'>
       <div className='mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8'>
@@ -29,8 +29,13 @@ export default function DashboardHeader() {
                 sizes='40px'
               />
             </div>
-            {/* Logo only on phones, where the header has no room for the
-                name; screen readers still hear it. */}
+            {/* Phones show the short name, cut when there is no room; screen
+                readers hear the full name, once. */}
+            <span
+              aria-hidden='true'
+              className='min-w-0 truncate font-display text-lg font-semibold text-ink sm:hidden'>
+              {shortName}
+            </span>
             <span className='sr-only truncate font-display text-2xl font-semibold text-ink transition-colors group-hover:text-primary sm:not-sr-only'>
               {siteName}
             </span>
