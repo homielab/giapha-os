@@ -98,3 +98,64 @@ describe('BookPerson', () => {
     expect(html).toContain('A note about wife1')
   })
 })
+
+describe('the text of an entry', () => {
+  const t = (key: Parameters<typeof translate>[1], values?: object) =>
+    translate('en', key, values as never)
+  const render = (over: Partial<LineageBookPerson>) =>
+    renderToStaticMarkup(
+      <BookPerson
+        entry={
+          buildLineageBook([member('one', 1, over)], []).generations[0]
+            .entries[0]
+        }
+        t={t}
+      />
+    )
+
+  test('says nothing about facts nobody entered', () => {
+    expect(render({})).not.toContain('<p')
+  })
+
+  test('dates read as sentences, by what is known of them', () => {
+    const html = render({
+      birth_year: 1902,
+      birth_month: 3,
+      birth_day: 15,
+      death_year: 1975,
+      is_deceased: true
+    })
+    expect(html).toContain(t('lineageBookBornDay', { date: '15/3/1902' }))
+    expect(html).toContain(t('lineageBookDiedYear', { date: '1975' }))
+  })
+
+  test('a lunar date with its year is the day of death, without one a yearly day', () => {
+    const lunar = { death_lunar_month: 7, death_lunar_day: 16 }
+    const dated = render({
+      ...lunar,
+      death_lunar_year: 1975,
+      is_deceased: true
+    })
+    expect(dated).toContain(t('lineageBookDiedLunar', { date: '' }).slice(0, 8))
+    expect(dated).toContain('1975')
+    expect(dated).not.toContain(
+      t('lineageBookDeathLunar', { date: '' }).slice(0, 12)
+    )
+    const yearly = render({ ...lunar, is_deceased: true })
+    expect(yearly).toContain(
+      t('lineageBookDeathLunar', { date: '' }).slice(0, 12)
+    )
+  })
+
+  test('a full death date comes with its lunar anniversary', () => {
+    const html = render({
+      death_year: 1975,
+      death_month: 8,
+      death_day: 22,
+      is_deceased: true
+    })
+    expect(html).toContain(
+      t('lineageBookDiedDayLunar', { date: '22/8/1975', lunar: '16/7' })
+    )
+  })
+})

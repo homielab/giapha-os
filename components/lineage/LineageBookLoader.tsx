@@ -26,6 +26,7 @@ export default function LineageBookLoader() {
     <LineageBookView
       book={data.book}
       introduction={data.introduction}
+      year={today.getFullYear()}
       printedOn={t('lineageBookPrintedOn', {
         date: `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`
       })}
