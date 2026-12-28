@@ -35,6 +35,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Gallery and ancestral hall: the member pickers (the gallery filter, tagging people in a photo, the merit book, the hall's edit form) show each member's photo, so people with the same name are easier to tell apart.
 - Internal (for forks): files moved, no behaviour change. The shared types are in `core/types.ts` (was `types/index.ts`; import `@/core/types`). Pure logic left `utils/` for `core/kinship/`, `core/lunar/` (`lunar-vn.ts` is now `lunarVn.ts`), `core/gedcom/`, `core/tree/`, `core/members/`, `core/gallery/`, `core/backup/` and `core/uuid.ts`. The components at the root of `components/` are grouped by area (`tree/`, `member/`, `gallery/`, `data/`, `stats/`, `family/`, `home/`, `layout/`…), the member page components moved from `context/` to `components/member/`, and `components/ui/empty-state.tsx`, `theme-toggle.tsx` and `lotus-paths.ts` are `EmptyState.tsx`, `ThemeToggle.tsx` and `lotusPaths.ts`. `git log --follow <file>` shows a moved file's history.
 
+### Fixed
+
+- Editing a member who has a phone number, job or address saves again, instead of saying that someone else had changed them.
+
 ## [2.12.0] - 2026-12-23
 
 ### Added
