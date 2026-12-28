@@ -263,7 +263,7 @@ export default function MemberForm({
         animate='show'
         className='vui-card p-5 sm:p-8'>
         <h3 className='mb-6 flex items-center gap-2 border-b border-line pb-4 font-display text-lg font-semibold text-ink sm:text-xl'>
-          <User className='size-5 text-primary' aria-hidden='true' />
+          <User className='size-5 text-ink-muted' aria-hidden='true' />
           {t('generalInfo')}
         </h3>
         <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>

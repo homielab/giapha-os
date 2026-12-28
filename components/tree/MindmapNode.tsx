@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { memo, useMemo, useState } from 'react'
 
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
-import { lifeYearsLabel } from '@/core/members/memberSearch'
+import { deathYearOf, lifeYearsLabel } from '@/core/members/memberSearch'
 import {
   AdjacencyLists,
   childrenOffPath,
@@ -55,7 +55,7 @@ function NodeAvatar({ person }: { person: Person }) {
   return (
     <div className='relative shrink-0'>
       <div
-        className={`flex size-10 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-canvas ring-2 ring-raised ${getAvatarBg(person.gender)}`}>
+        className={`flex size-10 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-canvas ring-2 ring-raised ${getAvatarBg(person.gender)} ${person.is_deceased ? 'grayscale' : ''}`}>
         {avatarUrl(person.avatar_url) ? (
           <Image
             unoptimized
@@ -111,7 +111,7 @@ function NodeCard({
   const { t } = useI18n()
   return (
     <div
-      className={`group/card relative flex flex-wrap items-center gap-2 overflow-hidden rounded-lg border border-line bg-raised p-2 transition-colors hover:border-primary sm:p-2.5 ${person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}>
+      className={`group/card relative flex flex-wrap items-center gap-2 overflow-hidden rounded-lg border border-line bg-raised p-2 transition-colors hover:border-primary sm:p-2.5`}>
       <button
         type='button'
         aria-label={person.full_name}
@@ -174,7 +174,7 @@ function SpouseChips({
               e.stopPropagation()
               ctx.setMemberModalId(spouseData.person.id)
             }}
-            className={`group/spouse flex cursor-pointer flex-col items-center gap-1 rounded-md border border-line bg-fill p-1.5 transition-colors hover:border-primary ${spouseData.person.is_deceased ? 'opacity-80 grayscale-[0.3]' : ''}`}
+            className={`group/spouse flex cursor-pointer flex-col items-center gap-1 rounded-md border border-line bg-fill p-1.5 transition-colors hover:border-primary`}
             title={
               spouseData.note ||
               (spouseData.person.gender === 'male'
@@ -183,7 +183,7 @@ function SpouseChips({
             }>
             {ctx.showAvatar && (
               <div
-                className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-canvas ring-2 ring-raised ${getAvatarBg(spouseData.person.gender)}`}>
+                className={`flex size-8 items-center justify-center overflow-hidden rounded-full text-sm font-medium text-canvas ring-2 ring-raised ${getAvatarBg(spouseData.person.gender)} ${spouseData.person.is_deceased ? 'grayscale' : ''}`}>
                 {avatarUrl(spouseData.person.avatar_url) ? (
                   <Image
                     unoptimized
@@ -201,6 +201,13 @@ function SpouseChips({
             <span className='max-w-12.5 truncate text-center text-sm font-medium text-ink-muted'>
               {spouseData.person.full_name.split(' ').pop()}
             </span>
+            {spouseData.person.is_deceased && (
+              <span className='text-small leading-none whitespace-nowrap text-ink-muted'>
+                {deathYearOf(spouseData.person) === null
+                  ? t('deceased')
+                  : `→ ${deathYearOf(spouseData.person)}`}
+              </span>
+            )}
           </button>
         )
       })}

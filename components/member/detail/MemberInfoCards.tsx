@@ -196,10 +196,10 @@ function AgeCard({
   return (
     <m.div
       variants={itemVariants}
-      className='flex flex-col justify-center rounded-lg bg-primary-soft p-4'>
+      className='vui-card flex flex-col justify-center p-4'>
       <div className='mb-1.5 flex items-center gap-2'>
-        <Leaf className='size-4 text-primary' aria-hidden='true' />
-        <p className='text-sm font-medium text-primary'>
+        <Leaf className='size-4 text-ink-muted' aria-hidden='true' />
+        <p className='text-sm font-medium text-ink-muted'>
           {ageData.isDeceased
             ? ageData.age >= 60
               ? t('longevity')

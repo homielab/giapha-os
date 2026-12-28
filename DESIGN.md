@@ -19,6 +19,12 @@ Semantic Tailwind classes only. They switch with the theme; Tailwind palettes (`
 | Fixed                 | `text-snow`, `bg-scrim/60`                                                                      | text on photos; modal backdrops and photo overlays                    |
 | Focus                 | `ring-focus`                                                                                    | custom focus rings (the base CSS already draws `:focus-visible`)      |
 
+Three rules keep pages readable:
+
+- **No faded text.** Never put `opacity-*` (or a filter) on something that holds text; only disabled controls fade. A deceased person keeps a full-contrast name: the avatar alone goes `grayscale`, and the years (`1950 → 2021`) or the word say it.
+- **Red means action or the current item.** `text-primary` and `bg-primary` are for the main button, the chosen tab or filter, and links inside text. Decorative icons and headings take `text-ink-muted` or `text-ink`.
+- **At most one fill inside a card.** A box inside a card that already sits on a fill, or a second box inside it, becomes a hairline (`border border-line`) or plain space.
+
 Fills inside a card (chips, grouped rows, read-only values, hover) use `bg-fill` (`hover:bg-ink/10` on a filled row). `bg-sunken` is for page-level areas only: inside a card it is a near-black hole on the dark theme. Sticky headers use opaque `bg-raised`. State is never colour alone: pair it with words or an icon. `gold` is ornament only (inlay rules), never text. In SVG drawn by code (d3) set colours with `.style('fill', 'var(--vui-color-…)')`: SVG attributes do not resolve `var()`.
 
 ## Typography

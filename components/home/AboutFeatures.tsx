@@ -30,7 +30,7 @@ export default function AboutFeatures() {
         <li
           key={title}
           className='vui-card flex flex-col items-start gap-3 p-6'>
-          <Icon className='size-6 text-primary' aria-hidden='true' />
+          <Icon className='size-6 text-ink-muted' aria-hidden='true' />
           <h2 className='font-display text-heading font-semibold text-ink'>
             {title}
           </h2>

@@ -50,7 +50,7 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
           className='w-full max-w-3xl'>
           <div className='vui-card mt-6 mb-8 p-8 sm:p-12'>
             <div className='mb-6 flex items-center gap-3'>
-              <div className='rounded-md bg-primary-soft p-3 text-primary'>
+              <div className='rounded-md bg-fill p-3 text-ink-muted'>
                 <Info className='size-6' aria-hidden='true' />
               </div>
               <h1 className='font-display text-title font-semibold text-ink'>

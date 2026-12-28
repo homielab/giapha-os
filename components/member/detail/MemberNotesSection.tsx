@@ -15,7 +15,7 @@ export default function MemberNotesSection({ note }: { note: string }) {
   return (
     <m.section variants={itemVariants}>
       <h2 className='mb-4 flex items-center gap-2 text-base font-semibold text-ink sm:text-lg'>
-        <Info className='size-5 text-primary' aria-hidden='true' />
+        <Info className='size-5 text-ink-muted' aria-hidden='true' />
         {t('notes')}
       </h2>
       <div className='vui-card p-5 sm:p-6'>

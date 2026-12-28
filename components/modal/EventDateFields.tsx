@@ -164,7 +164,7 @@ export default function EventDateFields({
           )}
           {lunarSolarDate && (
             <p className='flex items-center gap-1.5 text-sm text-ink-muted'>
-              <Sun className='size-4 text-primary' aria-hidden='true' />
+              <Sun className='size-4 text-ink-muted' aria-hidden='true' />
               {t('solarDate')}:{' '}
               <span className='font-medium text-ink'>
                 {lunarSolarDate.split('-').reverse().join('/')}

@@ -73,24 +73,28 @@ function StatusToggle({
   onStatusChange: (userId: string, newStatus: boolean) => void
 }) {
   const { t } = useI18n()
-  const title = isSelf
-    ? t('adminSelfStatusDisabled')
-    : user.is_active
-      ? t('adminClickToLock')
-      : t('adminClickToApprove')
+  const tone = user.is_active ? 'success' : 'accent'
+  const label = user.is_active ? t('adminApproved') : t('adminPending')
+  // One's own status cannot be changed: a plain tag, not a faded button.
+  if (isSelf) {
+    return (
+      <span
+        className='vui-tag'
+        data-tone={tone}
+        title={t('adminSelfStatusDisabled')}>
+        {label}
+      </span>
+    )
+  }
   return (
     <button
       type='button'
       disabled={disabled}
       onClick={() => onStatusChange(user.id, !user.is_active)}
-      className={`vui-tag transition-opacity ${
-        !isSelf
-          ? 'cursor-pointer hover:opacity-80'
-          : 'cursor-not-allowed opacity-50'
-      } disabled:opacity-50`}
-      data-tone={user.is_active ? 'success' : 'accent'}
-      title={title}>
-      {user.is_active ? t('adminApproved') : t('adminPending')}
+      className='vui-tag cursor-pointer hover:underline disabled:cursor-not-allowed disabled:opacity-50'
+      data-tone={tone}
+      title={user.is_active ? t('adminClickToLock') : t('adminClickToApprove')}>
+      {label}
     </button>
   )
 }

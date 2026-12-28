@@ -33,17 +33,17 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
   const { t } = useI18n()
   const features = [
     {
-      icon: <Users className='size-6 text-primary' aria-hidden='true' />,
+      icon: <Users className='size-6 text-ink-muted' aria-hidden='true' />,
       title: t('featureMembers'),
       desc: t('featureMembersDescription')
     },
     {
-      icon: <Network className='size-6 text-primary' aria-hidden='true' />,
+      icon: <Network className='size-6 text-ink-muted' aria-hidden='true' />,
       title: t('featureTree'),
       desc: t('featureTreeDescription')
     },
     {
-      icon: <ShieldCheck className='size-6 text-primary' aria-hidden='true' />,
+      icon: <ShieldCheck className='size-6 text-ink-muted' aria-hidden='true' />,
       title: t('featureSecurity'),
       desc: t('featureSecurityDescription')
     }

@@ -39,7 +39,7 @@ export default function MemberPrivateFields({
       transition={{ delay: 0.1 }}
       className='vui-card p-5 sm:p-8'>
       <h3 className='mb-6 flex items-center gap-2 border-b border-line pb-4 font-display text-lg font-semibold text-ink sm:text-xl'>
-        <Lock className='size-5 text-primary' aria-hidden='true' />
+        <Lock className='size-5 text-ink-muted' aria-hidden='true' />
         <span>{t('privateInfo')}</span>
         <span className='vui-tag ml-auto font-sans sm:ml-2' data-tone='primary'>
           {t('adminOnly')}

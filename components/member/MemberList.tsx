@@ -164,8 +164,7 @@ export default function MemberList({
         </p>
       )}
 
-      <div
-        className={`transition-opacity duration-150 ${isStale ? 'opacity-60' : ''}`}>
+      <div aria-busy={isStale}>
         {sortedPersons.length > 0 ? (
           deferredSortOption.includes('generation') ? (
             <MemberGenerationView

@@ -5,7 +5,9 @@ import { memo } from 'react'
 
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useMemberListView } from '@/context/useMemberListView'
+import { deathYearOf } from '@/core/members/memberSearch'
 import { Person } from '@/core/types'
+import { useI18n } from '@/lib/i18n/useI18n'
 import { getAvatarBg } from '@/utils/styleHelpers'
 
 import DefaultAvatar from '../member/DefaultAvatar'
@@ -25,7 +27,7 @@ function PersonAvatar({ person }: { person: Person }) {
   return (
     <div className='relative z-10 mb-1.5 sm:mb-2'>
       <div
-        className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm text-canvas ring-2 ring-raised sm:h-12 sm:w-12 md:h-14 md:w-14 ${getAvatarBg(person.gender)}`}>
+        className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm text-canvas ring-2 ring-raised sm:h-12 sm:w-12 md:h-14 md:w-14 ${getAvatarBg(person.gender)} ${person.is_deceased ? 'grayscale' : ''}`}>
         {avatarUrl(person.avatar_url) ? (
           <Image
             unoptimized
@@ -85,6 +87,31 @@ function PersonName({
   )
 }
 
+/**
+ * The line under a deceased person's name, so it shows without colour: the
+ * years when the year of death is known, else the word. Stacked when the
+ * names are stacked (no avatars).
+ */
+function LifeYears({ person, stacked }: { person: Person; stacked: boolean }) {
+  const { t } = useI18n()
+  const death = deathYearOf(person)
+  const birth = person.birth_year || '...'
+  return (
+    <span className='text-center text-small leading-tight whitespace-nowrap text-ink-muted'>
+      {death === null ? (
+        t('deceased')
+      ) : stacked ? (
+        <>
+          <span className='block'>{birth}</span>
+          <span className='block'>→ {death}</span>
+        </>
+      ) : (
+        `${birth} → ${death}`
+      )}
+    </span>
+  )
+}
+
 function CornerBadge({ symbol }: { symbol: string }) {
   return (
     <div className='absolute top-[15%] -left-2.5 z-100 flex size-5 items-center justify-center rounded-full border border-line bg-raised text-sm font-medium text-ink-muted sm:-left-3.5 sm:size-6'>
@@ -105,7 +132,7 @@ function FamilyNodeCard({
 
   const content = (
     <div
-      className={`group relative flex h-full flex-col items-center justify-start rounded-lg px-1 py-2 transition-colors hover:bg-fill ${isDeceased ? 'opacity-80 grayscale-[0.4]' : ''} ${showAvatar ? 'w-20 sm:w-24 md:w-28' : 'px-3'}`}>
+      className={`group relative flex h-full flex-col items-center justify-start rounded-lg px-1 py-2 transition-colors hover:bg-fill ${showAvatar ? 'w-20 sm:w-24 md:w-28' : 'px-3'}`}>
       {onClickCard && (
         <button
           type='button'
@@ -126,6 +153,7 @@ function FamilyNodeCard({
           showAvatar={showAvatar}
           onClickName={onClickName}
         />
+        {isDeceased && <LifeYears person={person} stacked={!showAvatar} />}
       </div>
     </div>
   )

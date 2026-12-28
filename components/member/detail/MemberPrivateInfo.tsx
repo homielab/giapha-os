@@ -22,7 +22,7 @@ export default function MemberPrivateInfo({
       {isAdmin ? (
         <div className='vui-card p-5 sm:p-6'>
           <h3 className='mb-4 flex items-center gap-2 border-b border-line pb-3 text-base font-semibold text-ink'>
-            <Lock className='size-4 text-primary' aria-hidden='true' />
+            <Lock className='size-4 text-ink-muted' aria-hidden='true' />
             {t('contactInfo')}
           </h3>
           <dl className='space-y-4 text-sm'>

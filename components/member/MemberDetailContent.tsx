@@ -87,7 +87,7 @@ export default function MemberDetailContent({
 
             <m.section variants={itemVariants}>
               <h2 className='mb-4 flex items-center gap-2 text-base font-semibold text-ink sm:text-lg'>
-                <Users className='size-5 text-primary' aria-hidden='true' />
+                <Users className='size-5 text-ink-muted' aria-hidden='true' />
                 {t('family')}
               </h2>
               <div className='vui-card p-4 sm:p-6'>

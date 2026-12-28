@@ -84,7 +84,6 @@ export default function FamilyTree({
     scale,
     setScaleOnly,
     isPressed,
-    isDragging,
     handlers: {
       handlePointerDown,
       handlePointerMove,
@@ -367,7 +366,7 @@ export default function FamilyTree({
           <div
             ref={treeRef}
             id='export-container'
-            className={`css-tree fixed-type w-max p-4 transition-opacity duration-200 ${isDragging ? 'opacity-90' : ''}`}
+            className='css-tree fixed-type w-max p-4'
             style={{
               transform: `scale(${scale})`,
               transformOrigin: 'top left'
