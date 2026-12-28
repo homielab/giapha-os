@@ -104,7 +104,7 @@ export default function MembersViews({
             <RootSelector persons={persons} currentRootId={activeRootId} />
             <div
               id='tree-toolbar-portal'
-              className='flex flex-wrap items-center justify-center gap-2'
+              className='flex max-w-full flex-wrap items-center justify-center gap-2'
             />
           </div>
         )}

@@ -542,6 +542,10 @@ export const messages = {
     footerUiKit: 'Giao diện dùng',
     themeToDark: 'Chuyển sang giao diện tối',
     themeToLight: 'Chuyển sang giao diện sáng',
+    textSize: 'Cỡ chữ',
+    textSizeNormal: 'Cỡ chữ vừa',
+    textSizeLarge: 'Cỡ chữ lớn',
+    textSizeXLarge: 'Cỡ chữ rất lớn',
     footerDisclaimer:
       'Nội dung có thể thiếu sót. Vui lòng đóng góp để gia phả chính xác hơn.',
     pendingTitle: 'Tài khoản chờ duyệt',
@@ -2072,6 +2076,10 @@ export const messages = {
     footerUiKit: 'UI built with',
     themeToDark: 'Switch to dark theme',
     themeToLight: 'Switch to light theme',
+    textSize: 'Text size',
+    textSizeNormal: 'Medium text',
+    textSizeLarge: 'Large text',
+    textSizeXLarge: 'Extra large text',
     footerDisclaimer:
       'Content may contain omissions. Please contribute to make the family tree more accurate.',
     pendingTitle: 'Account pending approval',

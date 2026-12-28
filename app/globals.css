@@ -12,12 +12,56 @@
   --vui-font-family-display: var(--font-alegreya), 'Noto Serif', Georgia, serif;
 }
 
-/* Fix iOS auto-zoom when focusing on inputs */
+/* Type scale (DESIGN.md "Typography"). Reading text is 16px: `text-sm` and the
+   vui body size; secondary text is 14px (`text-small`), nothing is below 13px.
+   Screen only, so print keeps the smaller sizes it was laid out with. The sizes
+   are in rem: they follow the browser's own font size and the text size the
+   reader picked (components/ui/TextSizeControl.tsx, set before paint by
+   TEXT_SIZE_INIT_SCRIPT). */
+@media screen {
+  :root {
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.5;
+    --text-sm: 1rem;
+    --text-sm--line-height: 1.5;
+    --vui-font-size-body: 1rem;
+    --vui-font-size-small: 0.875rem;
+    --vui-font-size-label: 0.8125rem;
+  }
+  html[data-text-size='large'] {
+    font-size: 115%;
+  }
+  html[data-text-size='xlarge'] {
+    font-size: 130%;
+  }
+  /* Form labels are read, not skimmed */
+  .vui-label {
+    font-size: var(--vui-font-size-body);
+  }
+
+  /* Family tree nodes keep their own sizes, whatever the text size: the tree is
+     a drawing, measured and exported as a picture. Lengths in px, so the root
+     font size does not reach them. */
+  .fixed-type {
+    --spacing: 4px;
+    --text-xs: 12px;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 14px;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 16px;
+    --vui-font-size-body: 15px;
+    --vui-font-size-small: 13px;
+    --vui-font-size-label: 12px;
+    font-size: 15px;
+  }
+}
+
+/* Fix iOS auto-zoom when focusing on inputs: never below 16px */
 @media screen and (max-width: 768px) {
   input,
   textarea,
   select {
-    font-size: 16px !important;
+    font-size: max(16px, 1rem) !important;
   }
 }
 

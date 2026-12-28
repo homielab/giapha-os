@@ -19,6 +19,7 @@ import SsoButtons from '@/components/auth/SsoButtons'
 import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import { Seal } from '@/components/ui/seal'
+import TextSizeControl from '@/components/ui/TextSizeControl'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { buttonProps } from '@/components/ui/vui'
 import { browserAccounts } from '@/connectors/cloud/browserConnector'
@@ -173,7 +174,7 @@ export default function LoginPage() {
 
   return (
     <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas'>
-      <header className='relative z-20 flex w-full items-center justify-between gap-3 px-4 pt-6 sm:px-6'>
+      <header className='relative z-20 flex w-full flex-wrap items-center justify-between gap-3 px-4 pt-6 sm:px-6'>
         <Link
           href='/'
           {...buttonProps({ variant: 'quiet' })}
@@ -182,8 +183,10 @@ export default function LoginPage() {
           {t('home')}
         </Link>
 
-        <div className='flex shrink-0 items-center gap-2 sm:gap-3'>
+        {/* Wraps under the back link when large text leaves no room beside it */}
+        <div className='ml-auto flex flex-wrap items-center justify-end gap-2 sm:gap-3'>
           <LanguageSwitcher />
+          <TextSizeControl />
           <ThemeToggle
             data-size={undefined}
             toDarkLabel={t('themeToDark')}

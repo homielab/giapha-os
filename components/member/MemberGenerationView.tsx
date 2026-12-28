@@ -122,7 +122,9 @@ function PersonGroupCard({ group }: { group: Person[] }) {
     <div className={`vui-card overflow-hidden ${span}`}>
       <div className='flex h-full flex-col gap-px bg-line md:flex-row md:flex-wrap'>
         {group.map((person) => (
-          <div key={person.id} className='bg-raised md:flex-1 md:basis-56'>
+          <div
+            key={person.id}
+            className='min-w-0 bg-raised md:flex-1 md:basis-56'>
             <PersonCard person={person} />
           </div>
         ))}

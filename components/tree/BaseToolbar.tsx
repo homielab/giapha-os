@@ -85,7 +85,7 @@ export default function BaseToolbar({
 
   const toolbar = (
     <div
-      className='flex w-max flex-wrap items-center justify-center gap-2'
+      className='flex w-max max-w-full flex-wrap items-center justify-center gap-2'
       ref={filtersRef}>
       {/* Custom Controls (Zoom or Expand/Collapse) */}
       {children}

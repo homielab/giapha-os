@@ -6,6 +6,7 @@ import Link from 'next/link'
 
 import { adminLinks, MENU_LINKS } from '@/components/layout/dashboardLinks'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
+import TextSizeControl from '@/components/ui/TextSizeControl'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
@@ -92,6 +93,10 @@ export default function HeaderMenu({
                 toDarkLabel={t('themeToDark')}
                 toLightLabel={t('themeToLight')}
               />
+            </div>
+            <div className='flex items-center justify-between gap-2 border-b border-line px-3 py-2'>
+              <span className='text-sm text-ink'>{t('textSize')}</span>
+              <TextSizeControl />
             </div>
             <div className='pt-1'>
               {MENU_LINKS.map(({ href, icon: Icon, labelKey }) => (

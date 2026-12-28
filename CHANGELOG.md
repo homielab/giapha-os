@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Desktop app for Windows and Mac: your family tree and its photos live in a file on your own computer, with no account and no server. It reminds you to back up after a week of changes, and tells you when a new version is out so you can update it in one click.
+- Text is larger and easier to read on every page, and a new Text size choice in the menu and on the login page makes it larger still (Medium, Large, Extra large). The device remembers your choice.
 - An eye button in the password fields shows what you typed, so a mistyped password is easy to spot.
 - The sample family now has a story of its own and a gallery of eight photos with tagged members, so the demo shows what a finished site looks like.
 - Desktop app for Windows and Mac: your family tree and its photos live in a file on your own computer, with no account and no server. It reminds you to back up after a week of changes, and tells you when a new version is out so you can update it in one click. If you got it from the Microsoft Store, uninstalling it leaves your family trees on the computer.

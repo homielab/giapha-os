@@ -113,7 +113,7 @@ export default function MindmapTree({
       {/* Root Container */}
       <div
         id='export-container'
-        className='min-w-max p-10 px-0 pb-20 font-sans sm:px-8'>
+        className='fixed-type min-w-max p-10 px-0 pb-20 font-sans sm:px-8'>
         {roots.map((root, index) => (
           <MindmapNode
             key={root.id}

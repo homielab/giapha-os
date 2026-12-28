@@ -46,7 +46,7 @@ export default function ViewToggle() {
               type='button'
               {...toggleButtonProps(tab.label, isActive)}
               onClick={() => setView(tab.id as ViewMode)}
-              className='vui-toggle max-sm:flex-col max-sm:gap-1 max-sm:px-0.5 max-sm:py-1.5 max-sm:text-[0.8125rem] max-sm:whitespace-nowrap'>
+              className='vui-toggle max-sm:flex-col max-sm:gap-1 max-sm:px-0.5 max-sm:py-1.5 max-sm:text-[min(0.8125rem,3.6vw)] max-sm:whitespace-nowrap'>
               <span aria-hidden='true'>{tab.icon}</span>
               <span className='sm:hidden'>
                 {'shortLabel' in tab ? tab.shortLabel : tab.label}
