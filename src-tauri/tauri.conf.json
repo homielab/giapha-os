@@ -49,6 +49,7 @@
   "bundle": {
     "active": true,
     "targets": ["app", "dmg", "nsis"],
+    "publisher": "HomieLab",
     "category": "Lifestyle",
     "shortDescription": "Gia Phả OS",
     "longDescription": "Your family tree on this computer: members, photos, events and the ancestral hall, kept in a file you own.",

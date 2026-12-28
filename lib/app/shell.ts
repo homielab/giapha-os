@@ -74,6 +74,19 @@ export async function openLink(url: string): Promise<void> {
   await invoke('open_link', { url })
 }
 
+/**
+ * The number of a newer version of the app, or `null`: this is the newest, or the
+ * Microsoft Store updates this copy (`src-tauri/src/updates.rs`).
+ */
+export async function newVersion(): Promise<string | null> {
+  return (await api()).invoke<string | null>('update_check')
+}
+
+/** Installs the newer version and starts it: this page is gone when it works. */
+export async function installNewVersion(): Promise<void> {
+  await (await api()).invoke('update_install')
+}
+
 const messageOf = (failure: unknown) =>
   failure instanceof Error
     ? failure.message

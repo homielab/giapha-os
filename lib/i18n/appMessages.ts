@@ -97,7 +97,16 @@ export const appMessages = {
     treeRemoveBackupFailed:
       'Không tạo được bản sao lưu của gia phả này. Nếu vẫn xoá, dữ liệu sẽ mất hẳn.',
     treeRemoveConfirm: 'Xoá gia phả',
-    treeRemoveFailed: 'Không xoá được gia phả. Vui lòng thử lại.'
+    treeRemoveFailed: 'Không xoá được gia phả. Vui lòng thử lại.',
+    updateTitle: 'Đã có phiên bản {version}',
+    updateText:
+      'App sẽ tải bản mới rồi tự mở lại. Dữ liệu của bạn vẫn giữ nguyên; hãy lưu những gì bạn đang nhập dở trước khi cập nhật.',
+    updateChanges: 'Xem có gì mới',
+    updateLater: 'Để sau',
+    updateInstall: 'Cập nhật và mở lại',
+    updateInstalling: 'Đang tải bản mới...',
+    updateFailed:
+      'Không cập nhật được. Vui lòng kiểm tra kết nối Internet rồi thử lại, hoặc tải bộ cài mới từ trang phát hành.'
   },
   en: {
     myTreesTitle: 'My family trees',
@@ -192,6 +201,15 @@ export const appMessages = {
     treeRemoveBackupFailed:
       'Could not make a backup of this family tree. If you delete it anyway, its data is gone for good.',
     treeRemoveConfirm: 'Delete family tree',
-    treeRemoveFailed: 'Could not delete the family tree. Please try again.'
+    treeRemoveFailed: 'Could not delete the family tree. Please try again.',
+    updateTitle: 'Version {version} is available',
+    updateText:
+      'The app will download the new version and open again. Your data stays as it is; save anything you are typing before you update.',
+    updateChanges: "See what's new",
+    updateLater: 'Later',
+    updateInstall: 'Update and reopen',
+    updateInstalling: 'Downloading the new version...',
+    updateFailed:
+      'The update did not work. Check your Internet connection and try again, or download the new installer from the release page.'
   }
 }

@@ -1,11 +1,13 @@
 //! The desktop shell of Gia Phả OS: a window on the pages built by `bun run build:app`,
-//! a SQLite file and a photo folder on this device for each family tree. No network code.
+//! a SQLite file and a photo folder on this device for each family tree. The
+//! only network code is `updates`, and only in the builds that update themselves.
 
 mod db;
 mod failure;
 mod files;
 mod links;
 mod trees;
+mod updates;
 
 use std::{env, path::PathBuf};
 
@@ -40,7 +42,9 @@ pub fn with_commands<R: Runtime>(builder: Builder<R>) -> Builder<R> {
     links::open_link,
     trees::tree_list,
     trees::tree_create,
-    trees::tree_remove
+    trees::tree_remove,
+    updates::update_check,
+    updates::update_install
   ])
 }
 
@@ -49,6 +53,8 @@ pub fn run() {
     .plugin(tauri_plugin_dialog::init())
     .plugin(tauri_plugin_opener::init())
     .plugin(links::stay_in_app());
+  #[cfg(feature = "self-update")]
+  let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
   with_commands(builder)
     .setup(|app| Ok(open_data(app)?))
     .run(tauri::generate_context!())

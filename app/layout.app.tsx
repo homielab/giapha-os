@@ -1,6 +1,7 @@
 import type { Viewport } from 'next'
 
 import config from '@/app/config'
+import UpdateNotice from '@/components/layout/UpdateNotice'
 import AppTitle from '@/lib/app/AppTitle'
 import WebLinks from '@/lib/app/WebLinks'
 import { AppI18nProvider } from '@/lib/i18n/AppI18nProvider'
@@ -28,6 +29,7 @@ export default function RootLayout({
       <AppI18nProvider>
         <AppTitle siteName={config.siteName} />
         <WebLinks />
+        <UpdateNotice />
         {children}
       </AppI18nProvider>
     </RootDocument>

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Desktop app for Windows and Mac: your family tree and its photos live in a file on your own computer, with no account and no server. It reminds you to back up after a week of changes.
+- Desktop app for Windows and Mac: your family tree and its photos live in a file on your own computer, with no account and no server. It reminds you to back up after a week of changes, and tells you when a new version is out so you can update it in one click.
 - Desktop app: a start screen explains the two ways to keep a family tree (on this device, or connected to your family's own website), compares them and states what the app does with your data. "My family trees" keeps several trees on one computer: add, switch, or delete one after a confirmation that offers a backup first. The promise is written in full in `PRIVACY.md`.
 - Desktop app: connect to your family's website. Type its address, check the family name the app shows, then sign in with your usual email and password; you get the same rights as on the web. The app says so when the website needs an upgrade first. Needs the migration `20261228160000_schema_version_for_the_app.sql`.
 - The home page and the About page explain the two ways to use Gia Phả OS, the app and the web, with the comparison, the promise about your data and where to get the app (iPhone, iPad and Android are coming soon). The dashboard has a new "Use the app" page with this family tree's address as text and as a QR code; the code holds the address only, never an account.

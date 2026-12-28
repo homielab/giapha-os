@@ -152,7 +152,7 @@ Outside the desktop shell the app build has no database file: `lib/app/source.ts
 
 ## Desktop shell
 
-`src-tauri/` is the desktop app (Windows, Mac): a [Tauri 2](https://tauri.app) window on the static export. Each family tree of the device is a folder `trees/<id>/` (`giapha.db`, the photos in `files/`, its name in `name.txt`) inside the system's folder for app data (`GIAPHA_OS_DATA_DIR` names another folder); a `giapha.db` left at the root by an earlier version becomes tree `0`. The shell has no network code and the pages may not reach the network either (the content security policy in `tauri.conf.json`).
+`src-tauri/` is the desktop app (Windows, Mac): a [Tauri 2](https://tauri.app) window on the static export. Each family tree of the device is a folder `trees/<id>/` (`giapha.db`, the photos in `files/`, its name in `name.txt`) inside the system's folder for app data (`GIAPHA_OS_DATA_DIR` names another folder); a `giapha.db` left at the root by an earlier version becomes tree `0`. The shell itself contacts one address, the project's GitHub releases, to look for a new version, and only in the published builds (Cargo feature `self-update`).
 
 The pages reach the device only through the commands of `src-tauri/src`. Every command on a tree's data names its tree, so a page left open on one tree can never write to another, and a removed tree is not created again:
 
@@ -164,6 +164,7 @@ The pages reach the device only through the commands of `src-tauri/src`. Every c
 | `save_file`                                           | `utils/saveFile.ts` (every backup, export, calendar file)     | Opens the system's save dialog and writes the file there; the page never chooses a path.                                                                    |
 | `print_page`                                          | `components/layout/PrintButton.tsx`                           | The system's print dialog (`window.print()` does nothing in the web view).                                                                                  |
 | `open_link`                                           | `lib/app/WebLinks.tsx`                                        | A link to a website opens in the system's browser; the window itself never leaves the app's pages.                                                          |
+| `update_check`, `update_install`                      | `components/layout/UpdateNotice.tsx`                          | Looks for a newer version once at start, and installs it when the user agrees. A build without `self-update` answers that there is none.                    |
 
 `/trees` (`components/sources/StartScreen.tsx`, app build only) is the start screen and the list "My family trees": add, open, delete (after a confirmation that offers a full backup), the comparison of the two ways and the promise of [PRIVACY.md](../PRIVACY.md). The web view remembers only which tree is open (`currentTree` in `lib/app/trees.ts`); the dashboard sends the user to `/trees` when there is none. What the device keeps per tree outside its folder (the backup reminder's count) has the tree's id in its key. In the browser preview the trees are names in `localStorage` with their data in memory.
 
@@ -177,6 +178,8 @@ Run it with `bun run tauri dev`, build it with `bun run tauri build` (needs [Rus
 cargo build --manifest-path src-tauri/Cargo.toml --example bridge
 SHELL_BRIDGE=src-tauri/target/debug/examples/bridge bun test connectors/contract/shell.test.ts
 ```
+
+The published builds, their signatures, the in-app updates and the Microsoft Store package: [desktop-release.md](desktop-release.md).
 
 ## The app connected to a family's site
 

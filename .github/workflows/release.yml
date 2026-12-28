@@ -1,0 +1,308 @@
+name: Release
+
+# The desktop app (docs/desktop-release.md). A pushed tag `v*` builds it on macOS and
+# Windows and publishes a GitHub release. Started by hand it is a trial run: the same
+# builds, signed the same way, and nothing is published.
+#
+# The web's own checks are test.yml, which runs once for the same tag: this workflow does
+# not repeat them, it waits for their result before it publishes.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+# Only the publish job may write. Actions that aren't GitHub's or Bun's are pinned to a
+# commit; update the SHA and the version together.
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Before anything is built: what is missing is said at once, not after half an hour.
+  ready:
+    if: github.repository == 'homielab/giapha-os'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Require the signing keys
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          missing=0
+          for name in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY \
+            APPLE_API_KEY APPLE_API_ISSUER APPLE_API_KEY_P8 TAURI_SIGNING_PRIVATE_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::No $name secret (docs/desktop-release.md, \"Secrets\")"
+              missing=1
+            fi
+          done
+          if [ -z "$(jq -r .plugins.updater.pubkey src-tauri/tauri.release.conf.json)" ]; then
+            echo "::error::No update key: plugins.updater.pubkey in src-tauri/tauri.release.conf.json is empty (docs/desktop-release.md, \"The update key\")"
+            missing=1
+          fi
+          exit "$missing"
+
+      - name: Check the tag against package.json and CHANGELOG.md
+        if: github.event_name == 'push'
+        run: |
+          version="$(jq -r .version package.json)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in package.json"
+            exit 1
+          fi
+          if ! grep -qF "## [$version]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no part for $version"
+            exit 1
+          fi
+
+  build:
+    needs: ready
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macos
+            os: macos-latest
+            targets: aarch64-apple-darwin x86_64-apple-darwin
+          - name: windows
+            os: windows-latest
+            targets: x86_64-pc-windows-msvc
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
+      - name: Install Rust
+        env:
+          TARGETS: ${{ matrix.targets }}
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          for target in $TARGETS; do rustup target add "$target"; done
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: src-tauri
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # The app's own database and file code on this system, through its real commands.
+      # test.yml cannot run this: it needs the compiled shell.
+      - name: Data contract of the app
+        run: |
+          cargo build --locked --manifest-path src-tauri/Cargo.toml --example bridge
+          export SHELL_BRIDGE="$PWD/src-tauri/target/debug/examples/bridge"
+          if [ "$RUNNER_OS" = Windows ]; then
+            SHELL_BRIDGE="$(cygpath -m "$SHELL_BRIDGE.exe")"
+          fi
+          bun test connectors/contract/shell.test.ts
+
+      # Tauri signs the app with the certificate, has Apple notarize it and staples the
+      # ticket, then packs the dmg and the signed update file from it.
+      - name: Build for macOS
+        if: runner.os == 'macOS'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          export APPLE_API_KEY_PATH="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$APPLE_API_KEY_PATH"' EXIT
+          (umask 077 && printf '%s\n' "$APPLE_API_KEY_P8" > "$APPLE_API_KEY_PATH")
+          bun run tauri build --ci --target universal-apple-darwin --bundles app,dmg \
+            --config src-tauri/tauri.release.conf.json
+
+          version="$(jq -r .version package.json)"
+          bundle=src-tauri/target/universal-apple-darwin/release/bundle
+          mkdir dist
+          mv "$bundle"/dmg/*.dmg "dist/GiaPhaOS_${version}_universal.dmg"
+          mv "$bundle"/macos/*.app.tar.gz "dist/GiaPhaOS_${version}_universal.app.tar.gz"
+          mv "$bundle"/macos/*.app.tar.gz.sig "dist/GiaPhaOS_${version}_universal.app.tar.gz.sig"
+
+          # Tauri notarizes the app inside, not the dmg around it.
+          dmg="dist/GiaPhaOS_${version}_universal.dmg"
+          xcrun notarytool submit "$dmg" --key "$APPLE_API_KEY_PATH" --key-id "$APPLE_API_KEY" \
+            --issuer "$APPLE_API_ISSUER" --wait
+          xcrun stapler staple "$dmg"
+
+      # What a Mac asks before it opens a download, for the dmg and for the update file.
+      - name: Check the macOS files
+        if: runner.os == 'macOS'
+        run: |
+          spctl -a -vv -t open --context context:primary-signature dist/*.dmg
+          mkdir "$RUNNER_TEMP/update"
+          tar -xzf dist/*.app.tar.gz -C "$RUNNER_TEMP/update"
+          app="$RUNNER_TEMP/update/Gia Pha OS.app"
+          codesign --verify --deep --strict "$app"
+          xcrun stapler validate "$app"
+          spctl -a -vv -t exec "$app"
+          lipo "$app/Contents/MacOS/giapha-os" -verify_arch arm64 x86_64
+
+      - name: Build for Windows
+        if: runner.os == 'Windows'
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          bun run tauri build --ci --bundles nsis --config src-tauri/tauri.release.conf.json
+
+          version="$(jq -r .version package.json)"
+          bundle=src-tauri/target/release/bundle/nsis
+          mkdir dist
+          mv "$bundle"/*-setup.exe "dist/GiaPhaOS_${version}_x64-setup.exe"
+          mv "$bundle"/*-setup.exe.sig "dist/GiaPhaOS_${version}_x64-setup.exe.sig"
+
+      # A clean Windows has no Visual C++ runtime, but this machine does: look at what the
+      # program asks for, then install it, start it and see it open its data folder.
+      - name: Check the Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          $exe = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("src-tauri/target/release/giapha-os.exe"))
+          foreach ($dll in "VCRUNTIME140", "MSVCP140") {
+            if ($exe.IndexOf($dll, [StringComparison]::OrdinalIgnoreCase) -ge 0) { throw "giapha-os.exe needs $dll" }
+          }
+          if (-not $exe.Contains("latest.json")) { throw "The installer's program does not look for updates" }
+          Start-Process (Get-Item dist/*-setup.exe) -ArgumentList "/S" -Wait
+          $app = Get-ChildItem $env:LOCALAPPDATA -Recurse -Depth 2 -Filter giapha-os.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $app) { throw "The installer didn't install giapha-os.exe" }
+          $env:GIAPHA_OS_DATA_DIR = Join-Path $env:RUNNER_TEMP "giapha"
+          $p = Start-Process $app.FullName -PassThru
+          $deadline = (Get-Date).AddSeconds(60)
+          do {
+            Start-Sleep -Milliseconds 500
+            $p.Refresh()
+            $ready = -not $p.HasExited -and $p.MainWindowTitle -eq "Gia Phả OS" -and (Test-Path "$env:GIAPHA_OS_DATA_DIR/trees")
+          } until ($ready -or $p.HasExited -or (Get-Date) -gt $deadline)
+          if ($p.HasExited) { throw "The app closed by itself with code $($p.ExitCode)" }
+          $title = $p.MainWindowTitle
+          Stop-Process -Id $p.Id
+          if (-not $ready) { throw "The app did not open its window ('$title') and its data folder" }
+          Write-Host "Installed and started $($app.FullName)"
+
+      # After the installer's check: this rebuilds giapha-os.exe without self-update. The
+      # package is unsigned (the Store signs it), so it stays with the run for the upload in
+      # Partner Center and is not published.
+      - name: Build and check the Microsoft Store package
+        if: runner.os == 'Windows'
+        shell: powershell
+        timeout-minutes: 30
+        run: src-tauri/msix/build-msix.ps1 -Install
+
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Windows'
+        with:
+          name: microsoft-store
+          path: src-tauri/target/msix/GiaPhaOS_*.msix
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}-files
+          path: dist/*
+          if-no-files-found: error
+
+  # The files of the release, complete and checked, as the run's `release` artifact.
+  assemble:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          pattern: '*-files'
+          merge-multiple: true
+
+      - name: Check the signatures, write latest.json and SHA256SUMS
+        run: |
+          bun scripts/releaseFiles.ts dist
+          rm dist/*.sig
+          cat dist/latest.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: dist/*
+          if-no-files-found: error
+
+  # Only for a pushed tag: a run started by hand never gets here, not even on a tag.
+  publish:
+    needs: assemble
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Wait for the Test workflow of this tag
+        run: |
+          while true; do
+            result="$(gh api "repos/$GH_REPO/actions/workflows/test.yml/runs?event=push&branch=$GITHUB_REF_NAME&head_sha=$GITHUB_SHA" \
+              --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"')"
+            case "$result" in
+              'completed success') break ;;
+              completed*)
+                echo "::error::The Test workflow of $GITHUB_REF_NAME ended with: $result"
+                exit 1
+                ;;
+            esac
+            echo "Test: $result"
+            sleep 20
+          done
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: dist
+
+      - name: Publish the release
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes-file dist/notes.md \
+            dist/GiaPhaOS_* dist/SHA256SUMS dist/latest.json
