@@ -1,3 +1,7 @@
+import {
+  areValidGalleryItems,
+  type GalleryItemExport
+} from '@/core/backup/backupGallery'
 import { isValidSolarDate } from '@/core/lunar/lunarCalendar'
 import { MAX_NAME, MAX_NOTE, MAX_PRIVATE } from '@/core/members/limits'
 import { isUuid } from '@/core/uuid'
@@ -8,10 +12,6 @@ import {
   type HallExport,
   type MeritExport
 } from '@/utils/backupExtras'
-import {
-  areValidGalleryItems,
-  type GalleryItemExport
-} from '@/utils/backupGallery'
 import { toRecurrence, type CustomEventRecurrence } from '@/utils/eventHelpers'
 import {
   findRelationshipIssues,

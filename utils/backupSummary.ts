@@ -95,7 +95,7 @@ export async function readRestoreFile(
     }
   }
   if (name.endsWith('.zip')) {
-    const { parseCsvZip } = await import('@/utils/csv')
+    const { parseCsvZip } = await import('@/core/backup/csv')
     const payload = (await parseCsvZip(
       file as unknown as Blob
     )) as unknown as ImportPayload

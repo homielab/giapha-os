@@ -8,6 +8,12 @@ import DataCard from '@/components/DataCard'
 import ExportActions, { type ExportFormat } from '@/components/ExportActions'
 import ImportConfirmModal from '@/components/ImportConfirmModal'
 import ImportStatusMessage from '@/components/ImportStatusMessage'
+import {
+  openBackupArchive,
+  type BackupArchive
+} from '@/core/backup/backupArchive'
+import { CsvParseError, CsvZipInvalidError } from '@/core/backup/csvErrors'
+import { ZipFormatError } from '@/core/backup/zipArchive'
 import type { GedcomImportStats } from '@/core/gedcom'
 import { useAllPersons } from '@/hooks/useAllPersons'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
@@ -21,7 +27,6 @@ import {
   restorePhotos
 } from '@/services/backup'
 import type { ImportMode } from '@/utils/appendImport'
-import { openBackupArchive, type BackupArchive } from '@/utils/backupArchive'
 import {
   validateImportPayload,
   type ImportPayload
@@ -33,7 +38,6 @@ import {
   type BackupSummary,
   type RestoreWarning
 } from '@/utils/backupSummary'
-import { CsvParseError, CsvZipInvalidError } from '@/utils/csvErrors'
 import {
   appendFailureMessage,
   exportFailureMessage,
@@ -43,7 +47,6 @@ import {
 import { formatIsoDay } from '@/utils/dateHelpers'
 import { requestDuplicateScan } from '@/utils/duplicateScanTrigger'
 import { memberSearchCache } from '@/utils/memberSearchCache'
-import { ZipFormatError } from '@/utils/zipArchive'
 
 import PersonSelector from './PersonSelector'
 
@@ -166,7 +169,7 @@ export default function DataImportExport() {
       }
 
       if (format === 'csv') {
-        const { exportToCsvZip } = await import('@/utils/csv')
+        const { exportToCsvZip } = await import('@/core/backup/csv')
         saveFile(
           await exportToCsvZip(data),
           `giapha-export-${formatIsoDay()}.zip`

@@ -1,6 +1,7 @@
 import { MAX_IMAGE_BYTES } from '@/core/gallery/imageUpload'
-import { photoName, photosOf, type PhotoRef } from '@/utils/backupGallery'
-import { readZip, ZipFormatError, type ZipEntry } from '@/utils/zipArchive'
+
+import { photoName, photosOf, type PhotoRef } from './backupGallery'
+import { readZip, ZipFormatError, type ZipEntry } from './zipArchive'
 
 // The backup with photos: a ZIP holding `backup.json` (the JSON backup) and the photo files
 // under `avatars/` and `gallery/`.

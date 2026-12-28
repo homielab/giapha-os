@@ -1,8 +1,8 @@
 import type { FileStore } from '@/connectors'
-import { BACKUP_JSON } from '@/utils/backupArchive'
-import { photoName, photosOf } from '@/utils/backupGallery'
+import { BACKUP_JSON } from '@/core/backup/backupArchive'
+import { photoName, photosOf } from '@/core/backup/backupGallery'
+import { ZipWriter } from '@/core/backup/zipArchive'
 import type { BackupPayload } from '@/utils/backupPayload'
-import { ZipWriter } from '@/utils/zipArchive'
 
 /** Photo files asked for at the same time. */
 const BATCH = 4

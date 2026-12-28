@@ -1,15 +1,15 @@
 import type { Connector, FileStore } from '@/connectors'
-import { getGalleryStoragePath } from '@/core/gallery/galleryPath'
-import { readImageType } from '@/core/gallery/imageUpload'
-import { galleryRepository, hallsRepository } from '@/repositories'
-import type { BackupArchive } from '@/utils/backupArchive'
+import type { BackupArchive } from '@/core/backup/backupArchive'
 import {
   photoName,
   photosOf,
   toGalleryItemExport,
   type GalleryItemExport,
   type PhotoRef
-} from '@/utils/backupGallery'
+} from '@/core/backup/backupGallery'
+import { getGalleryStoragePath } from '@/core/gallery/galleryPath'
+import { readImageType } from '@/core/gallery/imageUpload'
+import { galleryRepository, hallsRepository } from '@/repositories'
 import type { ImportPayload } from '@/utils/backupPayload'
 
 /** Photo files sent at the same time; each is a request of its own. */

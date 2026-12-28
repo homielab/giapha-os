@@ -2,7 +2,8 @@ import { getGalleryStoragePath } from '@/core/gallery/galleryPath'
 import { isValidSolarDate } from '@/core/lunar/lunarCalendar'
 import { getAvatarStoragePath } from '@/core/members/avatar'
 import { isUuid } from '@/core/uuid'
-import { isSafeZipName } from '@/utils/zipArchive'
+
+import { isSafeZipName } from './zipArchive'
 
 // The photos of a backup since version 8: the gallery rows travel in the JSON, the files
 // (avatars and gallery) beside it in the ZIP, named `<bucket>/<path in the bucket>`.

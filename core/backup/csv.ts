@@ -2,11 +2,8 @@ import JSZip from 'jszip'
 import Papa from 'papaparse'
 
 import { Person, Relationship } from '@/core/types'
-import {
-  CsvParseError,
-  CsvParseProblem,
-  CsvZipInvalidError
-} from '@/utils/csvErrors'
+
+import { CsvParseError, CsvParseProblem, CsvZipInvalidError } from './csvErrors'
 
 const UTF8_BOM = '\uFEFF'
 

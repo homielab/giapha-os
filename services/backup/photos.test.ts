@@ -6,13 +6,16 @@ import {
   type TestConnector
 } from '@/connectors/testing/sqlite'
 import {
+  openBackupArchive,
+  type BackupArchive
+} from '@/core/backup/backupArchive'
+import {
   familySettingsRepository,
   galleryRepository,
   hallsRepository,
   personsRepository,
   relationshipsRepository
 } from '@/repositories'
-import { openBackupArchive, type BackupArchive } from '@/utils/backupArchive'
 import {
   validateImportPayload,
   type BackupPayload,
@@ -273,7 +276,7 @@ describe('backup with photos', () => {
   })
 
   test('a ZIP without backup.json is not a backup with photos', async () => {
-    const { ZipWriter } = await import('@/utils/zipArchive')
+    const { ZipWriter } = await import('@/core/backup/zipArchive')
     const writer = new ZipWriter()
     await writer.add('persons.csv', new Blob(['id']))
     expect(await openBackupArchive(writer.finish())).toBeNull()

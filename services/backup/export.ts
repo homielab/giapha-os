@@ -1,4 +1,5 @@
 import type { Gateway } from '@/connectors'
+import { toGalleryItemExport } from '@/core/backup/backupGallery'
 import { filterBranch } from '@/core/tree/branchExport'
 import {
   customEventsRepository,
@@ -15,7 +16,6 @@ import {
   toSettingsExport,
   type BackupExtras
 } from '@/utils/backupExtras'
-import { toGalleryItemExport } from '@/utils/backupGallery'
 import {
   BACKUP_VERSION,
   toCustomEventExport,
