@@ -5,11 +5,11 @@ import { GitMerge, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 
 import { PersonNode } from '@/components/kinship/kinshipTypes'
-import { useI18n } from '@/lib/i18n/useI18n'
 import type {
   KinshipDescription,
   KinshipPathStep
-} from '@/utils/kinshipHelpers'
+} from '@/core/kinship/kinshipHelpers'
+import { useI18n } from '@/lib/i18n/useI18n'
 import { describeKinship, describePathStep } from '@/utils/kinshipText'
 import { memberEditHref, memberHref } from '@/utils/memberLinks'
 

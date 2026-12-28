@@ -1,10 +1,10 @@
 import { ConnectorError, type Gateway } from '@/connectors'
-import { familySettingsRepository } from '@/repositories'
-import { MAX_INTRODUCTION, type FamilySettings } from '@/utils/familySettings'
 import {
   parseKinshipTerms,
   type KinshipTermMap
-} from '@/utils/kinshipCustomTerms'
+} from '@/core/kinship/kinshipCustomTerms'
+import { familySettingsRepository } from '@/repositories'
+import { MAX_INTRODUCTION, type FamilySettings } from '@/utils/familySettings'
 
 /** Never throws: pages stay usable with the defaults when this fails. */
 export async function loadFamilySettings(

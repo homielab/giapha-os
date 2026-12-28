@@ -3,15 +3,15 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
-import { useConnector } from '@/lib/data/ConnectorProvider'
-import { useI18n } from '@/lib/i18n/useI18n'
-import { saveKinshipTerms } from '@/services/settings'
 import {
   COMMON_KINSHIP_TERMS,
   MAX_CUSTOM_TERMS,
   MAX_TERM_LENGTH,
   type KinshipTermMap
-} from '@/utils/kinshipCustomTerms'
+} from '@/core/kinship/kinshipCustomTerms'
+import { useConnector } from '@/lib/data/ConnectorProvider'
+import { useI18n } from '@/lib/i18n/useI18n'
+import { saveKinshipTerms } from '@/services/settings'
 
 interface Row {
   key: number

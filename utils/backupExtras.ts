@@ -1,13 +1,13 @@
+import {
+  parseKinshipTerms,
+  type KinshipTermMap
+} from '@/core/kinship/kinshipCustomTerms'
 import { isUuid } from '@/core/uuid'
 import { MAX_INTRODUCTION } from '@/utils/familySettings'
 import { meritRows, parseMeritEntry, type MeritEntry } from '@/utils/hall/merit'
 import { parseHallInput } from '@/utils/hall/parse'
 import { hallFromRow } from '@/utils/hall/read'
 import type { HallRow } from '@/utils/hall/types'
-import {
-  parseKinshipTerms,
-  type KinshipTermMap
-} from '@/utils/kinshipCustomTerms'
 
 // What a JSON backup holds besides the tree since version 7: the ancestral
 // halls and the family settings, and since version 9 the halls' merit books.

@@ -9,12 +9,12 @@ import KinshipPersonSelector from '@/components/kinship/KinshipPersonSelector'
 import KinshipResult from '@/components/kinship/KinshipResult'
 import { PersonNode, RelEdge } from '@/components/kinship/kinshipTypes'
 import { EmptyState } from '@/components/ui/empty-state'
-import { useI18n } from '@/lib/i18n/useI18n'
 import {
   withCustomTerms,
   type KinshipTermMap
-} from '@/utils/kinshipCustomTerms'
-import { computeKinship } from '@/utils/kinshipHelpers'
+} from '@/core/kinship/kinshipCustomTerms'
+import { computeKinship } from '@/core/kinship/kinshipHelpers'
+import { useI18n } from '@/lib/i18n/useI18n'
 
 interface Props {
   persons: PersonNode[]

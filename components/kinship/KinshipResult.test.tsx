@@ -3,10 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 
 import KinshipResult from '@/components/kinship/KinshipResult'
 import type { PersonNode } from '@/components/kinship/kinshipTypes'
+import { computeKinship } from '@/core/kinship/kinshipHelpers'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
-import { computeKinship } from '@/utils/kinshipHelpers'
 import { memberHref } from '@/utils/memberLinks'
 
 const noop = () => {}

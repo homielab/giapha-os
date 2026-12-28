@@ -1,4 +1,4 @@
-import type { KinshipTermMap } from './kinshipCustomTerms'
+import type { KinshipTermMap } from '@/core/kinship/kinshipCustomTerms'
 
 export const MAX_INTRODUCTION = 20000
 

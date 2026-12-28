@@ -1,10 +1,10 @@
-import type { TranslationKey } from '@/lib/i18n/messages'
-import type { Translate } from '@/utils/dateHelpers'
 import type {
   KinshipDescription,
   KinshipPathStep,
   KinshipSide
-} from '@/utils/kinshipHelpers'
+} from '@/core/kinship/kinshipHelpers'
+import type { TranslationKey } from '@/lib/i18n/messages'
+import type { Translate } from '@/utils/dateHelpers'
 
 /** Message keys per side; 'unknown' says a parent's gender is 'other'. */
 const UPPER_KEYS: Record<KinshipSide, TranslationKey> = {

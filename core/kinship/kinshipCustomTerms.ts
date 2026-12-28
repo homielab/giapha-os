@@ -1,4 +1,4 @@
-import type { KinshipResult } from './kinship/types'
+import type { KinshipResult } from './types'
 
 /** Default term → the term this family uses. */
 export type KinshipTermMap = Record<string, string>

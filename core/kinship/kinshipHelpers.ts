@@ -1,4 +1,4 @@
-export { computeKinship } from './kinship/resolve'
+export { computeKinship } from './resolve'
 export {
   isAmbiguousTerm,
   UNKNOWN_TERM,
@@ -8,4 +8,4 @@ export {
   type KinshipSide,
   type KinshipTerms,
   type PersonNode
-} from './kinship/types'
+} from './types'
