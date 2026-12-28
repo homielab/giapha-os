@@ -25,13 +25,16 @@ interface MemberDetailContentProps {
   privateData: Record<string, unknown> | null
   isAdmin: boolean
   canEdit?: boolean
+  /** The name's heading level, see `MemberNameHeader`. */
+  nameHeading?: 'h1' | 'h2'
 }
 
 export default function MemberDetailContent({
   person,
   privateData,
   isAdmin,
-  canEdit = false
+  canEdit = false,
+  nameHeading
 }: MemberDetailContentProps) {
   const { t } = useI18n()
   const [relStats, setRelStats] = useState<RelationshipStats | null>(null)
@@ -68,6 +71,7 @@ export default function MemberDetailContent({
           person={person}
           fullName={fullPerson.full_name}
           isDeceased={isDeceased}
+          heading={nameHeading}
         />
 
         <MemberInfoCards

@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Tree, mind map and bubble map export: the first PNG or PDF saved in Safari, on an iPhone or iPad, or in the Mac app no longer comes out without the profile photos.
+- A member's page on phones: the buttons fit on one row, with Print and Delete tucked into a "⋯" menu, away from a hurried thumb.
 - Lineage order: numbering a family again by birth date is now a choice of its own, off until you turn it on.
 
 ### Fixed

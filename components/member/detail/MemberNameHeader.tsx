@@ -11,12 +11,15 @@ interface MemberNameHeaderProps {
   person: Person
   fullName: string
   isDeceased: boolean
+  /** `h1` on the member's own page; in a dialog the page behind has its own. */
+  heading?: 'h1' | 'h2'
 }
 
 export default function MemberNameHeader({
   person,
   fullName,
-  isDeceased
+  isDeceased,
+  heading: Heading = 'h2'
 }: MemberNameHeaderProps) {
   const { t } = useI18n()
   return (
@@ -24,7 +27,7 @@ export default function MemberNameHeader({
       variants={itemVariants}
       className='flex flex-col items-start justify-between sm:flex-row sm:items-center'>
       <div>
-        <h1 className='flex flex-wrap items-center gap-2 font-display text-2xl font-semibold text-ink sm:gap-3 sm:text-3xl'>
+        <Heading className='flex flex-wrap items-center gap-2 font-display text-2xl font-semibold text-ink sm:gap-3 sm:text-3xl'>
           {fullName}
           {isDeceased && (
             <span className='vui-tag font-sans whitespace-nowrap'>
@@ -62,7 +65,7 @@ export default function MemberNameHeader({
               {person.generation}
             </Seal>
           )}
-        </h1>
+        </Heading>
         {person.other_names && (
           <p className='mt-1.5 text-sm text-ink-muted'>
             {t('otherNames')}:{' '}

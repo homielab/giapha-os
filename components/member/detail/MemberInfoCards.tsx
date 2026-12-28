@@ -79,7 +79,9 @@ function BirthCard({ person }: { person: Person }) {
         </p>
         {(person.birth_year || person.birth_month || person.birth_day) && (
           <p className='flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
-            <span className='vui-tag'>{t('lunar')}</span>
+            <span className='vui-tag shrink-0 whitespace-nowrap'>
+              {t('lunar')}
+            </span>
             {getLunarDateString(
               person.birth_year,
               person.birth_month,
@@ -127,7 +129,9 @@ function DeathCard({ person }: { person: Person }) {
           person.death_lunar_month ||
           person.death_lunar_day) && (
           <p className='flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
-            <span className='vui-tag'>{t('lunar')}</span>
+            <span className='vui-tag shrink-0 whitespace-nowrap'>
+              {t('lunar')}
+            </span>
             {person.death_lunar_day ||
             person.death_lunar_month ||
             person.death_lunar_year

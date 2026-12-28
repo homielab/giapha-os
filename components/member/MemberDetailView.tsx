@@ -6,18 +6,15 @@ import { notFound, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 
 import LoadingComponent from '@/components/layout/LoadingComponent'
-import PrintButton from '@/components/layout/PrintButton'
-import DeleteMemberButton from '@/components/member/DeleteMemberButton'
+import MemberActions from '@/components/member/MemberActions'
 import MemberDetailContent from '@/components/member/MemberDetailContent'
 import MemberPhotoStrip from '@/components/member/MemberPhotoStrip'
-import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
 import { buttonProps } from '@/components/ui/vui'
 import { isUuid } from '@/core/uuid'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { memberDetail } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { memberEditHref } from '@/utils/memberLinks'
 import { memberPrintTitle } from '@/utils/memberPrint'
 
 /** A member's page, for the id in the address (`?id=`). */
@@ -57,7 +54,7 @@ function MemberDetail({ id }: { id: string }) {
 
   return (
     <div className='flex w-full flex-1 flex-col pb-8'>
-      <div className='mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 print:hidden'>
+      <div className='mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6 lg:px-8 print:hidden'>
         <div className='flex items-center gap-3'>
           <Link
             href='/dashboard/members'
@@ -67,33 +64,17 @@ function MemberDetail({ id }: { id: string }) {
             aria-label={t('backToMembers')}>
             <ArrowLeft className='size-5' aria-hidden='true' />
           </Link>
-          <h1 className='font-display text-title font-semibold text-ink'>
+          {/* The page's heading is the member's name, below. */}
+          <p className='text-sm font-medium text-ink-muted'>
             {t('memberDetails')}
-          </h1>
+          </p>
         </div>
-        <div className='flex w-full flex-wrap items-center gap-2.5 sm:w-auto sm:flex-nowrap'>
-          <ViewOnTreeLink
-            personId={id}
-            className='vui-btn flex-1 sm:flex-none'
-            data-variant='secondary'
-          />
-          <PrintButton title={memberPrintTitle(person)} />
-          {canEdit && (
-            <>
-              <Link
-                href={memberEditHref(id)}
-                className='vui-btn w-full flex-1 sm:w-auto sm:flex-none'
-                data-variant='secondary'>
-                {t('editMember')}
-              </Link>
-              <DeleteMemberButton
-                memberId={id}
-                className='flex-1 sm:flex-none'
-                onDeleted={() => setDeleted(true)}
-              />
-            </>
-          )}
-        </div>
+        <MemberActions
+          memberId={id}
+          canEdit={canEdit}
+          printTitle={memberPrintTitle(person)}
+          onDeleted={() => setDeleted(true)}
+        />
       </div>
 
       <main className='mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8 print:max-w-none print:p-0'>
@@ -103,6 +84,7 @@ function MemberDetail({ id }: { id: string }) {
             privateData={privateData}
             isAdmin={session.isAdmin}
             canEdit={canEdit}
+            nameHeading='h1'
           />
         </div>
         <MemberPhotoStrip
