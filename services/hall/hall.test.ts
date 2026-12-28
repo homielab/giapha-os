@@ -17,6 +17,7 @@ import {
   INCENSE_BURN_MS,
   MAX_OFFERED_BY,
   MAX_PRAYER,
+  OFFERING_BOOK_SIZE,
   type HallInput,
   type MeritEntryInput
 } from '@/utils/hall'
@@ -49,6 +50,13 @@ const halls = () => hallsRepository(db.gateway)
 async function hall(row: Record<string, unknown> = {}) {
   return (await halls().create({ name: 'Nhà thờ họ Vạn', ...row }))!
 }
+
+/** The member's prayers with the offerings a hall's page shows. */
+const shownPrayers = async (hallId: string) =>
+  loadMyPrayers(
+    db.gateway,
+    (await loadOfferings(db.gateway, hallId)).map((offering) => offering.id)
+  )
 
 const offer = (
   hallId: string,
@@ -163,7 +171,7 @@ describe('offering incense', () => {
       occasion: 'Lễ tại Nhà thờ họ Vạn'
     })
     expect('offering' in result && result.offering).toEqual(book[0])
-    expect(await loadMyPrayers(db.gateway)).toEqual(
+    expect(await loadMyPrayers(db.gateway, [book[0].id])).toEqual(
       new Map([[book[0].id, 'Cầu cho cả nhà bình an']])
     )
   })
@@ -171,7 +179,7 @@ describe('offering incense', () => {
   test('no prayer is stored when none is said', async () => {
     const id = await hall()
     await offer(id)
-    expect(await loadMyPrayers(db.gateway)).toEqual(new Map())
+    expect(await shownPrayers(id)).toEqual(new Map())
   })
 
   test('the occasion is told about the member the visitor came for', async () => {
@@ -202,7 +210,7 @@ describe('offering incense', () => {
       offering: 'offering' in first ? first.offering : null
     })
     expect(await loadOfferings(db.gateway, id)).toHaveLength(1)
-    expect(await loadMyPrayers(db.gateway)).toEqual(new Map())
+    expect(await shownPrayers(id)).toEqual(new Map())
   })
 
   test('another member, or the same one after the incense burnt out, offers anew', async () => {
@@ -428,7 +436,9 @@ describe('several halls', () => {
     const shrine = await add('Từ đường')
     expect(await names()).toEqual(['Đại tôn', 'Chi hai', 'Từ đường'])
 
-    expect(await reorderHalls(db.gateway, [shrine, main, branch])).toBe(true)
+    expect(await reorderHalls(db.gateway, [shrine, main, branch])).toEqual({
+      saved: true
+    })
     expect(await names()).toEqual(['Từ đường', 'Đại tôn', 'Chi hai'])
     // Saving a hall keeps its place; one added later still comes last.
     await saveHall(db.gateway, {
@@ -447,17 +457,79 @@ describe('several halls', () => {
   test('an order that names a hall twice, no hall or one that is gone is not saved', async () => {
     const main = await add('Đại tôn')
     const branch = await add('Chi hai')
-    expect(await reorderHalls(db.gateway, [branch, branch])).toBe(false)
-    expect(await reorderHalls(db.gateway, ['x', main])).toBe(false)
-    expect(
-      await reorderHalls(db.gateway, [branch, crypto.randomUUID(), main])
-    ).toBe(false)
+    const refused = (ids: string[], gateway = db.gateway) =>
+      reorderHalls(gateway, ids).then((result) => result.saved)
+    expect(await refused([branch, branch])).toBe(false)
+    expect(await refused(['x', main])).toBe(false)
+    expect(await refused([branch, crypto.randomUUID(), main])).toBe(false)
     expect(
       await reorderHalls(
         intercept(db.gateway, () => 'fail'),
         [branch, main]
       )
-    ).toBe(false)
+    ).toEqual({ saved: false, stored: null })
+  })
+
+  test.each(['fail', 'refuse'] as const)(
+    'a reorder that stops half-way (%s) answers with the order the database holds',
+    async (verdict) => {
+      const main = await add('Đại tôn')
+      const branch = await add('Chi hai')
+      const shrine = await add('Từ đường')
+      // The first hall is written, the second is not.
+      let writes = 0
+      const gateway = intercept(db.gateway, (operation) =>
+        operation === 'update' && ++writes === 2 ? verdict : undefined
+      )
+      const result = await reorderHalls(gateway, [shrine, branch, main])
+      const stored = (await halls().list()).map(({ id, name }) => ({
+        id,
+        name
+      }))
+      expect(result).toEqual({ saved: false, stored })
+      // The first hall was moved, the others were not.
+      const place = new Map(
+        (await halls().list()).map((hall) => [hall.id, hall.sort_order])
+      )
+      expect(place.get(shrine)).toBe(0)
+      expect(place.get(branch)).toBe(1)
+      expect(place.get(main)).toBe(0)
+    }
+  )
+
+  test('prayers said at one hall never hide those said at another', async () => {
+    const busy = await add('Đại tôn')
+    const quiet = await add('Chi hai')
+    // More prayers at the busy hall than a page loads offerings (each by another account:
+    // one account's incense burns for an hour).
+    const offerings = await db.gateway.insert(
+      'hall_incense_offerings',
+      Array.from({ length: OFFERING_BOOK_SIZE + 20 }, () => ({
+        hall_id: busy,
+        user_id: crypto.randomUUID(),
+        offered_by: 'Vạn Trí Minh',
+        occasion: ''
+      })),
+      { returning: ['id', 'user_id'] }
+    )
+    await db.gateway.insert(
+      'hall_incense_prayers',
+      offerings.map((offering) => ({
+        offering_id: offering.id,
+        user_id: offering.user_id,
+        prayer: 'busy'
+      }))
+    )
+    await offer(quiet, { prayer: 'Bình an' })
+
+    const quietPage = await loadHallPage(db, null, quiet)
+    expect([...quietPage.prayers.values()]).toEqual(['Bình an'])
+    // Every offering the busy hall's page shows has its prayer.
+    const busyPage = await loadHallPage(db, null, busy)
+    expect(busyPage.offerings.length).toBeGreaterThan(0)
+    expect(
+      busyPage.offerings.every((offering) => busyPage.prayers.has(offering.id))
+    ).toBe(true)
   })
 
   test('each hall opens by its id with its own offerings and photos; no id or a hall that is gone opens the first', async () => {

@@ -132,12 +132,21 @@ export function hallsRepository(gateway: Gateway) {
       await gateway.insert('hall_incense_prayers', [row])
     },
 
-    /** The prayers the user may read (their own), newest offerings not guaranteed first. */
-    listPrayers(limit: number) {
-      return gateway.select('hall_incense_prayers', {
-        columns: ['offering_id', 'prayer'],
-        limit
-      })
+    /** The prayers said with these offerings that the user may read (their own). */
+    async listPrayersOf(offeringIds: readonly string[]) {
+      const rows: Pick<
+        Row<'hall_incense_prayers'>,
+        'offering_id' | 'prayer'
+      >[] = []
+      for (let i = 0; i < offeringIds.length; i += ID_CHUNK) {
+        rows.push(
+          ...(await gateway.select('hall_incense_prayers', {
+            columns: ['offering_id', 'prayer'],
+            where: [isIn('offering_id', offeringIds.slice(i, i + ID_CHUNK))]
+          }))
+        )
+      }
+      return rows
     },
 
     /** The merit book of a hall, or of every hall. */

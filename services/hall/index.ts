@@ -24,5 +24,10 @@ export {
   saveMeritEntry,
   type SaveMeritResult
 } from './merit'
-export { deleteHall, reorderHalls, type DeleteHallResult } from './manage'
+export {
+  deleteHall,
+  reorderHalls,
+  type DeleteHallResult,
+  type ReorderHallsResult
+} from './manage'
 export { saveHall, type SaveHallResult } from './save'

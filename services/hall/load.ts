@@ -126,14 +126,20 @@ export async function loadHallPhotoRows(
   }
 }
 
-/** The member's own prayers, by offering id. Never throws. */
+/**
+ * The member's own prayers said with these offerings (the ones a hall's page shows), by
+ * offering id. Asked for by offering, so prayers said at another hall never use up the
+ * room. Never throws.
+ */
 export async function loadMyPrayers(
-  gateway: Gateway
+  gateway: Gateway,
+  offeringIds: readonly string[]
 ): Promise<Map<string, string>> {
   const prayers = new Map<string, string>()
+  if (offeringIds.length === 0) return prayers
   try {
     // The data source returns only the reader's own prayers.
-    const rows = await hallsRepository(gateway).listPrayers(OFFERING_BOOK_SIZE)
+    const rows = await hallsRepository(gateway).listPrayersOf(offeringIds)
     for (const row of rows) prayers.set(row.offering_id, row.prayer)
   } catch (error) {
     console.error('Failed to load prayers:', error)
@@ -237,17 +243,26 @@ export async function loadHallPage(
       return []
     }
   }
+  const offerings = async () => {
+    const shown = await loadOfferings(gateway, hall.id)
+    const prayers = await loadMyPrayers(
+      gateway,
+      shown.map((offering) => offering.id)
+    )
+    return { shown, prayers }
+  }
+  let offered: Awaited<ReturnType<typeof offerings>>
   let book: MeritEntry[] | null
-  ;[page.persons, page.offerings, page.photos, page.prayers, book] =
-    await Promise.all([
-      loadHallPersons(gateway, hall),
-      loadOfferings(gateway, hall.id),
-      photos(),
-      loadMyPrayers(gateway),
-      hall.meritEnabled ? loadMeritBook(gateway, hall.id) : []
-    ])
+  ;[page.persons, offered, page.photos, book] = await Promise.all([
+    loadHallPersons(gateway, hall),
+    offerings(),
+    photos(),
+    hall.meritEnabled ? loadMeritBook(gateway, hall.id) : []
+  ])
   page.merit = book ?? []
   page.meritUnreadable = book === null
+  page.offerings = offered.shown
+  page.prayers = offered.prayers
   await addMeritPersons(gateway, page)
   if (visitedId && isUuid(visitedId))
     page.visited =

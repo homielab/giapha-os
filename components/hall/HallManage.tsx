@@ -34,14 +34,15 @@ export default function HallManage({
     const next = movedHall(halls, from, to)
     setIsBusy(true)
     setError(null)
-    // Shown at once; put back when it was not written.
+    // Shown at once; when it was not written, what the database holds is shown instead
+    // (part of the new order may be stored).
     setHalls(next)
-    const saved = await reorderHalls(
+    const result = await reorderHalls(
       gateway,
       next.map((hall) => hall.id)
     )
-    if (!saved) {
-      setHalls(halls)
+    if (!result.saved) {
+      setHalls(result.stored ?? halls)
       setError(t('hallOrderFailed'))
     }
     setIsBusy(false)

@@ -2,6 +2,8 @@ import { ConnectorError, type Gateway } from '@/connectors'
 import { hallsRepository } from '@/repositories'
 import { isUuid } from '@/utils/uuid'
 
+import type { HallLink } from './load'
+
 /** `missing`: the database has no hall table yet; `refused`: no hall was deleted. */
 export type DeleteHallResult = 'deleted' | 'refused' | 'missing'
 
@@ -26,24 +28,42 @@ export async function deleteHall(
   }
 }
 
+export type ReorderHallsResult =
+  | { saved: true }
+  /**
+   * `stored`: the halls as the database holds them now, to show instead of the order that
+   * was asked for; `null` when they could not be read either.
+   */
+  | { saved: false; stored: HallLink[] | null }
+
 /**
- * Puts the halls in the order of `ids` (every hall, first to last). `false`: one of them
- * was not written, so the order may be partly the old one; read the halls again. Never
- * rejects.
+ * Puts the halls in the order of `ids` (every hall, first to last). Not one transaction:
+ * when a hall was not written the order may be partly the new one, so the answer carries
+ * what is stored. Never rejects.
  */
 export async function reorderHalls(
   gateway: Gateway,
   ids: readonly string[]
-): Promise<boolean> {
+): Promise<ReorderHallsResult> {
+  // Nothing was written: the order on screen before the move is still the stored one.
   if (new Set(ids).size !== ids.length || !ids.every((id) => isUuid(id)))
-    return false
+    return { saved: false, stored: null }
   const halls = hallsRepository(gateway)
   try {
-    for (const [index, id] of ids.entries())
-      if (!(await halls.update(id, { sort_order: index }))) return false
-    return true
+    let written = true
+    for (const [index, id] of ids.entries()) {
+      written = await halls.update(id, { sort_order: index })
+      if (!written) break
+    }
+    if (written) return { saved: true }
   } catch (error) {
     console.error('Failed to reorder the halls:', error)
-    return false
+  }
+  try {
+    const rows = await halls.list()
+    return { saved: false, stored: rows.map(({ id, name }) => ({ id, name })) }
+  } catch (error) {
+    console.error('Failed to read the halls after a failed reorder:', error)
+    return { saved: false, stored: null }
   }
 }
