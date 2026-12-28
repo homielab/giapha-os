@@ -12,6 +12,7 @@ import {
   matchesPersonFilter
 } from '@/core/members/memberFilters'
 import {
+  countByGeneration,
   sortPersonsByGeneration,
   sortPersonsFlat
 } from '@/core/members/memberSorting'
@@ -123,6 +124,11 @@ export default function MemberList({
     )
   }, [filteredPersons, deferredSortOption, personMap, parentsOf, spousesOf])
 
+  const generationCounts = useMemo(
+    () => countByGeneration(filteredPersons),
+    [filteredPersons]
+  )
+
   // The list shows one batch at a time; a new search, filter or sort starts
   // again from the first batch.
   const batchKey = `${deferredSearchTerm}\u0000${deferredFilterOption}\u0000${deferredSortOption}`
@@ -170,14 +176,17 @@ export default function MemberList({
               parentsOf={parentsOf}
               spousesOf={spousesOf}
               personMap={personMap}
+              generationCounts={generationCounts}
             />
           ) : (
-            <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+            <div className='grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3'>
               {shown.map((person) => (
                 <div
                   key={person.id}
-                  className='[contain-intrinsic-size:auto_120px] [content-visibility:auto]'>
-                  <PersonCard person={person} />
+                  className='-m-1 p-1 [contain-intrinsic-size:auto_72px] [content-visibility:auto]'>
+                  <div className='vui-card h-full overflow-hidden'>
+                    <PersonCard person={person} showGeneration />
+                  </div>
                 </div>
               ))}
             </div>

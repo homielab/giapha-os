@@ -176,6 +176,16 @@ export function sortPersonsByGeneration(
   return finalSorted
 }
 
+/** How many people each generation holds; 0 stands for an unknown one. */
+export function countByGeneration(persons: Person[]): Map<number, number> {
+  const counts = new Map<number, number>()
+  for (const person of persons) {
+    const generation = person.generation || 0
+    counts.set(generation, (counts.get(generation) ?? 0) + 1)
+  }
+  return counts
+}
+
 // Group family members into couple clusters connected by spouse relationships,
 // with bloodline members balanced toward the center of each cluster.
 export function groupIntoCoupleGroups(

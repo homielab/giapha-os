@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Tree, mind map and bubble map export: the first PNG or PDF saved in Safari, on an iPhone or iPad, or in the Mac app no longer comes out without the profile photos.
+- Member list: easier to read, with couples on one card, small headings for each family, and many more people on one screen.
 - Login page: tidier, with one clear Log in button, no notice about sign-in methods your site doesn't use, and error messages you can select and copy.
 - A member's page on phones: the buttons fit on one row, with Print and Delete tucked into a "⋯" menu, away from a hurried thumb.
 - Lineage order: numbering a family again by birth date is now a choice of its own, off until you turn it on.

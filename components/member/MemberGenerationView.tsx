@@ -15,6 +15,8 @@ interface MemberGenerationViewProps {
   parentsOf: Map<string, string[]>
   spousesOf: Map<string, string[]>
   personMap: Map<string, Person>
+  /** People of each generation (0 = unknown) in the whole list, shown or not. */
+  generationCounts: Map<number, number>
 }
 
 export default function MemberGenerationView({
@@ -22,12 +24,13 @@ export default function MemberGenerationView({
   generationSort,
   parentsOf,
   spousesOf,
-  personMap
+  personMap,
+  generationCounts
 }: MemberGenerationViewProps) {
   const { t } = useI18n()
 
   return (
-    <div className='space-y-12'>
+    <div className='space-y-6'>
       {Object.entries(
         sortedPersons.reduce(
           (acc, person) => {
@@ -54,92 +57,76 @@ export default function MemberGenerationView({
           })
 
           return (
-            <div key={gen} className='space-y-6'>
-              <div className='flex items-center gap-3'>
-                <div className='h-px flex-1 bg-line'></div>
-                <h3 className='flex items-center gap-3 font-display text-heading font-semibold text-ink'>
-                  {gen !== '0' && <Seal decorative>{gen}</Seal>}
+            <section key={gen}>
+              {/* Stays under the 64 px page header while its generation scrolls by. */}
+              <h2 className='sticky top-16 z-10 -mx-4 flex items-center gap-2.5 bg-canvas px-4 py-2 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8'>
+                {gen !== '0' && (
+                  <Seal size='sm' decorative>
+                    {gen}
+                  </Seal>
+                )}
+                <span className='font-display text-title font-semibold text-ink'>
                   {gen === '0'
                     ? t('unknownGeneration')
                     : t('generationOf', { generation: gen })}
-                </h3>
-                <div className='h-px flex-1 bg-line'></div>
-              </div>
-              <div className='space-y-9'>
+                </span>
+                <span className='font-sans text-sm font-normal text-ink-muted'>
+                  {t('peopleCount', {
+                    count: generationCounts.get(Number(gen)) ?? persons.length
+                  })}
+                </span>
+              </h2>
+              <div className='mt-1 flex flex-col gap-5'>
                 {Array.from(familiesMap.values()).map((famPersons, idx) => (
-                  // Off-screen families skip rendering. The top padding keeps the
-                  // parent label (positioned above the card) inside the
-                  // paint-contained box so it isn't clipped.
+                  // Off-screen families skip rendering. The padding keeps the
+                  // cards' shadow inside the paint-contained box.
                   <div
                     key={idx}
-                    className='pt-3 [contain-intrinsic-size:auto_480px] [content-visibility:auto]'>
-                    <div className='vui-card relative p-5 sm:p-8'>
-                      <FamilyLabel
-                        famPersons={famPersons}
-                        familyIndex={idx}
-                        familyCount={familiesMap.size}
-                        parentsOf={parentsOf}
-                        personMap={personMap}
-                      />
-                      <div className='grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3'>
-                        {groupIntoCoupleGroups(famPersons, spousesOf).map(
-                          (group, gIdx) => {
-                            const isCouple = group.length > 1
-                            const colSpanClass =
-                              group.length === 2
-                                ? 'md:col-span-2'
-                                : group.length >= 3
-                                  ? 'md:col-span-2 lg:col-span-3'
-                                  : 'col-span-1'
-                            const innerGridClass =
-                              group.length === 2
-                                ? 'md:grid-cols-2'
-                                : group.length >= 3
-                                  ? 'md:grid-cols-2 lg:grid-cols-3'
-                                  : 'grid-cols-1'
-
-                            return (
-                              <div
-                                key={gIdx}
-                                className={`relative ${colSpanClass}`}>
-                                {isCouple && (
-                                  <>
-                                    {/* Desktop & Tablet background */}
-                                    <div className='absolute -inset-3 z-0 hidden rounded-lg bg-fill md:block lg:-inset-4'></div>
-                                    {/* Mobile background */}
-                                    <div className='absolute -inset-2 z-0 rounded-lg bg-fill md:hidden'></div>
-                                  </>
-                                )}
-                                <div
-                                  className={`relative z-10 grid grid-cols-1 ${innerGridClass} h-full gap-y-6 md:gap-x-6`}>
-                                  {group.map((person, pIdx) => (
-                                    <div
-                                      key={person.id}
-                                      className='relative flex h-full flex-col'>
-                                      <PersonCard person={person} />
-                                      {/* Visual link between spouses (desktop >= md) */}
-                                      {isCouple && pIdx < group.length - 1 && (
-                                        <div className='absolute top-[50%] -right-3 z-10 hidden h-0.5 w-6 translate-x-1/2 bg-line-strong md:block'></div>
-                                      )}
-                                      {/* Visual link between spouses (mobile < md) */}
-                                      {isCouple && pIdx < group.length - 1 && (
-                                        <div className='absolute -bottom-6 left-1/2 z-10 h-6 w-0.5 -translate-x-1/2 bg-line-strong md:hidden'></div>
-                                      )}
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            )
-                          }
-                        )}
-                      </div>
+                    className='-m-1 p-1 [contain-intrinsic-size:auto_160px] [content-visibility:auto]'>
+                    <FamilyLabel
+                      famPersons={famPersons}
+                      familyIndex={idx}
+                      familyCount={familiesMap.size}
+                      parentsOf={parentsOf}
+                      personMap={personMap}
+                    />
+                    <div className='grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3'>
+                      {groupIntoCoupleGroups(famPersons, spousesOf).map(
+                        (group) => (
+                          <PersonGroupCard key={group[0].id} group={group} />
+                        )
+                      )}
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           )
         })}
+    </div>
+  )
+}
+
+/**
+ * One card for a person and their spouses. The card's own colour shows through
+ * the 1 px gaps as the line between them; the last row's people grow to fill it.
+ */
+function PersonGroupCard({ group }: { group: Person[] }) {
+  const span =
+    group.length === 1
+      ? ''
+      : group.length === 2
+        ? 'md:col-span-2'
+        : 'md:col-span-2 lg:col-span-3'
+  return (
+    <div className={`vui-card overflow-hidden ${span}`}>
+      <div className='flex h-full flex-col gap-px bg-line md:flex-row md:flex-wrap'>
+        {group.map((person) => (
+          <div key={person.id} className='bg-raised md:flex-1 md:basis-56'>
+            <PersonCard person={person} />
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
@@ -175,9 +162,5 @@ function FamilyLabel({
 
   if (!label) return null
 
-  return (
-    <div className='absolute -top-3 left-8 z-20 rounded-md border border-line bg-raised px-3 py-0.5 text-sm font-medium text-ink-muted'>
-      {label}
-    </div>
-  )
+  return <h3 className='mb-1.5 text-sm font-medium text-ink-muted'>{label}</h3>
 }

@@ -1778,7 +1778,7 @@ export const messages = {
       'Automatically identifies in-laws when a member has a spouse in the system but no parent information. This keeps in-law badges separate from the main family list.',
     unknownGeneration: 'Generation unknown',
     generationOf: 'Generation {generation}',
-    childOf: 'Child of: {parents}',
+    childOf: 'Children of: {parents}',
     familyNumber: 'Family {number}',
     selectMember: 'Choose a member...',
     searchName: 'Search by name...',

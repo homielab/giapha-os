@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test'
 import { Person } from '@/core/types'
 
 import {
+  countByGeneration,
   groupIntoCoupleGroups,
   sortPersonsByGeneration,
   sortPersonsFlat
@@ -328,5 +329,21 @@ describe('sortPersonsByGeneration', () => {
       new Map()
     )
     expect(ids(sorted).slice(2)).toEqual(['y', 'x'])
+  })
+})
+
+describe('countByGeneration', () => {
+  test('counts every generation, with the unknown ones under 0', () => {
+    const counts = countByGeneration([
+      person('a', 'male', { generation: 1 }),
+      person('b', 'male', { generation: 2 }),
+      person('c', 'female', { generation: 2 }),
+      person('d', 'male', { generation: null })
+    ])
+    expect([...counts]).toEqual([
+      [1, 1],
+      [2, 2],
+      [0, 1]
+    ])
   })
 })
