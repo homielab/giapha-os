@@ -2,8 +2,8 @@
 
 import { useId, useState } from 'react'
 
+import { Person, RelationshipType } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Person, RelationshipType } from '@/types'
 import { formatDisplayDate } from '@/utils/dateHelpers'
 import { MAX_NOTE } from '@/utils/limits'
 import { isImeComposing, pickerKeyNavigation } from '@/utils/pickerNavigation'

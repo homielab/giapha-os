@@ -7,7 +7,7 @@ import type {
   Row,
   TableName
 } from '@/core'
-import type { AdminUserData, Profile, UserRole } from '@/types'
+import type { AdminUserData, Profile, UserRole } from '@/core/types'
 import type { PERSON_LIST_FIELDS } from '@/utils/personColumns'
 
 // The interface every data source implements. It speaks in tables, columns and structured

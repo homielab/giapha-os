@@ -1,4 +1,4 @@
-import { Person, Relationship } from '@/types'
+import { Person, Relationship } from '@/core/types'
 
 type RootPerson = Pick<Person, 'id' | 'generation' | 'is_in_law' | 'birth_year'>
 type RootRelationship = Pick<Relationship, 'type' | 'person_b'>

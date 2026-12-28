@@ -1,8 +1,8 @@
 'use client'
 
 import { useMemberListView } from '@/context/useMemberListView'
+import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Person } from '@/types'
 import { saveChosenRoot } from '@/utils/treeRoot'
 
 import PersonSelector from './PersonSelector'

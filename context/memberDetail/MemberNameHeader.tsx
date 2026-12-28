@@ -4,8 +4,8 @@ import { m } from 'framer-motion'
 
 import { Seal } from '@/components/ui/seal'
 import { itemVariants } from '@/context/memberDetail/memberDetailShared'
+import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Person } from '@/types'
 
 interface MemberNameHeaderProps {
   person: Person

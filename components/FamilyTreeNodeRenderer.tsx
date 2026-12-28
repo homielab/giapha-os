@@ -3,8 +3,8 @@
 import { Minus, Plus } from 'lucide-react'
 import { memo, useMemo, useSyncExternalStore } from 'react'
 
+import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Person } from '@/types'
 import { EXPORT_IGNORE_PROPS } from '@/utils/exportFilter'
 import type { CollapseStore } from '@/utils/treeCollapseStore'
 

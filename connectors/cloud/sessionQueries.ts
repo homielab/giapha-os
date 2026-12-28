@@ -1,6 +1,6 @@
 import type { PostgrestError, SupabaseClient } from '@supabase/supabase-js'
 
-import type { Person, Profile } from '@/types'
+import type { Person, Profile } from '@/core/types'
 
 // Memoizes a function for the current request. In the app this is React's
 // `cache`, which keys the result by the call's arguments: every caller must

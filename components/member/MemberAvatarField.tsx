@@ -3,8 +3,8 @@
 import { Image as ImageIcon, Trash2 } from 'lucide-react'
 
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
+import { Gender } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Gender } from '@/types'
 import { resizeAvatar } from '@/utils/image'
 import { IMAGE_ACCEPT, readImageType } from '@/utils/imageUpload'
 

@@ -1,8 +1,8 @@
 'use client'
 
 import GalleryImage from '@/components/GalleryImage'
+import type { GalleryItem } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import type { GalleryItem } from '@/types'
 
 /** Gallery photos marked as the hall's; each opens full size in a new tab. */
 export default function HallPhotos({ items }: { items: GalleryItem[] }) {

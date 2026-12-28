@@ -2,8 +2,8 @@ import { ImageOff } from 'lucide-react'
 import Image from 'next/image'
 import { createContext, useContext } from 'react'
 
+import type { GalleryItem } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import type { GalleryItem } from '@/types'
 
 interface GalleryImageProps {
   item: Pick<GalleryItem, 'title' | 'image_url'>

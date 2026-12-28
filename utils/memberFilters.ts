@@ -1,4 +1,4 @@
-import type { Person } from '@/types'
+import type { Person } from '@/core/types'
 
 const GENERATION_PREFIX = 'generation:'
 

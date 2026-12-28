@@ -5,8 +5,8 @@ import {
   openSqlite,
   type TestConnector
 } from '@/connectors/testing/sqlite'
+import type { Person } from '@/core/types'
 import { personsRepository, privateDetailsRepository } from '@/repositories'
-import type { Person } from '@/types'
 import type { MemberFormFields } from '@/utils/memberFormHelpers'
 import { PersonChangedError, PersonNotUpdatedError } from '@/utils/writeErrors'
 

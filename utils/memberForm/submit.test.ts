@@ -5,9 +5,9 @@ import {
   openSqlite,
   type TestConnector
 } from '@/connectors/testing/sqlite'
+import type { Person, RelationshipType } from '@/core/types'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
 import { personsRepository, relationshipsRepository } from '@/repositories'
-import type { Person, RelationshipType } from '@/types'
 import type { MemberFormFields } from '@/utils/memberFormHelpers'
 import { hasGenerationChanged } from '@/utils/memberFormInit'
 import { memberHref } from '@/utils/memberLinks'

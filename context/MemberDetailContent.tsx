@@ -15,8 +15,8 @@ import MemberInfoCards from '@/context/memberDetail/MemberInfoCards'
 import MemberNameHeader from '@/context/memberDetail/MemberNameHeader'
 import MemberNotesSection from '@/context/memberDetail/MemberNotesSection'
 import MemberPrivateInfo from '@/context/memberDetail/MemberPrivateInfo'
+import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Person } from '@/types'
 
 interface MemberDetailContentProps {
   person: Person

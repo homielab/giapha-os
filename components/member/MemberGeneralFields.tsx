@@ -2,8 +2,8 @@
 
 import { AnimatePresence, m } from 'framer-motion'
 
+import { Gender } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Gender } from '@/types'
 import { MAX_NAME, MAX_NOTE } from '@/utils/limits'
 
 interface MemberGeneralFieldsProps {

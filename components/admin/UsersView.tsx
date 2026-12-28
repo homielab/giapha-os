@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react'
 
 import AdminUserList from '@/components/AdminUserList'
 import type { Accounts } from '@/connectors'
+import type { AdminUserData } from '@/core/types'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
-import type { AdminUserData } from '@/types'
 
 type Loaded = { users: AdminUserData[] } | { failed: true }
 

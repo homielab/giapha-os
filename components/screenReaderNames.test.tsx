@@ -5,10 +5,10 @@ import { FemaleIcon, MaleIcon } from '@/components/GenderIcons'
 import PersonCard from '@/components/PersonCard'
 import { PersonAvatarBadge } from '@/components/PersonSelectorParts'
 import RelationshipList from '@/components/relationship/RelationshipList'
+import type { Person } from '@/core/types'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
-import type { Person } from '@/types'
 
 const noop = () => {}
 

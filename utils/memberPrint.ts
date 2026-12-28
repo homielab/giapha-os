@@ -1,4 +1,4 @@
-import type { Person } from '@/types'
+import type { Person } from '@/core/types'
 
 /** Document title used while printing a profile: "Name (1950 – 2020)". */
 export function memberPrintTitle(

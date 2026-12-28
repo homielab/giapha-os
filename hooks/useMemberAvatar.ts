@@ -2,8 +2,8 @@
 
 import { useRef, useState } from 'react'
 
+import { Person } from '@/core/types'
 import { useFilePreview } from '@/hooks/useFilePreview'
-import { Person } from '@/types'
 
 // Avatar form state: keeps the stored path as submit-only scratch data, while
 // the chosen file and the "removed" flag drive the preview. The existing photo

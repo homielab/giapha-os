@@ -7,8 +7,8 @@ import { useEffect, useMemo } from 'react'
 import MemberList from '@/components/MemberList'
 import RootSelector from '@/components/RootSelector'
 import { useMemberListView } from '@/context/useMemberListView'
+import { Person, Relationship } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Person, Relationship } from '@/types'
 import {
   pickDefaultRootId,
   resolveRootId,

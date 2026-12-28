@@ -3,8 +3,8 @@
 import dayjs from 'dayjs'
 import { Trash } from 'lucide-react'
 
+import { AdminUserData, UserRole } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { AdminUserData, UserRole } from '@/types'
 
 interface AdminUserRowProps {
   user: AdminUserData

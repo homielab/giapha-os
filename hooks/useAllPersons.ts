@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react'
 
 import type { Gateway } from '@/connectors'
+import { Person } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { personsRepository } from '@/repositories'
-import { Person } from '@/types'
 
 /** Loads every person for the export root picker; only the picker's columns are selected. */
 export async function loadAllPersons(gateway: Gateway) {

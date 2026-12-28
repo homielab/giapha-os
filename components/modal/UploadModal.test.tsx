@@ -4,11 +4,11 @@ import { renderToStaticMarkup } from 'react-dom/server'
 
 import UploadModal from '@/components/modal/UploadModal'
 import type { Connector } from '@/connectors'
+import type { GalleryItem } from '@/core/types'
 import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
-import type { GalleryItem } from '@/types'
 
 const noop = () => {}
 

@@ -7,8 +7,8 @@ import MemberGenerationView from '@/components/MemberGenerationView'
 import MemberListToolbar from '@/components/MemberListToolbar'
 import PersonCard from '@/components/PersonCard'
 import { useMemberListView } from '@/context/useMemberListView'
+import { Person, Relationship } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Person, Relationship } from '@/types'
 import {
   MEMBER_BATCH_SIZE,
   nextVisibleCount,

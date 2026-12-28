@@ -1,10 +1,10 @@
 import { ConnectorError, type Connector, type Gateway } from '@/connectors'
+import type { GalleryItem, Person } from '@/core/types'
 import {
   galleryRepository,
   hallsRepository,
   personsRepository
 } from '@/repositories'
-import type { GalleryItem, Person } from '@/types'
 import {
   ceremonyEvents,
   emptyHallInput,

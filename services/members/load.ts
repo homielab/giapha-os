@@ -1,6 +1,6 @@
 import type { Connector, Gateway } from '@/connectors'
+import type { Person } from '@/core/types'
 import { personsRepository, privateDetailsRepository } from '@/repositories'
-import type { Person } from '@/types'
 
 import { loadMemberPhotos } from '../gallery/items'
 

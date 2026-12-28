@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { Person } from '@/types'
+import { Person } from '@/core/types'
 
 import {
   buildLineageBook,

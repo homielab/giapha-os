@@ -1,4 +1,4 @@
-import { Gender } from '@/types'
+import { Gender } from '@/core/types'
 
 import { compareBirth } from './compareBirth'
 import { solarToLunar } from './lunarCalendar'

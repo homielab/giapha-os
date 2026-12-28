@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Person } from '@/types'
+import type { Person } from '@/core/types'
 
 import {
   filterPersons,

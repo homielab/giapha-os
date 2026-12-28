@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { Person, Relationship } from '@/types'
+import { Person, Relationship } from '@/core/types'
 
 import { buildBubbleGraph } from './bubbleGraph'
 

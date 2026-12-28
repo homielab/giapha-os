@@ -6,8 +6,8 @@ import {
   openSqlite,
   type TestConnector
 } from '@/connectors/testing/sqlite'
+import type { GalleryItem } from '@/core/types'
 import { galleryRepository, personsRepository } from '@/repositories'
-import type { GalleryItem } from '@/types'
 
 import { attachGalleryTags, GalleryTagsNotSavedError, saveGalleryTags } from '.'
 

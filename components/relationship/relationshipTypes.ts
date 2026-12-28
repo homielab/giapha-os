@@ -1,10 +1,10 @@
-import { RelationshipType } from '@/types'
+import { RelationshipType } from '@/core/types'
 
 export interface EnrichedRelationship {
   id: string
   type: RelationshipType
   direction: 'parent' | 'child' | 'spouse' | 'child_in_law'
-  targetPerson: import('@/types').Person
+  targetPerson: import('@/core/types').Person
   note: string | null
   /** When the link was added; orders spouses like the tree. */
   createdAt?: string | null

@@ -1,4 +1,4 @@
-import type { Person } from '@/types'
+import type { Person } from '@/core/types'
 
 /**
  * The member a save is compared with: the one the form was opened with (or the one it

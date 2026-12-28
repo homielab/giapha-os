@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import type { Profile } from '@/types'
+import type { Profile } from '@/core/types'
 
 import type { Session } from '../types'
 

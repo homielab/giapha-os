@@ -1,3 +1,4 @@
+import { Person } from '@/core/types'
 import {
   findPossibleDuplicates,
   InvalidAvatarError,
@@ -5,7 +6,6 @@ import {
   loadSavedRelatives,
   saveMember
 } from '@/services/members'
-import { Person } from '@/types'
 import { finishMemberSave } from '@/utils/memberForm/finish'
 import type { MemberFormSubmitContext } from '@/utils/memberForm/types'
 import {

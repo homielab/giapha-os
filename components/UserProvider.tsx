@@ -2,7 +2,7 @@
 
 import { createContext, ReactNode, useContext, useMemo } from 'react'
 
-import { Profile } from '@/types'
+import { Profile } from '@/core/types'
 
 /** The signed-in account, as the header shows it. */
 interface User {

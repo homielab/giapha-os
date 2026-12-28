@@ -7,8 +7,8 @@ import {
   openSqlite,
   type TestConnector
 } from '@/connectors/testing/sqlite'
+import type { Person } from '@/core/types'
 import { personsRepository, relationshipsRepository } from '@/repositories'
-import type { Person } from '@/types'
 import { MAX_NAME, MAX_NOTE, TextTooLongError } from '@/utils/limits'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 import { RelationshipValidationError } from '@/utils/relationshipValidation'

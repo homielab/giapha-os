@@ -6,11 +6,11 @@ import AddRelationshipForm, {
   PickerPerson
 } from '@/components/relationship/AddRelationshipForm'
 import RelationshipErrorBanner from '@/components/relationship/RelationshipErrorBanner'
+import { Person, RelationshipType } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { personsRepository } from '@/repositories'
 import { addRelationshipWithTargetSync } from '@/services/relationships'
-import { Person, RelationshipType } from '@/types'
 import { PERSON_PICKER_FIELDS } from '@/utils/personColumns'
 import {
   RELATIONSHIP_WARNING_KEYS,

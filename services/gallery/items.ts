@@ -1,6 +1,6 @@
 import type { Connector, FileStore } from '@/connectors'
+import type { GalleryItem } from '@/core/types'
 import { galleryRepository, type GalleryItemRow } from '@/repositories'
-import type { GalleryItem } from '@/types'
 import {
   GALLERY_BUCKET,
   GALLERY_PAGE_SIZE,

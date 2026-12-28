@@ -1,4 +1,4 @@
-import type { GalleryItem } from '@/types'
+import type { GalleryItem } from '@/core/types'
 
 export const GALLERY_PAGE_SIZE = 24
 // Re-sign a little before the URLs expire, so open tabs never show broken images.

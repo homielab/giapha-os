@@ -1,4 +1,4 @@
-import { Person, Relationship } from '@/types'
+import { Person, Relationship } from '@/core/types'
 
 import { compareBirth } from './compareBirth'
 

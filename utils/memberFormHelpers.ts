@@ -1,4 +1,4 @@
-import { Gender } from '@/types'
+import { Gender } from '@/core/types'
 import { vnToday } from '@/utils/dateHelpers'
 import { MAX_NAME, MAX_NOTE, MAX_PRIVATE } from '@/utils/limits'
 import {

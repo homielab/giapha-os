@@ -13,10 +13,10 @@ import {
   toNumber,
   WorshippedEditor
 } from '@/components/hall/HallEditLists'
+import type { Person } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { saveHall } from '@/services/hall'
-import type { Person } from '@/types'
 import { hallHref } from '@/utils/hall/links'
 import { MERIT_LIMITS } from '@/utils/hall/merit'
 import { hallErrorMessage } from '@/utils/hall/messages'

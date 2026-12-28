@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
 import type { EnrichedRelationship } from '@/components/relationship/relationshipTypes'
-import type { Person } from '@/types'
+import type { Person } from '@/core/types'
 
 import { sortRelationshipGroup } from './relationshipOrder'
 

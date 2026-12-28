@@ -1,6 +1,6 @@
 import type { PersonRow, RelationshipRow } from '@/core'
+import { Person, Relationship } from '@/core/types'
 import type { TranslationKey } from '@/lib/i18n/messages'
-import { Person, Relationship } from '@/types'
 import {
   calculateAge,
   getZodiacAnimal,

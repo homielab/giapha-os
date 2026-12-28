@@ -6,9 +6,9 @@ import Link from 'next/link'
 import { useId } from 'react'
 
 import GalleryImage from '@/components/GalleryImage'
+import { GalleryItem } from '@/core/types'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { GalleryItem } from '@/types'
 import { memberHref } from '@/utils/memberLinks'
 
 interface GalleryLightboxProps {

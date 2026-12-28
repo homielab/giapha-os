@@ -1,4 +1,4 @@
-import { Person } from '@/types'
+import { Person } from '@/core/types'
 
 import { compareBirth } from './compareBirth'
 import { compareByGivenName } from './givenName'

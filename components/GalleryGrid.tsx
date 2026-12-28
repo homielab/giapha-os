@@ -11,10 +11,10 @@ import {
 import GalleryImage from '@/components/GalleryImage'
 import GalleryLightbox from '@/components/GalleryLightbox'
 import { EmptyState } from '@/components/ui/empty-state'
+import { GalleryItem, Person } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { deleteGalleryItem } from '@/services/gallery'
-import { GalleryItem, Person } from '@/types'
 import { GalleryItemNotDeletedError } from '@/utils/gallery'
 import { idAfterDelete, stepIndex } from '@/utils/galleryNav'
 

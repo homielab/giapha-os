@@ -4,8 +4,8 @@ import { ArrowDown, ArrowUp, Plus, Trash2, UserX } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import PersonSelector from '@/components/PersonSelector'
+import type { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import type { Person } from '@/types'
 import { HALL_LIMITS } from '@/utils/hall/parse'
 import type {
   HallCeremony,

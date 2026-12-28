@@ -1,6 +1,6 @@
 import type { Gateway } from '@/connectors'
+import type { GalleryItem } from '@/core/types'
 import { galleryRepository } from '@/repositories'
-import type { GalleryItem } from '@/types'
 
 /** Thrown when the photo is saved but its member tags could not be. */
 export class GalleryTagsNotSavedError extends Error {

@@ -8,8 +8,8 @@ import {
   SelectorDropdown,
   SelectorTrigger
 } from '@/components/PersonSelectorParts'
+import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Person } from '@/types'
 import { filterRootPersons } from '@/utils/pickerNavigation'
 
 export default function PersonSelector({

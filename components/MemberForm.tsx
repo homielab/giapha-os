@@ -12,12 +12,12 @@ import MemberFormFooter from '@/components/member/MemberFormFooter'
 import { formSectionVariants } from '@/components/member/memberFormStyles'
 import MemberGeneralFields from '@/components/member/MemberGeneralFields'
 import MemberPrivateFields from '@/components/member/MemberPrivateFields'
+import { Gender, Person } from '@/core/types'
 import { useDeathDates } from '@/hooks/useDeathDates'
 import { useMemberAvatar } from '@/hooks/useMemberAvatar'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { shiftDescendantGenerations } from '@/services/members'
-import { Gender, Person } from '@/types'
 import {
   finishMemberSave,
   isFormDirty,

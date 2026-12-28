@@ -1,4 +1,4 @@
-import { Person, RelationshipType } from '@/types'
+import { Person, RelationshipType } from '@/core/types'
 import { PersonNotUpdatedError } from '@/utils/writeErrors'
 
 export type RelationshipDirection = 'parent' | 'child' | 'spouse'

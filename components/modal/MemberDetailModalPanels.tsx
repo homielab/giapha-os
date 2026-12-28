@@ -5,8 +5,8 @@ import { m } from 'framer-motion'
 import MemberForm from '@/components/MemberForm'
 import { MemberDetailSkeleton } from '@/context/memberDetail/MemberDetailSkeleton'
 import MemberDetailContent from '@/context/MemberDetailContent'
+import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { Person } from '@/types'
 
 export function LoadingPanel() {
   const { t } = useI18n()

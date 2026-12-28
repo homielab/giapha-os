@@ -1,4 +1,4 @@
-import { Gender, Person } from '@/types'
+import { Gender, Person } from '@/core/types'
 
 export interface MemberFormInitialValues {
   fullName: string

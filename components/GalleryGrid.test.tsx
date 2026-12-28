@@ -10,12 +10,12 @@ import GalleryGrid from '@/components/GalleryGrid'
 import GalleryLightbox from '@/components/GalleryLightbox'
 import GalleryViewSwitcher from '@/components/GalleryViewSwitcher'
 import type { Connector } from '@/connectors'
+import type { GalleryItem } from '@/core/types'
 import { useGalleryView } from '@/hooks/useGalleryView'
 import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
-import type { GalleryItem } from '@/types'
 import { GALLERY_VIEW_KEY, readGalleryView } from '@/utils/galleryView'
 
 const noop = () => {}

@@ -3,8 +3,8 @@
 import Link from 'next/link'
 
 import GalleryImage from '@/components/GalleryImage'
+import type { GalleryItem } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import type { GalleryItem } from '@/types'
 import { galleryHref } from '@/utils/galleryTags'
 
 // Photos the member is tagged in. Each opens in the gallery lightbox, which

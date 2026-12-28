@@ -1,6 +1,6 @@
 import type { Accounts } from '@/connectors'
+import type { UserRole } from '@/core/types'
 import type { TranslationKey } from '@/lib/i18n/messages'
-import type { UserRole } from '@/types'
 import {
   knownUserAdminErrorKey,
   userAdminErrorKey,

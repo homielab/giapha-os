@@ -11,6 +11,7 @@ import AdminUserRow from '@/components/admin/AdminUserRow'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Table, TableEmpty } from '@/components/ui/table'
 import type { Accounts } from '@/connectors'
+import { AdminUserData, UserRole } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
   createAccount,
@@ -18,7 +19,6 @@ import {
   setAccountActive,
   setAccountRole
 } from '@/services/accounts'
-import { AdminUserData, UserRole } from '@/types'
 
 interface AdminUserListProps {
   accounts: Accounts

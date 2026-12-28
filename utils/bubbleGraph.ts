@@ -1,6 +1,6 @@
 import type { SimulationLinkDatum, SimulationNodeDatum } from 'd3-force'
 
-import { Person, Relationship } from '@/types'
+import { Person, Relationship } from '@/core/types'
 import { buildAdjacencyLists, getFilteredTreeData } from '@/utils/treeHelpers'
 
 // Define D3 Node and Link types

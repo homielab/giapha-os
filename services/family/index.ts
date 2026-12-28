@@ -1,6 +1,6 @@
 import type { Connector, Gateway } from '@/connectors'
+import type { Person, Relationship } from '@/core/types'
 import { personsRepository, relationshipsRepository } from '@/repositories'
-import type { Person, Relationship } from '@/types'
 import {
   computeFamilyStats,
   STATS_PERSON_COLUMNS,

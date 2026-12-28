@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import type { AdminUserData } from '@/types'
+import type { AdminUserData } from '@/core/types'
 
 import type { AccountFailure, Accounts } from '../types'
 import { toConnectorError } from './errors'

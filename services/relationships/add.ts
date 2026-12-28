@@ -1,6 +1,6 @@
 import type { Gateway } from '@/connectors'
+import { Person, RelationshipType } from '@/core/types'
 import { personsRepository, relationshipsRepository } from '@/repositories'
-import { Person, RelationshipType } from '@/types'
 import {
   DatedPerson,
   RelationshipLink,

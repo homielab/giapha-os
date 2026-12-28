@@ -1,7 +1,7 @@
 import type { Connector } from '@/connectors'
+import { Person } from '@/core/types'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
 import type { SaveMemberOptions } from '@/services/members'
-import { Person } from '@/types'
 import { DeathDateValues, MemberFormFields } from '@/utils/memberFormHelpers'
 
 export interface MemberSaveWarning {

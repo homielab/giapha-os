@@ -4,10 +4,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 
 import { ModalHeaderActions } from '@/components/modal/MemberDetailModal'
 import ViewOnTreeLink from '@/components/ViewOnTreeLink'
+import type { Person } from '@/core/types'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
-import type { Person } from '@/types'
 import { memberHref } from '@/utils/memberLinks'
 
 const noop = () => {}

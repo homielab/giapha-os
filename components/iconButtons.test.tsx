@@ -7,10 +7,10 @@ import { TreeExpandToggle } from '@/components/FamilyTreeNodeRenderer'
 import { ExpandToggle } from '@/components/MindmapNode'
 import { MindmapExpandControls } from '@/components/MindmapToolbar'
 import { TreeToolbarControls } from '@/components/TreeToolbar'
+import type { AdminUserData } from '@/core/types'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
-import type { AdminUserData } from '@/types'
 
 const noop = () => {}
 
