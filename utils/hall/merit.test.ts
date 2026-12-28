@@ -126,11 +126,28 @@ describe('the receiving account', () => {
   })
 
   test('an amount is read as typed, with separators only between groups of three', () => {
-    for (const typed of ['1500000', '1.500.000', '1,500,000', ' 1 500 000 '])
+    for (const typed of [
+      '1500000',
+      '1.500.000',
+      '1,500,000',
+      ' 1 500 000 ',
+      // Pasted from a bank app or a spreadsheet: no-break and narrow no-break spaces.
+      '\u00A01\u00A0500\u00A0000\u00A0',
+      '\u202F1\u202F500\u202F000\u202F',
+      '1\u00A0500\u202F000'
+    ])
       expect(parseAmountText(typed)).toBe(1_500_000)
     expect(parseAmountText('0')).toBe(0)
     expect(parseAmountText('500')).toBe(500)
+    expect(parseAmountText('0500')).toBe(500)
+    expect(parseAmountText('10.000')).toBe(10_000)
     for (const typed of [
+      '0.500',
+      '000,500',
+      '0 500',
+      '0\u00A0500',
+      '1.500 000',
+      '1.500\u00A0000',
       '1.5',
       '100,50',
       '1.500,000',

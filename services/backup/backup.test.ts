@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { ConnectorError, type Connector } from '@/connectors'
+import {
+  ConnectorError,
+  notNull,
+  READ_PAGE,
+  type Connector
+} from '@/connectors'
 import {
   intercept,
   openSqlite,
@@ -13,6 +18,7 @@ import {
   privateDetailsRepository,
   relationshipsRepository
 } from '@/repositories'
+import { WRITE_CHUNK } from '@/repositories/halls'
 import type { BackupPayload, ImportPayload } from '@/utils/backupPayload'
 import { emptyHallInput, parseHallInput } from '@/utils/hall'
 
@@ -276,32 +282,46 @@ describe('backup', () => {
   test('a merit book of many entries is restored where the halls are written apart', async () => {
     const { main, child } = await seedMerit()
     const halls = hallsRepository(db.gateway)
-    const many = 450
-    for (let i = 0; i < many; i++) {
-      const id = (await halls.createMeritEntry({
+    // More entries and hidden names than one write holds, each one its own amount and
+    // name: a chunk left out or written twice shows.
+    const many = WRITE_CHUNK + 3
+    const written = await db.gateway.insert(
+      'hall_merit_entries',
+      Array.from({ length: many }, (_, i) => ({
         hall_id: main,
-        amount: i,
+        amount: 1000 + i,
         contributed_on: '2026-01-03',
         anonymous: true
-      }))!
-      await halls.setMeritPrivate({
-        entry_id: id,
+      }))
+    )
+    await db.gateway.insert(
+      'hall_merit_private',
+      written.map((row, i) => ({
+        entry_id: row.id,
         contributor_name: `Giver ${i}`,
         person_id: child
-      })
-    }
+      }))
+    )
     const file = asFile(await exportBackup(db.gateway))
     const before = await meritRows()
     expect(before.entries).toHaveLength(many + 2)
+    expect(new Set(before.entries.map(String)).size).toBe(many + 2)
+    expect(before.hidden.length).toBeGreaterThan(WRITE_CHUNK)
 
-    // Since the backup: as many entries again, which the restore must delete.
-    for (let i = 0; i < many; i++)
-      await halls.createMeritEntry({
+    // Since the backup: the book was emptied, so every chunk has to be written again, and
+    // got entries the restore must delete, enough for the stored book to be longer than
+    // one page of a read.
+    await db.gateway.remove('hall_merit_entries', [notNull('id')])
+    await db.gateway.insert(
+      'hall_merit_entries',
+      Array.from({ length: READ_PAGE }, () => ({
         hall_id: main,
         amount: 1,
         contributed_on: '2026-03-04',
         contributor_name: 'Added later'
-      })
+      }))
+    )
+    expect(await halls.listMeritEntries()).toHaveLength(READ_PAGE)
 
     // No filter may carry the ids of the whole book: the address of the request has a limit.
     let longest = 0

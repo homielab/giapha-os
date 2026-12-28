@@ -20,7 +20,8 @@ export {
   neq,
   notIn,
   notNull,
-  or
+  or,
+  READ_PAGE
 } from './query'
 export type {
   AccountFailure,

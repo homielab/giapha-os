@@ -101,11 +101,13 @@ export type MeritEntryInput = Omit<MeritEntry, 'id'> & { id?: string | null }
 /**
  * The amount as typed: digits, with or without one kind of separator between groups of
  * three (`1.500.000`, `1,500,000`, `1 500 000`, `1500000`). `NaN` for anything else: `1.5`
- * or `100,50` is a mistake, never 15 or 10050 đồng.
+ * or `100,50` is a mistake, never 15 or 10050 đồng, and so is a first group of zeros
+ * (`0.500`). A pasted amount may hold no-break spaces: they count as spaces.
  */
 export function parseAmountText(text: string): number {
-  const typed = text.trim()
-  if (!/^(\d+|\d{1,3}([., ])\d{3}(\2\d{3})*)$/.test(typed)) return Number.NaN
+  const typed = text.replace(/[\u00A0\u202F]/g, ' ').trim()
+  if (!/^(\d+|(?!0+\D)\d{1,3}([., ])\d{3}(\2\d{3})*)$/.test(typed))
+    return Number.NaN
   const digits = typed.replace(/\D/g, '')
   return digits.length <= 13 ? Number(digits) : Number.NaN
 }

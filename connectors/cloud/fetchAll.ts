@@ -1,3 +1,5 @@
+import { READ_PAGE } from '../query'
+
 /**
  * Supabase (PostgREST) caps every response at `max_rows` (1000 by default),
  * so a plain `.select()` silently drops everything after row 1000. Large
@@ -23,7 +25,7 @@
  * )
  */
 
-export const SUPABASE_PAGE_SIZE = 1000
+export const SUPABASE_PAGE_SIZE = READ_PAGE
 
 /** Pages requested at once after a full first page. */
 export const PARALLEL_PAGES = 4

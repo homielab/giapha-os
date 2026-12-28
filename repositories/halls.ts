@@ -8,7 +8,7 @@ export type MeritPrivateRow = Row<'hall_merit_private'>
 
 // Rows per write and ids per filter: a filter travels in the address of the request, which
 // a data source refuses when it gets long.
-const WRITE_CHUNK = 500
+export const WRITE_CHUNK = 500
 const ID_CHUNK = 100
 
 const OFFERING_COLUMNS = [

@@ -163,3 +163,9 @@ export function writtenColumns(rows: readonly object[]): string[] {
   }
   return [...names]
 }
+
+/**
+ * The most rows one read request returns from a data source that caps its answers; a
+ * longer read is fetched page by page.
+ */
+export const READ_PAGE = 1000
