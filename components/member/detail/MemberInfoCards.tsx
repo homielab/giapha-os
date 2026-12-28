@@ -9,7 +9,7 @@ import {
   RelationshipStats
 } from '@/components/member/detail/memberDetailShared'
 import { DescendantsSkeleton } from '@/components/member/detail/MemberDetailSkeleton'
-import { isStoredLunarLeap } from '@/core/tree/lineageBook'
+import { isStoredLunarLeap } from '@/core/tree/bookFacts'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {

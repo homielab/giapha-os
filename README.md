@@ -50,7 +50,7 @@ Gia Phả OS có hai cách dùng. "App" là bản cài trên máy tính và đi�
 - **Kiểm tra dữ liệu**: cảnh báo quan hệ vô lý, ngày tháng sai và người có thể trùng; gộp hai hồ sơ trùng.
 - **Thống kê và sự kiện**: sinh nhật, ngày giỗ theo âm lịch Việt Nam, sự kiện tuỳ chỉnh, thống kê dòng họ; thêm tất cả vào Google/Apple Calendar bằng file .ics.
 - **Nhà thờ họ và dâng hương trực tuyến**: gian thờ vẽ từ dữ liệu của dòng họ (hoành phi, câu đối, bài vị), bấm vào từng vật để xem chi tiết; con cháu ở xa thắp hương, khói hương bay trong một giờ cho cả họ cùng thấy.
-- **In hồ sơ và Phả ký**: in hồ sơ một thành viên, hoặc in cả gia phả thành sách theo từng đời.
+- **In hồ sơ và Phả ký**: in hồ sơ một thành viên, hoặc in cả gia phả thành sách theo từng đời, mỗi gia đình một mục có đánh số.
 - **Phòng trưng bày ảnh**: lưu ảnh gia đình, gắn thẻ thành viên có trong ảnh.
 - **Sao lưu và phục hồi**: một file Zip chứa toàn bộ dữ liệu kèm ảnh đại diện và thư viện ảnh; xuất/nhập thêm JSON, CSV, GEDCOM; thay toàn bộ cây hoặc thêm một nhánh vào cây hiện có.
 - **Bảo mật**: phân quyền Admin, Editor, Member; dữ liệu được bảo vệ bằng Supabase.

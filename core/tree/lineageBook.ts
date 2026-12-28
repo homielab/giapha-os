@@ -1,14 +1,20 @@
-import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { compareBirth } from '@/core/members/compareBirth'
 import { Gender } from '@/core/types'
 
-import { compareSpouses } from './treeHelpers'
+import { burialPlaceOf, deathLunarDate, mostCommonSurname } from './bookFacts'
+import {
+  groupOwnChildren,
+  membersWithEntry,
+  readBookLinks,
+  type ChildGroupKind,
+  type ChildLinks
+} from './bookFamilies'
 
 /**
- * "Phả ký": the whole tree as a printable book, grouped by generation
- * (Dashboard → Lineage → Family book). Everything here is pure: the page in
- * `app/dashboard/lineage/book` loads the rows and renders what these helpers
- * return.
+ * "Phả ký": the whole tree as a printable book, one entry per family, grouped
+ * by generation (Dashboard → Lineage → Family book). Everything here is pure:
+ * the page in `app/dashboard/lineage/book` loads the rows and renders what
+ * these helpers return.
  */
 
 /** The person columns the book reads; the book page loads whole rows. */
@@ -46,17 +52,19 @@ export interface BookRelationshipRow {
 export type ParentLabel = 'father' | 'mother' | 'parent'
 export type SpouseLabel = 'wife' | 'husband' | 'spouse'
 
-export interface BookEntry {
+/** A member named in someone's text, pointing to where they are described. */
+export interface BookRef {
   person: LineageBookPerson
-  /** 1-based position inside its own section. */
-  ordinal: number
-  parents: Array<{ person: LineageBookPerson; label: ParentLabel }>
-  spouses: Array<{
-    person: LineageBookPerson
-    label: SpouseLabel
-    inLaw: boolean
-  }>
-  children: Array<{ person: LineageBookPerson; adopted: boolean }>
+  /** The number of the entry that describes them. */
+  number: string
+  /** False for an in-law described inside their spouse's entry. */
+  hasEntry: boolean
+}
+
+/** Everything the book says about one member; each member has exactly one. */
+export interface BookMember {
+  person: LineageBookPerson
+  parents: Array<BookRef & { label: ParentLabel }>
   deathLunar: {
     day: number
     month: number
@@ -67,6 +75,27 @@ export interface BookEntry {
   burialPlace: string | null
 }
 
+export interface BookSpouse extends BookRef {
+  label: SpouseLabel
+  /** Null when they are described in another entry: one line points there. */
+  described: (BookMember & { otherSpouses: BookRef[] }) | null
+}
+
+export interface BookChildGroup {
+  kind: ChildGroupKind
+  /** The parent a `with` or `of` group is named after. */
+  parent: BookRef | null
+  children: Array<BookRef & { adopted: boolean }>
+}
+
+/** A member of the family line with their spouses and children. */
+export interface BookEntry extends BookMember {
+  /** "generation.position", like 2.1; "?.1" when the generation is unknown. */
+  number: string
+  spouses: BookSpouse[]
+  childGroups: BookChildGroup[]
+}
+
 export interface BookGeneration {
   generation: number
   entries: BookEntry[]
@@ -74,7 +103,7 @@ export interface BookGeneration {
 
 export interface LineageBook {
   generations: BookGeneration[]
-  /** Members without a generation: the section at the end of the book. */
+  /** Entries of members without a generation: the section at the end. */
   unknown: BookEntry[]
   /** Most common first name token, or null when there is no clear one. */
   surname: string | null
@@ -86,245 +115,144 @@ const parentLabel = (gender: Gender): ParentLabel =>
 const spouseLabel = (gender: Gender): SpouseLabel =>
   gender === 'female' ? 'wife' : gender === 'male' ? 'husband' : 'spouse'
 
-/** Siblings: birth order first, then birth date, then the name, then the id. */
-const byBirth = compareBirth
-
-/**
- * Whether the stored lunar death date is in a leap month: read off the solar
- * date, and only when both give the same lunar day and month (the database
- * does not store the flag).
- */
-export function isStoredLunarLeap(
-  person: Pick<
-    LineageBookPerson,
-    | 'death_year'
-    | 'death_month'
-    | 'death_day'
-    | 'death_lunar_month'
-    | 'death_lunar_day'
-  >
-): boolean {
-  if (!person.death_year || !person.death_month || !person.death_day)
-    return false
-  const solar = solarToLunar(
-    person.death_year,
-    person.death_month,
-    person.death_day
-  )
-  return (
-    solar?.leap === true &&
-    solar.month === person.death_lunar_month &&
-    solar.day === person.death_lunar_day
+/** How many members these entries describe, spouses included. */
+export function countMembers(entries: BookEntry[]): number {
+  return entries.reduce(
+    (sum, entry) =>
+      sum + 1 + entry.spouses.filter((spouse) => spouse.described).length,
+    0
   )
 }
 
 /**
- * The lunar death date shown in the book: the stored death_lunar_* wins;
- * otherwise it is derived from a complete solar death date (year, month and
- * day). A year alone gives null, so no day is made up. The leap flag is derived
- * from the solar date and only kept when its lunar day and month match the
- * stored ones (the database does not store it), like the events list.
- */
-export function deathLunarDate(
-  person: LineageBookPerson
-): BookEntry['deathLunar'] {
-  if (!person.is_deceased) return null
-  const solar =
-    person.death_year && person.death_month && person.death_day
-      ? solarToLunar(person.death_year, person.death_month, person.death_day)
-      : null
-  if (person.death_lunar_month != null && person.death_lunar_day != null) {
-    return {
-      day: person.death_lunar_day,
-      month: person.death_lunar_month,
-      year: person.death_lunar_year,
-      leap: isStoredLunarLeap(person)
-    }
-  }
-  if (solar) return { ...solar, leap: solar.leap === true }
-  return null
-}
-
-/** The burial place shown in the book, trimmed; null for the living. */
-export function burialPlaceOf(person: LineageBookPerson): string | null {
-  if (!person.is_deceased) return null
-  return person.burial_place?.trim() || null
-}
-
-/**
- * The most common first token of the blood members' names (in-laws skipped,
- * NFC-normalised), used as the book title. A tie goes to the surname of the
- * earliest generation; a single bearer or an unresolved tie gives null (the
- * page falls back to a plain title).
- */
-export function mostCommonSurname(persons: LineageBookPerson[]): string | null {
-  const counts = new Map<string, number>()
-  const surnameOf = (person: LineageBookPerson) =>
-    person.full_name.normalize('NFC').trim().split(/\s+/)[0] || null
-  const blood = persons.filter((person) => !person.is_in_law)
-  for (const person of blood) {
-    const first = surnameOf(person)
-    if (!first) continue
-    counts.set(first, (counts.get(first) ?? 0) + 1)
-  }
-  let bestCount = 0
-  for (const count of counts.values()) bestCount = Math.max(bestCount, count)
-  if (bestCount < 2) return null
-  const leaders = [...counts].filter(([, c]) => c === bestCount).map(([n]) => n)
-  if (leaders.length === 1) return leaders[0]
-  // Tie: the surnames in the earliest generation that has any of them win;
-  // still tied (or no generation known) → the first by name.
-  let candidates = leaders
-  const ranked = blood
-    .filter((person) => person.generation != null)
-    .sort((a, b) => (a.generation as number) - (b.generation as number))
-  for (const person of ranked) {
-    const first = surnameOf(person)
-    if (first && leaders.includes(first)) {
-      const sameGen = ranked.filter((p) => p.generation === person.generation)
-      candidates = leaders.filter((n) =>
-        sameGen.some((p) => surnameOf(p) === n)
-      )
-      break
-    }
-  }
-  return [...candidates].sort((a, b) => a.localeCompare(b, 'vi'))[0]
-}
-
-/**
- * Groups the members into generations ordered by their parents, then builds
- * each member's entry (parents, spouses, children in birth order). Members
- * without a generation go into `unknown`. Members of one generation come
- * after their parents' order in the previous generation; members with no
- * parent in the tree come last, by birth date then name.
+ * Builds the book. Every member is described exactly once: in an entry of
+ * their own, or, for an in-law, inside the first entry of a spouse, whatever
+ * generation the in-law is given. Entries of one generation follow their
+ * parents' order in the generations before; those with no parent in the tree
+ * come last, by birth. Members without a generation go into `unknown`.
  */
 export function buildLineageBook(
   persons: LineageBookPerson[],
   relationships: BookRelationshipRow[]
 ): LineageBook {
-  const byId = new Map(persons.map((p) => [p.id, p]))
-  const parentRows = new Map<string, Array<{ id: string; adopted: boolean }>>()
-  const childRows = new Map<string, Array<{ id: string; adopted: boolean }>>()
-  const spouseRows = new Map<
-    string,
-    Array<{ id: string; createdAt: string; relId: string }>
-  >()
-  for (const r of relationships) {
-    if (r.type === 'biological_child' || r.type === 'adopted_child') {
-      const adopted = r.type === 'adopted_child'
-      const list = parentRows.get(r.person_b) ?? []
-      list.push({ id: r.person_a, adopted })
-      parentRows.set(r.person_b, list)
-      const kids = childRows.get(r.person_a) ?? []
-      kids.push({ id: r.person_b, adopted })
-      childRows.set(r.person_a, kids)
-    } else if (r.type === 'marriage') {
-      for (const [a, b] of [
-        [r.person_a, r.person_b],
-        [r.person_b, r.person_a]
-      ]) {
-        const list = spouseRows.get(a) ?? []
-        if (!list.some((row) => row.id === b))
-          list.push({ id: b, createdAt: r.created_at ?? '', relId: r.id })
-        spouseRows.set(a, list)
-      }
-    }
-  }
+  const links = readBookLinks(persons, relationships)
+  const entryIds = membersWithEntry(persons, links)
+  const heads = persons.filter((p) => entryIds.has(p.id))
 
-  const entryFor = (person: LineageBookPerson, ordinal: number): BookEntry => ({
-    person,
-    ordinal,
-    parents: (parentRows.get(person.id) ?? [])
-      .map((row) => byId.get(row.id))
-      .filter((p): p is LineageBookPerson => Boolean(p))
+  /** Member → the member whose entry describes them. */
+  const home = new Map<string, string>()
+  const numbers = new Map<string, string>()
+  const position = new Map<string, number>()
+  const place = (ordered: LineageBookPerson[], prefix: string) =>
+    ordered.forEach((head, i) => {
+      numbers.set(head.id, `${prefix}.${i + 1}`)
+      const inLaws = links
+        .spouses(head.id)
+        .filter((s) => !entryIds.has(s.id) && !home.has(s.id))
+      for (const { id } of [head, ...inLaws]) {
+        home.set(id, head.id)
+        position.set(id, i)
+      }
+    })
+
+  const sections: Array<{ generation: number; heads: LineageBookPerson[] }> = []
+  const generationNumbers = [
+    ...new Set(heads.flatMap((p) => p.generation ?? []))
+  ].sort((a, b) => a - b)
+  for (const generation of generationNumbers) {
+    const ordered = heads
+      .filter((p) => p.generation === generation)
+      .map((person) => ({
+        person,
+        parentOrder: Math.min(
+          Number.MAX_SAFE_INTEGER,
+          ...links
+            .parents(person.id)
+            .flatMap((p) => position.get(p.person.id) ?? [])
+        )
+      }))
       .sort(
         (a, b) =>
-          (a.gender === 'male' ? 0 : a.gender === 'female' ? 1 : 2) -
-            (b.gender === 'male' ? 0 : b.gender === 'female' ? 1 : 2) ||
-          a.id.localeCompare(b.id)
+          a.parentOrder - b.parentOrder || compareBirth(a.person, b.person)
       )
-      .map((p) => ({ person: p, label: parentLabel(p.gender) })),
-    spouses: (spouseRows.get(person.id) ?? [])
-      .map((row) => ({ ...row, person: byId.get(row.id) }))
-      .filter((x): x is typeof x & { person: LineageBookPerson } =>
-        Boolean(x.person)
-      )
-      .sort(compareSpouses)
-      .map(({ person: p }) => ({
-        person: p,
-        label: spouseLabel(p.gender),
-        inLaw: p.is_in_law
-      })),
-    children: (childRows.get(person.id) ?? [])
-      .map((row) => ({ row, child: byId.get(row.id) }))
-      .filter(
-        (
-          x
-        ): x is {
-          row: { id: string; adopted: boolean }
-          child: LineageBookPerson
-        } => Boolean(x.child)
-      )
-      .sort((a, b) => byBirth(a.child, b.child))
-      .map((x) => ({ person: x.child, adopted: x.row.adopted })),
+      .map((x) => x.person)
+    place(ordered, `${generation}`)
+    sections.push({ generation, heads: ordered })
+  }
+  const unknown = heads.filter((p) => p.generation == null).sort(compareBirth)
+  place(unknown, '?')
+
+  const refTo = (person: LineageBookPerson): BookRef => ({
+    person,
+    number: numbers.get(home.get(person.id) ?? person.id) ?? '',
+    hasEntry: entryIds.has(person.id)
+  })
+  const describe = (person: LineageBookPerson): BookMember => ({
+    person,
+    parents: links.parents(person.id).map(({ person: p }) => ({
+      ...refTo(p),
+      label: parentLabel(p.gender)
+    })),
     deathLunar: deathLunarDate(person),
     burialPlace: burialPlaceOf(person)
   })
+  const childGroup = ({
+    kind,
+    parent,
+    children
+  }: ChildLinks): BookChildGroup => ({
+    kind,
+    parent: parent && refTo(parent),
+    children: children.map(({ person, adopted }) => ({
+      ...refTo(person),
+      adopted
+    }))
+  })
 
-  const withGeneration = persons.filter((p) => p.generation != null)
-  const generationsNumbers = [
-    ...new Set(withGeneration.map((p) => p.generation as number))
-  ].sort((a, b) => a - b)
-
-  const generations: BookGeneration[] = []
-  const previousOrder = new Map<string, number>()
-  for (const generation of generationsNumbers) {
-    const members = withGeneration.filter((p) => p.generation === generation)
-    const ordered = members
-      .map((person) => {
-        const parents = (parentRows.get(person.id) ?? [])
-          .map((row) => byId.get(row.id))
-          .filter((p): p is LineageBookPerson => Boolean(p))
-        const orders = parents
-          .map((p) => previousOrder.get(p.id))
-          .filter((n): n is number => n != null)
-        return {
-          person,
-          parentOrder: orders.length ? Math.min(...orders) : Infinity
-        }
-      })
-      .sort(
-        (a, b) => a.parentOrder - b.parentOrder || byBirth(a.person, b.person)
-      )
-      .map((x) => x.person)
-    const order = new Map<string, number>()
-    const entries = ordered.map((person, i) => {
-      order.set(person.id, i)
-      return entryFor(person, i + 1)
-    })
-    order.forEach((v, k) => previousOrder.set(k, v))
-    generations.push({ generation, entries })
+  // Children already listed under a parent with an entry; the others are
+  // listed where their in-law parent is described.
+  const listed = new Set(
+    heads.flatMap((p) => links.children(p.id).map((c) => c.person.id))
+  )
+  const entryFor = (person: LineageBookPerson): BookEntry => {
+    const spouses = links.spouses(person.id).map((s): BookSpouse => ({
+      ...refTo(s),
+      label: spouseLabel(s.gender),
+      described:
+        home.get(s.id) === person.id
+          ? {
+              ...describe(s),
+              otherSpouses: links
+                .spouses(s.id)
+                .filter((other) => other.id !== person.id)
+                .map(refTo)
+            }
+          : null
+    }))
+    const groups = groupOwnChildren(person.id, links)
+    for (const spouse of spouses) {
+      if (!spouse.described) continue
+      const children = links
+        .children(spouse.person.id)
+        .filter((c) => !listed.has(c.person.id))
+      children.forEach((c) => listed.add(c.person.id))
+      if (children.length > 0)
+        groups.push({ kind: 'of', parent: spouse.person, children })
+    }
+    return {
+      ...describe(person),
+      number: numbers.get(person.id) ?? '',
+      spouses,
+      childGroups: groups.map(childGroup)
+    }
   }
-
-  const unknown = persons
-    .filter((p) => p.generation == null)
-    .sort(byBirth)
-    .map((person, i) => entryFor(person, i + 1))
 
   return {
-    generations,
-    unknown,
+    generations: sections.map((s) => ({
+      generation: s.generation,
+      entries: s.heads.map(entryFor)
+    })),
+    unknown: unknown.map(entryFor),
     surname: mostCommonSurname(persons)
   }
-}
-
-/** "1890", "15/3" or "15/3/1890" — null when even the year is missing. */
-export function formatSolarDate(
-  year: number | null,
-  month: number | null,
-  day: number | null
-): string | null {
-  if (year == null) return null
-  if (month == null || day == null) return `${year}`
-  return `${day}/${month}/${year}`
 }

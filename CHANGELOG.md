@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Tree, mind map and bubble map export: the first PNG or PDF saved in Safari, on an iPhone or iPad, or in the Mac app no longer comes out without the profile photos.
+- Family book: husband and wife now share one entry with their children listed once, and every entry has a number like 2.1, so relatives are easy to find.
 - Home page: today's date is a small calendar leaf, and the card stays short when no events are coming up, so everything else is closer at hand.
 - Member list: easier to read, with couples on one card, small headings for each family, and many more people on one screen.
 - Member list on phones: search, filter and add now share one row, and the four views show their names.

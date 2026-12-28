@@ -3,12 +3,13 @@ import { describe, expect, test } from 'bun:test'
 import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { Person } from '@/core/types'
 
+import { burialPlaceOf, deathLunarDate, mostCommonSurname } from './bookFacts'
 import {
   buildLineageBook,
-  burialPlaceOf,
-  deathLunarDate,
-  mostCommonSurname,
+  countMembers,
+  type BookEntry,
   type BookRelationshipRow,
+  type LineageBook,
   type LineageBookPerson
 } from './lineageBook'
 import { buildAdjacencyLists } from './treeHelpers'
@@ -41,6 +42,32 @@ const rel = (type: string, a: string, b: string): BookRelationshipRow => ({
   person_a: a,
   person_b: b
 })
+
+const entriesOf = (book: LineageBook): BookEntry[] => [
+  ...book.generations.flatMap((g) => g.entries),
+  ...book.unknown
+]
+
+/** Ids in the order they are described, repeats included. */
+const describedIn = (book: LineageBook): string[] =>
+  entriesOf(book).flatMap((e) => [
+    e.person.id,
+    ...e.spouses.filter((s) => s.described).map((s) => s.person.id)
+  ])
+
+const entryOf = (book: LineageBook, id: string): BookEntry => {
+  const entry = entriesOf(book).find((e) => e.person.id === id)
+  if (!entry) throw new Error(`no entry for ${id}`)
+  return entry
+}
+
+/** The groups as [kind, parent id, child ids]. */
+const groupsOf = (entry: BookEntry) =>
+  entry.childGroups.map((g) => [
+    g.kind,
+    g.parent?.person.id ?? null,
+    g.children.map((c) => c.person.id)
+  ])
 
 describe('mostCommonSurname', () => {
   test('the most common first token, only with two or more bearers', () => {
@@ -208,7 +235,7 @@ describe('buildLineageBook', () => {
       g.entries.map((e) => e.person.id)
     )
     expect(gen1).toEqual(['ong', 'ba'])
-    expect(gen2).toEqual(['cha', 'chau', 'me'])
+    expect(gen2).toEqual(['cha', 'chau'])
     expect(gen3).toEqual(['con2', 'con1', 'con3'])
   })
 
@@ -239,37 +266,58 @@ describe('buildLineageBook', () => {
     ])
   })
 
-  test('ordinals are 1-based inside each section', () => {
-    expect(book.generations.map((g) => g.entries[0].ordinal)).toEqual([1, 1, 1])
-    expect(book.generations[1].entries[1].ordinal).toBe(2)
+  test('entries are numbered by generation and position', () => {
+    expect(entriesOf(book).map((e) => e.number)).toEqual([
+      '1.1',
+      '1.2',
+      '2.1',
+      '2.2',
+      '3.1',
+      '3.2',
+      '3.3',
+      '?.1'
+    ])
   })
 
-  test('entries carry parents, spouses and children in birth order', () => {
-    const cha = book.generations[1].entries[0]
-    expect(cha.parents.map((p) => p.person.id)).toEqual(['ong', 'ba'])
-    expect(cha.parents.map((p) => p.label)).toEqual(['father', 'mother'])
-    expect(cha.spouses.map((s) => s.person.id)).toEqual(['me'])
-    expect(cha.spouses[0].label).toBe('wife')
-    expect(cha.spouses[0].inLaw).toBe(true)
-    // birth order first; a sibling without one sorts after those who have it
-    expect(cha.children.map((c) => c.person.id)).toEqual([
-      'con2',
-      'con1',
-      'con3'
+  test('an entry has parents, the spouse and the children in birth order', () => {
+    const cha = entryOf(book, 'cha')
+    expect(cha.parents.map((p) => [p.label, p.number])).toEqual([
+      ['father', '1.1'],
+      ['mother', '1.2']
     ])
-    expect(cha.children.map((c) => c.adopted)).toEqual([false, false, true])
+    expect(cha.spouses.map((s) => s.person.id)).toEqual(['me'])
+    expect(cha.spouses[0]).toMatchObject({ label: 'wife', hasEntry: false })
+    expect(cha.spouses[0].described).not.toBeNull()
+    // birth order first; a sibling without one sorts after those who have it
+    expect(groupsOf(cha)).toEqual([['all', null, ['con2', 'con1', 'con3']]])
+    expect(cha.childGroups[0].children.map((c) => c.adopted)).toEqual([
+      false,
+      false,
+      true
+    ])
+  })
+
+  test('a couple of the family line keeps both entries, pointing to each other', () => {
+    expect(entryOf(book, 'ong').spouses[0]).toMatchObject({
+      number: '1.2',
+      hasEntry: true,
+      described: null
+    })
+    expect(entryOf(book, 'ba').spouses[0]).toMatchObject({
+      number: '1.1',
+      described: null
+    })
+  })
+
+  test('every member is described once, and counted', () => {
+    expect(describedIn(book).sort()).toEqual(persons.map((p) => p.id).sort())
+    expect(book.generations.map((g) => countMembers(g.entries))).toEqual([
+      2, 3, 3
+    ])
   })
 
   test('members without a generation go to the unknown section, by birth', () => {
     expect(book.unknown.map((e) => e.person.id)).toEqual(['lac'])
-    expect(book.unknown[0].ordinal).toBe(1)
-  })
-
-  test('the spouse of an entry is marked in-law from the other side', () => {
-    // "me" is married in: her entry lists "cha" as husband, not in-law herself
-    const me = book.generations[1].entries[2]
-    expect(me.spouses[0].label).toBe('husband')
-    expect(me.spouses[0].inLaw).toBe(false)
   })
 
   test('missing birth order falls back to the birth year and name', () => {
@@ -307,6 +355,209 @@ describe('buildLineageBook', () => {
     expect(empty.generations).toEqual([])
     expect(empty.unknown).toEqual([])
     expect(empty.surname).toBeNull()
+  })
+})
+
+describe('who is described where', () => {
+  const man = (id: string, over: Partial<LineageBookPerson> = {}) =>
+    person({ id, full_name: id, generation: 2, ...over })
+  const woman = (id: string, over: Partial<LineageBookPerson> = {}) =>
+    man(id, { gender: 'female', ...over })
+  const inLaw = { is_in_law: true }
+
+  /** Builds the book and checks what holds for every family. */
+  const build = (
+    persons: LineageBookPerson[],
+    relationships: BookRelationshipRow[]
+  ) => {
+    const book = buildLineageBook(persons, relationships)
+    expect(describedIn(book).sort()).toEqual(persons.map((p) => p.id).sort())
+    expect(countMembers(entriesOf(book))).toBe(persons.length)
+    const listed = new Set(
+      entriesOf(book).flatMap((e) =>
+        e.childGroups.flatMap((g) => g.children.map((c) => c.person.id))
+      )
+    )
+    for (const r of relationships)
+      if (r.type !== 'marriage') expect(listed).toContain(r.person_b)
+    return book
+  }
+
+  test('children are grouped by the other parent when there are several spouses', () => {
+    const book = build(
+      [
+        man('h'),
+        woman('w1', { ...inLaw, birth_year: 1950 }),
+        woman('w2', { ...inLaw, birth_year: 1960 }),
+        man('a', { generation: 3 }),
+        man('b', { generation: 3 }),
+        man('c', { generation: 3 })
+      ],
+      [
+        rel('marriage', 'h', 'w2'),
+        rel('marriage', 'h', 'w1'),
+        rel('biological_child', 'h', 'a'),
+        rel('biological_child', 'w2', 'a'),
+        rel('biological_child', 'h', 'b'),
+        rel('biological_child', 'w1', 'b'),
+        rel('biological_child', 'h', 'c')
+      ]
+    )
+    expect(groupsOf(entryOf(book, 'h'))).toEqual([
+      ['with', 'w1', ['b']],
+      ['with', 'w2', ['a']],
+      ['other', null, ['c']]
+    ])
+  })
+
+  test('one spouse: only children known to be someone else’s stand apart', () => {
+    const book = build(
+      [
+        man('h'),
+        woman('w', inLaw),
+        woman('ex', inLaw),
+        man('ours', { generation: 3 }),
+        man('unsaid', { generation: 3 }),
+        man('hers', { generation: 3 }),
+        man('before', { generation: 3 })
+      ],
+      [
+        rel('marriage', 'h', 'w'),
+        rel('biological_child', 'h', 'ours'),
+        rel('biological_child', 'w', 'ours'),
+        rel('biological_child', 'h', 'unsaid'),
+        rel('biological_child', 'w', 'hers'),
+        rel('biological_child', 'h', 'before'),
+        rel('biological_child', 'ex', 'before')
+      ]
+    )
+    expect(groupsOf(entryOf(book, 'h'))).toEqual([
+      ['all', null, ['ours', 'unsaid']],
+      ['with', 'ex', ['before']],
+      ['of', 'w', ['hers']]
+    ])
+    // Not linked to a spouse: an entry of their own
+    expect(entryOf(book, 'ex').person.is_in_law).toBe(true)
+  })
+
+  test('the birth parents of an adopted child are not the other parent', () => {
+    const book = build(
+      [
+        man('h'),
+        woman('w', inLaw),
+        man('brother'),
+        woman('wife', inLaw),
+        man('kid', { generation: 3 })
+      ],
+      [
+        rel('marriage', 'h', 'w'),
+        rel('marriage', 'brother', 'wife'),
+        rel('adopted_child', 'h', 'kid'),
+        rel('biological_child', 'brother', 'kid'),
+        rel('biological_child', 'wife', 'kid')
+      ]
+    )
+    const { childGroups } = entryOf(book, 'h')
+    expect(groupsOf(entryOf(book, 'h'))).toEqual([['all', null, ['kid']]])
+    expect(childGroups[0].children[0].adopted).toBe(true)
+    expect(entryOf(book, 'brother').childGroups[0].children[0].adopted).toBe(
+      false
+    )
+  })
+
+  test('an in-law married to two of the family is described in the first entry', () => {
+    const book = build(
+      [
+        man('older', { birth_order: 1 }),
+        man('younger', { birth_order: 2 }),
+        woman('w', inLaw),
+        man('kid', { generation: 3 })
+      ],
+      [
+        rel('marriage', 'younger', 'w'),
+        rel('marriage', 'older', 'w'),
+        rel('biological_child', 'younger', 'kid'),
+        rel('biological_child', 'w', 'kid')
+      ]
+    )
+    const older = entryOf(book, 'older')
+    expect(
+      older.spouses[0].described?.otherSpouses.map((s) => s.number)
+    ).toEqual(['2.2'])
+    expect(older.childGroups).toEqual([])
+    expect(entryOf(book, 'younger').spouses[0]).toMatchObject({
+      described: null,
+      number: '2.1',
+      hasEntry: false
+    })
+    expect(groupsOf(entryOf(book, 'younger'))).toEqual([['all', null, ['kid']]])
+  })
+
+  test('two in-laws married to each other share an entry; a remarried one points back', () => {
+    const book = build(
+      [
+        man('h'),
+        woman('w', inLaw),
+        man('second', inLaw),
+        man('x', inLaw),
+        woman('y', inLaw)
+      ],
+      [
+        rel('marriage', 'h', 'w'),
+        rel('marriage', 'w', 'second'),
+        rel('marriage', 'x', 'y')
+      ]
+    )
+    expect(entryOf(book, 'second').spouses[0]).toMatchObject({
+      described: null,
+      number: '2.1'
+    })
+    expect(entriesOf(book)).toHaveLength(3)
+  })
+
+  test('a spouse follows the entry whatever generation they are given', () => {
+    const book = build(
+      [
+        man('h'),
+        woman('later', { ...inLaw, generation: 3 }),
+        woman('none', { ...inLaw, generation: null }),
+        man('lost', { generation: null }),
+        woman('known', { ...inLaw, generation: 4 })
+      ],
+      [
+        rel('marriage', 'h', 'later'),
+        rel('marriage', 'h', 'none'),
+        rel('marriage', 'lost', 'known')
+      ]
+    )
+    expect(book.generations.map((g) => g.generation)).toEqual([2])
+    expect(entryOf(book, 'h').spouses).toHaveLength(2)
+    expect(book.unknown.map((e) => e.number)).toEqual(['?.1'])
+    expect(book.unknown[0].spouses[0].person.id).toBe('known')
+  })
+
+  test('children linked only to the in-law parent stay beside their siblings', () => {
+    const book = build(
+      [
+        man('h1', { birth_order: 1 }),
+        man('h2', { birth_order: 2 }),
+        woman('w1', inLaw),
+        man('a', { generation: 3, birth_order: 1 }),
+        man('b', { generation: 3, birth_order: 2 }),
+        man('c', { generation: 3, birth_order: 1 })
+      ],
+      [
+        rel('marriage', 'h1', 'w1'),
+        rel('biological_child', 'h1', 'a'),
+        rel('biological_child', 'w1', 'b'),
+        rel('biological_child', 'h2', 'c')
+      ]
+    )
+    expect(book.generations[1].entries.map((e) => e.person.id)).toEqual([
+      'a',
+      'b',
+      'c'
+    ])
   })
 })
 

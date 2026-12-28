@@ -4,7 +4,11 @@ import PrintButton from '@/components/layout/PrintButton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Motif } from '@/components/ui/motif'
 import { Seal } from '@/components/ui/seal'
-import type { BookEntry, LineageBook } from '@/core/tree/lineageBook'
+import {
+  countMembers,
+  type BookEntry,
+  type LineageBook
+} from '@/core/tree/lineageBook'
 
 import BookContents from './BookContents'
 import BookPerson, { type Translate } from './BookPerson'
@@ -52,7 +56,7 @@ export default function LineageBookView({
       generation: null,
       entries: book.unknown
     })
-  const total = sections.reduce((sum, s) => sum + s.entries.length, 0)
+  const total = sections.reduce((sum, s) => sum + countMembers(s.entries), 0)
   const people = (count: number) => t('lineageBookMembers', { count })
 
   return (
@@ -128,7 +132,7 @@ export default function LineageBookView({
             <ul className='mt-2 text-sm text-ink'>
               {sections.map((s) => (
                 <li key={s.id}>
-                  {s.label} — {people(s.entries.length)}
+                  {s.label} — {people(countMembers(s.entries))}
                 </li>
               ))}
             </ul>
@@ -138,7 +142,7 @@ export default function LineageBookView({
               items={sections.map((s) => ({
                 id: s.id,
                 label: s.label,
-                count: `${s.entries.length}`
+                count: `${countMembers(s.entries)}`
               }))}
             />
             <div className='space-y-10 pt-6 lg:pt-0 print:space-y-0 print:pt-0'>
@@ -158,7 +162,7 @@ export default function LineageBookView({
                     )}
                     {s.label}
                     <span className='font-sans text-sm font-normal text-ink-muted'>
-                      {people(s.entries.length)}
+                      {people(countMembers(s.entries))}
                     </span>
                   </h2>
                   <div className='vui-card overflow-clip print:overflow-visible print:border-0 print:bg-transparent'>
