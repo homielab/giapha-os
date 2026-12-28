@@ -12,7 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Desktop app for Windows and Mac: your family tree and its photos live in a file on your own computer, with no account and no server. It reminds you to back up after a week of changes, and tells you when a new version is out so you can update it in one click. If you got it from the Microsoft Store, uninstalling it leaves your family trees on the computer.
 - Desktop app: a start screen explains the two ways to keep a family tree (on this device, or connected to your family's own website), compares them and states what the app does with your data. "My family trees" keeps several trees on one computer: add, switch, or delete one after a confirmation that offers a backup first. The promise is written in full in `PRIVACY.md`.
 - Desktop app: connect to your family's website. Type its address, check the family name the app shows, then sign in with your usual email and password; you get the same rights as on the web. The app says so when the website needs an upgrade first. Needs the migration `20261228160000_schema_version_for_the_app.sql`.
-- The home page and the About page explain the two ways to use Gia Phả OS, the app and the web, with the comparison, the promise about your data and where to get the app (iPhone, iPad and Android are coming soon). The dashboard has a new "Use the app" page with this family tree's address as text and as a QR code; the code holds the address only, never an account.
+
+## [2.13.0] - 2026-12-28
+
+### Added
+
+- The home page and the About page explain the two ways to use Gia Phả OS, the app and the web, with the comparison, the promise about your data and the platforms of the app (all coming soon). The dashboard has a new "Use the app" page with this family tree's address as text and as a QR code; the code holds the address only, never an account. The coming app checks the database version with the migration `20261228160000_schema_version_for_the_app.sql`.
 - Ancestral hall page (Nhà thờ họ): a picture of the altar drawn from the family's own data (the board, the couplet in Hán Nôm or Vietnamese, up to five tablets) whose parts open their details, with the introduction, building milestones, the ancestors worshipped (linked to their profiles), yearly ceremonies and photos below. Administrators edit it; every approved member reads it. Needs the migration `20261224120000_add_ancestral_halls.sql`.
 - Online incense: a member offers incense in their name, with an optional prayer only they can read. The sticks burn for an hour with smoke everyone visiting the hall sees, and the offering book lists who came, day by day. An administrator can turn it off. The smoke stops when the picture is off screen, and is a still image for people who ask their device for less motion.
 - The altar follows the calendar: peach blossom and bánh chưng from 23 Chạp to the 15th of Giêng, a feast tray on a ceremony day, and a glowing tablet on that ancestor's death anniversary. On such a day the dashboard links to the hall.
@@ -37,10 +42,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Editing a member who has a phone number, job or address saves again, instead of saying that someone else had changed them.
-- Tree, mind map and bubble map: a PDF made in the dark theme has clear, dark names, and the export menu stays inside the screen.
+- Tree, mind map and bubble map: the export menu stays inside the screen.
 - Family tree: zooming with Ctrl/⌘ and the mouse wheel keeps the person under the pointer in place, also when the whole page scrolls.
 - Printing a member's page no longer cuts off the zodiac sign next to the birth date.
+
+## [2.12.1] - 2026-12-28
+
+### Fixed
+
+- Editing a member who has contact details (phone, job, address) no longer stops with "someone else has just changed this person" when nobody did.
+- A family tree exported to PDF in the dark theme shows the names clearly again.
 
 ## [2.12.0] - 2026-12-23
 
