@@ -1,19 +1,36 @@
+import { headers } from 'next/headers'
+
+import FamilyFront from '@/components/home/FamilyFront'
 import LandingHero from '@/components/home/LandingHero'
 import Footer from '@/components/layout/Footer'
 import JsonLd from '@/components/layout/JsonLd'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import { Lotus } from '@/components/ui/lotus'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { getUser } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { websiteJsonLd } from '@/lib/jsonLd'
 import { publicPageMetadata } from '@/lib/metadata'
 
 import config from './config'
 
+/**
+ * The demo site presents the software; every other site is a family's own and shows
+ * only the family (`components/home/FamilyFront.tsx`).
+ */
+async function isDemoSite() {
+  const requestHeaders = await headers()
+  const host =
+    requestHeaders.get('x-forwarded-host') ?? requestHeaders.get('host')
+  return host?.split(':')[0] === config.demoDomain
+}
+
 export async function generateMetadata() {
   const { t, locale } = await getServerTranslations()
   return publicPageMetadata({
-    description: t('landingDescription'),
+    description: t(
+      (await isDemoSite()) ? 'landingDescription' : 'familySiteDescription'
+    ),
     path: '/',
     locale
   })
@@ -21,6 +38,34 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const { t, locale } = await getServerTranslations()
+  if (!(await isDemoSite())) {
+    // Who is signed in, and nothing else: family data stays behind the login.
+    const user = await getUser()
+    return (
+      <>
+        <JsonLd
+          data={websiteJsonLd({
+            description: t('familySiteDescription'),
+            locale
+          })}
+        />
+        <FamilyFront
+          siteName={config.siteName}
+          sentence={t('familySiteDescription')}
+          action={
+            user
+              ? { href: '/dashboard', label: t('enterFamilyTree') }
+              : { href: '/login', label: t('login') }
+          }
+          aboutLabel={t('aboutSoftware')}
+          themeLabels={{
+            toDark: t('themeToDark'),
+            toLight: t('themeToLight')
+          }}
+        />
+      </>
+    )
+  }
   return (
     <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas'>
       <JsonLd

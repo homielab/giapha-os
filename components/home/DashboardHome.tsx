@@ -25,6 +25,7 @@ import {
   USE_APP_HREF,
   USERS_HREF
 } from '@/components/layout/dashboardLinks'
+import { hasAppLinks } from '@/lib/appLinks'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { eventSources } from '@/lib/data/resources'
@@ -121,7 +122,10 @@ export default function DashboardHome() {
       icon: Smartphone,
       href: USE_APP_HREF
     }
-  ].filter((feature) => useAppPage || feature.href !== USE_APP_HREF)
+    // The app's page only says "coming soon" until the app can be downloaded
+  ].filter(
+    (feature) => feature.href !== USE_APP_HREF || (useAppPage && hasAppLinks())
+  )
 
   const adminFeatures = [
     {

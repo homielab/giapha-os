@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { APP_LINKS, appDownloads, siteAddress } from './appLinks'
+import { APP_LINKS, appDownloads, hasAppLinks, siteAddress } from './appLinks'
 
 describe('appDownloads', () => {
   test('offers no link while no address is configured', () => {
@@ -53,5 +53,14 @@ describe('siteAddress', () => {
     expect(siteAddress('http://localhost:3000/dashboard')).toBe(
       'http://localhost:3000'
     )
+  })
+})
+
+describe('hasAppLinks', () => {
+  test('is false until an address is filled in', () => {
+    expect(hasAppLinks({ microsoftStore: '', githubRelease: ' ' })).toBe(false)
+    expect(
+      hasAppLinks({ microsoftStore: '', githubRelease: 'https://example.com' })
+    ).toBe(true)
   })
 })

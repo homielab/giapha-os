@@ -37,6 +37,11 @@ export function appDownloads(links: AppLinks = APP_LINKS): AppDownload[] {
   }))
 }
 
+/** Whether the app can be had anywhere yet: until then the web does not send people to it. */
+export function hasAppLinks(links: AppLinks = APP_LINKS): boolean {
+  return appDownloads(links).some((download) => download.links.length > 0)
+}
+
 /**
  * The address the app asks for when it connects to this family tree, from the address of
  * the page being read: the site alone, without the page, its query, or a user name and

@@ -7,7 +7,7 @@ export const connectMessages = {
     connectTitle: 'Kết nối gia phả của dòng họ',
     connectAddressLabel: 'Địa chỉ trang gia phả của dòng họ',
     connectAddressHint:
-      'Gõ hoặc dán địa chỉ trang web gia phả của dòng họ. Trên trang web đó, mục "Dùng app" hiện địa chỉ này kèm mã QR.',
+      'Gõ hoặc dán địa chỉ trang web gia phả của dòng họ. Đó là địa chỉ bạn vẫn mở trong trình duyệt để xem gia phả.',
     connectAddressPlaceholder: 'giapha.example.com',
     connectContinue: 'Tiếp tục',
     connectChecking: 'Đang hỏi trang gia phả...',
@@ -43,7 +43,7 @@ export const connectMessages = {
     connectTitle: "Connect to my family's tree",
     connectAddressLabel: "Address of your family's tree",
     connectAddressHint:
-      'Type or paste the address of your family\'s website. On that website, "Use the app" shows this address with a QR code.',
+      "Type or paste the address of your family's website. It is the address you open in your browser to see the family tree.",
     connectAddressPlaceholder: 'familytree.example.com',
     connectContinue: 'Continue',
     connectChecking: 'Asking the family site...',

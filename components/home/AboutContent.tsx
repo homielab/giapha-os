@@ -4,6 +4,7 @@ import { m } from 'framer-motion'
 import { ArrowLeft, Info, Mail, ShieldAlert } from 'lucide-react'
 import Link from 'next/link'
 
+import AboutFeatures from '@/components/home/AboutFeatures'
 import AboutPrivacy from '@/components/home/AboutPrivacy'
 import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
@@ -93,6 +94,7 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
               </p>
             </div>
           </div>
+          {!inApp && <AboutFeatures />}
           {!inApp && <TwoWays />}
         </m.div>
       </div>

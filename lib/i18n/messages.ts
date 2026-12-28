@@ -557,6 +557,10 @@ export const messages = {
     landingDescription:
       'Gìn giữ và lưu truyền những giá trị, cội nguồn và truyền thống tốt đẹp của dòng họ cho các thế hệ mai sau.',
     landingCta: 'Đăng nhập để xem thông tin',
+    familySiteDescription:
+      'Nơi lưu giữ gia phả, ngày giỗ và kỷ niệm của dòng họ.',
+    enterFamilyTree: 'Vào gia phả',
+    aboutSoftware: 'Về phần mềm',
     featureMembers: 'Quản lý thành viên',
     featureMembersDescription:
       'Cập nhật thông tin chi tiết, tiểu sử và hình ảnh của từng thành viên trong dòng họ một cách nhanh chóng và bảo mật.',
@@ -2091,6 +2095,10 @@ export const messages = {
     landingDescription:
       'Preserve and pass down your family values, roots, and traditions to future generations.',
     landingCta: 'Log in to view information',
+    familySiteDescription:
+      'Where the family keeps its tree, its death anniversaries and its memories.',
+    enterFamilyTree: 'Open the family tree',
+    aboutSoftware: 'About the software',
     featureMembers: 'Manage members',
     featureMembersDescription:
       'Quickly and securely update detailed information, biographies, and photos for every family member.',
