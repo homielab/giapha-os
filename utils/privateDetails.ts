@@ -17,3 +17,19 @@ export async function fetchPrivateDetails(
   if (error) throw error
   return data ?? null
 }
+
+/**
+ * The member with the contact details added. Both rows have `created_at` and
+ * `updated_at`: the member's stay, because saving compares `updated_at` to tell
+ * whether someone else changed the member in the meantime.
+ */
+export function withPrivateDetails<T extends object>(
+  person: T,
+  details: Record<string, unknown> | null
+): T {
+  if (!details) return { ...person }
+  const contact = { ...details }
+  delete contact.created_at
+  delete contact.updated_at
+  return { ...person, ...contact }
+}

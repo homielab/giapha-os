@@ -154,3 +154,10 @@ select {
     }
   }
 }
+
+/* PDF export: the tree is captured in the light theme at once, without its
+   colour transitions (components/ExportButton.tsx). */
+[data-still],
+[data-still] * {
+  transition: none !important;
+}

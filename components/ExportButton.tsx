@@ -42,6 +42,9 @@ function tokenColor(element: Element, name: string, fallback: string) {
 function forceLightTheme(element: HTMLElement) {
   const previous = element.getAttribute('data-theme')
   const previousColor = element.style.color
+  // Without this, colours with a CSS transition are captured halfway from the
+  // screen theme (names almost invisible on paper).
+  element.setAttribute('data-still', '')
   element.setAttribute('data-theme', 'light')
   // The inherited text colour was resolved in the screen theme: resolve it
   // again here, so text without its own colour class turns dark too.
@@ -50,6 +53,9 @@ function forceLightTheme(element: HTMLElement) {
     if (previous === null) element.removeAttribute('data-theme')
     else element.setAttribute('data-theme', previous)
     element.style.color = previousColor
+    // Apply the old colours while transitions are still off: no flash.
+    void element.offsetHeight
+    element.removeAttribute('data-still')
   }
 }
 const PDF_FORMATS: PdfPageFormat[] = ['single', 'a4', 'a3']

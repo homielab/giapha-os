@@ -27,7 +27,7 @@ import { useI18n } from '@/lib/i18n/useI18n'
 import { Person } from '@/types'
 import { createLatestGuard } from '@/utils/latestOnly'
 import { shouldCloseMemberModalOnEscape } from '@/utils/memberModalEscape'
-import { fetchPrivateDetails } from '@/utils/privateDetails'
+import { fetchPrivateDetails, withPrivateDetails } from '@/utils/privateDetails'
 
 export function ModalHeaderActions({
   isEditing,
@@ -326,7 +326,7 @@ export default function MemberDetailModal() {
 
   // initialData for MemberForm — merge public + private
   const formInitialData = shownPerson
-    ? { ...shownPerson, ...(privateData ?? {}) }
+    ? withPrivateDetails(shownPerson, privateData)
     : undefined
 
   return (

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { fetchPrivateDetails } from '@/utils/privateDetails'
+import { fetchPrivateDetails, withPrivateDetails } from '@/utils/privateDetails'
 import { fakeSupabase } from '@/utils/testing/fakeSupabase'
 
 describe('fetchPrivateDetails', () => {
@@ -29,5 +29,24 @@ describe('fetchPrivateDetails', () => {
     await expect(fetchPrivateDetails(client, 'p1')).rejects.toMatchObject({
       message: 'network down'
     })
+  })
+})
+
+describe('withPrivateDetails', () => {
+  const person = { id: 'p1', updated_at: 'member time', created_at: 'then' }
+
+  test("adds the contact details and keeps the member's own times", () => {
+    expect(
+      withPrivateDetails(person, {
+        person_id: 'p1',
+        phone_number: '0901',
+        created_at: 'details time',
+        updated_at: 'details time'
+      })
+    ).toEqual({ ...person, person_id: 'p1', phone_number: '0901' } as never)
+  })
+
+  test('no details: the member as it is', () => {
+    expect(withPrivateDetails(person, null)).toEqual(person)
   })
 })

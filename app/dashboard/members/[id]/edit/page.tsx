@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 import MemberForm from '@/components/MemberForm'
 import { buttonProps } from '@/components/ui/vui'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { fetchPrivateDetails } from '@/utils/privateDetails'
+import { fetchPrivateDetails, withPrivateDetails } from '@/utils/privateDetails'
 import { getProfile, getSupabase } from '@/utils/supabase/queries'
 import { isUuid } from '@/utils/uuid'
 
@@ -66,7 +66,9 @@ export default async function EditMemberPage({ params }: PageProps) {
     privateData = await fetchPrivateDetails(supabase, id)
   }
 
-  const initialData = isAdmin ? { ...person, ...privateData } : { ...person }
+  const initialData = isAdmin
+    ? withPrivateDetails(person, privateData)
+    : { ...person }
 
   return (
     <div className='flex w-full flex-1 flex-col pb-8'>
