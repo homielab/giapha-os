@@ -8,6 +8,7 @@ import DataCard from '@/components/DataCard'
 import ExportActions, { type ExportFormat } from '@/components/ExportActions'
 import ImportConfirmModal from '@/components/ImportConfirmModal'
 import ImportStatusMessage from '@/components/ImportStatusMessage'
+import type { GedcomImportStats } from '@/core/gedcom'
 import { useAllPersons } from '@/hooks/useAllPersons'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
@@ -41,7 +42,6 @@ import {
 } from '@/utils/dataMessages'
 import { formatIsoDay } from '@/utils/dateHelpers'
 import { requestDuplicateScan } from '@/utils/duplicateScanTrigger'
-import type { GedcomImportStats } from '@/utils/gedcom'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 import { ZipFormatError } from '@/utils/zipArchive'
 
@@ -183,7 +183,7 @@ export default function DataImportExport() {
         type = 'application/json'
         extension = 'json'
       } else {
-        const { exportToGedcom } = await import('@/utils/gedcom')
+        const { exportToGedcom } = await import('@/core/gedcom')
         content = exportToGedcom(data)
         type = 'text/plain'
         extension = 'ged'

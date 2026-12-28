@@ -4,6 +4,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { AlertTriangle, Download, UserPlus } from 'lucide-react'
 import { useId } from 'react'
 
+import type { GedcomImportStats } from '@/core/gedcom'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import type { Locale } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -13,7 +14,6 @@ import {
   type BackupSummary,
   type RestoreWarning
 } from '@/utils/backupSummary'
-import type { GedcomImportStats } from '@/utils/gedcom'
 
 interface ImportConfirmModalProps {
   fileName: string

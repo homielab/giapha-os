@@ -1,7 +1,7 @@
+import type { GedcomImportStats } from '@/core/gedcom'
+import type { GedcomEncodingWarning } from '@/core/gedcom/encoding'
 import { clipImportedText } from '@/core/members/limits'
 import type { ImportPayload } from '@/utils/backupPayload'
-import type { GedcomImportStats } from '@/utils/gedcom'
-import type { GedcomEncodingWarning } from '@/utils/gedcom/encoding'
 
 export interface BackupSummary {
   persons: number
@@ -81,7 +81,7 @@ export async function readRestoreFile(
   const name = file.name.toLowerCase()
   if (name.endsWith('.ged')) {
     const [{ parseGedcom, decodeGedcom }, buffer] = await Promise.all([
-      import('@/utils/gedcom'),
+      import('@/core/gedcom'),
       file.arrayBuffer!()
     ])
     const { text, warning } = decodeGedcom(buffer)
