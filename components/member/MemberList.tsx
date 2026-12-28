@@ -155,7 +155,7 @@ export default function MemberList({
 
       {(searchTerm || filterOption !== 'all') && (
         <p
-          className='-mt-4 mb-6 px-1 text-sm text-ink-muted'
+          className='mb-3 px-1 text-sm text-ink-muted sm:-mt-2 sm:mb-4'
           aria-live='polite'>
           {t('showingMembers', {
             shown: filteredPersons.length,

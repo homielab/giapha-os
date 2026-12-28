@@ -110,7 +110,7 @@ export default function MembersViews({
         )}
 
         {currentView === 'list' && (
-          <div className='relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8'>
+          <div className='relative z-10 mx-auto w-full max-w-7xl px-4 pt-3 pb-8 sm:px-6 sm:pt-6 lg:px-8'>
             <MemberList
               initialPersons={persons}
               relationships={relationships}
