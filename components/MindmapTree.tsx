@@ -4,9 +4,9 @@ import { useMemo, useState } from 'react'
 
 import { EmptyState } from '@/components/ui/empty-state'
 import { useMemberListView } from '@/context/useMemberListView'
+import { buildAdjacencyLists } from '@/core/tree/treeHelpers'
 import { Person, Relationship } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { buildAdjacencyLists } from '@/utils/treeHelpers'
 
 import { MindmapContextData, MindmapNode } from './MindmapNode'
 import MindmapToolbar from './MindmapToolbar'

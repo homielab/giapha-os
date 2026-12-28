@@ -7,16 +7,16 @@ import { memo, useMemo, useState } from 'react'
 
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { lifeYearsLabel } from '@/core/members/memberSearch'
-import { Person, Relationship } from '@/core/types'
-import { useI18n } from '@/lib/i18n/useI18n'
-import { EXPORT_IGNORE_PROPS } from '@/utils/exportFilter'
-import { getAvatarBg } from '@/utils/styleHelpers'
 import {
   AdjacencyLists,
   childrenOffPath,
   extendPath,
   getFilteredTreeData
-} from '@/utils/treeHelpers'
+} from '@/core/tree/treeHelpers'
+import { Person, Relationship } from '@/core/types'
+import { useI18n } from '@/lib/i18n/useI18n'
+import { EXPORT_IGNORE_PROPS } from '@/utils/exportFilter'
+import { getAvatarBg } from '@/utils/styleHelpers'
 
 import DefaultAvatar from './DefaultAvatar'
 

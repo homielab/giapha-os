@@ -3,6 +3,10 @@ import {
   PERSON_LIST_FIELDS,
   RELATIONSHIP_FIELDS
 } from '@/core/members/personColumns'
+import {
+  buildLineageBook,
+  type LineageBookPerson
+} from '@/core/tree/lineageBook'
 import type { Person, Relationship } from '@/core/types'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import {
@@ -10,7 +14,6 @@ import {
   STATS_PERSON_COLUMNS,
   STATS_RELATIONSHIP_COLUMNS
 } from '@/utils/familyStats'
-import { buildLineageBook, type LineageBookPerson } from '@/utils/lineageBook'
 
 import { signAvatarUrls } from '../members/avatars'
 import { loadFamilySettings } from '../settings'

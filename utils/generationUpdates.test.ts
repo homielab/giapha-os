@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 
 import { isMissingDatabaseFunction } from '@/connectors/cloud/missingFunction'
+import type { ComputedUpdate } from '@/core/tree/lineageCompute'
 import {
   buildDescendantGenerationUpdates,
   buildLineageUpdates,
   collectDescendants
 } from '@/utils/generationUpdates'
-import type { ComputedUpdate } from '@/utils/lineageCompute'
 
 function lineageRow(
   id: string,

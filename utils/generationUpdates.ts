@@ -1,5 +1,5 @@
 import type { GenerationUpdate } from '@/connectors'
-import type { ComputedUpdate } from '@/utils/lineageCompute'
+import type { ComputedUpdate } from '@/core/tree/lineageCompute'
 
 export type { GenerationUpdate }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 
-import { filterBranch, subtreePersonIds } from '@/utils/branchExport'
+import { filterBranch, subtreePersonIds } from './branchExport'
 
 const rel = (type: string, a: string, b: string) => ({
   type,

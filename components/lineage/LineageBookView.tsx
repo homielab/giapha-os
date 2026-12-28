@@ -4,7 +4,7 @@ import PrintButton from '@/components/PrintButton'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Motif } from '@/components/ui/motif'
 import { Seal } from '@/components/ui/seal'
-import type { BookEntry, LineageBook } from '@/utils/lineageBook'
+import type { BookEntry, LineageBook } from '@/core/tree/lineageBook'
 
 import BookContents from './BookContents'
 import BookPerson, { type Translate } from './BookPerson'

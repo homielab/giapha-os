@@ -9,6 +9,7 @@ import {
   RelationshipStats
 } from '@/context/memberDetail/memberDetailShared'
 import { DescendantsSkeleton } from '@/context/memberDetail/MemberDetailSkeleton'
+import { isStoredLunarLeap } from '@/core/tree/lineageBook'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
@@ -20,7 +21,6 @@ import {
   getZodiacAnimal,
   getZodiacSign
 } from '@/utils/dateHelpers'
-import { isStoredLunarLeap } from '@/utils/lineageBook'
 
 interface MemberInfoCardsProps {
   person: Person

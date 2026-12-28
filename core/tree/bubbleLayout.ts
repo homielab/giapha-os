@@ -1,4 +1,4 @@
-import type { GraphNode } from '@/utils/bubbleGraph'
+import type { GraphNode } from './bubbleGraph'
 
 /** Horizontal gap between pinned root family units. */
 const ROOT_SPACING = 150

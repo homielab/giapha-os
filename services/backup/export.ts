@@ -1,4 +1,5 @@
 import type { Gateway } from '@/connectors'
+import { filterBranch } from '@/core/tree/branchExport'
 import {
   customEventsRepository,
   familySettingsRepository,
@@ -24,7 +25,6 @@ import {
   type GalleryTagExport,
   type PersonExport
 } from '@/utils/backupPayload'
-import { filterBranch } from '@/utils/branchExport'
 import { meritEntryFromRow } from '@/utils/hall/merit'
 
 /**

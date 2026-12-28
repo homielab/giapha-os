@@ -3,7 +3,7 @@
 import type { ZoomBehavior } from 'd3-zoom'
 import { RefObject, useEffect } from 'react'
 
-import { GraphLink, GraphNode } from '@/utils/bubbleGraph'
+import { GraphLink, GraphNode } from '@/core/tree/bubbleGraph'
 import { createBubbleTreeRenderer } from '@/utils/bubbleTreeRenderer'
 
 interface UseBubbleTreeRenderOptions {

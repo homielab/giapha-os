@@ -17,17 +17,17 @@ import FamilyTreeNodeRenderer, {
 import TreeLinesStyle from '@/components/TreeLinesStyle'
 import { EmptyState } from '@/components/ui/empty-state'
 import { useMemberListView } from '@/context/useMemberListView'
-import { Person, Relationship } from '@/core/types'
-import { usePanZoom } from '@/hooks/usePanZoom'
-import { useI18n } from '@/lib/i18n/useI18n'
-import { createCollapseStore } from '@/utils/treeCollapseStore'
 import {
   buildAdjacencyLists,
   buildNodeChildrenMap,
   computeAutoCollapsed,
   equalizeNodeHeights,
   getFilteredTreeData
-} from '@/utils/treeHelpers'
+} from '@/core/tree/treeHelpers'
+import { Person, Relationship } from '@/core/types'
+import { usePanZoom } from '@/hooks/usePanZoom'
+import { useI18n } from '@/lib/i18n/useI18n'
+import { createCollapseStore } from '@/utils/treeCollapseStore'
 
 import TreeToolbar from './TreeToolbar'
 

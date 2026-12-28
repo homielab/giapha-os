@@ -11,14 +11,14 @@ import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
 import { RefObject } from 'react'
 
 import { AVATAR_VERSION } from '@/components/DefaultAvatar'
-import { GraphLink, GraphNode } from '@/utils/bubbleGraph'
+import { GraphLink, GraphNode } from '@/core/tree/bubbleGraph'
 import {
   alphaDecayFor,
   avatarOffsets,
   fitTransform,
   pinRootNodes,
   shortNodeName
-} from '@/utils/bubbleLayout'
+} from '@/core/tree/bubbleLayout'
 
 const showAvatar = true
 

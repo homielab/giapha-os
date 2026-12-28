@@ -5,17 +5,17 @@ import { RefreshCw, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 
 import LineagePreviewTable from '@/components/lineage/LineagePreviewTable'
-import { Person, Relationship } from '@/core/types'
-import { useConnector } from '@/lib/data/ConnectorProvider'
-import { useI18n } from '@/lib/i18n/useI18n'
-import { applyGenerationUpdates } from '@/services/members'
-import { buildLineageUpdates } from '@/utils/generationUpdates'
 import {
   computeBirthOrders,
   ComputedUpdate,
   computeGenerations,
   computeInLaws
-} from '@/utils/lineageCompute'
+} from '@/core/tree/lineageCompute'
+import { Person, Relationship } from '@/core/types'
+import { useConnector } from '@/lib/data/ConnectorProvider'
+import { useI18n } from '@/lib/i18n/useI18n'
+import { applyGenerationUpdates } from '@/services/members'
+import { buildLineageUpdates } from '@/utils/generationUpdates'
 
 interface LineageManagerProps {
   persons: Person[]
