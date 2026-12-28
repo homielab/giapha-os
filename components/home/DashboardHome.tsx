@@ -1,14 +1,10 @@
 'use client'
 
 import {
-  ArrowRight,
   ArrowUpCircle,
   BarChart2,
   BookOpen,
-  Cake,
-  CalendarDays,
   Database,
-  Flower2,
   GitMerge,
   Image as ImageIcon,
   Info,
@@ -17,56 +13,26 @@ import {
   Network,
   ScrollText,
   Smartphone,
-  Star,
   Users,
   type LucideIcon
 } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
+import TodayCard from '@/components/home/TodayCard'
 import {
   UPGRADE_HREF,
   USE_APP_HREF,
   USERS_HREF
 } from '@/components/layout/dashboardLinks'
-import LoadingComponent from '@/components/layout/LoadingComponent'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { eventSources } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { getTodayLunar, vnToday } from '@/utils/dateHelpers'
-import { eventTitle } from '@/utils/eventCardLabels'
-import {
-  computeEvents,
-  eventHref,
-  filterVisibleEvents,
-  formatLunarDateLabel
-} from '@/utils/eventHelpers'
+import { vnToday } from '@/utils/dateHelpers'
+import { computeEvents, filterVisibleEvents } from '@/utils/eventHelpers'
 import { ceremonyEvents } from '@/utils/hall/ceremonies'
-import {
-  hallForAnniversary,
-  hallHref,
-  hallOfCeremonyEvent
-} from '@/utils/hall/links'
-
-/* ── Event type helpers ───────────────────────────────────────────── */
-const eventTypeConfig = {
-  birthday: {
-    icon: Cake,
-    color: 'text-accent',
-    bg: 'bg-accent-soft'
-  },
-  death_anniversary: {
-    icon: Flower2,
-    color: 'text-highlight',
-    bg: 'bg-highlight-soft'
-  },
-  custom_event: {
-    icon: Star,
-    color: 'text-success',
-    bg: 'bg-success-soft'
-  }
-}
+import { hallForAnniversary, hallHref } from '@/utils/hall/links'
 
 /**
  * The dashboard's first screen: today's date, the events of the next 30 days (loaded in
@@ -98,8 +64,6 @@ export default function DashboardHome() {
     const hall = evt.personId ? hallForAnniversary(halls, evt.personId) : null
     return hall ? [{ evt, href: hallHref(hall.id, evt.personId) }] : []
   })
-
-  const lunar = getTodayLunar(t)
 
   /* ── Feature lists ────────────────────────────────────────────── */
   const publicFeatures: Feature[] = [
@@ -192,136 +156,12 @@ export default function DashboardHome() {
 
   return (
     <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>
-      {/* ── Today's Date & Upcoming Events ─────────────────── */}
-      <section className='enter group vui-card relative mb-10 block overflow-hidden transition-colors duration-300 focus-within:border-line-strong hover:border-line-strong'>
-        <div className='relative flex flex-col items-center gap-6 p-6 sm:gap-8 sm:p-8 md:flex-row'>
-          {/* Date section */}
-          <div className='flex w-full flex-col items-center gap-4 border-line text-center md:w-[35%] md:items-start md:border-r md:pr-8 md:text-left'>
-            <div className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-fill text-ink-muted'>
-              <CalendarDays className='size-7' aria-hidden='true' />
-            </div>
-            <div className='mt-1'>
-              <p className='text-sm font-medium text-ink'>{lunar.solarStr}</p>
-              <div className='mt-3 inline-flex items-center gap-2 rounded-md bg-fill px-3 py-1.5'>
-                <span className='text-sm font-medium text-ink-muted'>
-                  {t('dashboardTodayLunar')}
-                </span>
-                <span className='text-sm font-medium text-ink'>
-                  {lunar.lunarDayStr}
-                </span>
-              </div>
-              <p className='mt-2 flex items-center justify-center gap-1 pl-1 text-sm font-medium text-ink-muted md:justify-start'>
-                {t('lunarYear', { year: lunar.lunarYear })}
-              </p>
-            </div>
-          </div>
-
-          {/* Events summary */}
-          <div className='w-full flex-1 md:w-[65%]'>
-            {!data ? (
-              <LoadingComponent />
-            ) : upcomingEvents.length > 0 ? (
-              <div className='space-y-4'>
-                <Link
-                  href='/dashboard/events'
-                  className='flex items-center justify-between after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-focus'>
-                  <span className='flex items-center gap-2.5 text-sm font-medium text-ink-muted'>
-                    <span className='relative flex size-2'>
-                      <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75'></span>
-                      <span className='relative inline-flex size-2 rounded-full bg-primary'></span>
-                    </span>
-                    {t('upcomingEvents', { count: upcomingEvents.length })}
-                  </span>
-                  <ArrowRight
-                    aria-hidden='true'
-                    className='size-5 text-line-strong transition duration-300 group-hover:text-ink-muted'
-                  />
-                </Link>
-                <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-                  {upcomingEvents.slice(0, 4).map((evt) => {
-                    const cfg = eventTypeConfig[evt.type]
-                    const Icon = cfg.icon
-                    // A ceremony opens the hall that holds it.
-                    const ceremonyHall = hallOfCeremonyEvent(
-                      halls,
-                      evt.personId
-                    )
-                    return (
-                      <Link
-                        key={`${evt.type}-${evt.personId}-${evt.nextOccurrence.getTime()}`}
-                        href={
-                          ceremonyHall
-                            ? hallHref(ceremonyHall.id)
-                            : eventHref(evt)
-                        }
-                        className='relative z-10 flex items-center gap-3.5 rounded-md bg-fill p-3 transition-colors duration-200 hover:bg-fill focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none'>
-                        <div
-                          className={`size-10 rounded-md ${cfg.bg} flex shrink-0 items-center justify-center`}>
-                          <Icon
-                            className={`size-4 ${cfg.color}`}
-                            aria-hidden='true'
-                          />
-                        </div>
-                        <div className='min-w-0 flex-1'>
-                          <span className='block truncate text-sm font-medium text-ink'>
-                            {eventTitle(evt, t)}
-                          </span>
-                          <span className='block pt-0.5 text-sm font-medium text-ink-muted'>
-                            {evt.daysUntil === 0
-                              ? t('today')
-                              : evt.daysUntil === 1
-                                ? t('tomorrow')
-                                : t('daysFromNow', {
-                                    count: evt.daysUntil
-                                  })}{' '}
-                            · {formatLunarDateLabel(evt, t)}
-                          </span>
-                        </div>
-                      </Link>
-                    )
-                  })}
-                </div>
-                {offerAtHall.length > 0 && (
-                  <ul className='relative z-10 space-y-1'>
-                    {offerAtHall.map(({ evt, href }) => (
-                      <li key={evt.personId}>
-                        <Link
-                          href={href}
-                          className='inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline'>
-                          <Landmark className='size-4' aria-hidden='true' />
-                          {eventTitle(evt, t)} · {t('hallOfferFromEvent')}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {upcomingEvents.length > 4 && (
-                  <p className='mt-2 text-center text-sm font-medium text-ink-muted sm:text-left'>
-                    {t('moreEvents', {
-                      count: upcomingEvents.length - 4
-                    })}
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div className='flex h-full flex-col items-center justify-center gap-3 py-6'>
-                <div className='rounded-lg bg-fill p-4 text-ink-muted'>
-                  <CalendarDays className='size-6' aria-hidden='true' />
-                </div>
-                <Link
-                  href='/dashboard/events'
-                  className='px-4 text-center text-sm font-medium text-ink after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-focus'>
-                  {t('noUpcomingEvents')}
-                </Link>
-                <div className='mt-1 flex items-center gap-2 text-sm font-medium text-primary'>
-                  <span>{t('viewYearEvents')}</span>
-                  <ArrowRight className='size-4' aria-hidden='true' />
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      <h1 className='sr-only'>{t('dashboard')}</h1>
+      <TodayCard
+        events={data ? upcomingEvents : null}
+        halls={halls}
+        offerAtHall={offerAtHall}
+      />
 
       {/* ── Feature Grid ──────────────────────────────────── */}
       <div className='space-y-10'>
@@ -335,9 +175,9 @@ export default function DashboardHome() {
 
         {isAdmin && (
           <section>
-            <h3 className='mb-4 font-display text-heading font-semibold text-ink'>
+            <h2 className='mb-4 font-display text-heading font-semibold text-ink'>
               {t('adminSection')}
-            </h3>
+            </h2>
             <div className={FEATURE_GRID}>
               {adminFeatures.map((feat, i) => (
                 <FeatureCard
