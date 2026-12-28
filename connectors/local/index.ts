@@ -1,6 +1,7 @@
 // connectors/local — the data source of the desktop and mobile app: a SQLite file on the device.
 import { LOCAL_USER_ID } from '@/core'
 
+import { withSamplePhotos } from '../sampleFiles'
 import type { Connector, CurrentSession } from '../types'
 import type { SqlDriver } from './driver'
 import { createLocalFiles, type FileDriver } from './files'
@@ -44,7 +45,7 @@ export function createLocalConnector(
   return {
     gateway: createLocalGateway(sql),
     queries: createLocalQueries(sql),
-    files: createLocalFiles(files),
+    files: withSamplePhotos(createLocalFiles(files)),
     procedures: createLocalProcedures(sql),
     session: { current: async () => LOCAL_SESSION },
     accounts: null,

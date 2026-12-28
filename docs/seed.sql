@@ -1,15 +1,17 @@
 -- ============================================================
 -- Seed File cho Gia Pha OS
 -- Dòng họ: VẠN (hư cấu, không đại diện cho người thật nào)
--- 4 Đời, 27 thành viên, 43 quan hệ, 3 sự kiện mẫu —
--- đủ quan hệ để test mọi tính năng (kể cả trang Sự kiện)
+-- 4 Đời, 27 thành viên, 43 quan hệ, 3 sự kiện, nhà thờ họ, lời giới thiệu
+-- và 8 ảnh mẫu — đủ để test mọi tính năng
 -- ============================================================
 -- CÁCH DÙNG
 --   • Supabase SQL Editor: dán toàn bộ file rồi Run.
 --   • psql: psql "$SUPABASE_DB_URL" -f docs/seed.sql
 -- File này KHÔNG nằm trong migration runner — chỉ chạy thủ công.
--- CẢNH BÁO: Xóa sạch persons, relationships, person_details_private
---   và custom_events hiện có. KHÔNG đụng profiles, auth, gallery.
+-- CẢNH BÁO: Xóa sạch persons, relationships, person_details_private,
+--   custom_events và ancestral_halls hiện có, thay lời giới thiệu dòng họ,
+--   gỡ thẻ thành viên khỏi mọi ảnh. KHÔNG đụng profiles, auth và ảnh của
+--   bạn trong thư viện.
 --   Toàn bộ chạy trong 1 transaction: hỏng giữa chừng thì không có
 --   gì thay đổi.
 -- ============================================================
@@ -381,6 +383,101 @@ INSERT INTO public.ancestral_halls (
   ]'::jsonb
 );
 
+-- ============================================================
+-- GIỚI THIỆU DÒNG HỌ (trang Giới thiệu, đầu Phả ký) — cần migration
+-- 20261223120000_add_family_settings.sql
+-- ============================================================
+INSERT INTO public.family_settings (id, introduction) VALUES (
+  1,
+  E'Dòng họ Vạn bắt đầu từ cụ tổ Vạn Công Gốc (1902–1975), một nông dân về khai phá đất Hà Đông rồi lập nghiệp tại đây cùng cụ bà Bình Thị Mộc. Hai cụ sinh được ba người con; đến nay họ đã có bốn đời.\n\nCon trưởng là ông Vạn Công Thuận ở lại giữ đất tổ, để lại cuốn gia phả viết tay mà trang này chép lại. Bà Vạn Thị Bình dạy học hơn ba mươi năm. Con út là ông Vạn Công Viễn vào Nam năm 1975, mở ra nhánh TP.HCM.\n\nCon cháu họ Vạn làm đủ nghề: thợ mộc, thầy giáo, thầy thuốc, kỹ sư, phi công. Dù ở đâu, hằng năm cả họ vẫn hẹn nhau về nhà thờ họ ngày giỗ tổ, mười sáu tháng Bảy âm lịch, và lễ chạp họ tháng Chạp.\n\nLời cụ tổ dặn con cháu: “Siêng làm, thương nhau, nhớ gốc.” [Nội dung hư cấu]'
+)
+ON CONFLICT (id) DO UPDATE SET introduction = EXCLUDED.introduction;
+
+-- ============================================================
+-- THƯ VIỆN ẢNH — cần migration 20261112120000_add_gallery_item_persons.sql
+-- Ảnh nằm sẵn trong app (public/samples/, nguồn và giấy phép ở CREDITS.md),
+-- không cần tải gì lên Storage. Chỉ thay ảnh mẫu, ảnh khác giữ nguyên.
+-- created_by để NULL như phần sự kiện mẫu.
+-- ============================================================
+DELETE FROM public.gallery_items WHERE image_url LIKE 'samples/%';
+INSERT INTO public.gallery_items (id, title, description, image_url, event_date, hall_id, created_by) VALUES
+(
+  '60000000-0000-0000-0000-000000000001',
+  'Gói bánh chưng Tết Bính Ngọ',
+  'Nếp, đậu, thịt đã sẵn, cả nhà quây lại gói từ sáng. Thím Lam giữ khuôn, các cháu lau lá và chẻ lạt. [Ảnh mẫu]',
+  'samples/goi-banh-chung.webp', '2026-02-14', NULL, NULL
+),
+(
+  '60000000-0000-0000-0000-000000000002',
+  'Lễ tất niên tại nhà thờ họ',
+  'Chiều cuối năm, con cháu nhánh Bắc dâng lễ mời các cụ về ăn Tết. [Ảnh mẫu]',
+  'samples/cung-tat-nien.webp', '2026-02-16', '50000000-0000-0000-0000-000000000001', NULL
+),
+(
+  '60000000-0000-0000-0000-000000000003',
+  'Mâm lễ rằm tháng Giêng',
+  'Lễ xuân đầu năm: dâng hương, mừng thọ bà Bình. [Ảnh mẫu]',
+  'samples/mam-qua-ram.webp', '2026-03-03', '50000000-0000-0000-0000-000000000001', NULL
+),
+(
+  '60000000-0000-0000-0000-000000000004',
+  'Mâm cỗ giỗ tổ',
+  'Giỗ cụ tổ Vạn Công Gốc, mười sáu tháng Bảy âm lịch. Cỗ do các cô các thím cùng nấu. [Ảnh mẫu]',
+  'samples/co-gio-to.webp', '2026-08-28', '50000000-0000-0000-0000-000000000001', NULL
+),
+(
+  '60000000-0000-0000-0000-000000000005',
+  'Đồng lúa Con Cuông, Nghệ An',
+  'Nhà bác Cẩm du xuân miền Tây xứ Nghệ, trời mưa bụi, núi mờ trong mây. [Ảnh mẫu]',
+  'samples/dong-lua.webp', '2025-02-17', NULL, NULL
+),
+(
+  '60000000-0000-0000-0000-000000000006',
+  'Bàn gỗ khảm do xưởng nhà làm',
+  'Chiếc bàn chú Mộc và cháu Kiên đóng trong ba tháng, kịp bày cỗ mùng Một Tết. [Ảnh mẫu]',
+  'samples/ban-go.webp', '2024-02-10', NULL, NULL
+),
+(
+  '60000000-0000-0000-0000-000000000007',
+  'Ruộng bậc thang Sơn La',
+  'Hào chụp trong một chuyến phượt Tây Bắc, đúng mùa nước đổ. [Ảnh mẫu]',
+  'samples/ruong-bac-thang.webp', '2023-05-20', NULL, NULL
+),
+(
+  '60000000-0000-0000-0000-000000000008',
+  'Nhánh Nam thăm đình Bình Thủy, Cần Thơ',
+  'Ông Viễn đưa các cháu về miền Tây dịp nghỉ lễ, ghé thăm ngôi đình cổ. [Ảnh mẫu]',
+  'samples/dinh-binh-thuy.webp', '2022-04-30', NULL, NULL
+);
+
+-- Thành viên được gắn thẻ trong ảnh
+INSERT INTO public.gallery_item_persons (gallery_item_id, person_id) VALUES
+('60000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000002'),
+('60000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000006'),
+('60000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000007'),
+('60000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000008'),
+('60000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000001'),
+('60000000-0000-0000-0000-000000000002', '40000000-0000-0000-0000-000000000001'),
+('60000000-0000-0000-0000-000000000002', '40000000-0000-0000-0000-000000000002'),
+('60000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-000000000003'),
+('60000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000005'),
+('60000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000001'),
+('60000000-0000-0000-0000-000000000004', '30000000-0000-0000-0000-000000000001'),
+('60000000-0000-0000-0000-000000000004', '30000000-0000-0000-0000-000000000003'),
+('60000000-0000-0000-0000-000000000004', '30000000-0000-0000-0000-000000000006'),
+('60000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000003'),
+('60000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000004'),
+('60000000-0000-0000-0000-000000000005', '40000000-0000-0000-0000-000000000005'),
+('60000000-0000-0000-0000-000000000006', '30000000-0000-0000-0000-000000000005'),
+('60000000-0000-0000-0000-000000000006', '40000000-0000-0000-0000-000000000007'),
+('60000000-0000-0000-0000-000000000007', '40000000-0000-0000-0000-000000000006'),
+('60000000-0000-0000-0000-000000000008', '20000000-0000-0000-0000-000000000004'),
+('60000000-0000-0000-0000-000000000008', '20000000-0000-0000-0000-000000000005'),
+('60000000-0000-0000-0000-000000000008', '30000000-0000-0000-0000-000000000008'),
+('60000000-0000-0000-0000-000000000008', '30000000-0000-0000-0000-000000000009'),
+('60000000-0000-0000-0000-000000000008', '40000000-0000-0000-0000-000000000010'),
+('60000000-0000-0000-0000-000000000008', '40000000-0000-0000-0000-000000000011');
+
 COMMIT;
 
 -- ============================================================
@@ -395,11 +492,16 @@ SELECT 'person_details_private', COUNT(*), 10 FROM public.person_details_private
 UNION ALL
 SELECT 'custom_events', COUNT(*), 3 FROM public.custom_events
 UNION ALL
-SELECT 'ancestral_halls', COUNT(*), 1 FROM public.ancestral_halls;
+SELECT 'ancestral_halls', COUNT(*), 1 FROM public.ancestral_halls
+UNION ALL
+SELECT 'gallery_items (ảnh mẫu)', COUNT(*), 8 FROM public.gallery_items
+ WHERE image_url LIKE 'samples/%'
+UNION ALL
+SELECT 'gallery_item_persons', COUNT(*), 25 FROM public.gallery_item_persons;
 
 -- ============================================================
 -- END OF SEED
--- Dòng họ Vạn (hư cấu): 4 đời, 27 thành viên, 43 quan hệ, 3 sự kiện, 1 nhà thờ họ
+-- Dòng họ Vạn (hư cấu): 4 đời, 27 thành viên, 43 quan hệ, 3 sự kiện, 1 nhà thờ họ, 8 ảnh
 -- Nhánh Bắc (Hà Nội) + Nhánh Nam (TP.HCM)
 -- Tất cả nhân vật, tên, số điện thoại đều là HƯ CẤU
 -- ============================================================

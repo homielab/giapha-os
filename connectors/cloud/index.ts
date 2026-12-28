@@ -1,6 +1,7 @@
 // connectors/cloud — the data source of the self-hosted web version: Supabase.
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { withSamplePhotos } from '../sampleFiles'
 import type { Connector } from '../types'
 import { createCloudAccounts } from './accounts'
 import { createCloudFiles } from './files'
@@ -29,7 +30,7 @@ export function createCloudConnector(
   return {
     gateway: createCloudGateway(client),
     queries: createCloudQueries(client),
-    files: createCloudFiles(client, Date.now, scope),
+    files: withSamplePhotos(createCloudFiles(client, Date.now, scope)),
     procedures: createCloudProcedures(client),
     session: createCloudSession(client),
     accounts: createCloudAccounts(client),
