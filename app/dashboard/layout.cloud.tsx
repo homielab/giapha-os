@@ -11,7 +11,7 @@ import { UserProvider } from '@/components/layout/UserProvider'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { CloudConnectorProvider } from '@/connectors/cloud/CloudConnectorProvider'
 import { getProfile, getUser } from '@/connectors/cloud/serverSession'
-import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
+import { AppConfigProvider, WEB_FEATURES } from '@/lib/data/AppConfigProvider'
 import { getServerTranslations } from '@/lib/i18n/server'
 
 export default async function DashboardLayout({
@@ -96,10 +96,7 @@ export default async function DashboardLayout({
         siteName: config.siteName,
         shortName: config.shortName,
         locale,
-        upgradePage: true,
-        backupReminder: false,
-        treesPage: false,
-        useAppPage: true,
+        ...WEB_FEATURES,
         session: {
           userId: user.id,
           isAdmin,

@@ -6,7 +6,8 @@ import { Table } from '@/components/ui/table'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
 
-const PRIVACY_URL = 'https://github.com/homielab/giapha-os/blob/main/PRIVACY.md'
+export const PRIVACY_URL =
+  'https://github.com/homielab/giapha-os/blob/main/PRIVACY.md'
 
 /** One row per difference: the topic, then the same key with `Local` and `Cloud`. */
 const ROWS = [
@@ -18,7 +19,7 @@ const ROWS = [
   'compareBackup'
 ] as const satisfies readonly TranslationKey[]
 
-const PROMISES = [
+export const PROMISES = [
   'promiseNoSending',
   'promiseNoTracking',
   'promiseNetwork',

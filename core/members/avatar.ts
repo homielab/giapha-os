@@ -60,15 +60,21 @@ export const NO_SIGNED_AVATAR_URLS: SignedAvatarUrls = {
  * Picks the pre-signed URL for an avatar while it is still valid, otherwise
  * the authenticated `/api/avatar` route (photos changed after the page loaded,
  * pages without signed URLs, or a tab left open past the expiry).
+ *
+ * `route: false` where no server answers `/api/avatar` (the app): the address the
+ * data source gave is used as it is, and a photo without one has no URL, so the
+ * placeholder shows instead of a request that cannot succeed.
  */
 export function resolveAvatarUrl(
   value: string | null | undefined,
   signed: SignedAvatarUrls,
-  now = Date.now()
+  now = Date.now(),
+  route = true
 ) {
   const path = getAvatarStoragePath(value)
   if (!path) return null
   const url = signed.urls[path]
+  if (!route) return url ?? null
   if (url && now < signed.expiresAt - SIGNED_URL_EXPIRY_MARGIN_MS) return url
   return getAvatarUrl(path)
 }

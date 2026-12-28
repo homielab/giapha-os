@@ -30,12 +30,53 @@ export interface AppConfig {
    * it and this site's address. The app has no use for it.
    */
   useAppPage: boolean
+  /**
+   * People sign in to the data source: there is a sign-out button and a page to manage
+   * users. A family tree on the device has one fixed user and neither of them.
+   */
+  accounts: boolean
+  /**
+   * The web's server hands out a member's photo at `/api/avatar` when the page holds no
+   * address for it. The app has no server: a photo without an address shows the placeholder.
+   */
+  avatarRoute: boolean
   session: {
     userId: string
     isAdmin: boolean
     /** Editors and admins change the family tree. */
     isEditor: boolean
   }
+}
+
+/** What differs between the web and the app, apart from who is using it. */
+export type AppFeatures = Pick<
+  AppConfig,
+  | 'upgradePage'
+  | 'backupReminder'
+  | 'treesPage'
+  | 'useAppPage'
+  | 'accounts'
+  | 'avatarRoute'
+>
+
+/** The web: a family's own server, with accounts. */
+export const WEB_FEATURES: AppFeatures = {
+  upgradePage: true,
+  backupReminder: false,
+  treesPage: false,
+  useAppPage: true,
+  accounts: true,
+  avatarRoute: true
+}
+
+/** The app with a family tree on the device. */
+export const LOCAL_APP_FEATURES: AppFeatures = {
+  upgradePage: false,
+  backupReminder: true,
+  treesPage: true,
+  useAppPage: false,
+  accounts: false,
+  avatarRoute: false
 }
 
 const AppConfigContext = createContext<AppConfig | null>(null)
@@ -62,4 +103,12 @@ export function useAppConfig(): AppConfig {
   const config = useContext(AppConfigContext)
   if (!config) throw new Error('No AppConfigProvider above this component')
   return config
+}
+
+/**
+ * Whether a photo may be asked from `/api/avatar`. Yes where no provider is mounted: only
+ * the web has pages outside the dashboard.
+ */
+export function useAvatarRoute(): boolean {
+  return useContext(AppConfigContext)?.avatarRoute ?? true
 }

@@ -64,7 +64,7 @@ export default function MemberSearchDialog({
 }) {
   const { t } = useI18n()
   const { isAdmin } = useUser()
-  const { upgradePage } = useAppConfig()
+  const config = useAppConfig()
   const { gateway } = useConnector()
   const router = useRouter()
   const [query, setQuery] = useState('')
@@ -113,7 +113,7 @@ export default function MemberSearchDialog({
   if (typed) {
     const q = normalizeSearchText(typed)
     const pages = (
-      isAdmin ? [...SEARCH_LINKS, ...adminLinks({ upgradePage })] : SEARCH_LINKS
+      isAdmin ? [...SEARCH_LINKS, ...adminLinks(config)] : SEARCH_LINKS
     ).filter((link) =>
       ` ${normalizeSearchText(t(link.labelKey))}`.includes(` ${q}`)
     )

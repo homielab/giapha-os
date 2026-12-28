@@ -31,6 +31,10 @@ export default function MemberAvatarField({
 }: MemberAvatarFieldProps) {
   const avatarUrl = useAvatarUrl()
   const { t } = useI18n()
+  // null: no photo, or one that has no address (yet).
+  const src = avatarPreview?.startsWith('blob:')
+    ? avatarPreview
+    : avatarUrl(avatarPreview)
 
   const handleFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
@@ -65,15 +69,11 @@ export default function MemberAvatarField({
       </label>
       <div className='flex flex-col items-start gap-5 rounded-lg border border-line bg-fill p-4 sm:flex-row sm:items-center'>
         <div
-          className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-raised text-sm font-medium sm:h-24 sm:w-24 ${!avatarPreview ? (gender === 'male' ? 'bg-info text-canvas' : gender === 'female' ? 'bg-highlight text-canvas' : 'bg-raised text-ink-muted') : ''}`}>
-          {avatarPreview ? (
+          className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-raised text-sm font-medium sm:h-24 sm:w-24 ${!src ? (gender === 'male' ? 'bg-info text-canvas' : gender === 'female' ? 'bg-highlight text-canvas' : 'bg-raised text-ink-muted') : ''}`}>
+          {src ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={
-                avatarPreview.startsWith('blob:')
-                  ? avatarPreview
-                  : avatarUrl(avatarPreview) || undefined
-              }
+              src={src}
               alt={t('avatar')}
               className='h-full w-full object-cover'
             />

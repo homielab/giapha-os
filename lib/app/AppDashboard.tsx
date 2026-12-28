@@ -7,7 +7,11 @@ import BackupNotice from '@/components/data/BackupNotice'
 import DashboardFrame from '@/components/layout/DashboardFrame'
 import LoadingComponent from '@/components/layout/LoadingComponent'
 import { UserProvider } from '@/components/layout/UserProvider'
-import { AppConfigProvider, type AppConfig } from '@/lib/data/AppConfigProvider'
+import {
+  AppConfigProvider,
+  LOCAL_APP_FEATURES,
+  type AppConfig
+} from '@/lib/data/AppConfigProvider'
 import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -62,10 +66,7 @@ export default function AppDashboard({
       siteName,
       shortName,
       locale,
-      upgradePage: false,
-      backupReminder: true,
-      treesPage: true,
-      useAppPage: false,
+      ...LOCAL_APP_FEATURES,
       session: {
         userId: user.id,
         isAdmin,

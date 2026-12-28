@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
 import MemberAvatarField from '@/components/member/MemberAvatarField'
+import MemberAvatarUrl from '@/components/member/MemberAvatarUrl'
 import MemberDeathFields from '@/components/member/MemberDeathFields'
 import MemberFormFooter from '@/components/member/MemberFormFooter'
 import { formSectionVariants } from '@/components/member/memberFormStyles'
@@ -292,16 +293,18 @@ export default function MemberForm({
             onNoteChange={setNote}
           />
 
-          <MemberAvatarField
-            avatarPreview={avatarPreview}
-            gender={gender}
-            fullName={fullName}
-            processingAvatar={processingAvatar}
-            onProcessingChange={setProcessingAvatar}
-            onFileSelected={handleAvatarSelected}
-            onRemove={handleAvatarRemove}
-            onError={setError}
-          />
+          <MemberAvatarUrl avatar={initialData?.avatar_url}>
+            <MemberAvatarField
+              avatarPreview={avatarPreview}
+              gender={gender}
+              fullName={fullName}
+              processingAvatar={processingAvatar}
+              onProcessingChange={setProcessingAvatar}
+              onFileSelected={handleAvatarSelected}
+              onRemove={handleAvatarRemove}
+              onError={setError}
+            />
+          </MemberAvatarUrl>
 
           <MemberDeathFields
             isDeceased={isDeceased}

@@ -42,22 +42,29 @@ export const UPGRADE_HREF = '/dashboard/upgrade'
 /** The web's page about the app; `useAppPage` of `useAppConfig()` says whether it exists. */
 export const USE_APP_HREF = '/dashboard/app'
 
+/** The page to manage users; `accounts` of `useAppConfig()` says whether it is offered. */
+export const USERS_HREF = '/dashboard/users'
+
 const ADMIN_LINKS: DashboardLink[] = [
-  { href: '/dashboard/users', icon: Users, labelKey: 'manageUsers' },
+  { href: USERS_HREF, icon: Users, labelKey: 'manageUsers' },
   { href: '/dashboard/lineage', icon: ListOrdered, labelKey: 'lineageOrder' },
   { href: '/dashboard/data', icon: Database, labelKey: 'backupRestore' },
   { href: UPGRADE_HREF, icon: ArrowUpCircle, labelKey: 'upgrade' }
 ]
 
-/** Account menu, for admins; `upgradePage` comes from `useAppConfig()`. */
+/** Account menu, for admins; pass `useAppConfig()`. */
 export function adminLinks({
-  upgradePage
+  upgradePage,
+  accounts
 }: {
   upgradePage: boolean
+  accounts: boolean
 }): DashboardLink[] {
-  return upgradePage
-    ? ADMIN_LINKS
-    : ADMIN_LINKS.filter((link) => link.href !== UPGRADE_HREF)
+  return ADMIN_LINKS.filter(
+    (link) =>
+      (upgradePage || link.href !== UPGRADE_HREF) &&
+      (accounts || link.href !== USERS_HREF)
+  )
 }
 
 /** Pages the search offers: the menu plus the ones reached from the dashboard. */

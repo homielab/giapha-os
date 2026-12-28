@@ -4,6 +4,7 @@ import { m } from 'framer-motion'
 import { ArrowLeft, Info, Mail, ShieldAlert } from 'lucide-react'
 import Link from 'next/link'
 
+import AboutPrivacy from '@/components/home/AboutPrivacy'
 import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import TwoWays from '@/components/sources/TwoWays'
@@ -12,11 +13,14 @@ import { useI18n } from '@/lib/i18n/useI18n'
 
 interface AboutContentProps {
   siteName: string
-  /** The web explains the app and links to it; the app's own start screen does that. */
-  twoWays: boolean
+  /**
+   * The app says where its data is and has its start screen for the rest; the web says it
+   * is self-hosted, explains the app and links to it.
+   */
+  inApp: boolean
 }
 
-export default function AboutContent({ siteName, twoWays }: AboutContentProps) {
+export default function AboutContent({ siteName, inApp }: AboutContentProps) {
   const { t } = useI18n()
 
   return (
@@ -67,38 +71,7 @@ export default function AboutContent({ siteName, twoWays }: AboutContentProps) {
                 </h2>
               </div>
 
-              <div className='rounded-lg bg-fill p-6 text-sm leading-relaxed'>
-                <p className='mb-4 inline-block rounded-md bg-raised px-3 py-2 font-medium text-ink'>
-                  {t('sourceOnly')}
-                </p>
-
-                <ul className='list-disc space-y-4 pl-5 text-ink-muted'>
-                  <li>
-                    <strong className='font-medium text-ink'>
-                      {t('selfHostedTitle')}
-                    </strong>{' '}
-                    {t('selfHostedText')}
-                  </li>
-                  <li>
-                    <strong className='font-medium text-ink'>
-                      {t('noDataTitle')}
-                    </strong>{' '}
-                    {t('noDataText')}
-                  </li>
-                  <li>
-                    <strong className='font-medium text-ink'>
-                      {t('dataControlTitle')}
-                    </strong>{' '}
-                    {t('dataControlText')}
-                  </li>
-                  <li>
-                    <strong className='font-medium text-ink'>
-                      {t('demoTitle')}
-                    </strong>{' '}
-                    {t('demoText')}
-                  </li>
-                </ul>
-              </div>
+              <AboutPrivacy inApp={inApp} />
 
               <div className='mt-8 mb-4 flex items-center gap-3 border-t border-line pt-8'>
                 <div className='rounded-md bg-info-soft p-2.5 text-info'>
@@ -120,7 +93,7 @@ export default function AboutContent({ siteName, twoWays }: AboutContentProps) {
               </p>
             </div>
           </div>
-          {twoWays && <TwoWays />}
+          {!inApp && <TwoWays />}
         </m.div>
       </div>
       <Footer className='relative z-10' />

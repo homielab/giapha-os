@@ -117,7 +117,7 @@ export default function HeaderMenu() {
                   {t('myTreesTitle')}
                 </Link>
               )}
-              <LogoutButton />
+              {config.accounts && <LogoutButton />}
             </div>
           </m.div>
         )}

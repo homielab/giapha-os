@@ -57,6 +57,17 @@ describe('resolveAvatarUrl', () => {
     )
   })
 
+  test('never names /api/avatar where no server answers it', () => {
+    expect(resolveAvatarUrl('p9 new.png', signed, 0, false)).toBeNull()
+    expect(
+      resolveAvatarUrl('p1_an.jpg', NO_SIGNED_AVATAR_URLS, 0, false)
+    ).toBeNull()
+    // The data source's own address is kept, whatever its age.
+    expect(resolveAvatarUrl('p1_an.jpg', signed, 6 * 60 * 1000, false)).toBe(
+      'https://abc.supabase.co/signed/p1'
+    )
+  })
+
   test('returns null when there is no usable avatar', () => {
     expect(resolveAvatarUrl(null, signed)).toBeNull()
     expect(resolveAvatarUrl('https://evil.example/a.png', signed)).toBeNull()

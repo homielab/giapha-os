@@ -68,6 +68,8 @@ export const appMessages = {
     promiseExport:
       'Lúc nào bạn cũng lấy được toàn bộ dữ liệu ra: bản sao lưu đầy đủ kèm ảnh, GEDCOM hoặc CSV.',
     promiseLink: 'Đọc cam kết về quyền riêng tư',
+    aboutLocalData:
+      'Gia phả tạo trên máy này (thành viên, ảnh và mọi dữ liệu khác) nằm trong một thư mục trên chính máy của bạn. Tác giả dự án không nhận và không xem được dữ liệu đó.',
     twoWaysTitle: 'Hai cách dùng: app và web',
     twoWaysText:
       'Bản web là gia phả dùng chung của cả dòng họ: dữ liệu nằm trên máy chủ do dòng họ tự cài đặt, mỗi người một tài khoản. App (cho máy tính và điện thoại) giữ gia phả ngay trên máy của bạn, không cần tài khoản hay Internet.',
@@ -162,6 +164,8 @@ export const appMessages = {
     promiseExport:
       'You can take all your data out at any time: a full backup with photos, GEDCOM or CSV.',
     promiseLink: 'Read the privacy promise',
+    aboutLocalData:
+      'A family tree created on this device (members, photos and everything else) lives in a folder on your own device. The author of the project never receives it and cannot read it.',
     twoWaysTitle: 'Two ways to use it: the app and the web',
     twoWaysText:
       "The web version is a family's shared tree: the data is on a server the family set up itself, and each person has an account. The app (for desktop and mobile) keeps a family tree on your own device, with no account and no Internet.",

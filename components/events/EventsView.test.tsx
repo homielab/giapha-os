@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 
 import EventsView from '@/components/events/EventsView'
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
-import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
+import { AppConfigProvider, WEB_FEATURES } from '@/lib/data/AppConfigProvider'
 import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
@@ -28,10 +28,7 @@ const page = (
         siteName: 'Họ Vạn',
         shortName: 'Vạn',
         locale: 'vi',
-        upgradePage: true,
-        backupReminder: false,
-        treesPage: false,
-        useAppPage: true,
+        ...WEB_FEATURES,
         session: { userId: 'u1', isAdmin: false, isEditor: false }
       }}>
       <EventsView />

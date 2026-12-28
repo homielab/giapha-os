@@ -24,7 +24,11 @@ import {
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
-import { UPGRADE_HREF, USE_APP_HREF } from '@/components/layout/dashboardLinks'
+import {
+  UPGRADE_HREF,
+  USE_APP_HREF,
+  USERS_HREF
+} from '@/components/layout/dashboardLinks'
 import LoadingComponent from '@/components/layout/LoadingComponent'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
@@ -70,7 +74,7 @@ const eventTypeConfig = {
  */
 export default function DashboardHome() {
   const { t } = useI18n()
-  const { session, upgradePage, useAppPage } = useAppConfig()
+  const { session, upgradePage, useAppPage, accounts } = useAppConfig()
   const { isAdmin } = session
   const { data, error } = useData(eventSources)
   // The route's error screen; its "try again" starts a fresh load.
@@ -160,7 +164,7 @@ export default function DashboardHome() {
       title: t('manageUsers'),
       description: t('manageUsersDescription'),
       icon: Users,
-      href: '/dashboard/users'
+      href: USERS_HREF
     },
     {
       title: t('lineageOrder'),
@@ -180,7 +184,11 @@ export default function DashboardHome() {
       icon: ArrowUpCircle,
       href: UPGRADE_HREF
     }
-  ].filter((feature: Feature) => upgradePage || feature.href !== UPGRADE_HREF)
+  ].filter(
+    (feature: Feature) =>
+      (upgradePage || feature.href !== UPGRADE_HREF) &&
+      (accounts || feature.href !== USERS_HREF)
+  )
 
   return (
     <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>
