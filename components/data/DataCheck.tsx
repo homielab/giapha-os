@@ -4,7 +4,7 @@ import { ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 
-import DataCard from '@/components/data/DataCard'
+import { DataRow } from '@/components/data/DataTool'
 import ImportStatusMessage from '@/components/data/ImportStatusMessage'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import type { TranslationKey } from '@/lib/i18n/messages'
@@ -118,19 +118,27 @@ export default function DataCheck() {
     : 0
 
   return (
-    <DataCard
-      icon={<ShieldCheck className='size-6' />}
+    <DataRow
+      icon={ShieldCheck}
       title={t('dataCheckTitle')}
       description={t('dataCheckDescription')}
-      accent='primary'>
-      <button
-        onClick={handleRun}
-        disabled={isRunning}
-        className='vui-btn w-full sm:w-auto'
-        data-variant='secondary'>
-        {isRunning ? t('dataCheckRunning') : t('dataCheckRun')}
-      </button>
-
+      details={[
+        t('dataCheckDetailDates'),
+        t('dataCheckDetailRelationships'),
+        t('dataCheckDetailMissing'),
+        t('dataCheckDetailViewOnly')
+      ]}
+      action={
+        <button
+          type='button'
+          onClick={handleRun}
+          disabled={isRunning}
+          aria-label={isRunning ? undefined : t('dataCheckRun')}
+          className='vui-btn'
+          data-variant='secondary'>
+          {isRunning ? t('dataCheckRunning') : t('dataToolCheck')}
+        </button>
+      }>
       {error && (
         <div className='mt-4'>
           <ImportStatusMessage status={{ type: 'error', message: error }} />
@@ -154,9 +162,9 @@ export default function DataCheck() {
                     <section
                       key={kind}
                       className='overflow-hidden rounded-lg border border-line'>
-                      <h3 className='border-b border-line bg-fill px-4 py-2 text-sm font-medium text-ink'>
+                      <h4 className='border-b border-line bg-fill px-4 py-2 text-sm font-medium text-ink'>
                         {t(KIND_TITLES[kind])} ({result.counts[kind]})
-                      </h3>
+                      </h4>
                       <ul className='divide-y divide-line text-sm'>
                         {items.map((f, i) => (
                           <li
@@ -196,6 +204,6 @@ export default function DataCheck() {
           )}
         </div>
       )}
-    </DataCard>
+    </DataRow>
   )
 }

@@ -5,7 +5,7 @@ import { Download, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 
 import { displayDay } from '@/components/data/BackupNotice'
-import DataCard from '@/components/data/DataCard'
+import { DataCard } from '@/components/data/DataTool'
 import ExportActions, {
   type ExportFormat
 } from '@/components/data/ExportActions'
@@ -52,8 +52,6 @@ import { formatIsoDay } from '@/utils/dateHelpers'
 import { requestDuplicateScan } from '@/utils/duplicateScanTrigger'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 import { saveFile } from '@/utils/saveFile'
-
-import PersonSelector from '../member/PersonSelector'
 
 const CSV_PROBLEM_MESSAGES = {
   tooFewFields: 'csvTooFewFields',
@@ -439,50 +437,31 @@ export default function DataImportExport() {
   return (
     <div className='space-y-6'>
       <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-        {/* Export Card */}
         <DataCard
-          icon={<Download className='size-6' />}
+          icon={Download}
           title={t('backupData')}
-          description={
-            <>
-              {t('backupDataDescription')}
-              <span className='mt-1 block text-sm text-ink-muted'>
-                {t('backupPhotosNote')}
-              </span>
-            </>
-          }
-          accent='primary'>
+          description={t('backupDataDescription')}
+          details={[
+            t('backupDetailFull'),
+            t('backupDetailNoPhotos'),
+            t('backupDetailBranch'),
+            t('backupDetailIncense')
+          ]}>
+          <ExportActions
+            isExporting={isExporting}
+            onExport={(format) => handleExport(format)}
+            persons={persons}
+            personsError={personsError}
+            rootId={exportRootId}
+            onRootChange={setExportRootId}
+          />
           {backupReminder && (
-            <p className='mb-4 text-sm text-ink-muted'>
+            <p className='mt-2 text-sm text-ink-muted'>
               {lastBackup
                 ? t('lastBackupOnDevice', { date: displayDay(lastBackup) })
                 : t('lastBackupNone')}
             </p>
           )}
-          <div className='mb-4'>
-            {personsError ? (
-              <div role='alert' className='vui-alert' data-tone='danger'>
-                <p className='vui-alert-text text-sm'>
-                  {t('exportPersonsLoadError', { error: personsError })}
-                </p>
-              </div>
-            ) : (
-              <PersonSelector
-                persons={persons}
-                selectedId={exportRootId}
-                onSelect={setExportRootId}
-                label={t('exportRoot')}
-                className='w-full sm:w-80'
-                showAllOption={true}
-                allOptionLabel={t('allData')}
-              />
-            )}
-          </div>
-
-          <ExportActions
-            isExporting={isExporting}
-            onExport={(format) => handleExport(format)}
-          />
 
           {isExporting && photoProgress && photoProgress.total > 0 ? (
             <p role='status' className='mt-3 text-sm text-ink-muted'>
@@ -510,19 +489,11 @@ export default function DataImportExport() {
           </AnimatePresence>
         </DataCard>
 
-        {/* Import Card */}
         <DataCard
-          icon={<Upload className='size-6' />}
+          icon={Upload}
           title={t('restoreData')}
-          description={
-            <>
-              {t('restoreDataDescription')}{' '}
-              <span className='font-medium text-danger'>
-                {t('restoreWarning')}
-              </span>
-            </>
-          }
-          accent='danger'>
+          description={t('restoreDataDescription')}
+          details={[t('restoreDetailFiles'), t('restoreDetailModes')]}>
           <input
             type='file'
             accept='.json,.ged,.zip,.csv'
@@ -531,6 +502,7 @@ export default function DataImportExport() {
             onChange={handleFileChange}
           />
           <button
+            type='button'
             onClick={() => fileInputRef.current?.click()}
             disabled={isImporting || isReadingFile}
             className='vui-btn w-full'

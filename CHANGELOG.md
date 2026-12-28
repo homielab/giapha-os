@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Home page: today's date is a small calendar leaf, and the card stays short when no events are coming up, so everything else is closer at hand.
 - Member list: easier to read, with couples on one card, small headings for each family, and many more people on one screen.
 - Member list on phones: search, filter and add now share one row, and the four views show their names.
+- Backup & restore page: one short line per tool, one main button for the full backup with photos, and everything else a press away. Choosing a single branch now says clearly that it is not a full backup.
 - Login page: tidier, with one clear Log in button, no notice about sign-in methods your site doesn't use, and error messages you can select and copy.
 - A member's page on phones: the buttons fit on one row, with Print and Delete tucked into a "⋯" menu, away from a hurried thumb.
 - Lineage order: numbering a family again by birth date is now a choice of its own, off until you turn it on.

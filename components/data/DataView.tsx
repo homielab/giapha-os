@@ -20,10 +20,20 @@ export default function DataView() {
     )
   return (
     <div className='space-y-6'>
-      <DataImportExport />
-      <LunarRecompute />
-      <DuplicateScan />
-      <DataCheck />
+      <section>
+        <h2 className={GROUP_TITLE}>{t('dataGroupBackup')}</h2>
+        <DataImportExport />
+      </section>
+      <section>
+        <h2 className={GROUP_TITLE}>{t('dataCheckTitle')}</h2>
+        <div className='vui-card divide-y divide-line'>
+          <DataCheck />
+          <DuplicateScan />
+          <LunarRecompute />
+        </div>
+      </section>
     </div>
   )
 }
+
+const GROUP_TITLE = 'mb-3 font-display text-heading font-semibold text-ink'

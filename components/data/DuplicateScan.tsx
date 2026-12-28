@@ -4,7 +4,7 @@ import { CopyCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
-import DataCard from '@/components/data/DataCard'
+import { DataRow } from '@/components/data/DataTool'
 import ImportStatusMessage from '@/components/data/ImportStatusMessage'
 import MergePersonsModal from '@/components/member/MergePersonsModal'
 import { Table } from '@/components/ui/table'
@@ -79,21 +79,23 @@ export default function DuplicateScan() {
     `${birth ?? '?'} – ${death ?? ''}`.trim()
 
   return (
-    <DataCard
-      icon={<CopyCheck className='size-6' />}
+    <DataRow
+      icon={CopyCheck}
       title={t('duplicateScanTitle')}
       description={t('duplicateScanDescription')}
-      accent='primary'>
-      <button
-        type='button'
-        ref={scanButtonRef}
-        onClick={handleScan}
-        disabled={isScanning}
-        className='vui-btn w-full sm:w-auto'
-        data-variant='secondary'>
-        {isScanning ? t('duplicateScanScanning') : t('duplicateScanRun')}
-      </button>
-
+      details={[t('duplicateScanDetailRule'), t('duplicateScanDetailViewOnly')]}
+      action={
+        <button
+          type='button'
+          ref={scanButtonRef}
+          onClick={handleScan}
+          disabled={isScanning}
+          aria-label={isScanning ? undefined : t('duplicateScanRun')}
+          className='vui-btn'
+          data-variant='secondary'>
+          {isScanning ? t('duplicateScanScanning') : t('dataToolScan')}
+        </button>
+      }>
       {error && (
         <div className='mt-4'>
           <ImportStatusMessage status={{ type: 'error', message: error }} />
@@ -199,6 +201,6 @@ export default function DuplicateScan() {
           onCancel={() => setMergingIds(null)}
         />
       )}
-    </DataCard>
+    </DataRow>
   )
 }

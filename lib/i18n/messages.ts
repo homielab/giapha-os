@@ -849,16 +849,46 @@ export const messages = {
     yearsSince: '{count} năm',
     yearsSince_one: '{count} năm',
     backupTitle: 'Sao lưu & Phục hồi',
-    backupDescription:
-      'Quản lý dữ liệu an toàn. Bạn có thể tải xuống bản sao lưu để lưu trữ hoặc phục hồi lại dữ liệu từ file đã lưu. Tính năng này chỉ dành cho Quản trị viên.',
+    backupDescription: 'Chỉ quản trị viên dùng được trang này.',
+    dataGroupBackup: 'Sao lưu & phục hồi',
+    dataDetails: 'Chi tiết',
+    dataToolCheck: 'Kiểm tra',
+    dataToolScan: 'Quét',
+    backupDetailFull:
+      'Bản đầy đủ (Zip) có toàn bộ dữ liệu, ảnh đại diện và thư viện ảnh, dùng để phục hồi hoặc chuyển sang nơi khác.',
+    backupDetailNoPhotos: 'File JSON, CSV và GEDCOM không chứa ảnh.',
+    backupDetailBranch:
+      'Chỉ cần một nhánh: chọn người đứng đầu nhánh trong "Tuỳ chọn khác".',
+    backupDetailIncense: 'Sổ dâng hương không nằm trong bản sao lưu nào.',
+    exportOptions: 'Tuỳ chọn khác',
+    exportBranch: 'Chỉ xuất một nhánh',
+    exportBranchChosen:
+      'Chỉ xuất nhánh của {name}, không phải toàn bộ gia phả.',
+    exportBranchZip: 'Tải nhánh này kèm ảnh (Zip)',
+    exportWholeTree: 'Xuất toàn bộ',
+    restoreDetailFiles: 'Nhận file .zip kèm ảnh, .json, .ged hoặc .zip CSV.',
+    restoreDetailModes:
+      'Sau khi chọn file, bạn chọn thay toàn bộ cây hoặc thêm nhánh trong file vào cây hiện tại.',
+    dataCheckDetailDates:
+      'Ngày tháng: mất trước khi sinh; con sinh sau khi mẹ mất, hoặc hơn 10 tháng sau khi cha mất; ngày trong tương lai; tuổi trên 120; cha/mẹ hơn con dưới 12 hoặc trên 70 tuổi (khi có đủ năm sinh, bỏ qua con nuôi); vợ chồng mà một người mất trước khi người kia sinh.',
+    dataCheckDetailRelationships:
+      'Quan hệ: bị lặp; quá nhiều cha mẹ ruột; vợ chồng là cha mẹ – con hoặc anh chị em (chung cha hoặc mẹ ruột); vòng cha–con (vừa là tổ tiên vừa là con cháu của chính mình); nối với chính mình; trùng "con thứ" hoặc ngược năm sinh (chỉ so các con cùng cha cùng mẹ).',
+    dataCheckDetailMissing:
+      'Còn thiếu: năm sinh; năm mất của người đã mất; giới tính.',
+    dataCheckDetailViewOnly:
+      'Hay gặp ở dữ liệu nhập từ GEDCOM hoặc CSV. Chỉ để xem, không có gì bị sửa: mở từng hồ sơ để sửa.',
+    duplicateScanDetailRule:
+      'Cùng tên (không phân biệt dấu) và cùng năm sinh, hoặc cùng tên và cùng cha/mẹ.',
+    duplicateScanDetailViewOnly:
+      'Quét xong không có gì bị sửa hay xoá: bạn mở từng hồ sơ để sửa, xoá, hoặc bấm gộp.',
+    lunarRecomputeDetailWhy:
+      'Bản cũ tính theo lịch Trung Quốc, có năm lệch một ngày hoặc một tháng so với âm lịch Việt Nam.',
+    lunarRecomputeDetailHow:
+      'Công cụ so ngày đang lưu với ngày tính lại từ ngày mất dương lịch, và chỉ sửa những dòng bạn chọn.',
     backupData: 'Sao lưu dữ liệu',
-    backupDataDescription:
-      'Bản đầy đủ (Zip) chứa toàn bộ dữ liệu cùng ảnh đại diện và thư viện ảnh, dùng để phục hồi hoặc chuyển sang nơi khác. Cũng có thể tải riêng JSON, GEDCOM hoặc CSV (Zip). Chọn một điểm gốc bên dưới để chỉ sao lưu nhánh gia đình đó, hoặc chọn "Toàn bộ" để xuất toàn bộ cây.',
-    backupPhotosNote:
-      'Chỉ bản đầy đủ (Zip) có file ảnh đại diện và thư viện ảnh; file JSON, CSV và GEDCOM không chứa file ảnh. Sổ dâng hương không nằm trong bản sao lưu nào.',
-    exportRoot: 'Điểm gốc (Root) để xuất dữ liệu',
+    backupDataDescription: 'Tải toàn bộ gia phả kèm ảnh về máy.',
     exportPersonsLoadError:
-      'Không tải được danh sách thành viên để chọn điểm gốc: {error}. Tải lại trang để thử lại; có thể vẫn xuất toàn bộ dữ liệu.',
+      'Không tải được danh sách thành viên để chọn nhánh: {error}. Tải lại trang để thử lại; có thể vẫn xuất toàn bộ dữ liệu.',
     allData: 'Toàn bộ dữ liệu',
     exportZip: 'Tải bản đầy đủ kèm ảnh (Zip)',
     backupPhotosProgress: 'Đang gom ảnh: {done}/{total}',
@@ -877,9 +907,7 @@ export const messages = {
     exportCsv: 'Xuất CSV (Zip)',
     restoreData: 'Phục hồi dữ liệu',
     restoreDataDescription:
-      'Khôi phục cây gia phả từ file đã sao lưu (.zip kèm ảnh, .json, .ged, hoặc .zip CSV), hoặc thêm nhánh trong file vào cây hiện tại.',
-    restoreWarning:
-      'Cảnh báo: chế độ "Thay toàn bộ cây" sẽ xoá toàn bộ dữ liệu hiện tại!',
+      'Lấy lại từ bản sao lưu, hoặc thêm một nhánh từ file.',
     chooseRestoreFile: 'Chọn file phục hồi',
     restoreConfirmTitle: 'Xác nhận phục hồi',
     restoreConfirmText:
@@ -923,12 +951,11 @@ export const messages = {
       'Vui lòng phục hồi bằng file .zip được tạo ra từ chức năng Xuất CSV.',
     invalidRestoreFile: 'Vui lòng chọn file .json, .ged, hoặc .zip hợp lệ.',
     lunarRecomputeTitle: 'Tính lại ngày giỗ âm lịch',
-    lunarRecomputeDescription:
-      'Ngày âm lịch lưu trước khi ứng dụng chuyển sang âm lịch Việt Nam được tính theo lịch Trung Quốc, có năm lệch một ngày hoặc một tháng. Công cụ này so ngày âm lịch đang lưu với ngày tính lại từ ngày mất dương lịch và chỉ sửa những dòng bạn chọn.',
+    lunarRecomputeDescription: 'Tìm ngày giỗ âm lịch tính sai từ bản cũ.',
     lunarRecomputeWarning:
       'Nếu ngày âm lịch là ngày bạn nhập tay (ngày mất dương lịch chỉ được suy ra từ đó và có thể sai) thì không nên áp dụng cho dòng đó. Ứng dụng không biết ngày nào được nhập tay, nên hãy xem từng dòng.',
     lunarRecomputeBackupHint:
-      'Nên tải bản sao lưu JSON ở mục "Sao lưu dữ liệu" phía trên trước khi áp dụng.',
+      'Nên tải bản sao lưu ở mục "Sao lưu dữ liệu" phía trên trước khi áp dụng.',
     lunarRecomputeCheck: 'Kiểm tra ngày giỗ',
     lunarRecomputeChecking: 'Đang kiểm tra...',
     lunarRecomputeNone:
@@ -954,7 +981,7 @@ export const messages = {
     lunarRecomputeFailed: 'Không thể tính lại ngày giỗ. Vui lòng thử lại.',
     dataCheckTitle: 'Kiểm tra dữ liệu',
     dataCheckDescription:
-      'Rà cả cây tìm mốc ngày vô lý, thường gặp ở dữ liệu nhập từ GEDCOM hoặc CSV: mất trước khi sinh, con sinh sau khi mẹ mất, cha mất hơn 10 tháng trước khi con sinh, cha/mẹ hơn con dưới 12 hoặc trên 70 tuổi (chỉ xét khi có đủ năm sinh; bỏ qua con nuôi), ngày sinh/mất trong tương lai, quan hệ bị lặp, con có quá nhiều cha mẹ ruột, vợ chồng là cha mẹ – con hoặc anh chị em (chung cha hoặc mẹ ruột), vợ chồng mà một người mất trước khi người kia sinh, vòng cha–con (một người vừa là tổ tiên vừa là con cháu của chính mình), người nối quan hệ với chính mình, các con cùng cặp cha mẹ trùng "con thứ" hoặc thứ tự ngược năm sinh (số thứ tự chỉ so trong cùng cặp cha mẹ, con các bà vợ khác nhau không so); và nhóm thiếu thông tin: chưa có năm sinh, đã mất nhưng thiếu năm mất, chưa rõ giới tính. Chỉ để xem; không có gì bị sửa. Mở từng hồ sơ để sửa.',
+      'Tìm ngày tháng, quan hệ vô lý và thông tin còn thiếu.',
     dataCheckRun: 'Kiểm tra dữ liệu',
     dataCheckRunning: 'Đang kiểm tra...',
     dataCheckNone: 'Không phát hiện gì.',
@@ -1022,8 +1049,7 @@ export const messages = {
     dataCheckIsolatedPerson:
       '{name} không có cha mẹ, vợ chồng hay con nào trong cây.',
     duplicateScanTitle: 'Người có thể trùng',
-    duplicateScanDescription:
-      'Quét cả cây tìm thành viên có thể là một người nhập hai lần: cùng tên (không phân biệt dấu) và cùng năm sinh, hoặc cùng tên và cùng cha/mẹ. Chỉ để xem; không có gì bị sửa hay xoá. Hãy mở từng hồ sơ và tự sửa hoặc xoá bằng công cụ sẵn có.',
+    duplicateScanDescription: 'Tìm người có thể đã nhập hai lần.',
     duplicateScanRun: 'Quét người có thể trùng',
     duplicateScanScanning: 'Đang quét...',
     duplicateScanNone: 'Không tìm thấy nhóm nào có thể trùng (0 nhóm).',
@@ -2349,16 +2375,47 @@ export const messages = {
     yearsSince: '{count} years',
     yearsSince_one: '{count} year',
     backupTitle: 'Backup & restore',
-    backupDescription:
-      'Manage your data safely. Download a backup for storage or restore data from a saved file. This feature is for administrators only.',
+    backupDescription: 'Only administrators can use this page.',
+    dataGroupBackup: 'Backup & restore',
+    dataDetails: 'Details',
+    dataToolCheck: 'Check',
+    dataToolScan: 'Scan',
+    backupDetailFull:
+      'The full backup (Zip) holds all data, the profile photos and the gallery, to restore it or move it elsewhere.',
+    backupDetailNoPhotos: 'JSON, CSV and GEDCOM files hold no photos.',
+    backupDetailBranch:
+      'For one branch only, choose the person it starts from under "Other options".',
+    backupDetailIncense: 'The incense offering book is in no backup.',
+    exportOptions: 'Other options',
+    exportBranch: 'Export one branch only',
+    exportBranchChosen:
+      'Only the branch of {name} is exported, not the whole tree.',
+    exportBranchZip: 'Download this branch with photos (Zip)',
+    exportWholeTree: 'Export everything',
+    restoreDetailFiles:
+      'Accepts a .zip with photos, .json, .ged or a CSV .zip.',
+    restoreDetailModes:
+      'After choosing a file, you decide whether it replaces the whole tree or its branch is added to the current one.',
+    dataCheckDetailDates:
+      'Dates: death before birth; a child born after the mother died, or more than 10 months after the father died; dates in the future; older than 120; a parent less than 12 or more than 70 years older than the child (when both birth years are known, adopted children skipped); a spouse who died before the other was born.',
+    dataCheckDetailRelationships:
+      'Relationships: repeated; too many biological parents; spouses who are parent and child or siblings (sharing a biological parent); parent–child loops (both an ancestor and a descendant of themselves); linked to themselves; birth orders repeated or against birth dates (compared only among children of the same two parents).',
+    dataCheckDetailMissing:
+      'Missing details: birth year; death year of the deceased; gender.',
+    dataCheckDetailViewOnly:
+      'Common in data imported from GEDCOM or CSV. View only, nothing is changed: open each profile to fix it.',
+    duplicateScanDetailRule:
+      'The same name (ignoring accents) and birth year, or the same name and a shared parent.',
+    duplicateScanDetailViewOnly:
+      'The scan changes and deletes nothing: open each profile to fix or delete it, or merge them.',
+    lunarRecomputeDetailWhy:
+      'Older versions used the Chinese calendar, a day or a month off the Vietnamese one in some years.',
+    lunarRecomputeDetailHow:
+      'The tool compares each saved date with the one computed from the solar death date, and only changes the rows you select.',
     backupData: 'Back up data',
-    backupDataDescription:
-      'The full backup (Zip) holds all data with the profile photos and the photo gallery, to restore it or move it elsewhere. JSON, GEDCOM and CSV (Zip) files can be downloaded too. Choose a root below to back up only that family branch, or choose "All data" to export the entire tree.',
-    backupPhotosNote:
-      'Only the full backup (Zip) holds the profile and gallery photo files; JSON, CSV and GEDCOM files hold no photo files. The incense offering book is in no backup.',
-    exportRoot: 'Root for data export',
+    backupDataDescription: 'Download the whole family tree with its photos.',
     exportPersonsLoadError:
-      'Could not load the member list for choosing a root: {error}. Reload the page to retry; you can still export all data.',
+      'Could not load the member list for choosing a branch: {error}. Reload the page to retry; you can still export all data.',
     allData: 'All data',
     exportZip: 'Download the full backup with photos (Zip)',
     backupPhotosProgress: 'Collecting photos: {done}/{total}',
@@ -2376,10 +2433,7 @@ export const messages = {
     exportGedcom: 'Export GEDCOM',
     exportCsv: 'Export CSV (Zip)',
     restoreData: 'Restore data',
-    restoreDataDescription:
-      'Restore the family tree from a backup file (.zip with photos, .json, .ged, or CSV .zip), or add the branch in the file to the current tree.',
-    restoreWarning:
-      'Warning: "Replace the whole tree" deletes all current data!',
+    restoreDataDescription: 'Bring back a backup, or add a branch from a file.',
     chooseRestoreFile: 'Choose restore file',
     restoreConfirmTitle: 'Confirm restore',
     restoreConfirmText:
@@ -2423,11 +2477,11 @@ export const messages = {
     invalidRestoreFile: 'Please choose a valid .json, .ged, or .zip file.',
     lunarRecomputeTitle: 'Recompute lunar death dates',
     lunarRecomputeDescription:
-      'Lunar dates saved before the app switched to the Vietnamese lunar calendar were computed with the Chinese calendar, which is a day or a month off in some years. This tool compares each saved lunar date with the one computed from the solar death date and only changes the rows you select.',
+      'Find lunar death dates an older version got wrong.',
     lunarRecomputeWarning:
       'If a lunar date was typed in by hand (the solar death date was derived from it and may be wrong), do not apply it to that row. The app cannot tell which dates were typed in, so review each row.',
     lunarRecomputeBackupHint:
-      'Download a JSON backup under "Back up data" above before applying.',
+      'Download a backup under "Back up data" above before applying.',
     lunarRecomputeCheck: 'Check death anniversaries',
     lunarRecomputeChecking: 'Checking...',
     lunarRecomputeNone:
@@ -2452,7 +2506,7 @@ export const messages = {
     lunarRecomputeFailed: 'Could not recompute the dates. Please try again.',
     dataCheckTitle: 'Data check',
     dataCheckDescription:
-      'Looks through the whole tree for impossible dates, common in data imported from GEDCOM or CSV: death before birth, a child born after the mother died, a father who died more than 10 months before the child was born, a parent less than 12 or more than 70 years older than the child (only when both birth years are known; adopted children are skipped), birth or death dates in the future, repeated relationships, a child with too many biological parents, spouses who are parent and child or siblings (sharing a biological parent), spouses one of whom died before the other was born, parent–child loops (someone who is both an ancestor and a descendant of themselves), people linked to themselves, children of the same parents sharing a birth order or numbered against their birth dates (birth orders are compared only within the same pair of parents, not between children of different wives); and a group of missing information: no birth year, deceased but no death year, gender unknown. View only; nothing is changed. Open each profile to fix it.',
+      'Find impossible dates and relationships, and missing details.',
     dataCheckRun: 'Check the data',
     dataCheckRunning: 'Checking...',
     dataCheckNone: 'Nothing found.',
@@ -2523,8 +2577,7 @@ export const messages = {
     dataCheckIsolatedPerson:
       '{name} has no parent, spouse or child in the tree.',
     duplicateScanTitle: 'Possible duplicates',
-    duplicateScanDescription:
-      'Scans the whole tree for members who may have been entered twice: the same name (ignoring accents) and birth year, or the same name and a shared parent. View only; nothing is changed or deleted. Open each profile and fix or delete it with the usual tools.',
+    duplicateScanDescription: 'Find people who may have been entered twice.',
     duplicateScanRun: 'Scan for possible duplicates',
     duplicateScanScanning: 'Scanning...',
     duplicateScanNone: 'No possible duplicates found (0 groups).',

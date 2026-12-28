@@ -4,7 +4,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { AlertTriangle, CalendarSync } from 'lucide-react'
 import { useState } from 'react'
 
-import DataCard from '@/components/data/DataCard'
+import { DataRow } from '@/components/data/DataTool'
 import ImportStatusMessage from '@/components/data/ImportStatusMessage'
 import LunarRecomputeTable from '@/components/data/LunarRecomputeTable'
 import {
@@ -103,26 +103,22 @@ export default function LunarRecompute() {
   const busy = isChecking || isApplying
 
   return (
-    <DataCard
-      icon={<CalendarSync className='size-6' />}
+    <DataRow
+      icon={CalendarSync}
       title={t('lunarRecomputeTitle')}
       description={t('lunarRecomputeDescription')}
-      accent='primary'>
-      <div className='vui-alert mb-4' data-tone='accent'>
-        <div className='space-y-1 text-sm'>
-          <p>{t('lunarRecomputeWarning')}</p>
-          <p className='font-medium'>{t('lunarRecomputeBackupHint')}</p>
-        </div>
-      </div>
-
-      <button
-        onClick={handleCheck}
-        disabled={busy}
-        className='vui-btn w-full sm:w-auto'
-        data-variant='secondary'>
-        {isChecking ? t('lunarRecomputeChecking') : t('lunarRecomputeCheck')}
-      </button>
-
+      details={[t('lunarRecomputeDetailWhy'), t('lunarRecomputeDetailHow')]}
+      action={
+        <button
+          type='button'
+          onClick={handleCheck}
+          disabled={busy}
+          aria-label={isChecking ? undefined : t('lunarRecomputeCheck')}
+          className='vui-btn'
+          data-variant='secondary'>
+          {isChecking ? t('lunarRecomputeChecking') : t('dataToolCheck')}
+        </button>
+      }>
       {rows && (
         <div className='mt-4 space-y-3'>
           {rows.length === 0 ? (
@@ -135,6 +131,12 @@ export default function LunarRecompute() {
                   selected: selected.size
                 })}
               </p>
+              <div className='vui-alert' data-tone='accent'>
+                <div className='space-y-1 text-sm'>
+                  <p>{t('lunarRecomputeWarning')}</p>
+                  <p className='font-medium'>{t('lunarRecomputeBackupHint')}</p>
+                </div>
+              </div>
               <LunarRecomputeTable
                 rows={rows}
                 selected={selected}
@@ -221,6 +223,6 @@ export default function LunarRecompute() {
           </dialog>
         )}
       </AnimatePresence>
-    </DataCard>
+    </DataRow>
   )
 }
