@@ -145,7 +145,9 @@ export default function ExportButton({
   }
 
   return (
-    <div className='relative' ref={containerRef}>
+    // On a phone the menu and the message hang from the whole toolbar: the
+    // button can sit too far left for them to fit beside it.
+    <div className='sm:relative' ref={containerRef}>
       <button
         type='button'
         ref={buttonRef}
@@ -187,7 +189,7 @@ export default function ExportButton({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='vui-menu absolute top-full right-0 z-50 mt-2 w-64 sm:right-auto sm:left-0'>
+            className='vui-menu absolute top-full right-4 z-50 mt-2 w-64 sm:right-0'>
             <button
               type='button'
               onClick={() => handleExport('png')}
@@ -220,7 +222,7 @@ export default function ExportButton({
             initial={{ opacity: 0, scale: 0.95, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -10 }}
-            className='vui-alert absolute top-full right-0 z-50 mt-2 w-64 shadow-md'
+            className='vui-alert absolute top-full right-4 z-50 mt-2 w-64 shadow-md sm:right-0'
             data-tone='danger'>
             <div className='flex items-start justify-between gap-2'>
               <p className='vui-alert-text text-sm'>{error.message}</p>

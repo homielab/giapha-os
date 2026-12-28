@@ -46,7 +46,9 @@ export function tokenColor(element: Element, name: string, fallback: string) {
 
 /**
  * Switches the subtree to the light theme (vui tokens live on [data-theme]
- * selectors) and returns the function that puts the old value back.
+ * selectors) and returns the function that puts the old value back. The colours
+ * change at once: transitions are off under EXPORTING_ATTRIBUTE (globals.css), or
+ * the picture would show names halfway between the two themes.
  */
 export function forceLightTheme(element: HTMLElement) {
   const previous = element.getAttribute('data-theme')

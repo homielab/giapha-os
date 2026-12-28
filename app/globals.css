@@ -74,6 +74,15 @@ select {
   }
 }
 
+/* While a picture of the page is taken (utils/exportFile.ts) the theme can change:
+   the new colours must be there at once, not fade in after the capture. */
+[data-exporting],
+[data-exporting] *,
+[data-exporting] *::before,
+[data-exporting] *::after {
+  transition: none !important;
+}
+
 /* Modals are native <dialog>s opened with showModal() (hooks/useModalA11y.ts).
    Each one is a full-viewport layer that paints its own scrim and panel. */
 @layer base {

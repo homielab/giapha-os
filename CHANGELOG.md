@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Editing a member who has a phone number, job or address saves again, instead of saying that someone else had changed them.
+- Tree, mind map and bubble map: a PDF made in the dark theme has clear, dark names, and the export menu stays inside the screen.
 
 ## [2.12.0] - 2026-12-23
 
