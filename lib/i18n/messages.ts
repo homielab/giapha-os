@@ -197,7 +197,7 @@ export const messages = {
       'Chọn hai thành viên để tự động tính cách gọi theo quan hệ gia phả',
     lineagePageTitle: 'Thứ tự gia phả',
     lineagePageDescription:
-      'Tự động tính toán và cập nhật thế hệ, thứ tự sinh và trạng thái Dâu/Rể cho tất cả thành viên. Xem preview trước khi áp dụng.',
+      'Tính thế hệ, điền thứ tự sinh còn trống và xác định Dâu/Rể cho tất cả thành viên. Thứ tự sinh bạn đã nhập được giữ nguyên. Xem trước rồi mới áp dụng.',
     familyIntroTitle: 'Giới thiệu dòng họ',
     familyIntroDescription: 'Nguồn gốc, lịch sử và truyền thống của dòng họ.',
     familyIntroDescriptionShort: 'Nguồn gốc, lịch sử và truyền thống dòng họ',
@@ -268,7 +268,14 @@ export const messages = {
       'Dùng thuật toán BFS từ các tổ tiên gốc (người chưa có thông tin bố/mẹ trong hệ thống). Tổ tiên = Đời 1, con = Đời 2, cháu = Đời 3... Con dâu/rể kế thừa đời của người bạn đời.',
     lineageBirthOrderCardTitle: 'Thứ tự sinh (Birth Order)',
     lineageBirthOrderCardText:
-      'Trong danh sách anh/chị/em cùng cha, sắp xếp theo năm sinh tăng dần và gán số thứ tự 1, 2, 3... Con dâu/rể không được tính thứ tự.',
+      'Số đã nhập được giữ nguyên. Ai chưa có số thì được điền theo ngày sinh trong hàng anh chị em; ngày sinh chưa đủ để biết thứ tự thì để trống và liệt kê để bạn nhập. Con dâu/rể không được tính thứ tự.',
+    lineageRenumber: 'Đánh số lại theo ngày sinh',
+    lineageRenumberHint:
+      'Thay cả số đã nhập, chỉ ở gia đình mà mọi người con đều có ngày sinh đủ để xếp thứ tự và có cùng cha mẹ đã ghi trong gia phả. Các gia đình khác giữ nguyên.',
+    lineageOpenOrdersTitle: 'Cần bạn nhập thứ tự sinh: {count} người',
+    lineageOpenOrdersTitle_one: 'Cần bạn nhập thứ tự sinh: {count} người',
+    lineageOpenOrdersHint:
+      'Ngày sinh hiện có chưa đủ để biết thứ tự của những người này. Bấm vào tên để mở hồ sơ và nhập số.',
     lineageInLawCardTitle: 'Dâu / Rể (In-Law Status)',
     lineageInLawCardText:
       'Tự động xác định là dâu/rể nếu thành viên có vợ/chồng trong hệ thống nhưng không có thông tin bố/mẹ. Giúp hiển thị đúng thẻ phân loại ngoài danh sách.',
@@ -1680,7 +1687,7 @@ export const messages = {
       'Choose two members to automatically calculate how they address each other based on family relationships',
     lineagePageTitle: 'Lineage order',
     lineagePageDescription:
-      'Automatically calculate and update generations, birth order, and in-law status for all members. Preview the changes before applying them.',
+      'Work out generations, fill in missing birth orders and set the in-law status for all members. Birth orders you entered are kept. Preview the changes before applying them.',
     familyIntroTitle: 'About our family',
     familyIntroDescription:
       'The origins, history and traditions of the family.',
@@ -1754,7 +1761,14 @@ export const messages = {
       'Uses BFS from root ancestors (people without parent information in the system). Ancestors are Generation 1, children Generation 2, grandchildren Generation 3, and so on. Children-in-law inherit their spouse’s generation.',
     lineageBirthOrderCardTitle: 'Birth order',
     lineageBirthOrderCardText:
-      'Among siblings with the same parents, sort by birth year and assign order 1, 2, 3, and so on. Children-in-law are not assigned a birth order.',
+      'Numbers already entered are kept. Missing ones are filled in by birth date among the siblings; where the dates do not settle the order, the number stays empty and the person is listed for you to enter it. Children-in-law are not assigned a birth order.',
+    lineageRenumber: 'Number again by birth date',
+    lineageRenumberHint:
+      'Replaces numbers already entered, only in families where every child has a birth date that settles the order and all have the same recorded parents. Other families stay as they are.',
+    lineageOpenOrdersTitle: 'Birth order needed from you: {count} people',
+    lineageOpenOrdersTitle_one: 'Birth order needed from you: {count} person',
+    lineageOpenOrdersHint:
+      'The birth dates on record do not settle the order of these people. Click a name to open the profile and enter the number.',
     lineageInLawCardTitle: 'In-law status',
     lineageInLawCardText:
       'Automatically identifies in-laws when a member has a spouse in the system but no parent information. This keeps in-law badges separate from the main family list.',

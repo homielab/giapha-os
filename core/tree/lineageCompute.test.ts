@@ -2,11 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { Person, Relationship } from '@/core/types'
 
-import {
-  computeBirthOrders,
-  computeGenerations,
-  computeInLaws
-} from './lineageCompute'
+import { computeGenerations, computeInLaws } from './lineageCompute'
 
 function person(
   id: string,
@@ -164,85 +160,5 @@ describe('computeInLaws', () => {
   test('a person with no parents and no spouse is not an in-law', () => {
     const inLaws = computeInLaws([person('alone', 'female')], [])
     expect(inLaws.get('alone')).toBe(false)
-  })
-})
-
-describe('computeBirthOrders', () => {
-  test('orders children by birth year, adopted children included', () => {
-    const orders = computeBirthOrders(persons, relationships)
-    expect(orders.get('daughter')).toBe(1)
-    expect(orders.get('son')).toBe(2)
-    expect(orders.get('adoptee')).toBe(3)
-    expect(orders.get('dad')).toBe(1)
-    expect(orders.get('aunt')).toBe(2)
-  })
-
-  test('unknown birth years come last, ties sorted by name', () => {
-    const ps = [
-      person('p', 'male'),
-      person('Bình', 'male', { birth_year: 2000 }),
-      person('An', 'male', { birth_year: 2000 }),
-      person('Chưa rõ', 'female', { birth_year: null })
-    ]
-    const rs = ['Bình', 'An', 'Chưa rõ'].map((c) =>
-      rel('biological_child', 'p', c)
-    )
-    const orders = computeBirthOrders(ps, rs)
-    expect(orders.get('An')).toBe(1)
-    expect(orders.get('Bình')).toBe(2)
-    expect(orders.get('Chưa rõ')).toBe(3)
-  })
-
-  test('same birth year: the earlier month is the elder', () => {
-    const ps = [
-      person('p', 'male'),
-      person('An', 'male', { birth_year: 2000, birth_month: 6 }),
-      person('Bình', 'male', { birth_year: 2000, birth_month: 1 })
-    ]
-    const rs = ['An', 'Bình'].map((c) => rel('biological_child', 'p', c))
-    const orders = computeBirthOrders(ps, rs)
-    expect(orders.get('Bình')).toBe(1)
-    expect(orders.get('An')).toBe(2)
-  })
-
-  test('ignores the stored birth_order it is about to recompute', () => {
-    const ps = [
-      person('p', 'male'),
-      person('a', 'male', { birth_year: 1990, birth_order: 2 }),
-      person('b', 'male', { birth_year: 1995, birth_order: 1 })
-    ]
-    const rs = ['a', 'b'].map((c) => rel('biological_child', 'p', c))
-    expect(computeBirthOrders(ps, rs).get('a')).toBe(1)
-  })
-
-  test('in-law children are skipped and do not take a number', () => {
-    const ps = [
-      person('p', 'male'),
-      person('a', 'male', { birth_year: 1990 }),
-      person('x', 'female', { birth_year: 1991, is_in_law: true }),
-      person('b', 'male', { birth_year: 1992 })
-    ]
-    const rs = ['a', 'x', 'b'].map((c) => rel('biological_child', 'p', c))
-    const orders = computeBirthOrders(ps, rs)
-    expect(orders.get('a')).toBe(1)
-    expect(orders.has('x')).toBe(false)
-    expect(orders.get('b')).toBe(2)
-  })
-
-  test('a child of two parents keeps the larger order', () => {
-    const ps = [
-      person('father', 'male'),
-      person('wife2', 'female'),
-      person('first', 'male', { birth_year: 1980 }),
-      person('second', 'male', { birth_year: 1990 })
-    ]
-    const rs = [
-      rel('biological_child', 'father', 'first'),
-      rel('biological_child', 'father', 'second'),
-      rel('biological_child', 'wife2', 'second')
-    ]
-    const orders = computeBirthOrders(ps, rs)
-    expect(orders.get('first')).toBe(1)
-    expect(orders.get('second')).toBe(2)
   })
 })

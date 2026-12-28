@@ -41,3 +41,17 @@ export function compareBirth(
     a.full_name.localeCompare(b.full_name, 'vi') || a.id.localeCompare(b.id)
   )
 }
+
+/**
+ * What the birth dates alone say, from the year down: negative when `a` was born first,
+ * positive when `b` was, 0 when they do not tell (a part one of them lacks, or the same
+ * date).
+ */
+export function compareKnownBirth(a: BirthSortable, b: BirthSortable): number {
+  for (const key of ['birth_year', 'birth_month', 'birth_day'] as const) {
+    const [x, y] = [a[key], b[key]]
+    if (x == null || y == null) return 0
+    if (x !== y) return x - y
+  }
+  return 0
+}

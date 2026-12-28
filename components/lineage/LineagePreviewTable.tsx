@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 import { Seal } from '@/components/ui/seal'
 import { Table } from '@/components/ui/table'
-import { ComputedUpdate } from '@/core/tree/lineageCompute'
+import type { ComputedUpdate } from '@/core/tree/lineageUpdates'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface LineagePreviewTableProps {

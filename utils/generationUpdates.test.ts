@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 
 import { isMissingDatabaseFunction } from '@/connectors/cloud/missingFunction'
-import type { ComputedUpdate } from '@/core/tree/lineageCompute'
+import type { ComputedUpdate } from '@/core/tree/lineageUpdates'
 import {
   buildDescendantGenerationUpdates,
   buildLineageUpdates,
@@ -111,13 +111,17 @@ describe('buildDescendantGenerationUpdates', () => {
 })
 
 describe('buildLineageUpdates', () => {
-  it('keeps changed rows with the three lineage columns', () => {
+  it('keeps changed rows with the columns that change', () => {
     expect(
       buildLineageUpdates([
-        lineageRow('a', true, { new_generation: null, new_is_in_law: true }),
-        lineageRow('b', false)
+        lineageRow('a', true, { new_is_in_law: true }),
+        lineageRow('b', false),
+        lineageRow('c', true, { old_birth_order: 1 })
       ])
-    ).toEqual([{ id: 'a', generation: null, birth_order: 1, is_in_law: true }])
+    ).toEqual([
+      { id: 'a', generation: 2, birth_order: 1, is_in_law: true },
+      { id: 'c', generation: 2 }
+    ])
   })
 })
 

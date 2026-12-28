@@ -1,18 +1,4 @@
-import { compareBirth } from '@/core/members/compareBirth'
 import { Person, Relationship } from '@/core/types'
-
-export interface ComputedUpdate {
-  id: string
-  full_name: string
-  old_generation: number | null
-  new_generation: number | null
-  old_birth_order: number | null
-  new_birth_order: number | null
-  old_is_in_law: boolean
-  new_is_in_law: boolean
-  gender: string
-  changed: boolean
-}
 
 export function computeGenerations(
   persons: Person[],
@@ -200,47 +186,4 @@ export function computeInLaws(
   }
 
   return inLawMap
-}
-
-export function computeBirthOrders(
-  persons: Person[],
-  relationships: Relationship[]
-): Map<string, number> {
-  // For each parent→children group, sort by birth_year and assign order
-  const parentChildren = new Map<string, Set<string>>()
-
-  for (const r of relationships) {
-    if (r.type === 'biological_child' || r.type === 'adopted_child') {
-      if (!parentChildren.has(r.person_a))
-        parentChildren.set(r.person_a, new Set())
-      parentChildren.get(r.person_a)!.add(r.person_b)
-    }
-  }
-
-  const personsById = new Map(persons.map((p) => [p.id, p]))
-  const orderMap = new Map<string, number>()
-
-  for (const [, childIds] of parentChildren) {
-    // Sort by birth date (the stored birth_order is what we recompute)
-    const sorted = Array.from(childIds)
-      .flatMap((id) => personsById.get(id) ?? [])
-      .sort((a, b) => compareBirth(a, b, { useOrder: false }))
-      .map((p) => p.id)
-
-    // Only assign order to non-in-law children
-    let order = 1
-    for (const childId of sorted) {
-      const p = personsById.get(childId)
-      if (p && !p.is_in_law) {
-        // Keep the largest order if already assigned from another parent
-        // (e.g., father has 3 kids, mother has 1 kid. the mother's 1st kid might be father's 3rd. assign 3rd)
-        if (!orderMap.has(childId) || orderMap.get(childId)! < order) {
-          orderMap.set(childId, order)
-        }
-        order++
-      }
-    }
-  }
-
-  return orderMap
 }

@@ -22,9 +22,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Tree, mind map and bubble map export: the first PNG or PDF saved in Safari, on an iPhone or iPad, or in the Mac app no longer comes out without the profile photos.
+- Lineage order: numbering a family again by birth date is now a choice of its own, off until you turn it on.
+
 ### Fixed
 
 - The menu shows your account and Sign out again, and administrators get back the links to Users, Upgrade and the "Use the app" page.
+- Lineage order keeps the birth orders you entered by hand. It fills in only the missing ones, and lists the people it needs you to number.
 
 ## [2.13.0] - 2026-12-28
 

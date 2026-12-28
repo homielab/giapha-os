@@ -4,13 +4,9 @@ import { AnimatePresence, m } from 'framer-motion'
 import { RefreshCw, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 
+import LineageOpenOrders from '@/components/lineage/LineageOpenOrders'
 import LineagePreviewTable from '@/components/lineage/LineagePreviewTable'
-import {
-  computeBirthOrders,
-  ComputedUpdate,
-  computeGenerations,
-  computeInLaws
-} from '@/core/tree/lineageCompute'
+import { computeLineage, type LineagePreview } from '@/core/tree/lineageUpdates'
 import { Person, Relationship } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -84,7 +80,9 @@ export default function LineageManager({
   const { t } = useI18n()
   const connector = useConnector()
 
-  const [updates, setUpdates] = useState<ComputedUpdate[] | null>(null)
+  const [renumber, setRenumber] = useState(false)
+  const [preview, setPreview] = useState<LineagePreview | null>(null)
+  const updates = preview?.updates
   const [computing, setComputing] = useState(false)
   const [applying, setApplying] = useState(false)
   const [applied, setApplied] = useState(false)
@@ -98,49 +96,19 @@ export default function LineageManager({
     setWarning(null)
 
     try {
-      const genMap = computeGenerations(persons, relationships)
-      const orderMap = computeBirthOrders(persons, relationships)
-      const inLawMap = computeInLaws(persons, relationships)
-
-      const result: ComputedUpdate[] = persons.map((p) => {
-        const newGen = genMap.has(p.id) ? genMap.get(p.id)! : null
-        const newOrder = orderMap.has(p.id) ? orderMap.get(p.id)! : null
-        const newInLaw = inLawMap.get(p.id) ?? false
-
-        return {
-          id: p.id,
-          full_name: p.full_name,
-          old_generation: p.generation,
-          new_generation: newGen,
-          old_birth_order: p.birth_order,
-          new_birth_order: newOrder,
-          old_is_in_law: p.is_in_law,
-          new_is_in_law: newInLaw,
-          gender: p.gender,
-          changed:
-            newGen !== p.generation ||
-            newOrder !== p.birth_order ||
-            newInLaw !== p.is_in_law
-        }
-      })
-
-      // Sort: changed first, then by new generation, then by new birth_order
-      result.sort((a, b) => {
-        if (a.changed !== b.changed) return a.changed ? -1 : 1
-        const gA = a.new_generation ?? 999
-        const gB = b.new_generation ?? 999
-        if (gA !== gB) return gA - gB
-        const oA = a.new_birth_order ?? 999
-        const oB = b.new_birth_order ?? 999
-        return oA - oB
-      })
-
-      setUpdates(result)
+      setPreview(computeLineage(persons, relationships, { renumber }))
     } catch (err) {
       setError((err as Error).message || t('lineageComputeError'))
     } finally {
       setComputing(false)
     }
+  }
+
+  const handleRenumber = (checked: boolean) => {
+    setRenumber(checked)
+    // The preview on screen was worked out the other way.
+    setPreview(null)
+    setApplied(false)
   }
 
   const handleApply = async () => {
@@ -177,6 +145,24 @@ export default function LineageManager({
 
   return (
     <div className='space-y-6'>
+      <label className='flex items-start gap-3'>
+        <input
+          type='checkbox'
+          className='vui-checkbox mt-0.5'
+          checked={renumber}
+          disabled={applying}
+          onChange={(e) => handleRenumber(e.target.checked)}
+        />
+        <span>
+          <span className='block text-sm font-medium text-ink'>
+            {t('lineageRenumber')}
+          </span>
+          <span className='block text-sm text-ink-muted'>
+            {t('lineageRenumberHint')}
+          </span>
+        </span>
+      </label>
+
       <LineageActionButtons
         computing={computing}
         applying={applying}
@@ -192,6 +178,10 @@ export default function LineageManager({
         applied={applied}
         changedCount={changedCount}
       />
+
+      {preview && preview.unclear.length > 0 && (
+        <LineageOpenOrders people={preview.unclear} />
+      )}
 
       {/* Preview table */}
       {updates && (

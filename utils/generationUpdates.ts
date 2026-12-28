@@ -1,5 +1,5 @@
 import type { GenerationUpdate } from '@/connectors'
-import type { ComputedUpdate } from '@/core/tree/lineageCompute'
+import type { ComputedUpdate } from '@/core/tree/lineageUpdates'
 
 export type { GenerationUpdate }
 
@@ -49,7 +49,10 @@ export function buildDescendantGenerationUpdates(
     }))
 }
 
-/** The changed rows of the lineage tool's preview. */
+/**
+ * The changed rows of the lineage tool's preview, each with the columns that change: what
+ * the tool leaves alone is not written back, someone may have edited it since.
+ */
 export function buildLineageUpdates(
   updates: ComputedUpdate[]
 ): GenerationUpdate[] {
@@ -57,8 +60,14 @@ export function buildLineageUpdates(
     .filter((u) => u.changed)
     .map((u) => ({
       id: u.id,
-      generation: u.new_generation,
-      birth_order: u.new_birth_order,
-      is_in_law: u.new_is_in_law
+      ...(u.new_generation !== u.old_generation && {
+        generation: u.new_generation
+      }),
+      ...(u.new_birth_order !== u.old_birth_order && {
+        birth_order: u.new_birth_order
+      }),
+      ...(u.new_is_in_law !== u.old_is_in_law && {
+        is_in_law: u.new_is_in_law
+      })
     }))
 }
