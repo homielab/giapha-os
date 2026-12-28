@@ -563,7 +563,8 @@ export const messages = {
     signUp: 'Đăng ký',
     loginDescription: 'Đăng nhập để truy cập gia phả.',
     signUpDescription: 'Tạo tài khoản thành viên mới.',
-    demoNotice: 'Website Demo. Dữ liệu đều không có thật.',
+    demoNotice:
+      'Bản demo, dữ liệu hư cấu. Tài khoản đã điền sẵn, chỉ cần bấm Đăng nhập.',
     password: 'Mật khẩu',
     passwordPlaceholder: 'Nhập mật khẩu',
     confirmPassword: 'Xác nhận mật khẩu',
@@ -571,15 +572,14 @@ export const messages = {
     loading: 'Đang xử lý...',
     createAccount: 'Tạo tài khoản',
     or: 'Hoặc',
-    ssoDisabled: 'Đăng nhập bằng Google/Facebook hiện chưa được bật.',
     ssoError:
       'SSO chưa được cấu hình đầy đủ. Vui lòng liên hệ quản trị viên hoặc xem hướng dẫn.',
     ssoGuide: 'Xem hướng dẫn cấu hình SSO',
     ssoGuideUrl:
       'https://github.com/homielab/giapha-os/blob/main/docs/vi/tai-khoan.md#đăng-nhập-bằng-google-và-facebook',
     sourceCodeLabel: 'Mã nguồn',
-    noAccount: 'Chưa có tài khoản? Đăng ký ngay',
-    hasAccount: 'Đã có tài khoản? Đăng nhập',
+    noAccount: 'Chưa có tài khoản?',
+    hasAccount: 'Đã có tài khoản?',
     demoLoginNotice:
       'Đây là trang demo, bạn không cần phải tạo tài khoản. Hãy sử dụng tài khoản demo để truy cập với toàn bộ quyền.',
     demoOAuthNotice:
@@ -2060,7 +2060,8 @@ export const messages = {
     signUp: 'Sign up',
     loginDescription: 'Log in to access the family tree.',
     signUpDescription: 'Create a new member account.',
-    demoNotice: 'Demo website. All data is fictional.',
+    demoNotice:
+      'Demo with fictional data. The account is already filled in: just press Log in.',
     password: 'Password',
     passwordPlaceholder: 'Enter your password',
     confirmPassword: 'Confirm password',
@@ -2068,15 +2069,14 @@ export const messages = {
     loading: 'Processing...',
     createAccount: 'Create account',
     or: 'Or',
-    ssoDisabled: 'Google/Facebook sign-in is not currently enabled.',
     ssoError:
       'SSO is not fully configured. Please contact an administrator or view the setup guide.',
     ssoGuide: 'View the SSO setup guide',
     ssoGuideUrl:
       'https://github.com/homielab/giapha-os/blob/main/docs/en/accounts.md#sign-in-with-google-and-facebook',
     sourceCodeLabel: 'Source code',
-    noAccount: "Don't have an account? Sign up now",
-    hasAccount: 'Already have an account? Log in',
+    noAccount: "Don't have an account?",
+    hasAccount: 'Already have an account?',
     demoLoginNotice:
       'This is a demo website. You do not need to create an account; use the demo account for full access.',
     demoOAuthNotice:

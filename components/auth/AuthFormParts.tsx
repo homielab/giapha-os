@@ -95,7 +95,8 @@ export function AuthAlerts({
   )
 }
 
-export function SsoNotice({ show, text }: { show: boolean; text: string }) {
+/** After a Google or Facebook sign-in that failed: who can fix it, and how. */
+export function SsoNotice({ show }: { show: boolean }) {
   const { t } = useI18n()
   if (!show) return null
   return (
@@ -104,7 +105,7 @@ export function SsoNotice({ show, text }: { show: boolean; text: string }) {
       animate={{ opacity: 1, y: 0 }}
       className='vui-alert'
       data-tone='info'>
-      <p className='vui-alert-text'>{text}</p>
+      <p className='vui-alert-text'>{t('ssoError')}</p>
       <p className='vui-alert-text'>
         <a
           href={t('ssoGuideUrl')}
@@ -177,18 +178,20 @@ export function AuthModeToggle({
 }) {
   const { t } = useI18n()
   return (
-    <button
-      type='button'
-      onClick={() => {
-        if (isLogin && isDemo) {
-          onToggle(t('demoLoginNotice'))
-          return
-        }
-        onToggle(null)
-      }}
-      {...buttonProps({ variant: 'quiet', size: 'lg' })}
-      className='vui-btn w-full'>
-      {isLogin ? t('noAccount') : t('hasAccount')}
-    </button>
+    <p className='text-center text-sm text-ink-muted'>
+      {isLogin ? t('noAccount') : t('hasAccount')}{' '}
+      <button
+        type='button'
+        onClick={() => {
+          if (isLogin && isDemo) {
+            onToggle(t('demoLoginNotice'))
+            return
+          }
+          onToggle(null)
+        }}
+        className='vui-link cursor-pointer px-1 py-2 font-medium'>
+        {isLogin ? t('signUp') : t('login')}
+      </button>
+    </p>
   )
 }

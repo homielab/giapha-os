@@ -172,7 +172,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas select-none'>
+    <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas'>
       <header className='relative z-20 flex w-full items-center justify-between gap-3 px-4 pt-6 sm:px-6'>
         <Link
           href='/'
@@ -202,7 +202,7 @@ export default function LoginPage() {
 
       <div className='relative z-10 flex w-full flex-1 items-center justify-center px-4 py-12'>
         <m.div
-          className='vui-card w-full max-w-md p-8 sm:p-10'
+          className='vui-card w-full max-w-md p-5 sm:p-10'
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}>
@@ -273,10 +273,7 @@ export default function LoginPage() {
 
             <AuthAlerts error={error} successMessage={successMessage} />
 
-            <SsoNotice
-              show={ssoDisabled || ssoError}
-              text={ssoError ? t('ssoError') : t('ssoDisabled')}
-            />
+            <SsoNotice show={ssoError} />
 
             <div className='flex flex-col gap-4 pt-4'>
               <AuthSubmitButton loading={loading} isLogin={isLogin} />
