@@ -5,6 +5,7 @@ import { formatIsoDay } from '@/utils/dateHelpers'
 import {
   breathe,
   captureWhole,
+  decodePhotosInStep,
   exportSize,
   forceLightTheme,
   LIGHT_CANVAS,
@@ -216,6 +217,7 @@ export async function exportElement(
 ) {
   // Tells the element's CSS to draw what it skips while off screen.
   element.setAttribute(EXPORTING_ATTRIBUTE, '')
+  const restorePhotos = decodePhotosInStep(element)
   try {
     const blob =
       format === 'png'
@@ -228,5 +230,6 @@ export async function exportElement(
     )
   } finally {
     element.removeAttribute(EXPORTING_ATTRIBUTE)
+    restorePhotos()
   }
 }

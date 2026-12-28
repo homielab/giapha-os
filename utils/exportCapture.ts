@@ -64,6 +64,24 @@ export function forceLightTheme(element: HTMLElement) {
   }
 }
 
+/**
+ * Has the photos decoded as they are drawn, and returns the function that puts the old
+ * way back. The picture is drawn only once, and Safari and the Mac app leave a photo out
+ * of that drawing when it may be decoded later (`decoding="async"`, as next/image sets it).
+ */
+export function decodePhotosInStep(element: HTMLElement) {
+  const photos = Array.from(element.querySelectorAll('img'), (photo) => ({
+    photo,
+    previous: photo.getAttribute('decoding')
+  }))
+  photos.forEach(({ photo }) => photo.setAttribute('decoding', 'sync'))
+  return () =>
+    photos.forEach(({ photo, previous }) => {
+      if (previous === null) photo.removeAttribute('decoding')
+      else photo.setAttribute('decoding', previous)
+    })
+}
+
 export function exportSize(element: HTMLElement): Size {
   return {
     height: Math.ceil(
