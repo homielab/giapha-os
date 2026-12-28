@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 
-import MemberNameHeader from '@/context/memberDetail/MemberNameHeader'
+import MemberNameHeader from '@/components/member/detail/MemberNameHeader'
 import type { Person } from '@/core/types'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'

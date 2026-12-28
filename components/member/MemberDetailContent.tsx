@@ -4,17 +4,17 @@ import { m } from 'framer-motion'
 import { Users } from 'lucide-react'
 import { useCallback, useState } from 'react'
 
-import RelationshipManager from '@/components/RelationshipManager'
-import MemberDetailCover from '@/context/memberDetail/MemberDetailCover'
+import MemberDetailCover from '@/components/member/detail/MemberDetailCover'
 import {
   containerVariants,
   itemVariants,
   RelationshipStats
-} from '@/context/memberDetail/memberDetailShared'
-import MemberInfoCards from '@/context/memberDetail/MemberInfoCards'
-import MemberNameHeader from '@/context/memberDetail/MemberNameHeader'
-import MemberNotesSection from '@/context/memberDetail/MemberNotesSection'
-import MemberPrivateInfo from '@/context/memberDetail/MemberPrivateInfo'
+} from '@/components/member/detail/memberDetailShared'
+import MemberInfoCards from '@/components/member/detail/MemberInfoCards'
+import MemberNameHeader from '@/components/member/detail/MemberNameHeader'
+import MemberNotesSection from '@/components/member/detail/MemberNotesSection'
+import MemberPrivateInfo from '@/components/member/detail/MemberPrivateInfo'
+import RelationshipManager from '@/components/RelationshipManager'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 

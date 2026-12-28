@@ -3,11 +3,11 @@
 import { useRouter } from 'next/navigation'
 import { useCallback, useContext, useEffect, useState } from 'react'
 
+import { FamilySkeleton } from '@/components/member/detail/MemberDetailSkeleton'
 import {
   AvatarUrlProvider,
   useInAvatarUrlProvider
 } from '@/context/AvatarUrlContext'
-import { FamilySkeleton } from '@/context/memberDetail/MemberDetailSkeleton'
 import { MemberListContext } from '@/context/memberListViewContext'
 import { useMemberListView } from '@/context/useMemberListView'
 import { NO_SIGNED_AVATAR_URLS } from '@/core/members/avatar'

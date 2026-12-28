@@ -3,7 +3,7 @@
 import { m } from 'framer-motion'
 import { Briefcase, Lock, MapPin, Phone } from 'lucide-react'
 
-import { itemVariants } from '@/context/memberDetail/memberDetailShared'
+import { itemVariants } from '@/components/member/detail/memberDetailShared'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface MemberPrivateInfoProps {

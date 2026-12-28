@@ -2,8 +2,8 @@
 
 import { m } from 'framer-motion'
 
+import { itemVariants } from '@/components/member/detail/memberDetailShared'
 import { Seal } from '@/components/ui/seal'
-import { itemVariants } from '@/context/memberDetail/memberDetailShared'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 

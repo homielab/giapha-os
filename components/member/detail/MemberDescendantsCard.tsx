@@ -7,7 +7,7 @@ import { FemaleIcon, MaleIcon } from '@/components/GenderIcons'
 import {
   itemVariants,
   RelationshipStats
-} from '@/context/memberDetail/memberDetailShared'
+} from '@/components/member/detail/memberDetailShared'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function MemberDescendantsCard({

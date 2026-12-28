@@ -5,8 +5,8 @@ import Image from 'next/image'
 
 import DefaultAvatar from '@/components/DefaultAvatar'
 import { FemaleIcon, MaleIcon } from '@/components/GenderIcons'
+import { itemVariants } from '@/components/member/detail/memberDetailShared'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
-import { itemVariants } from '@/context/memberDetail/memberDetailShared'
 import { Person } from '@/core/types'
 
 export default function MemberDetailCover({ person }: { person: Person }) {

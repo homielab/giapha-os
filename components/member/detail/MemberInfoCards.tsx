@@ -3,12 +3,12 @@
 import { m } from 'framer-motion'
 import { Leaf, MapPin } from 'lucide-react'
 
-import MemberDescendantsCard from '@/context/memberDetail/MemberDescendantsCard'
+import MemberDescendantsCard from '@/components/member/detail/MemberDescendantsCard'
 import {
   itemVariants,
   RelationshipStats
-} from '@/context/memberDetail/memberDetailShared'
-import { DescendantsSkeleton } from '@/context/memberDetail/MemberDetailSkeleton'
+} from '@/components/member/detail/memberDetailShared'
+import { DescendantsSkeleton } from '@/components/member/detail/MemberDetailSkeleton'
 import { isStoredLunarLeap } from '@/core/tree/lineageBook'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'

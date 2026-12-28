@@ -4,7 +4,7 @@ import { m } from 'framer-motion'
 import { ChevronDown, Info } from 'lucide-react'
 import { useState } from 'react'
 
-import { itemVariants } from '@/context/memberDetail/memberDetailShared'
+import { itemVariants } from '@/components/member/detail/memberDetailShared'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function MemberNotesSection({ note }: { note: string }) {
