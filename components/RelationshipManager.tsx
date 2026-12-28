@@ -10,6 +10,7 @@ import {
 import { FamilySkeleton } from '@/context/memberDetail/MemberDetailSkeleton'
 import { MemberListContext } from '@/context/memberListViewContext'
 import { useMemberListView } from '@/context/useMemberListView'
+import { NO_SIGNED_AVATAR_URLS } from '@/core/members/avatar'
 import { Person } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -18,7 +19,6 @@ import {
   loadRelationshipData,
   signRelationshipAvatars
 } from '@/services/relationships'
-import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 import { createLatestGuard } from '@/utils/latestOnly'
 import { memberHref } from '@/utils/memberLinks'
 import { RelationshipNotDeletedError } from '@/utils/writeErrors'

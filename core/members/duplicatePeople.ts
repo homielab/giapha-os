@@ -1,5 +1,6 @@
 import type { PersonRow } from '@/core'
-import { normalizeSearchText } from '@/utils/search'
+
+import { normalizeSearchText } from './search'
 
 export interface DuplicateScanPerson {
   id: string

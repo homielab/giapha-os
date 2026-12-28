@@ -3,12 +3,12 @@ import {
   type Connector,
   type GenerationUpdate
 } from '@/connectors'
+import { isUuid } from '@/core/uuid'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import {
   buildDescendantGenerationUpdates,
   collectDescendants
 } from '@/utils/generationUpdates'
-import { isUuid } from '@/utils/uuid'
 import { PersonNotUpdatedError } from '@/utils/writeErrors'
 
 // Concurrent requests per round in the fallback path.

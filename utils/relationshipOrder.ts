@@ -1,6 +1,6 @@
 import type { EnrichedRelationship } from '@/components/relationship/relationshipTypes'
+import { compareBirth } from '@/core/members/compareBirth'
 
-import { compareBirth } from './compareBirth'
 import { compareSpouses } from './treeHelpers'
 
 const GENDER_RANK: Record<string, number> = { male: 0, female: 1 }

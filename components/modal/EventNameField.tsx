@@ -1,7 +1,7 @@
 'use client'
 
+import { MAX_NAME } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { MAX_NAME } from '@/utils/limits'
 
 interface EventNameFieldProps {
   name: string

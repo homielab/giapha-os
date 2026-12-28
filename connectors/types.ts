@@ -7,8 +7,8 @@ import type {
   Row,
   TableName
 } from '@/core'
+import type { PERSON_LIST_FIELDS } from '@/core/members/personColumns'
 import type { AdminUserData, Profile, UserRole } from '@/core/types'
-import type { PERSON_LIST_FIELDS } from '@/utils/personColumns'
 
 // The interface every data source implements. It speaks in tables, columns and structured
 // filters only: no SQL and no PostgREST filter strings cross it, so a repository written

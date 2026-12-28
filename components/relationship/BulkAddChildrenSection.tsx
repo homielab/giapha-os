@@ -8,11 +8,11 @@ import {
   emptyBulkChildRow,
   EnrichedRelationship
 } from '@/components/relationship/relationshipTypes'
+import { TextTooLongError } from '@/core/members/limits'
 import { Person } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { bulkCreateChildren } from '@/services/relationships'
-import { TextTooLongError } from '@/utils/limits'
 import {
   relationshipErrorKey,
   RelationshipValidationError

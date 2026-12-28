@@ -1,4 +1,10 @@
 import type { Gateway } from '@/connectors'
+import {
+  DUPLICATE_SCAN_PERSON_COLUMNS,
+  groupPossibleDuplicates,
+  type DuplicateGroup
+} from '@/core/members/duplicatePeople'
+import { RELATIONSHIP_FIELDS } from '@/core/members/personColumns'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import {
   DATA_CHECK_KINDS,
@@ -7,12 +13,6 @@ import {
   type DataCheckFinding,
   type DataCheckKind
 } from '@/utils/dataChecks'
-import {
-  DUPLICATE_SCAN_PERSON_COLUMNS,
-  groupPossibleDuplicates,
-  type DuplicateGroup
-} from '@/utils/duplicatePeople'
-import { RELATIONSHIP_FIELDS } from '@/utils/personColumns'
 
 /** Findings of one kind handed to the page; the rest are only counted. */
 export const MAX_FINDINGS_PER_KIND = 200

@@ -5,12 +5,13 @@
  * dropped member is deleted. Pure: reads nothing, writes nothing.
  */
 
+import { isUuid } from '@/core/uuid'
+
 import {
   isDescendant,
   isParentChildType,
   type RelationshipLink
 } from './relationshipValidation'
-import { isUuid } from './uuid'
 
 export interface MergePerson {
   id: string

@@ -2,8 +2,8 @@
 
 import { AnimatePresence, m } from 'framer-motion'
 
+import { MAX_NOTE } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { MAX_NOTE } from '@/utils/limits'
 import { hasLeapMonth } from '@/utils/memberFormHelpers'
 
 interface MemberDeathFieldsProps {

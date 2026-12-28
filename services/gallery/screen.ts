@@ -1,8 +1,8 @@
 import type { Connector, Gateway } from '@/connectors'
+import { PERSON_PICKER_FIELDS } from '@/core/members/personColumns'
 import type { Person } from '@/core/types'
 import { personsRepository } from '@/repositories'
 import type { GalleryPage } from '@/utils/gallery'
-import { PERSON_PICKER_FIELDS } from '@/utils/personColumns'
 
 import { loadHalls } from '../hall/load'
 import { loadGalleryPage } from './items'

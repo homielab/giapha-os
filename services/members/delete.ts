@@ -3,8 +3,8 @@ import {
   MEMBER_HAS_RELATIONSHIPS,
   type Connector
 } from '@/connectors'
+import { getAvatarStoragePath } from '@/core/members/avatar'
 import { personsRepository, relationshipsRepository } from '@/repositories'
-import { getAvatarStoragePath } from '@/utils/avatar'
 import { PersonNotDeletedError } from '@/utils/writeErrors'
 
 /**

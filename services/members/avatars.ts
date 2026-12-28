@@ -1,10 +1,10 @@
 import type { Connector, FileStore } from '@/connectors'
-import { personsRepository } from '@/repositories'
 import {
   getAvatarStoragePath,
   NO_SIGNED_AVATAR_URLS,
   type SignedAvatarUrls
-} from '@/utils/avatar'
+} from '@/core/members/avatar'
+import { personsRepository } from '@/repositories'
 
 const AVATAR_BUCKET = 'avatars'
 

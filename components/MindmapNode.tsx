@@ -6,10 +6,10 @@ import Image from 'next/image'
 import { memo, useMemo, useState } from 'react'
 
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
+import { lifeYearsLabel } from '@/core/members/memberSearch'
 import { Person, Relationship } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { EXPORT_IGNORE_PROPS } from '@/utils/exportFilter'
-import { lifeYearsLabel } from '@/utils/memberSearch'
 import { getAvatarBg } from '@/utils/styleHelpers'
 import {
   AdjacencyLists,

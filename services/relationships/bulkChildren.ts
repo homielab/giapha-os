@@ -1,8 +1,8 @@
 import type { BulkChildRow } from '@/components/relationship/relationshipTypes'
 import type { Gateway } from '@/connectors'
+import { checkTextLength, MAX_NAME } from '@/core/members/limits'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import { vnToday } from '@/utils/dateHelpers'
-import { checkTextLength, MAX_NAME } from '@/utils/limits'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 import {
   DatedPerson,

@@ -1,4 +1,4 @@
-import { searchPersons } from '@/utils/search'
+import { searchPersons } from '@/core/members/search'
 
 export const PICKER_LIMIT = 20
 

@@ -1,5 +1,7 @@
 import { ConnectorError, type Connector, type Gateway } from '@/connectors'
+import { PERSON_PICKER_FIELDS } from '@/core/members/personColumns'
 import type { GalleryItem, Person } from '@/core/types'
+import { isUuid } from '@/core/uuid'
 import {
   galleryRepository,
   hallsRepository,
@@ -18,8 +20,6 @@ import {
   type IncenseOffering,
   type MeritEntry
 } from '@/utils/hall'
-import { PERSON_PICKER_FIELDS } from '@/utils/personColumns'
-import { isUuid } from '@/utils/uuid'
 
 import { signGalleryRows } from '../gallery/items'
 import { loadMeritBook } from './merit'

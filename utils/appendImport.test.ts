@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
+import { isUuid } from '@/core/uuid'
 import { remapImportIds } from '@/utils/appendImport'
 import {
   buildRestorePayload,
@@ -7,7 +8,6 @@ import {
   type PersonExport,
   type RelationshipExport
 } from '@/utils/backupPayload'
-import { isUuid } from '@/utils/uuid'
 
 const A = '11111111-1111-4111-8111-111111111111'
 const B = '22222222-2222-4222-8222-222222222222'

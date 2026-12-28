@@ -3,7 +3,7 @@ import {
   type FakeCall,
   type FakeResult
 } from '@/connectors/cloud/testing/fakeSupabase'
-import { PERSON_LIST_FIELDS } from '@/utils/personColumns'
+import { PERSON_LIST_FIELDS } from '@/core/members/personColumns'
 
 import { createCloudQueries } from '../cloud/queries'
 import { describeQueriesContract, type Family } from './queries'

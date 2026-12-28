@@ -6,7 +6,7 @@ import {
   openSqlite,
   type TestConnector
 } from '@/connectors/testing/sqlite'
-import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
+import { NO_SIGNED_AVATAR_URLS } from '@/core/members/avatar'
 
 import { removeMergedAvatar, signAvatarUrls } from '.'
 

@@ -5,8 +5,8 @@ import { Briefcase, Lock, MapPin, Phone } from 'lucide-react'
 
 import { DeceasedPhoneWarning } from '@/components/member/MemberDeathFields'
 import { formSectionVariants } from '@/components/member/memberFormStyles'
+import { MAX_PRIVATE } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { MAX_PRIVATE } from '@/utils/limits'
 
 interface MemberPrivateFieldsProps {
   isDeceased: boolean

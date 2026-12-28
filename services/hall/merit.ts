@@ -1,4 +1,5 @@
 import { ConnectorError, type Gateway } from '@/connectors'
+import { isUuid } from '@/core/uuid'
 import { hallsRepository } from '@/repositories'
 import {
   meritEntryFromRow,
@@ -8,7 +9,6 @@ import {
   type MeritEntryInput,
   type MeritError
 } from '@/utils/hall'
-import { isUuid } from '@/utils/uuid'
 
 /**
  * The merit book of a hall, newest first. An administrator also reads who gave the

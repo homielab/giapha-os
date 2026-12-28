@@ -1,6 +1,6 @@
 import type { Gateway } from '@/connectors'
+import { normalizeSearchText } from '@/core/members/search'
 import { personsRepository } from '@/repositories'
-import { normalizeSearchText } from '@/utils/search'
 
 export interface PossibleDuplicate {
   id: string

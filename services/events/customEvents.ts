@@ -1,7 +1,7 @@
 import type { Gateway } from '@/connectors'
+import { checkTextLength, MAX_NAME, MAX_NOTE } from '@/core/members/limits'
 import { customEventsRepository } from '@/repositories'
 import type { CustomEventRecurrence } from '@/utils/eventHelpers'
-import { checkTextLength, MAX_NAME, MAX_NOTE } from '@/utils/limits'
 
 /** Thrown when the database accepted the request but changed no row (not allowed, or gone). */
 export class CustomEventNotAllowedError extends Error {

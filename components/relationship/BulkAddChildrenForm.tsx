@@ -7,8 +7,8 @@ import {
   emptyBulkChildRow,
   EnrichedRelationship
 } from '@/components/relationship/relationshipTypes'
+import { MAX_NAME } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { MAX_NAME } from '@/utils/limits'
 
 interface BulkAddChildrenFormProps {
   spouseOptions: EnrichedRelationship[]

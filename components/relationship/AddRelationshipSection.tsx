@@ -6,19 +6,19 @@ import AddRelationshipForm, {
   PickerPerson
 } from '@/components/relationship/AddRelationshipForm'
 import RelationshipErrorBanner from '@/components/relationship/RelationshipErrorBanner'
+import { PERSON_PICKER_FIELDS } from '@/core/members/personColumns'
+import { searchPersons } from '@/core/members/search'
 import { Person, RelationshipType } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { personsRepository } from '@/repositories'
 import { addRelationshipWithTargetSync } from '@/services/relationships'
-import { PERSON_PICKER_FIELDS } from '@/utils/personColumns'
 import {
   RELATIONSHIP_WARNING_KEYS,
   relationshipErrorKey,
   RelationshipValidationError,
   RelationshipWarningError
 } from '@/utils/relationshipValidation'
-import { searchPersons } from '@/utils/search'
 import { PersonNotUpdatedError } from '@/utils/writeErrors'
 
 interface AddRelationshipSectionProps {

@@ -1,5 +1,6 @@
 import type { PersonRow } from '@/core'
-import { searchPersons } from '@/utils/search'
+
+import { searchPersons } from './search'
 
 /** Columns the global member search loads (name, generation, birth and death year). */
 export const GLOBAL_SEARCH_FIELDS = [

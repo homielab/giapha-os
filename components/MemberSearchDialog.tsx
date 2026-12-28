@@ -13,24 +13,24 @@ import {
 import DefaultAvatar from '@/components/DefaultAvatar'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useUser } from '@/components/UserProvider'
-import { useModalA11y } from '@/hooks/useModalA11y'
-import { useAppConfig } from '@/lib/data/AppConfigProvider'
-import { useConnector } from '@/lib/data/ConnectorProvider'
-import { useI18n } from '@/lib/i18n/useI18n'
-import { personsRepository } from '@/repositories'
-import { highlightMatch } from '@/utils/highlightMatch'
-import { memberHref } from '@/utils/memberLinks'
+import { highlightMatch } from '@/core/members/highlightMatch'
 import {
   formatLifeYears,
   GLOBAL_SEARCH_FIELDS,
   rankMembers,
   searchStatusKey,
   type SearchableMember
-} from '@/utils/memberSearch'
+} from '@/core/members/memberSearch'
+import { normalizeSearchText } from '@/core/members/search'
+import { useModalA11y } from '@/hooks/useModalA11y'
+import { useAppConfig } from '@/lib/data/AppConfigProvider'
+import { useConnector } from '@/lib/data/ConnectorProvider'
+import { useI18n } from '@/lib/i18n/useI18n'
+import { personsRepository } from '@/repositories'
+import { memberHref } from '@/utils/memberLinks'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 import { isImeComposing } from '@/utils/pickerNavigation'
 import { readRecentMembers, rememberMember } from '@/utils/recentMembers'
-import { normalizeSearchText } from '@/utils/search'
 
 /** A row the arrow keys can reach. */
 type Option =

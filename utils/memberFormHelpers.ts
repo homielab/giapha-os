@@ -1,6 +1,6 @@
+import { MAX_NAME, MAX_NOTE, MAX_PRIVATE } from '@/core/members/limits'
 import { Gender } from '@/core/types'
 import { vnToday } from '@/utils/dateHelpers'
-import { MAX_NAME, MAX_NOTE, MAX_PRIVATE } from '@/utils/limits'
 import {
   lunarToSolar as convertLunarToSolar,
   solarToLunar as convertSolarToLunar,
@@ -303,7 +303,7 @@ export interface TooLongText {
 
 /**
  * The first form text over the limits a backup is checked against (see
- * utils/limits.ts), or null. Without this a long biography saves but the
+ * core/members/limits.ts), or null. Without this a long biography saves but the
  * backup that holds it cannot be restored.
  */
 export function findTooLongText(values: {

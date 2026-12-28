@@ -4,7 +4,7 @@ import {
   getAvatarStoragePath,
   NO_SIGNED_AVATAR_URLS,
   resolveAvatarUrl
-} from '@/utils/avatar'
+} from './avatar'
 
 const LEGACY_PUBLIC =
   'https://abc.supabase.co/storage/v1/object/public/avatars/p1_an.jpg'

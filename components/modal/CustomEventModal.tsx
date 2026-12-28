@@ -12,6 +12,7 @@ import EventNameField from '@/components/modal/EventNameField'
 import EventRecurrenceField from '@/components/modal/EventRecurrenceField'
 import EventTextFields from '@/components/modal/EventTextFields'
 import { ConnectorError } from '@/connectors'
+import { TextTooLongError } from '@/core/members/limits'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -28,7 +29,6 @@ import {
   toRecurrence
 } from '@/utils/eventHelpers'
 import { isCustomEventFormDirty } from '@/utils/formDirty'
-import { TextTooLongError } from '@/utils/limits'
 
 interface CustomEventModalProps {
   isOpen: boolean

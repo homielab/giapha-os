@@ -2,9 +2,9 @@
 
 import { AnimatePresence, m } from 'framer-motion'
 
+import { MAX_NAME, MAX_NOTE } from '@/core/members/limits'
 import { Gender } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { MAX_NAME, MAX_NOTE } from '@/utils/limits'
 
 interface MemberGeneralFieldsProps {
   fullName: string

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 
-import type { SearchableMember } from '@/utils/memberSearch'
+import type { SearchableMember } from '@/core/members/memberSearch'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 
 const list = [{ id: '1', full_name: 'An' }] as unknown as SearchableMember[]

@@ -5,9 +5,9 @@ import { memo } from 'react'
 
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useMemberListView } from '@/context/useMemberListView'
+import { lifeYearsLabel } from '@/core/members/memberSearch'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { lifeYearsLabel } from '@/utils/memberSearch'
 import { getAvatarBg } from '@/utils/styleHelpers'
 
 import DefaultAvatar from './DefaultAvatar'

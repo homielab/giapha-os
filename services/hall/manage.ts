@@ -1,6 +1,6 @@
 import { ConnectorError, type Gateway } from '@/connectors'
+import { isUuid } from '@/core/uuid'
 import { hallsRepository } from '@/repositories'
-import { isUuid } from '@/utils/uuid'
 
 import type { HallLink } from './load'
 

@@ -1,5 +1,5 @@
 import type { Row, Table } from '@/core'
-import { PERSON_LIST_FIELDS } from '@/utils/personColumns'
+import { PERSON_LIST_FIELDS } from '@/core/members/personColumns'
 
 import { requireTable } from '../query'
 import type { LinkedPerson, Marriage, PersonLink, Queries } from '../types'

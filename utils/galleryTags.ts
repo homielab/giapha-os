@@ -1,4 +1,4 @@
-import { isUuid } from '@/utils/uuid'
+import { isUuid } from '@/core/uuid'
 
 /** Reads `?member=`: a member id, or null for "all photos". */
 export function parseGalleryMember(

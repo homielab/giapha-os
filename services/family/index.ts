@@ -1,4 +1,8 @@
 import type { Connector, Gateway } from '@/connectors'
+import {
+  PERSON_LIST_FIELDS,
+  RELATIONSHIP_FIELDS
+} from '@/core/members/personColumns'
 import type { Person, Relationship } from '@/core/types'
 import { personsRepository, relationshipsRepository } from '@/repositories'
 import {
@@ -7,7 +11,6 @@ import {
   STATS_RELATIONSHIP_COLUMNS
 } from '@/utils/familyStats'
 import { buildLineageBook, type LineageBookPerson } from '@/utils/lineageBook'
-import { PERSON_LIST_FIELDS, RELATIONSHIP_FIELDS } from '@/utils/personColumns'
 
 import { signAvatarUrls } from '../members/avatars'
 import { loadFamilySettings } from '../settings'

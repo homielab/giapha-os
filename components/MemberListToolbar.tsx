@@ -3,8 +3,8 @@
 import { ArrowUpDown, Filter, Plus, Search, X } from 'lucide-react'
 
 import { useMemberListView } from '@/context/useMemberListView'
+import { generationFilterOption } from '@/core/members/memberFilters'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { generationFilterOption } from '@/utils/memberFilters'
 import { isImeComposing } from '@/utils/pickerNavigation'
 
 interface MemberListToolbarProps {

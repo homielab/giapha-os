@@ -2,10 +2,10 @@
 
 import { useId, useState } from 'react'
 
+import { MAX_NOTE } from '@/core/members/limits'
 import { Person, RelationshipType } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { formatDisplayDate } from '@/utils/dateHelpers'
-import { MAX_NOTE } from '@/utils/limits'
 import { isImeComposing, pickerKeyNavigation } from '@/utils/pickerNavigation'
 
 interface AddRelationshipFormProps {

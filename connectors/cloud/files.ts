@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { AVATAR_SIGNED_URL_TTL_SECONDS } from '@/utils/avatar'
+import { AVATAR_SIGNED_URL_TTL_SECONDS } from '@/core/members/avatar'
 
 import { ConnectorError } from '../errors'
 import type { FileRef, FileStore, FileUrls } from '../types'

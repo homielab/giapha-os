@@ -1,7 +1,7 @@
 import type { Gateway } from '@/connectors'
+import { checkTextLength, MAX_NAME, MAX_NOTE } from '@/core/members/limits'
 import { Person } from '@/core/types'
 import { personsRepository, relationshipsRepository } from '@/repositories'
-import { checkTextLength, MAX_NAME, MAX_NOTE } from '@/utils/limits'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 import { RelationshipValidationError } from '@/utils/relationshipValidation'
 import { PersonNotCreatedError, PersonOrphanedError } from '@/utils/writeErrors'

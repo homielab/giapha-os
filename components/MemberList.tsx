@@ -7,6 +7,19 @@ import MemberGenerationView from '@/components/MemberGenerationView'
 import MemberListToolbar from '@/components/MemberListToolbar'
 import PersonCard from '@/components/PersonCard'
 import { useMemberListView } from '@/context/useMemberListView'
+import {
+  listGenerations,
+  matchesPersonFilter
+} from '@/core/members/memberFilters'
+import {
+  sortPersonsByGeneration,
+  sortPersonsFlat
+} from '@/core/members/memberSorting'
+import {
+  buildPersonSearchIndex,
+  matchesPersonSearch,
+  type PersonSearchIndex
+} from '@/core/members/search'
 import { Person, Relationship } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
@@ -14,13 +27,6 @@ import {
   nextVisibleCount,
   takeBatch
 } from '@/utils/batchedList'
-import { listGenerations, matchesPersonFilter } from '@/utils/memberFilters'
-import { sortPersonsByGeneration, sortPersonsFlat } from '@/utils/memberSorting'
-import {
-  buildPersonSearchIndex,
-  matchesPersonSearch,
-  type PersonSearchIndex
-} from '@/utils/search'
 
 const EMPTY_RELATIONSHIPS: Relationship[] = []
 

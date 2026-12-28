@@ -1,5 +1,6 @@
+import { isUuid } from '@/core/uuid'
+
 import { solarToLunar, type LunarDate } from './lunarCalendar'
-import { isUuid } from './uuid'
 
 /**
  * Recomputing saved lunar death dates.

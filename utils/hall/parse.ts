@@ -1,5 +1,5 @@
+import { isUuid } from '@/core/uuid'
 import { isValidSolarDate } from '@/utils/lunarCalendar'
-import { isUuid } from '@/utils/uuid'
 
 import { parseMeritAccount } from './merit'
 import {

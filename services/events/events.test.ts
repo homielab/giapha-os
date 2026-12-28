@@ -5,13 +5,13 @@ import {
   openSqlite,
   type TestConnector
 } from '@/connectors/testing/sqlite'
+import { MAX_NAME, MAX_NOTE, TextTooLongError } from '@/core/members/limits'
 import {
   customEventsRepository,
   hallsRepository,
   personsRepository
 } from '@/repositories'
 import { hasEventDate } from '@/utils/eventPersons'
-import { MAX_NAME, MAX_NOTE, TextTooLongError } from '@/utils/limits'
 
 import {
   CustomEventNotAllowedError,

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Row } from '@/core'
-import { PERSON_LIST_COLUMNS } from '@/utils/personColumns'
+import { PERSON_LIST_COLUMNS } from '@/core/members/personColumns'
 
 import type { LinkedPerson, Marriage, PersonLink, Queries } from '../types'
 import { toConnectorError } from './errors'

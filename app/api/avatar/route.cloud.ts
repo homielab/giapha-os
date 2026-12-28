@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { getConnector } from '@/connectors/cloud/serverConnector'
-import { getAvatarStoragePath } from '@/utils/avatar'
+import { getAvatarStoragePath } from '@/core/members/avatar'
 
 export const runtime = 'nodejs'
 

@@ -6,7 +6,7 @@ import {
   NO_SIGNED_AVATAR_URLS,
   resolveAvatarUrl,
   type SignedAvatarUrls
-} from '@/utils/avatar'
+} from '@/core/members/avatar'
 
 // null = no provider above: avatars load through `/api/avatar`.
 const AvatarUrlContext = createContext<SignedAvatarUrls | null>(null)

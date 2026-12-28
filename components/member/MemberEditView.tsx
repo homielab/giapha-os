@@ -10,12 +10,12 @@ import MemberAccessDenied from '@/components/member/MemberAccessDenied'
 import MemberForm from '@/components/MemberForm'
 import { buttonProps } from '@/components/ui/vui'
 import type { Person } from '@/core/types'
+import { isUuid } from '@/core/uuid'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { loadMemberForEdit } from '@/services/members'
 import { memberHref } from '@/utils/memberLinks'
-import { isUuid } from '@/utils/uuid'
 
 /** The edit form of the member whose id is in the address (`?id=`). */
 export default function MemberEditView() {

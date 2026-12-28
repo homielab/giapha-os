@@ -1,6 +1,5 @@
+import { compareBirth } from '@/core/members/compareBirth'
 import { Person, Relationship } from '@/core/types'
-
-import { compareBirth } from './compareBirth'
 
 export interface ComputedUpdate {
   id: string

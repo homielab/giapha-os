@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { isUuid } from '@/utils/uuid'
+import { isUuid } from './uuid'
 
 describe('isUuid', () => {
   test('accepts a v4 UUID, in either case', () => {

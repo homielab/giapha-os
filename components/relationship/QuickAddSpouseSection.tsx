@@ -4,11 +4,11 @@ import { useState } from 'react'
 
 import QuickAddSpouseForm from '@/components/relationship/QuickAddSpouseForm'
 import RelationshipErrorBanner from '@/components/relationship/RelationshipErrorBanner'
+import { TextTooLongError } from '@/core/members/limits'
 import { Person } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { createSpouseWithMarriage } from '@/services/relationships'
-import { TextTooLongError } from '@/utils/limits'
 import {
   relationshipErrorKey,
   RelationshipValidationError

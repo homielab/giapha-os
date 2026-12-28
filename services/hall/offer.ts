@@ -4,6 +4,7 @@ import {
   INCENSE_STILL_BURNING,
   type Gateway
 } from '@/connectors'
+import { isUuid } from '@/core/uuid'
 import { hallsRepository } from '@/repositories'
 import {
   hallFromRow,
@@ -16,7 +17,6 @@ import {
   type IncenseOffering
 } from '@/utils/hall'
 import { cleanText } from '@/utils/hall/parse'
-import { isUuid } from '@/utils/uuid'
 
 import { loadHallPerson, loadHallPersons } from './load'
 

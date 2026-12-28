@@ -5,7 +5,7 @@ import {
   matchesPersonSearch,
   normalizeSearchText,
   searchPersons
-} from '@/utils/search'
+} from './search'
 
 const p = (full_name: string, other_names: string | null = null) => ({
   full_name,

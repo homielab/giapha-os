@@ -1,7 +1,7 @@
 'use client'
 
+import { MAX_NAME, MAX_NOTE } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { MAX_NAME, MAX_NOTE } from '@/utils/limits'
 
 interface QuickAddSpouseFormProps {
   personGender: 'male' | 'female' | 'other'

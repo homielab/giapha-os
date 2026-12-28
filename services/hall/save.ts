@@ -1,7 +1,7 @@
 import { ConnectorError, type Gateway } from '@/connectors'
+import { isUuid } from '@/core/uuid'
 import { hallsRepository } from '@/repositories'
 import { parseHallInput, type HallError, type HallInput } from '@/utils/hall'
-import { isUuid } from '@/utils/uuid'
 
 export type SaveHallResult =
   | { status: 'saved'; id: string }

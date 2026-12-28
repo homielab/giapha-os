@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
 import type { NewRow } from '@/core'
-import { PERSON_LIST_FIELDS } from '@/utils/personColumns'
+import { PERSON_LIST_FIELDS } from '@/core/members/personColumns'
 
 import { ConnectorError } from '../errors'
 import { isIn } from '../query'

@@ -2,12 +2,12 @@
 
 import PersonCard from '@/components/PersonCard'
 import { Seal } from '@/components/ui/seal'
-import { Person } from '@/core/types'
-import { useI18n } from '@/lib/i18n/useI18n'
 import {
   FamilySortedPerson,
   groupIntoCoupleGroups
-} from '@/utils/memberSorting'
+} from '@/core/members/memberSorting'
+import { Person } from '@/core/types'
+import { useI18n } from '@/lib/i18n/useI18n'
 
 interface MemberGenerationViewProps {
   sortedPersons: FamilySortedPerson[]

@@ -1,4 +1,4 @@
-import { isUuid } from '@/utils/uuid'
+import { isUuid } from '@/core/uuid'
 
 import { cleanText } from './parse'
 import {

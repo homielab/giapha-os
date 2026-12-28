@@ -9,6 +9,7 @@ import ImportStatusMessage from '@/components/ImportStatusMessage'
 import MergePersonsModal from '@/components/MergePersonsModal'
 import { Table } from '@/components/ui/table'
 import type { MergeSummary } from '@/connectors'
+import { deathYearOf } from '@/core/members/memberSearch'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
@@ -17,7 +18,6 @@ import {
 } from '@/services/checks'
 import { onDuplicateScanRequest } from '@/utils/duplicateScanTrigger'
 import { memberHref } from '@/utils/memberLinks'
-import { deathYearOf } from '@/utils/memberSearch'
 
 export default function DuplicateScan() {
   const { t } = useI18n()

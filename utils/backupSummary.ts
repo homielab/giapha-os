@@ -1,7 +1,7 @@
+import { clipImportedText } from '@/core/members/limits'
 import type { ImportPayload } from '@/utils/backupPayload'
 import type { GedcomImportStats } from '@/utils/gedcom'
 import type { GedcomEncodingWarning } from '@/utils/gedcom/encoding'
-import { clipImportedText } from '@/utils/limits'
 
 export interface BackupSummary {
   persons: number

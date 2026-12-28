@@ -1,3 +1,5 @@
+import { MAX_NAME, MAX_NOTE, MAX_PRIVATE } from '@/core/members/limits'
+import { isUuid } from '@/core/uuid'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
 import {
   areValidExtras,
@@ -10,13 +12,11 @@ import {
   type GalleryItemExport
 } from '@/utils/backupGallery'
 import { toRecurrence, type CustomEventRecurrence } from '@/utils/eventHelpers'
-import { MAX_NAME, MAX_NOTE, MAX_PRIVATE } from '@/utils/limits'
 import { isValidSolarDate } from '@/utils/lunarCalendar'
 import {
   findRelationshipIssues,
   type RelationshipLink
 } from '@/utils/relationshipValidation'
-import { isUuid } from '@/utils/uuid'
 
 /**
  * Payload shape cho file backup JSON.

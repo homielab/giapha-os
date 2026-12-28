@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { LimitedTextLabel } from '@/utils/limits'
+import type { LimitedTextLabel } from '@/core/members/limits'
 
 import { globalErrorMessages } from './globalErrorMessages'
 import { interpolate, messages, translate } from './messages'

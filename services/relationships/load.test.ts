@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { ConnectorError, type FileStore } from '@/connectors'
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
 import type { NewRow } from '@/core'
+import { NO_SIGNED_AVATAR_URLS } from '@/core/members/avatar'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
-import { NO_SIGNED_AVATAR_URLS } from '@/utils/avatar'
 
 import { loadRelationshipData, signRelationshipAvatars } from '.'
 

@@ -7,7 +7,7 @@ import {
   lifeYearsLabel,
   rankMembers,
   searchStatusKey
-} from '@/utils/memberSearch'
+} from './memberSearch'
 
 const m = (
   id: string,

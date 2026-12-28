@@ -22,6 +22,7 @@ import {
 import HallTabs from '@/components/hall/HallTabs'
 import LoadingComponent from '@/components/LoadingComponent'
 import { EmptyState } from '@/components/ui/empty-state'
+import { isUuid } from '@/core/uuid'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { hallPage } from '@/lib/data/resources'
@@ -41,7 +42,6 @@ import {
   worshippedViews,
   type CeremonyView
 } from '@/utils/hall'
-import { isUuid } from '@/utils/uuid'
 
 const MAIN = 'mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:px-8'
 

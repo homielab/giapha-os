@@ -12,13 +12,13 @@ import PrintButton from '@/components/PrintButton'
 import { buttonProps } from '@/components/ui/vui'
 import ViewOnTreeLink from '@/components/ViewOnTreeLink'
 import MemberDetailContent from '@/context/MemberDetailContent'
+import { isUuid } from '@/core/uuid'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { memberDetail } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { memberEditHref } from '@/utils/memberLinks'
 import { memberPrintTitle } from '@/utils/memberPrint'
-import { isUuid } from '@/utils/uuid'
 
 /** A member's page, for the id in the address (`?id=`). */
 export default function MemberDetailView() {

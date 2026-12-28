@@ -3,10 +3,10 @@ import type {
   RelationshipStats
 } from '@/components/relationship/relationshipTypes'
 import type { FileStore, Queries } from '@/connectors'
+import type { SignedAvatarUrls } from '@/core/members/avatar'
 import type { Person } from '@/core/types'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
 import { signAvatarUrls } from '@/services/members/avatars'
-import type { SignedAvatarUrls } from '@/utils/avatar'
 
 type Translate = (key: TranslationKey, values?: TranslationValues) => string
 

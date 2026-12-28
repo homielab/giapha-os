@@ -1,4 +1,4 @@
-import type { SearchableMember } from '@/utils/memberSearch'
+import type { SearchableMember } from '@/core/members/memberSearch'
 
 export const MEMBER_SEARCH_TTL_MS = 60_000
 
