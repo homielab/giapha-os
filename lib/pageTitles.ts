@@ -24,6 +24,7 @@ export const PAGE_TITLES = {
   '/dashboard/stats': 'statsPageTitle',
   '/dashboard/users': 'manageUsers',
   // The app only.
+  '/connect': 'connectTitle',
   '/trees': 'myTreesTitle'
 } as const satisfies Record<string, TranslationKey>
 

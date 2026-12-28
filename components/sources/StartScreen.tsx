@@ -1,13 +1,15 @@
 'use client'
 
-import { Cloud, HardDrive, Trash2 } from 'lucide-react'
+import { Cloud, HardDrive, Trash2, Unplug } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useId, useState, type FormEvent } from 'react'
 
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import LoadingComponent from '@/components/layout/LoadingComponent'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { listCloudSources, type CloudSource } from '@/lib/app/cloudSources'
 import {
   chooseTree,
   createTree,
@@ -18,12 +20,15 @@ import {
 } from '@/lib/app/trees'
 import { useI18n } from '@/lib/i18n/useI18n'
 
+import ForgetSourceDialog from './ForgetSourceDialog'
 import RemoveTreeDialog from './RemoveTreeDialog'
 import SourceComparison from './SourceComparison'
+import SourceRow from './SourceRow'
 
 /**
  * The app's start screen. On the first run it asks where the family tree will live; after
- * that it is "My family trees": open one, add one, delete one.
+ * that it is "My family trees": the trees of this device and the family sites the app is
+ * connected to. Open one, add one, delete a tree or disconnect a site.
  */
 export default function StartScreen({ siteName }: { siteName: string }) {
   const { t } = useI18n()
@@ -31,6 +36,7 @@ export default function StartScreen({ siteName }: { siteName: string }) {
   const nameId = useId()
   const [loaded, setLoaded] = useState<{
     trees: Tree[]
+    sites: CloudSource[]
     current: string | null
   }>()
   const [loadFailed, setLoadFailed] = useState(false)
@@ -38,13 +44,18 @@ export default function StartScreen({ siteName }: { siteName: string }) {
   const [creating, setCreating] = useState(false)
   const [createFailed, setCreateFailed] = useState(false)
   const [removing, setRemoving] = useState<Tree>()
+  const [forgetting, setForgetting] = useState<CloudSource>()
 
   const load = useCallback(
     () =>
       listTrees().then(
         (trees) => {
           setLoadFailed(false)
-          setLoaded({ trees, current: currentTree() })
+          setLoaded({
+            trees,
+            sites: listCloudSources(),
+            current: currentTree()
+          })
         },
         (error) => {
           console.error('Listing the family trees failed:', error)
@@ -57,7 +68,7 @@ export default function StartScreen({ siteName }: { siteName: string }) {
     void load()
   }, [load])
 
-  const open = (tree: Tree) => {
+  const open = (tree: Pick<Tree, 'id'>) => {
     chooseTree(tree.id)
     router.push('/dashboard')
   }
@@ -77,7 +88,7 @@ export default function StartScreen({ siteName }: { siteName: string }) {
   }
 
   const nameOf = (tree: Tree) => tree.name || t('treeUntitled')
-  const firstRun = loaded?.trees.length === 0
+  const firstRun = loaded?.trees.length === 0 && loaded.sites.length === 0
 
   return (
     <div className='flex min-h-screen flex-col bg-canvas font-sans text-ink'>
@@ -146,49 +157,34 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                 </div>
                 <ul className='space-y-3'>
                   {loaded.trees.map((tree) => (
-                    <li
+                    <SourceRow
                       key={tree.id}
-                      className='vui-card flex flex-wrap items-center gap-3 p-4'>
-                      <HardDrive
-                        className='size-5 shrink-0 text-ink-muted'
-                        aria-hidden='true'
-                      />
-                      <div className='min-w-0 flex-1'>
-                        <p className='font-medium break-words text-ink'>
-                          {nameOf(tree)}
-                        </p>
-                        <p className='mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-muted'>
-                          {t('treeOnDevice')}
-                          {tree.id === loaded.current && (
-                            <span className='vui-tag' data-tone='success'>
-                              {t('treeCurrent')}
-                            </span>
-                          )}
-                        </p>
-                      </div>
-                      <button
-                        type='button'
-                        onClick={() => open(tree)}
-                        aria-label={t('treeOpenNamed', { name: nameOf(tree) })}
-                        className='vui-btn'
-                        data-variant={
-                          tree.id === loaded.current ? 'primary' : 'secondary'
-                        }>
-                        {t('treeOpen')}
-                      </button>
-                      <button
-                        type='button'
-                        onClick={() => setRemoving(tree)}
-                        title={t('treeRemoveNamed', { name: nameOf(tree) })}
-                        aria-label={t('treeRemoveNamed', {
-                          name: nameOf(tree)
-                        })}
-                        className='vui-btn'
-                        data-variant='quiet'
-                        data-icon>
+                      icon={<HardDrive className='size-5' />}
+                      name={nameOf(tree)}
+                      where={t('treeOnDevice')}
+                      current={tree.id === loaded.current}
+                      onOpen={() => open(tree)}
+                      removeLabel={t('treeRemoveNamed', { name: nameOf(tree) })}
+                      removeIcon={
                         <Trash2 className='size-4' aria-hidden='true' />
-                      </button>
-                    </li>
+                      }
+                      onRemove={() => setRemoving(tree)}
+                    />
+                  ))}
+                  {loaded.sites.map((site) => (
+                    <SourceRow
+                      key={site.id}
+                      icon={<Cloud className='size-5' />}
+                      name={site.name}
+                      where={`${t('treeOnFamilySite')}: ${new URL(site.site).host}`}
+                      current={site.id === loaded.current}
+                      onOpen={() => open(site)}
+                      removeLabel={t('sourceForgetNamed', { name: site.name })}
+                      removeIcon={
+                        <Unplug className='size-4' aria-hidden='true' />
+                      }
+                      onRemove={() => setForgetting(site)}
+                    />
                   ))}
                 </ul>
               </section>
@@ -243,20 +239,25 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                   </button>
                 </form>
 
-                <div className='vui-card space-y-2 p-5'>
-                  <h3 className='flex flex-wrap items-center gap-2 text-base font-semibold text-ink'>
-                    <Cloud
-                      className='size-5 text-ink-muted'
-                      aria-hidden='true'
-                    />
-                    {t('sourceCloudTitle')}
-                    <span className='vui-tag' data-tone='info'>
-                      {t('comingSoon')}
-                    </span>
-                  </h3>
-                  <p className='text-sm leading-relaxed text-ink-muted'>
-                    {t('sourceCloudText')}
-                  </p>
+                <div className='vui-card flex flex-col items-start gap-4 p-5'>
+                  <div>
+                    <h3 className='flex items-center gap-2 text-base font-semibold text-ink'>
+                      <Cloud
+                        className='size-5 text-primary'
+                        aria-hidden='true'
+                      />
+                      {t('sourceCloudTitle')}
+                    </h3>
+                    <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
+                      {t('sourceCloudText')}
+                    </p>
+                  </div>
+                  <Link
+                    href='/connect'
+                    className='vui-btn mt-auto'
+                    data-variant='secondary'>
+                    {t('sourceConnect')}
+                  </Link>
                 </div>
               </div>
             </section>
@@ -266,6 +267,16 @@ export default function StartScreen({ siteName }: { siteName: string }) {
         )}
       </main>
 
+      {forgetting && (
+        <ForgetSourceDialog
+          source={forgetting}
+          onClose={() => setForgetting(undefined)}
+          onForgotten={() => {
+            setForgetting(undefined)
+            void load()
+          }}
+        />
+      )}
       {removing && (
         <RemoveTreeDialog
           tree={removing}

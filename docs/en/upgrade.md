@@ -32,6 +32,8 @@ Administrators can open **System upgrade** from the administration menu to check
 
 **The merit book needs the migration `20261227180000_add_hall_merit_book.sql`.** It adds two columns to `ancestral_halls` (`merit_enabled`, `merit_account`) and two tables: `hall_merit_entries` (the book every approved member reads, administrators write) and `hall_merit_private` (who gave an anonymous entry; administrators only). It replaces `merge_persons` so a merged profile's contributions follow the kept profile, and updates `schema_version()`. Additive, safe to run again, deletes no data. The **System upgrade** page lists it. Until it runs, the hall page works as before: the merit book is empty, entries cannot be recorded and the hall is saved without its account.
 
+**The app connects to your family's site once the migration `20261228160000_schema_version_for_the_app.sql` has run.** It changes no table: it updates `schema_version()` and lets it be read before sign-in (it returns the name of the newest migration, nothing else), so the app can tell whether the site is recent enough. Safe to run again, deletes no data. The **System upgrade** page lists this migration by itself. Until it runs, the website works as before; the app refuses to connect and asks for the upgrade.
+
 **The family introduction and custom kinship terms need the migration `20261223120000_add_family_settings.sql`.** It adds the table `family_settings` (one row: the introduction and the custom terms; approved members read it, only admins edit it). Additive, safe to run again, deletes no data. The **System upgrade** page lists this migration by itself. Until it runs, the app works as before; the introduction and the terms just cannot be edited.
 
 ## Source code updates

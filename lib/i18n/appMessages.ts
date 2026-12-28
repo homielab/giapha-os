@@ -81,10 +81,10 @@ export const appMessages = {
     useAppTitle: 'Dùng app',
     useAppDescriptionShort: 'Tải app và xem địa chỉ gia phả này',
     useAppText:
-      'Ngoài bản web này còn có app cho máy tính và điện thoại. App giữ được một gia phả riêng ngay trên máy của bạn; kết nối app tới gia phả này của dòng họ là tính năng sắp ra mắt.',
+      'Ngoài bản web này còn có app cho máy tính và điện thoại. App giữ được một gia phả riêng ngay trên máy của bạn, và kết nối được tới gia phả này của dòng họ: bạn đăng nhập bằng chính tài khoản đang dùng ở đây.',
     appAddressTitle: 'Địa chỉ gia phả của dòng họ',
     appAddressText:
-      'Khi kết nối tới gia phả của dòng họ, app sẽ hỏi địa chỉ này: quét mã hoặc gõ lại địa chỉ. Mã chỉ chứa địa chỉ trang web, không chứa tài khoản hay mật khẩu; ai kết nối cũng phải đăng nhập bằng tài khoản của mình.',
+      'Khi kết nối tới gia phả của dòng họ, app hỏi địa chỉ này: gõ hoặc dán địa chỉ (app trên điện thoại sẽ quét được mã). Mã chỉ chứa địa chỉ trang web, không chứa tài khoản hay mật khẩu; ai kết nối cũng phải đăng nhập bằng tài khoản của mình.',
     appAddressQrAlt: 'Mã QR chứa địa chỉ {address}',
     treeRemoveTitle: 'Xoá "{name}"?',
     treeRemoveText:
@@ -177,10 +177,10 @@ export const appMessages = {
     useAppTitle: 'Use the app',
     useAppDescriptionShort: "Get the app and see this tree's address",
     useAppText:
-      'Besides this website there is an app for desktop and mobile. It can keep a family tree of your own on your device; connecting it to this shared family tree is coming soon.',
+      'Besides this website there is an app for desktop and mobile. It can keep a family tree of your own on your device, and it can connect to this shared family tree: you sign in with the account you use here.',
     appAddressTitle: "This family tree's address",
     appAddressText:
-      "When it connects to your family's tree, the app asks for this address: scan the code or type the address. The code holds the website's address only, never an account or a password; everyone who connects still signs in with their own account.",
+      "When it connects to your family's tree, the app asks for this address: type or paste it (the mobile app will scan the code). The code holds the website's address only, never an account or a password; everyone who connects still signs in with their own account.",
     appAddressQrAlt: 'QR code holding the address {address}',
     treeRemoveTitle: 'Delete "{name}"?',
     treeRemoveText:

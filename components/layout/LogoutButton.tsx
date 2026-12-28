@@ -4,13 +4,20 @@ import { LogOut } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
+import { useSignedOutPage } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { memberSearchCache } from '@/utils/memberSearchCache'
 import { clearRecentMembers } from '@/utils/recentMembers'
 
-export default function LogoutButton() {
+export default function LogoutButton({
+  className = 'vui-menu-item'
+}: {
+  /** The menu's look unless the button stands on its own. */
+  className?: string
+}) {
   const router = useRouter()
+  const signedOutPage = useSignedOutPage()
   const { accounts } = useConnector()
   const { t } = useI18n()
   const [isLoggingOut, setIsLoggingOut] = useState(false)
@@ -24,7 +31,7 @@ export default function LogoutButton() {
       // The next account on this browser must not see this tree's names.
       memberSearchCache.clear()
       clearRecentMembers()
-      router.push('/login')
+      router.push(signedOutPage)
       router.refresh() // Refresh to clear any cached Server Component data
     } catch (err) {
       console.error('Sign out failed:', err)
@@ -42,7 +49,7 @@ export default function LogoutButton() {
         type='button'
         onClick={handleLogout}
         disabled={isLoggingOut}
-        className='vui-menu-item'>
+        className={className}>
         <LogOut className='size-4' aria-hidden='true' />
         {isLoggingOut ? t('processing') : t('logout')}
       </button>

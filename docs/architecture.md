@@ -178,6 +178,17 @@ cargo build --manifest-path src-tauri/Cargo.toml --example bridge
 SHELL_BRIDGE=src-tauri/target/debug/examples/bridge bun test connectors/contract/shell.test.ts
 ```
 
+## The app connected to a family's site
+
+The app can open a family's shared tree on the web version (`/connect`, `components/sources/ConnectScreen.tsx`, app build only). It needs nothing built in: every address comes from the site the user names.
+
+1. The user types the site's address (`/connect?site=` fills it in, for a scanned code). `lib/app/siteInfo.ts` accepts `https` only (`http` for `localhost`) and asks the site's public route `GET /api/app/connect` (`app/api/app/connect/route.cloud.ts`, CORS open, no cookies) for the site's name, its Supabase address and publishable key, and its `schema_version`. All of these are already in the site's own pages.
+2. The screen shows the name, the site and the Supabase host before any password field exists. `core/schemaVersion.ts` compares the version: older than `APP_MIN_SCHEMA` (or unknown) is refused with "ask your administrator to upgrade"; newer than `APP_KNOWN_SCHEMA` shows "update the app" and still lets the user sign in. A migration the app depends on raises `APP_MIN_SCHEMA`; every new migration raises `APP_KNOWN_SCHEMA` (a test keeps it equal to the newest file).
+3. Sign-in is email and password against that Supabase (`components/sources/ConnectLogin.tsx`); the confirmation link of a sign-up leads to the family's site. `connectors/cloud/sourceClient.ts` makes one client per site at run time, its session under its own storage key (`giapha-session:<id>`), and the usual cloud connector on top, so the rights are the database's row policies, as on the web. Signing out ends the session of this device only.
+4. The site is kept in `localStorage` (`lib/app/cloudSources.ts`: address, name, Supabase address and publishable key; never a password) and listed on `/trees` beside the trees of the device. `lib/app/openCurrent.ts` decides what the dashboard opens; a site whose session ended, or whose version is now too old, goes back to `/connect`.
+
+In this mode `CLOUD_APP_FEATURES` applies: accounts and the users page are on, the backup reminder and the upgrade page are off, and there is no `/api/avatar`, so every photo is a signed address. Signed addresses expire: `lib/data/resign.ts` asks for new ones after six hours of use and when the window comes back (`SignedUrlRefresh`, `MemberAvatarUrl`). An account waiting for approval sees `PendingAccount` and the app tells the site, `POST /api/account/pending` with the session's token as a bearer (no cookie, CORS open; the route answers the same whatever the token is). Setup, upgrades and sign-in with Google or Facebook stay on the website. The desktop window's content policy (`src-tauri/tauri.conf.json`) allows connections and images over `https`, since the family's servers are not known in advance.
+
 ## Where does my code go?
 
 - **A pure function** (format a date, compute a kinship term, validate a form value): the area's folder in `core/` (`core/kinship/`, `core/lunar/`, `core/members/`…), with its test next to it; a test that needs code outside `core/` goes next to that code. If it needs data, it takes the data as an argument.

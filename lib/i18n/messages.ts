@@ -1,4 +1,5 @@
 import { appMessages } from './appMessages'
+import { connectMessages } from './connectMessages'
 import { globalErrorMessages } from './globalErrorMessages'
 import { hallMessages } from './hallMessages'
 import {
@@ -16,6 +17,7 @@ export const messages = {
     ...globalErrorMessages.vi,
     ...hallMessages.vi,
     ...appMessages.vi,
+    ...connectMessages.vi,
     language: 'Ngôn ngữ',
     vietnamese: 'Tiếng Việt',
     english: 'English',
@@ -1489,6 +1491,7 @@ export const messages = {
     ...globalErrorMessages.en,
     ...hallMessages.en,
     ...appMessages.en,
+    ...connectMessages.en,
     language: 'Language',
     vietnamese: 'Tiếng Việt',
     english: 'English',

@@ -9,6 +9,7 @@ import {
 import { NO_SIGNED_AVATAR_URLS } from '@/core/members/avatar'
 import { useAvatarRoute } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
+import { watchResign } from '@/lib/data/resign'
 import { signAvatarUrlsWhereNeeded, type AvatarRef } from '@/services/members'
 
 /** The photos to ask for, as text: the same photos give the same text on every render. */
@@ -41,6 +42,14 @@ export function MemberAvatarUrls({
   const inProvider = useInAvatarUrlProvider()
   const needed = !inProvider && (wholeList || !avatarRoute)
   const photos = needed ? photosKey(members) : ''
+  // The app has no `/api/avatar` to fall back on when a signed address runs out, so a
+  // list left open asks again before that (`lib/data/resign.ts`).
+  const [round, setRound] = useState(0)
+  const resigns = needed && !avatarRoute
+  useEffect(() => {
+    if (!resigns) return
+    return watchResign(() => setRound((value) => value + 1))
+  }, [resigns])
   // The addresses and the photos they were asked for.
   const [signed, setSigned] = useState({
     photos: '',
@@ -61,7 +70,7 @@ export function MemberAvatarUrls({
     return () => {
       current = false
     }
-  }, [photos, files, avatarRoute, inProvider, wholeList])
+  }, [photos, files, avatarRoute, inProvider, wholeList, round])
 
   if (!needed) return children
   return (

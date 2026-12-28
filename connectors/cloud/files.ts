@@ -54,9 +54,6 @@ interface CachedUrl {
 // active user may view every avatar anyway.
 const cache = new Map<string, CachedUrl>()
 
-const cacheKey = (bucket: string, file: FileRef) =>
-  `${bucket}\n${file.path}\n${file.version ?? ''}`
-
 function remember(key: string, entry: CachedUrl, now: number) {
   cache.delete(key)
   if (cache.size >= MAX_CACHED_URLS) {
@@ -84,8 +81,13 @@ export function clearSignedUrlCache() {
  */
 export function createCloudFiles(
   client: SupabaseClient,
-  clock: () => number = Date.now
+  clock: () => number = Date.now,
+  scope = ''
 ): FileStore {
+  // The app may hold several Supabase projects at once: their URLs never mix.
+  const cacheKey = (bucket: string, file: FileRef) =>
+    `${scope}\n${bucket}\n${file.path}\n${file.version ?? ''}`
+
   async function urls(
     bucket: string,
     files: readonly FileRef[]

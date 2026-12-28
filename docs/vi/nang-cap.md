@@ -32,6 +32,8 @@ Admin có thể mở mục **Nâng cấp hệ thống** trong menu quản trị 
 
 **Sổ công đức cần migration `20261227180000_add_hall_merit_book.sql`.** Migration thêm hai cột vào `ancestral_halls` (`merit_enabled`, `merit_account`) và hai bảng: `hall_merit_entries` (sổ mà mọi thành viên đã duyệt đọc được, quản trị viên ghi) và `hall_merit_private` (tên người đóng góp ẩn danh; chỉ quản trị viên đọc). Migration thay hàm `merge_persons` để khoản công đức của hồ sơ bị gộp chuyển sang hồ sơ giữ, và cập nhật `schema_version()`. Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, trang nhà thờ hoạt động như cũ: sổ công đức trống, chưa ghi được khoản nào và nhà thờ được lưu không kèm tài khoản.
 
+**App kết nối được với trang web của dòng họ sau khi chạy migration `20261228160000_schema_version_for_the_app.sql`.** Migration không đổi bảng nào: nó cập nhật `schema_version()` và cho phép đọc hàm này trước khi đăng nhập (hàm chỉ trả về tên migration mới nhất), để app biết trang web đã đủ mới chưa. Chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, trang web vẫn hoạt động như cũ; app từ chối kết nối và nhắc nâng cấp.
+
 **Giới thiệu dòng họ và cách gọi riêng cần migration `20261223120000_add_family_settings.sql`.** Migration thêm bảng `family_settings` (một dòng: lời giới thiệu và bảng cách gọi; thành viên đã duyệt xem được, chỉ admin sửa). Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, ứng dụng hoạt động như cũ, chỉ chưa viết được lời giới thiệu và chưa đổi được cách gọi.
 
 ## Hướng dẫn cập nhật source code

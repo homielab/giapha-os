@@ -17,7 +17,7 @@ export const MAX_TREE_NAME = 100
 /** Where the backup reminder of a family tree is kept (`backupLog.ts`). */
 export const backupLogKey = (tree: string | null) => `backupLog:${tree ?? ''}`
 
-function stored(key: string): string | null {
+export function stored(key: string): string | null {
   try {
     return window.localStorage.getItem(key)
   } catch {
@@ -25,7 +25,7 @@ function stored(key: string): string | null {
   }
 }
 
-function store(key: string, value: string | null) {
+export function store(key: string, value: string | null) {
   try {
     if (value === null) window.localStorage.removeItem(key)
     else window.localStorage.setItem(key, value)

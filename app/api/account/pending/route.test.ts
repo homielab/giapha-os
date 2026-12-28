@@ -49,7 +49,32 @@ mock.module('@/connectors/cloud/admin', () => ({
   })
 }))
 
-const { POST } = await import('./route.cloud')
+// The app's own sign-in: the auth server knows one access token, and the profile is read
+// as its account.
+let tokenAccount: {
+  id: string
+  email: string
+  profile: { role: string; is_active: boolean }
+} | null = null
+mock.module('@/connectors/cloud/publicClient', () => ({
+  publicClient: (accessToken?: string) => ({
+    auth: {
+      getUser: async (token: string) =>
+        tokenAccount && token === 'good-token' && accessToken === token
+          ? { data: { user: tokenAccount }, error: null }
+          : { data: { user: null }, error: { message: 'invalid JWT' } }
+    },
+    from: () => ({
+      select: () => ({
+        eq: () => ({
+          maybeSingle: async () => ({ data: tokenAccount?.profile ?? null })
+        })
+      })
+    })
+  })
+}))
+
+const { POST, OPTIONS } = await import('./route.cloud')
 
 const post = (
   headers: Record<string, string> = { 'sec-fetch-site': 'same-origin' }
@@ -98,6 +123,7 @@ describe('POST /api/account/pending', () => {
     globalThis.fetch = realFetch
     currentUser = null
     currentProfile = null
+    tokenAccount = null
     consoleError.mockRestore()
   })
 
@@ -138,6 +164,63 @@ describe('POST /api/account/pending', () => {
     }
     expect(emails).toHaveLength(0)
     expect(approvalRequest).toBeNull()
+  })
+
+  describe('from the app, with an access token instead of the cookie', () => {
+    const fromApp = (token: string) =>
+      post({
+        authorization: `Bearer ${token}`,
+        origin: 'tauri://localhost',
+        'sec-fetch-site': 'cross-site'
+      })
+
+    beforeEach(() => {
+      // Nobody is signed in on the site itself.
+      currentUser = null
+      currentProfile = null
+      tokenAccount = {
+        id: 'u2',
+        email: 'app@example.com',
+        profile: { role: 'member', is_active: false }
+      }
+    })
+
+    test('mails the administrators for the account of the token, from any origin', async () => {
+      const response = await fromApp('good-token')
+      expect(response.status).toBe(204)
+      expect(response.headers.get('access-control-allow-origin')).toBe('*')
+      expect(emails).toHaveLength(1)
+      expect(String(emails[0].subject)).toContain('app@example.com')
+      expect(approvalRequest?.user_id).toBe('u2')
+    })
+
+    test('a token the auth server refuses sends nothing', async () => {
+      expect((await fromApp('forged-token')).status).toBe(204)
+      expect(emails).toHaveLength(0)
+      expect(approvalRequest).toBeNull()
+    })
+
+    test('a token never falls back to the cookie of the browser', async () => {
+      currentUser = { id: 'u1', email: 'new@example.com' }
+      currentProfile = { role: 'member', is_active: false }
+      expect((await fromApp('forged-token')).status).toBe(204)
+      expect(emails).toHaveLength(0)
+    })
+
+    test('sends nothing for an active account', async () => {
+      tokenAccount!.profile = { role: 'member', is_active: true }
+      expect((await fromApp('good-token')).status).toBe(204)
+      expect(emails).toHaveLength(0)
+    })
+
+    test('answers the preflight for the Authorization header', () => {
+      const response = OPTIONS()
+      expect(response.status).toBe(204)
+      expect(response.headers.get('access-control-allow-origin')).toBe('*')
+      expect(response.headers.get('access-control-allow-headers')).toContain(
+        'authorization'
+      )
+    })
   })
 
   test('answers 204 when the mail fails, so it cannot block the sign-in', async () => {

@@ -18,12 +18,18 @@ export {
   createCloudSession
 }
 
-/** Data, named queries, files, procedures, the session and accounts on one Supabase client. */
-export function createCloudConnector(client: SupabaseClient): Connector {
+/**
+ * Data, named queries, files, procedures, the session and accounts on one Supabase client.
+ * `scope` names the Supabase project where one process talks to several (the app).
+ */
+export function createCloudConnector(
+  client: SupabaseClient,
+  scope = ''
+): Connector {
   return {
     gateway: createCloudGateway(client),
     queries: createCloudQueries(client),
-    files: createCloudFiles(client),
+    files: createCloudFiles(client, Date.now, scope),
     procedures: createCloudProcedures(client),
     session: createCloudSession(client),
     accounts: createCloudAccounts(client),

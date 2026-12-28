@@ -40,6 +40,11 @@ export interface AppConfig {
    * address for it. The app has no server: a photo without an address shows the placeholder.
    */
   avatarRoute: boolean
+  /**
+   * Where signing out leads. Not set: `/login`, the web's page. The app connected to a
+   * family's site has its own sign-in screen.
+   */
+  signedOutPage?: string
   session: {
     userId: string
     isAdmin: boolean
@@ -79,6 +84,20 @@ export const LOCAL_APP_FEATURES: AppFeatures = {
   avatarRoute: false
 }
 
+/**
+ * The app connected to a family's own site: accounts as on the web, but no server of its
+ * own, so no page of the web's server and no `/api/avatar`. The site's administrator
+ * upgrades and backs up on the web.
+ */
+export const CLOUD_APP_FEATURES: AppFeatures = {
+  upgradePage: false,
+  backupReminder: false,
+  treesPage: true,
+  useAppPage: false,
+  accounts: true,
+  avatarRoute: false
+}
+
 const AppConfigContext = createContext<AppConfig | null>(null)
 
 /**
@@ -111,4 +130,9 @@ export function useAppConfig(): AppConfig {
  */
 export function useAvatarRoute(): boolean {
   return useContext(AppConfigContext)?.avatarRoute ?? true
+}
+
+/** Where signing out leads; `/login` where no provider says otherwise. */
+export function useSignedOutPage(): string {
+  return useContext(AppConfigContext)?.signedOutPage ?? '/login'
 }

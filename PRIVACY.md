@@ -11,7 +11,7 @@ Gia Phả OS là mã nguồn mở. Tác giả không vận hành máy chủ nào
 - **Dữ liệu gia phả không được gửi đi đâu cả.** Mỗi gia phả tạo trên máy (thành viên, quan hệ, ảnh, ghi chú, sổ công đức và mọi dữ liệu khác) nằm trong một thư mục trên chính máy của bạn. Không cần tài khoản, không cần Internet.
 - **Không quảng cáo, không theo dõi, không thống kê.** App không có analytics, telemetry hay báo cáo lỗi tự động.
 - **App chỉ kết nối tới hai nơi:**
-  - nguồn dữ liệu bạn đã chọn: với gia phả trên máy thì không có kết nối nào; khi bạn kết nối tới gia phả của dòng họ, app chỉ trao đổi với máy chủ mà dòng họ bạn tự cài đặt;
+  - nguồn dữ liệu bạn đã chọn: với gia phả trên máy thì không có kết nối nào; khi bạn kết nối tới gia phả của dòng họ, app chỉ trao đổi với máy chủ mà dòng họ bạn tự cài đặt, và chỉ giữ trên máy địa chỉ trang web cùng phiên đăng nhập, không bao giờ giữ mật khẩu;
   - GitHub, để kiểm tra có bản mới của app hay không. Lần kiểm tra này không gửi kèm dữ liệu gia phả nào.
 - **Liên kết ra ngoài** (ví dụ trang dự án) mở trong trình duyệt của máy, không mở trong app.
 - **Bạn lấy được toàn bộ dữ liệu ra bất cứ lúc nào:** bản sao lưu đầy đủ kèm ảnh (Zip), JSON, GEDCOM hoặc CSV. File được lưu vào nơi bạn chọn.
@@ -41,7 +41,7 @@ Gia Phả OS is open source. The author runs no server that receives your data, 
 - **Your family data is sent nowhere.** Every family tree created on the device (members, relationships, photos, notes, the merit book and everything else) lives in a folder on your own computer. No account and no Internet are needed.
 - **No ads, no tracking, no statistics.** The app has no analytics, no telemetry and no automatic crash reports.
 - **The app contacts only two places:**
-  - the data source you chose: a tree on this device makes no connection at all; when you connect to your family's tree, the app talks only to the server your own family set up;
+  - the data source you chose: a tree on this device makes no connection at all; when you connect to your family's tree, the app talks only to the server your own family set up, and keeps only the site's address and your sign-in session on this device, never your password;
   - GitHub, to check whether a new version of the app exists. That check carries no family data.
 - **Links to websites** (the project page, for example) open in your system's browser, not inside the app.
 - **You can take all your data out at any time:** a full backup with photos (Zip), JSON, GEDCOM or CSV. The file is saved where you choose.
