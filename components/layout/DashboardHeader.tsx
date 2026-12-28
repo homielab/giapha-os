@@ -43,7 +43,7 @@ export default function DashboardHeader() {
         </div>
         <div className='flex shrink-0 items-center gap-2 sm:gap-3'>
           <GlobalMemberSearch />
-          {/* On phones these two move into the account menu */}
+          {/* On phones search and the menu live in the bottom bar */}
           <div className='hidden items-center gap-3 sm:flex'>
             <LanguageSwitcher />
             <ThemeToggle
@@ -52,7 +52,9 @@ export default function DashboardHeader() {
               toLightLabel={t('themeToLight')}
             />
           </div>
-          <HeaderMenu />
+          <div className='hidden sm:block'>
+            <HeaderMenu />
+          </div>
         </div>
       </div>
     </header>

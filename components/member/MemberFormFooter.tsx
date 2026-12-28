@@ -79,7 +79,7 @@ export default function MemberFormFooter({
   return (
     <div
       ref={barRef}
-      className='sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-10 flex flex-col gap-3'>
+      className='sticky bottom-[calc(var(--bottom-bar,0px)+max(0.75rem,env(safe-area-inset-bottom)))] z-10 flex flex-col gap-3'>
       <AnimatePresence>
         {error && (
           <m.div

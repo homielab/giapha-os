@@ -12,6 +12,24 @@
   --vui-font-family-display: var(--font-alegreya), 'Noto Serif', Georgia, serif;
 }
 
+/* Height of the phone bottom bar (components/layout/BottomBar.tsx sets the measured
+   value); 0 where there is no bar. Sticky and fixed parts at the bottom add it. */
+:root {
+  --bottom-bar: 0px;
+  scroll-padding-bottom: var(--bottom-bar);
+}
+@media screen and (width < 40rem) {
+  :root:has([data-bottom-bar]:not([hidden])) {
+    --bottom-bar: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+/* The top layer covers the bar */
+dialog,
+[popover],
+:fullscreen {
+  --bottom-bar: 0px;
+}
+
 /* Type scale (DESIGN.md "Typography"). Reading text is 16px: `text-sm` and the
    vui body size; secondary text is 14px (`text-small`), nothing is below 13px.
    Screen only, so print keeps the smaller sizes it was laid out with. The sizes
@@ -73,6 +91,10 @@ select {
 
 /* Printing a member profile: plain white A4 page, no chrome */
 @media print {
+  :root {
+    --bottom-bar: 0px !important;
+  }
+
   @page {
     size: A4;
     margin: 15mm;

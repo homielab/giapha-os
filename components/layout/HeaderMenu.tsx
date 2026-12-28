@@ -4,6 +4,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { ChevronDown, FolderTree, Info, Menu, UserCircle } from 'lucide-react'
 import Link from 'next/link'
 
+import { BAR_ITEM_CLASS } from '@/components/layout/bottomBarItems'
 import { adminLinks, MENU_LINKS } from '@/components/layout/dashboardLinks'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import TextSizeControl from '@/components/ui/TextSizeControl'
@@ -17,19 +18,23 @@ import LogoutButton from './LogoutButton'
 import { useUser } from './UserProvider'
 
 /**
- * The menu at the end of the header. Where people sign in (`accounts`) it is the account's
- * menu: its button shows who is signed in and the panel starts with their e-mail. A family
- * tree on the device has no account, so there it is a plain menu.
+ * The menu at the end of the header (`placement='header'`), or the "More" item of the phone
+ * bottom bar (`placement='bar'`, where the panel opens upwards). Where people sign in
+ * (`accounts`) the header button shows who is signed in and the panel starts with their
+ * e-mail; a family tree on the device has no account, so there it is a plain menu.
  */
 export default function HeaderMenu({
-  defaultOpen = false
+  defaultOpen = false,
+  placement = 'header'
 }: {
   defaultOpen?: boolean
+  placement?: 'header' | 'bar'
 }) {
   const { user, isAdmin } = useUser()
   const { t } = useI18n()
   const config = useAppConfig()
   const userEmail = user?.email ? accountName(user.email) : null
+  const isBar = placement === 'bar'
   const {
     isOpen,
     close,
@@ -41,31 +46,45 @@ export default function HeaderMenu({
   } = usePopupMenu(defaultOpen)
 
   return (
-    <div className='relative' ref={containerRef}>
-      <button
-        type='button'
-        ref={buttonRef}
-        {...buttonProps}
-        aria-label={t(config.accounts ? 'account' : 'menu')}
-        onClick={toggle}
-        className='vui-btn px-1.5'
-        data-variant='quiet'>
-        {config.accounts ? (
-          <span className='vui-avatar' data-size='sm' aria-hidden='true'>
-            {userEmail ? (
-              userEmail.charAt(0).toUpperCase()
-            ) : (
-              <UserCircle className='size-5' aria-hidden='true' />
-            )}
-          </span>
-        ) : (
-          <Menu className='size-5' aria-hidden='true' />
-        )}
-        <ChevronDown
-          aria-hidden='true'
-          className={`size-4 text-ink-muted transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
-        />
-      </button>
+    <div
+      className={isBar ? 'relative flex min-w-0' : 'relative'}
+      ref={containerRef}>
+      {isBar ? (
+        <button
+          type='button'
+          ref={buttonRef}
+          {...buttonProps}
+          onClick={toggle}
+          className={`${BAR_ITEM_CLASS} w-full`}>
+          <Menu className='size-5 shrink-0' aria-hidden='true' />
+          <span className='max-w-full break-words'>{t('navMore')}</span>
+        </button>
+      ) : (
+        <button
+          type='button'
+          ref={buttonRef}
+          {...buttonProps}
+          aria-label={t(config.accounts ? 'account' : 'menu')}
+          onClick={toggle}
+          className='vui-btn px-1.5'
+          data-variant='quiet'>
+          {config.accounts ? (
+            <span className='vui-avatar' data-size='sm' aria-hidden='true'>
+              {userEmail ? (
+                userEmail.charAt(0).toUpperCase()
+              ) : (
+                <UserCircle className='size-5' aria-hidden='true' />
+              )}
+            </span>
+          ) : (
+            <Menu className='size-5' aria-hidden='true' />
+          )}
+          <ChevronDown
+            aria-hidden='true'
+            className={`size-4 text-ink-muted transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+          />
+        </button>
+      )}
 
       <AnimatePresence>
         {isOpen && (
@@ -75,7 +94,11 @@ export default function HeaderMenu({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='vui-menu absolute right-0 z-50 mt-2 max-h-[calc(100dvh-5rem)] w-64 overflow-y-auto'>
+            className={
+              isBar
+                ? 'vui-menu absolute right-1 bottom-full z-50 mb-2 max-h-[calc(100dvh-var(--bottom-bar,0px)-5rem)] w-64 max-w-[calc(100vw-0.5rem)] overflow-y-auto'
+                : 'vui-menu absolute right-0 z-50 mt-2 max-h-[calc(100dvh-5rem)] w-64 overflow-y-auto'
+            }>
             {config.accounts && (
               <div className='border-b border-line px-3 py-3'>
                 <p className='mb-0.5 text-sm font-medium text-ink-muted'>

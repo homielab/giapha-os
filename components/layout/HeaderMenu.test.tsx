@@ -33,9 +33,13 @@ function render(
   locale: (typeof LOCALES)[number],
   features: AppFeatures,
   email: string | null,
-  open: boolean
+  open: boolean,
+  placement?: 'header' | 'bar'
 ) {
   const dict = messages[locale]
+  const connector = features.accounts
+    ? { ...db, accounts: {} as TestConnector['accounts'] }
+    : db
   return renderToStaticMarkup(
     <AppRouterContext.Provider value={router}>
       <I18nContext.Provider
@@ -53,9 +57,9 @@ function render(
             ...features,
             session: { userId: 'u1', isAdmin: true, isEditor: true }
           }}>
-          <ConnectorProvider connector={db}>
+          <ConnectorProvider connector={connector}>
             <UserProvider user={{ id: 'u1', email }} profile={admin}>
-              <HeaderMenu defaultOpen={open} />
+              <HeaderMenu defaultOpen={open} placement={placement} />
             </UserProvider>
           </ConnectorProvider>
         </AppConfigProvider>
@@ -118,6 +122,24 @@ describe('HeaderMenu without accounts', () => {
       expect(panel).toContain(messages[locale].admin)
       expect(panel).toContain(messages[locale].about)
       expect(panel).toContain(messages[locale].myTreesTitle)
+    }
+  })
+})
+
+describe('HeaderMenu in the bottom bar', () => {
+  test('opens upwards with the bar label and keeps admin, sign out and local trees', () => {
+    for (const locale of LOCALES) {
+      const webHtml = render(locale, WEB_FEATURES, EMAIL, true, 'bar')
+      expect(webHtml).toContain(messages[locale].navMore)
+      expect(webHtml).toContain('bottom-full')
+      expect(webHtml).toContain('href="/dashboard/data"')
+      expect(webHtml).toContain(messages[locale].logout)
+
+      const localHtml = render(locale, LOCAL_APP_FEATURES, null, true, 'bar')
+      expect(localHtml).toContain(messages[locale].navMore)
+      expect(localHtml).toContain('bottom-full')
+      expect(localHtml).toContain('href="/trees"')
+      expect(localHtml).not.toContain(messages[locale].logout)
     }
   })
 })
