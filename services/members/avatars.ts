@@ -43,15 +43,18 @@ export async function signAvatarUrls(
 
 /**
  * The same for a part of a screen that no loader signed for, such as a person picker. It
- * asks only where a photo would otherwise have no address: the data source has no
- * `/api/avatar` route (the app) and nothing above already holds the addresses.
+ * never asks below addresses a screen already holds. Otherwise it asks where a photo would
+ * have no address (the data source has no `/api/avatar` route: the app), and, with
+ * `wholeList`, also where the route exists: a list of members long enough that one request
+ * for all of them beats one `/api/avatar` request per row shown.
  */
 export async function signAvatarUrlsWhereNeeded(
   files: FileStore,
   avatars: Iterable<AvatarRef>,
-  screen: { avatarRoute: boolean; inProvider: boolean }
+  screen: { avatarRoute: boolean; inProvider: boolean; wholeList?: boolean }
 ): Promise<SignedAvatarUrls> {
-  if (screen.avatarRoute || screen.inProvider) return NO_SIGNED_AVATAR_URLS
+  if (screen.inProvider) return NO_SIGNED_AVATAR_URLS
+  if (screen.avatarRoute && !screen.wholeList) return NO_SIGNED_AVATAR_URLS
   return signAvatarUrls(files, avatars)
 }
 

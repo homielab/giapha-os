@@ -1,5 +1,5 @@
 import { ConnectorError, type Connector, type Gateway } from '@/connectors'
-import { personPickerFields } from '@/core/members/personColumns'
+import { PERSON_PICKER_PHOTO_FIELDS } from '@/core/members/personColumns'
 import type { GalleryItem, Person } from '@/core/types'
 import { isUuid } from '@/core/uuid'
 import {
@@ -275,12 +275,12 @@ export async function loadHallPage(
  * `which.id` names the hall, `which.isNew` asks for an empty one to add; neither is the
  * first hall, or an empty one when there is none yet. `missing` / `error`: the halls could
  * not be read, so there is nothing to edit; `gone`: the hall asked for does not exist. A
- * failed read of the members rejects. `which.photos` adds what a member's photo needs, for
- * pickers that get the addresses in one request (the app).
+ * failed read of the members rejects. A member comes with what their photo needs; the view
+ * asks for the addresses of the whole list in one request.
  */
 export async function loadHallForEdit(
   gateway: Gateway,
-  which: { id?: string | null; isNew?: boolean; photos?: boolean } = {}
+  which: { id?: string | null; isNew?: boolean } = {}
 ): Promise<
   | { status: 'missing' | 'error' | 'gone' }
   | {
@@ -301,7 +301,7 @@ export async function loadHallForEdit(
       : halls[0]
   if (which.id && !which.isNew && !stored) return { status: 'gone' }
   const persons = await personsRepository(gateway).listByBirthYear(
-    personPickerFields(which.photos ?? false)
+    PERSON_PICKER_PHOTO_FIELDS
   )
   return {
     status,

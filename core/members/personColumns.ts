@@ -52,10 +52,6 @@ export const PERSON_PICKER_PHOTO_FIELDS = [
   'updated_at'
 ] as const satisfies readonly (keyof PersonRow)[]
 
-/** What a picker reads of a member, with the photo only where the picker can show it. */
-export const personPickerFields = (photos: boolean) =>
-  photos ? PERSON_PICKER_PHOTO_FIELDS : PERSON_PICKER_FIELDS
-
 /**
  * Relationship columns the members and lineage views read: only the links.
  * `note`, `created_at` and `updated_at` are left out (the detail modal, the

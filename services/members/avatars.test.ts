@@ -127,13 +127,27 @@ describe('signAvatarUrlsWhereNeeded', () => {
 
   test('below addresses a screen already holds nothing is asked again', async () => {
     const { asked, files } = counting()
-    expect(
-      await signAvatarUrlsWhereNeeded(files, members, {
-        avatarRoute: false,
-        inProvider: true
-      })
-    ).toBe(NO_SIGNED_AVATAR_URLS)
+    for (const avatarRoute of [false, true]) {
+      expect(
+        await signAvatarUrlsWhereNeeded(files, members, {
+          avatarRoute,
+          inProvider: true,
+          wholeList: true
+        })
+      ).toBe(NO_SIGNED_AVATAR_URLS)
+    }
     expect(asked).toEqual([])
+  })
+
+  test('a whole list is asked for at once with the avatar route too (the web)', async () => {
+    const { asked, files } = counting()
+    const result = await signAvatarUrlsWhereNeeded(files, members, {
+      avatarRoute: true,
+      inProvider: false,
+      wholeList: true
+    })
+    expect(asked).toEqual([members.length])
+    expect(result.urls).toEqual({ 'p1_an.jpg': 'local://1' })
   })
 
   test('without the route and alone, the whole list is asked for at once', async () => {

@@ -5,12 +5,13 @@ import { useMemo } from 'react'
 
 import GalleryClient from '@/components/gallery/GalleryClient'
 import LoadingComponent from '@/components/layout/LoadingComponent'
+import { MemberAvatarUrls } from '@/components/member/MemberAvatarUrl'
 import { GallerySigningError, parseGalleryPage } from '@/core/gallery/gallery'
 import {
   parseGalleryMember,
   parseGalleryPhoto
 } from '@/core/gallery/galleryTags'
-import { useAppConfig, useAvatarRoute } from '@/lib/data/AppConfigProvider'
+import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { galleryPage, galleryPickers } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -31,7 +32,7 @@ export default function GalleryView() {
 
   const resource = useMemo(() => galleryPage(page, memberId), [page, memberId])
   const gallery = useData(resource)
-  const pickers = useData(galleryPickers(useAvatarRoute()))
+  const pickers = useData(galleryPickers)
 
   // No address could be made for any photo: say what to check, the rest of the app works.
   if (!gallery.data && gallery.error instanceof GallerySigningError)
@@ -52,17 +53,20 @@ export default function GalleryView() {
 
   return (
     <main className={MAIN}>
-      <GalleryClient
-        items={gallery.data.items}
-        page={gallery.data.page}
-        pageCount={gallery.data.pageCount}
-        total={gallery.data.total}
-        isAdmin={session.isAdmin}
-        persons={pickers.data.persons}
-        halls={pickers.data.halls}
-        memberId={memberId}
-        photoId={photoId}
-      />
+      {/* One request for the photos of every member the filter and the tags offer */}
+      <MemberAvatarUrls members={pickers.data.persons} wholeList>
+        <GalleryClient
+          items={gallery.data.items}
+          page={gallery.data.page}
+          pageCount={gallery.data.pageCount}
+          total={gallery.data.total}
+          isAdmin={session.isAdmin}
+          persons={pickers.data.persons}
+          halls={pickers.data.halls}
+          memberId={memberId}
+          photoId={photoId}
+        />
+      </MemberAvatarUrls>
     </main>
   )
 }

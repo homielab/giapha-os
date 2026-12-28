@@ -3,8 +3,8 @@
 import { useId, useState } from 'react'
 
 import { Field, PersonPick } from '@/components/hall/HallEditLists'
+import { MemberAvatarUrls } from '@/components/member/MemberAvatarUrl'
 import { useModalA11y } from '@/hooks/useModalA11y'
-import { useAvatarRoute } from '@/lib/data/AppConfigProvider'
 import { useConnector, useData } from '@/lib/data/ConnectorProvider'
 import { galleryPickers } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -31,7 +31,7 @@ export default function HallMeritDialog({
   const { t } = useI18n()
   const { gateway } = useConnector()
   // The members the picker offers; the form works without them while they load.
-  const { data: pickers } = useData(galleryPickers(useAvatarRoute()))
+  const { data: pickers } = useData(galleryPickers)
   const titleId = useId()
   const [name, setName] = useState(entry?.name ?? '')
   const [personId, setPersonId] = useState(entry?.personId ?? null)
@@ -114,14 +114,16 @@ export default function HallMeritDialog({
           onChange={setName}
         />
         {pickers && (
-          <PersonPick
-            persons={pickers.persons}
-            selectedId={personId}
-            onSelect={(person) => {
-              setPersonId(person?.id ?? null)
-              if (person && !name.trim()) setName(person.full_name)
-            }}
-          />
+          <MemberAvatarUrls members={pickers.persons} wholeList>
+            <PersonPick
+              persons={pickers.persons}
+              selectedId={personId}
+              onSelect={(person) => {
+                setPersonId(person?.id ?? null)
+                if (person && !name.trim()) setName(person.full_name)
+              }}
+            />
+          </MemberAvatarUrls>
         )}
         <label className='flex cursor-pointer items-start gap-3'>
           <input

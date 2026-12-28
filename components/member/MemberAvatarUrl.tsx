@@ -22,22 +22,30 @@ const photosKey = (members: readonly AvatarRef[]) =>
 /**
  * Gives the photos below it their addresses where no screen loader asked for them: a person
  * picker's list. They are asked for in one request, and again only when the photos change.
- * Only the app needs this, and only outside an `AvatarUrlProvider`: on the web `/api/avatar`
- * answers.
+ * Never below an `AvatarUrlProvider`. Without `wholeList` only the app needs this: on the
+ * web `/api/avatar` answers. `wholeList` asks on the web too, for a list of members where
+ * one request beats one `/api/avatar` request per row; until the answer is there the
+ * photos show the placeholder.
  */
 export function MemberAvatarUrls({
   members,
+  wholeList = false,
   children
 }: {
   members: readonly AvatarRef[]
+  wholeList?: boolean
   children: ReactNode
 }) {
   const { files } = useConnector()
   const avatarRoute = useAvatarRoute()
   const inProvider = useInAvatarUrlProvider()
-  const needed = !avatarRoute && !inProvider
+  const needed = !inProvider && (wholeList || !avatarRoute)
   const photos = needed ? photosKey(members) : ''
-  const [signedUrls, setSignedUrls] = useState(NO_SIGNED_AVATAR_URLS)
+  // The addresses and the photos they were asked for.
+  const [signed, setSigned] = useState({
+    photos: '',
+    urls: NO_SIGNED_AVATAR_URLS
+  })
 
   useEffect(() => {
     if (!photos) return
@@ -47,16 +55,21 @@ export function MemberAvatarUrls({
     )
     void signAvatarUrlsWhereNeeded(files, refs, {
       avatarRoute,
-      inProvider
-    }).then((signed) => current && setSignedUrls(signed))
+      inProvider,
+      wholeList
+    }).then((urls) => current && setSigned({ photos, urls }))
     return () => {
       current = false
     }
-  }, [photos, files, avatarRoute, inProvider])
+  }, [photos, files, avatarRoute, inProvider, wholeList])
 
   if (!needed) return children
   return (
-    <AvatarUrlProvider signedUrls={signedUrls}>{children}</AvatarUrlProvider>
+    <AvatarUrlProvider
+      signedUrls={signed.urls}
+      pending={signed.photos !== photos}>
+      {children}
+    </AvatarUrlProvider>
   )
 }
 
