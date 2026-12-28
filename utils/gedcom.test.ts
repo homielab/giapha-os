@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
+import { lunarToSolar } from '@/core/lunar/lunarCalendar'
+
 import { validateImportPayload } from './backupPayload'
 import {
   decodeGedcom,
@@ -8,7 +10,6 @@ import {
   GedcomRelationship,
   parseGedcom
 } from './gedcom'
-import { lunarToSolar } from './lunarCalendar'
 
 function person(
   id: string,

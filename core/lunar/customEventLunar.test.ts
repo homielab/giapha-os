@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { resolveLunarEventDate } from '@/utils/customEventLunar'
+import { resolveLunarEventDate } from './customEventLunar'
 
 const lunar = (
   day: number | '',

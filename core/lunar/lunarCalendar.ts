@@ -3,7 +3,7 @@ import {
   convertSolar2Lunar,
   getLeapMonth,
   lunarMonthStart
-} from './lunar-vn'
+} from './lunarVn'
 
 /**
  * Lunar calendar used by the app: the Vietnamese calendar (UTC+7).

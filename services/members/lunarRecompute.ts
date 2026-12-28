@@ -1,9 +1,9 @@
 import type { Gateway } from '@/connectors'
-import { personsRepository } from '@/repositories'
 import {
   findLunarMismatches,
   type LunarRecomputeRow
-} from '@/utils/lunarRecompute'
+} from '@/core/lunar/lunarRecompute'
+import { personsRepository } from '@/repositories'
 
 const COLUMNS = [
   'id',

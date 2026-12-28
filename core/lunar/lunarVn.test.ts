@@ -11,7 +11,7 @@ import {
   jdToDate,
   lunarMonthStart,
   VN_TIME_ZONE
-} from './lunar-vn'
+} from './lunarVn'
 
 describe('jdFromDate / jdToDate', () => {
   test('known Julian day numbers', () => {

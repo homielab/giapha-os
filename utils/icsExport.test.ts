@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import ICAL from 'ical.js'
 
+import { lunarToSolar } from '@/core/lunar/lunarCalendar'
 import { messages } from '@/lib/i18n/messages'
 
 import { vnToday } from './dateHelpers'
@@ -12,7 +13,6 @@ import {
   icsReminderTrigger,
   parseIcsRemind
 } from './icsExport'
-import { lunarToSolar } from './lunarCalendar'
 
 type PersonInput = Parameters<typeof computeEvents>[0][number]
 

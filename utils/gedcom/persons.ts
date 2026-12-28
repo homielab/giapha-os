@@ -1,4 +1,5 @@
-import { lunarToSolar } from '../lunarCalendar'
+import { lunarToSolar } from '@/core/lunar/lunarCalendar'
+
 import { parseDayMonth, parseGedcomDate } from './dates'
 import { readName } from './names'
 import { createNoteReader } from './notes'

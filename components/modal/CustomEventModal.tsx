@@ -12,6 +12,7 @@ import EventNameField from '@/components/modal/EventNameField'
 import EventRecurrenceField from '@/components/modal/EventRecurrenceField'
 import EventTextFields from '@/components/modal/EventTextFields'
 import { ConnectorError } from '@/connectors'
+import { resolveLunarEventDate } from '@/core/lunar/customEventLunar'
 import { TextTooLongError } from '@/core/members/limits'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useConnector } from '@/lib/data/ConnectorProvider'
@@ -21,7 +22,6 @@ import {
   deleteCustomEvent,
   saveCustomEvent
 } from '@/services/events'
-import { resolveLunarEventDate } from '@/utils/customEventLunar'
 import {
   CustomEventRecord,
   CustomEventRecurrence,

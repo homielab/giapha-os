@@ -1,8 +1,8 @@
 'use client'
 
 import { Table } from '@/components/ui/table'
+import type { DateParts, LunarRecomputeRow } from '@/core/lunar/lunarRecompute'
 import { useI18n } from '@/lib/i18n/useI18n'
-import type { DateParts, LunarRecomputeRow } from '@/utils/lunarRecompute'
 
 interface LunarRecomputeTableProps {
   rows: LunarRecomputeRow[]

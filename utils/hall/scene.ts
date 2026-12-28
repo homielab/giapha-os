@@ -1,5 +1,5 @@
+import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { computeEvents } from '@/utils/eventHelpers'
-import { solarToLunar } from '@/utils/lunarCalendar'
 
 import { ceremonyEvents } from './ceremonies'
 import type { Hall, HallInscription } from './types'

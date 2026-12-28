@@ -1,4 +1,4 @@
-import { isValidSolarDate } from '../lunarCalendar'
+import { isValidSolarDate } from '@/core/lunar/lunarCalendar'
 
 /**
  * A GEDCOM date is `[[DD] MON] YYYY`: a day needs a month and every date

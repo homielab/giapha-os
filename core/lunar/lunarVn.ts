@@ -7,7 +7,7 @@
  * calendars occasionally disagree on the first day of a month, a month's
  * length or the leap month.
  *
- * Use the adapter in `utils/lunarCalendar.ts` from app code; this module only
+ * Use the adapter in `core/lunar/lunarCalendar.ts` from app code; this module only
  * exposes the raw conversions.
  */
 

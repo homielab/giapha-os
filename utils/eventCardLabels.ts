@@ -1,6 +1,6 @@
+import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
 import { FamilyEvent, formatLunarDateLabel } from '@/utils/eventHelpers'
-import { solarToLunar } from '@/utils/lunarCalendar'
 
 const SPECIAL_DAY_OFFSETS = new Set([-1, 0, 1])
 

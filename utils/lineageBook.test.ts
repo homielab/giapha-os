@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
+import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { Person } from '@/core/types'
 
 import {
@@ -10,7 +11,6 @@ import {
   type BookRelationshipRow,
   type LineageBookPerson
 } from './lineageBook'
-import { solarToLunar } from './lunarCalendar'
 import { buildAdjacencyLists } from './treeHelpers'
 
 const person = (over: Partial<LineageBookPerson>): LineageBookPerson => ({

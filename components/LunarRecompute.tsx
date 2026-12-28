@@ -7,14 +7,14 @@ import { useState } from 'react'
 import DataCard from '@/components/DataCard'
 import ImportStatusMessage from '@/components/ImportStatusMessage'
 import LunarRecomputeTable from '@/components/LunarRecomputeTable'
+import {
+  parseRecomputeIds,
+  type LunarRecomputeRow
+} from '@/core/lunar/lunarRecompute'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { applyLunarRecompute, listLunarMismatches } from '@/services/members'
-import {
-  parseRecomputeIds,
-  type LunarRecomputeRow
-} from '@/utils/lunarRecompute'
 
 type Status = { type: 'success' | 'error'; message: string | undefined }
 

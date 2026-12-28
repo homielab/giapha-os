@@ -1,4 +1,5 @@
-import { solarToLunar } from '../lunarCalendar'
+import { solarToLunar } from '@/core/lunar/lunarCalendar'
+
 import { formatDate } from './dates'
 import { formatName, splitOtherNames } from './names'
 import { escapeValue, noteLines } from './notes'

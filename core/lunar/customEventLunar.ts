@@ -1,4 +1,4 @@
-import { leapMonthOf, lunarToSolar } from '@/utils/lunarCalendar'
+import { leapMonthOf, lunarToSolar } from './lunarCalendar'
 
 export interface LunarEventInput {
   day: number | ''

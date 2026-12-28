@@ -1,7 +1,7 @@
+import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { compareBirth } from '@/core/members/compareBirth'
 import { Gender } from '@/core/types'
 
-import { solarToLunar } from './lunarCalendar'
 import { compareSpouses } from './treeHelpers'
 
 /**
