@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { GitMerge, Sparkles } from 'lucide-react'
+import { GitMerge } from 'lucide-react'
 import Link from 'next/link'
 
 import { PersonNode } from '@/components/kinship/kinshipTypes'
@@ -26,6 +26,15 @@ interface KinshipResultProps {
   } | null
 }
 
+/** A form of address stands out; "no term" reads as plain text. */
+function Term({ term, fallback }: { term: string | null; fallback: string }) {
+  return term ? (
+    <strong className='font-semibold'>{term}</strong>
+  ) : (
+    <span className='text-ink-muted'>{fallback}</span>
+  )
+}
+
 export default function KinshipResult({
   personA,
   personB,
@@ -36,7 +45,7 @@ export default function KinshipResult({
   return (
     <AnimatePresence mode='wait'>
       {result === null ? (
-        <m.div key='same' className='py-8 text-center text-sm text-ink-muted'>
+        <m.div key='same' className='text-sm text-ink-muted'>
           {t('chooseDifferentMembers')}
         </m.div>
       ) : (
@@ -47,54 +56,24 @@ export default function KinshipResult({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
           className='space-y-4'>
-          {/* Description badge */}
-          <div className='flex items-center gap-3 rounded-lg bg-primary-soft px-5 py-4'>
-            <Sparkles
-              className='size-5 shrink-0 text-primary'
-              aria-hidden='true'
-            />
-            <p className='text-sm font-medium text-primary'>
+          {/* The answer as one sentence; personA is the reader ("I am") */}
+          <div className='space-y-1'>
+            <p className='text-base leading-relaxed text-ink'>
+              {t('kinshipYouCall', { other: personB.full_name })}{' '}
+              <Term
+                term={unknown ? null : result.aCallsB}
+                fallback={t(unknown ? 'kinshipUnknownTerm' : 'kinshipNoTerm')}
+              />
+              , {t('kinshipCallsYou', { other: personB.full_name })}{' '}
+              <Term
+                term={unknown ? null : result.bCallsA}
+                fallback={t(unknown ? 'kinshipUnknownTerm' : 'kinshipNoTerm')}
+              />
+              .
+            </p>
+            <p className='text-sm text-ink-muted'>
               {describeKinship(result.description, t)}
             </p>
-          </div>
-
-          {/* Main kinship cards */}
-          <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
-            <m.div
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-              className='vui-card p-5'>
-              <p className='mb-3 text-sm font-medium text-ink-muted'>
-                {t('callsAs', {
-                  name: personA.full_name,
-                  other: personB.full_name
-                })}
-              </p>
-              <p className='font-display text-base font-semibold text-ink'>
-                {unknown
-                  ? t('kinshipUnknownTerm')
-                  : result.aCallsB || t('kinshipNoTerm')}
-              </p>
-            </m.div>
-
-            <m.div
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.15 }}
-              className='vui-card p-5'>
-              <p className='mb-3 text-sm font-medium text-ink-muted'>
-                {t('callsAs', {
-                  name: personB.full_name,
-                  other: personA.full_name
-                })}
-              </p>
-              <p className='font-display text-base font-semibold text-ink'>
-                {unknown
-                  ? t('kinshipUnknownTerm')
-                  : result.bCallsA || t('kinshipNoTerm')}
-              </p>
-            </m.div>
           </div>
 
           {/* Path info */}
@@ -103,7 +82,7 @@ export default function KinshipResult({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.25 }}
-              className='rounded-lg bg-fill px-6 py-5'>
+              className='rounded-lg bg-fill px-4 py-4 sm:px-6 sm:py-5'>
               <div className='mb-4 flex items-center gap-2'>
                 <GitMerge
                   className='size-4 text-ink-muted'

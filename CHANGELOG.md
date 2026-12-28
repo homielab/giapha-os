@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Tree, mind map and bubble map export: the first PNG or PDF saved in Safari, on an iPhone or iPad, or in the Mac app no longer comes out without the profile photos.
+- Forms of address: choose "I am" and "The other person" and the answer reads as one sentence right below; the device remembers who you are, and the guide and tables sit under "Learn more".
 - Events are listed month by month, death anniversaries and family events stand out from birthdays, and "Add to calendar" is one button that opens the reminder choice.
 - On phones the header shows the family's short name beside the logo, so every page says whose family tree it is.
 - Colours are calmer and easier to read: the names of deceased members are no longer faded on the tree and the mind map (their photo turns grey and the years show under the name), red is kept for buttons, links and the chosen item, and the member page and form have fewer grey boxes.

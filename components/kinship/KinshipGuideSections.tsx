@@ -44,7 +44,7 @@ export default function KinshipGuideSections() {
   const [showRegional, setShowRegional] = useState(false)
 
   return (
-    <div className='space-y-4 border-t border-line pt-6'>
+    <div className='space-y-4'>
       <div className='flex flex-wrap items-center gap-2'>
         <button
           type='button'

@@ -4,17 +4,21 @@ import { ArrowLeftRight } from 'lucide-react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 
-import KinshipGuideSections from '@/components/kinship/KinshipGuideSections'
 import KinshipPersonSelector from '@/components/kinship/KinshipPersonSelector'
 import KinshipResult from '@/components/kinship/KinshipResult'
 import { PersonNode, RelEdge } from '@/components/kinship/kinshipTypes'
-import { EmptyState } from '@/components/ui/EmptyState'
 import {
   withCustomTerms,
   type KinshipTermMap
 } from '@/core/kinship/kinshipCustomTerms'
 import { computeKinship } from '@/core/kinship/kinshipHelpers'
 import { useI18n } from '@/lib/i18n/useI18n'
+import {
+  parseRemembered,
+  pickRemembered,
+  readKinshipMe,
+  writeKinshipMe
+} from '@/utils/kinshipMe'
 
 interface Props {
   persons: PersonNode[]
@@ -65,9 +69,11 @@ export default function KinshipFinder({
   const [chosenP2, setP2Id] = useState<string | null | undefined>(
     () => searchParams.get('p2') ?? undefined
   )
-  const savedP1 = useSyncExternalStore(
+  // "I am" is remembered per family tree: the latest remembered member who
+  // is in this tree (utils/kinshipMe.ts).
+  const rememberedMe = useSyncExternalStore(
     subscribeToNothing,
-    () => readSaved('kinship_p1'),
+    readKinshipMe,
     () => null
   )
   const savedP2 = useSyncExternalStore(
@@ -75,11 +81,20 @@ export default function KinshipFinder({
     () => readSaved('kinship_p2'),
     () => null
   )
-  const p1Id = chosenP1 === undefined ? savedP1 : chosenP1
   const p2Id = chosenP2 === undefined ? savedP2 : chosenP2
+  // Never the same person on both sides: after a swap the other person may
+  // be the remembered "I am".
+  const savedP1 = useMemo(() => {
+    const ids = new Set(persons.map((p) => p.id))
+    return pickRemembered(
+      parseRemembered(rememberedMe),
+      (id) => ids.has(id) && id !== p2Id
+    )
+  }, [rememberedMe, persons, p2Id])
+  const p1Id = chosenP1 === undefined ? savedP1 : chosenP1
 
   useEffect(() => {
-    if (chosenP1 !== undefined) writeSaved('kinship_p1', chosenP1)
+    if (chosenP1) writeKinshipMe(chosenP1)
   }, [chosenP1])
 
   useEffect(() => {
@@ -120,49 +135,45 @@ export default function KinshipFinder({
   }
 
   return (
-    <div className='space-y-6'>
-      {/* ── Selector row ── */}
-      <div className='vui-card p-4 sm:p-6'>
-        <div className='flex flex-col items-center gap-3 sm:flex-row sm:items-end sm:gap-4'>
-          <KinshipPersonSelector
-            label={t('memberA')}
-            selected={personA}
-            onSelect={(p) => updateUrl(p.id, p2Id)}
-            persons={persons}
-            disabledId={personB?.id}
+    <div className='vui-card space-y-4 p-4 sm:p-6'>
+      <div className='flex flex-col items-center gap-2 sm:flex-row sm:items-end sm:gap-4'>
+        <KinshipPersonSelector
+          label={t('memberA')}
+          selected={personA}
+          onSelect={(p) => updateUrl(p.id, p2Id)}
+          persons={persons}
+          disabledId={personB?.id}
+        />
+        <button
+          type='button'
+          onClick={swap}
+          aria-label={t('swapMembers')}
+          title={t('swapMembers')}
+          className='vui-btn shrink-0'
+          data-variant='secondary'
+          data-icon>
+          <ArrowLeftRight
+            className='size-4 rotate-90 sm:rotate-0'
+            aria-hidden='true'
           />
-          <button
-            type='button'
-            onClick={swap}
-            aria-label={t('swapMembers')}
-            title={t('swapMembers')}
-            className='vui-btn shrink-0'
-            data-variant='secondary'
-            data-icon>
-            <ArrowLeftRight
-              className='size-4 rotate-90 sm:rotate-0'
-              aria-hidden='true'
-            />
-          </button>
-          <KinshipPersonSelector
-            label={t('memberB')}
-            selected={personB}
-            onSelect={(p) => updateUrl(p1Id, p.id)}
-            persons={persons}
-            disabledId={personA?.id}
-          />
-        </div>
+        </button>
+        <KinshipPersonSelector
+          label={t('memberB')}
+          selected={personB}
+          onSelect={(p) => updateUrl(p1Id, p.id)}
+          persons={persons}
+          disabledId={personA?.id}
+        />
       </div>
 
-      {/* ── Result ── */}
-      {personA && personB ? (
-        <KinshipResult personA={personA} personB={personB} result={result} />
-      ) : (
-        <EmptyState headingLevel={2} title={t('chooseTwoMembers')} />
-      )}
-
-      {/* ── Guide & reference section ── */}
-      <KinshipGuideSections />
+      {/* The answer, right under the two choices */}
+      <div className='border-t border-line pt-4'>
+        {personA && personB ? (
+          <KinshipResult personA={personA} personB={personB} result={result} />
+        ) : (
+          <p className='text-sm text-ink-muted'>{t('chooseTwoMembers')}</p>
+        )}
+      </div>
     </div>
   )
 }

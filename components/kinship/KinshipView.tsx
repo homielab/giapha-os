@@ -1,6 +1,7 @@
 'use client'
 
 import KinshipFinder from '@/components/kinship/KinshipFinder'
+import KinshipGuideSections from '@/components/kinship/KinshipGuideSections'
 import KinshipTermsEditor from '@/components/kinship/KinshipTermsEditor'
 import LoadingComponent from '@/components/layout/LoadingComponent'
 import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
@@ -34,21 +35,27 @@ export default function KinshipView() {
           customTerms={settings.kinshipTerms}
         />
       </AvatarUrlProvider>
-      {session.isAdmin && (
-        <div className='mt-6'>
-          {settings.status === 'ok' ? (
-            <KinshipTermsEditor terms={settings.kinshipTerms} />
-          ) : (
-            <p className='vui-alert text-sm' data-tone='accent'>
-              {t(
-                settings.status === 'missing'
-                  ? 'familySettingsUpgrade'
-                  : 'familySettingsLoadFailed'
-              )}
-            </p>
-          )}
+      {/* How it works, the tables and the family's own terms: for the curious */}
+      <details className='vui-card mt-6 p-4 sm:p-6'>
+        <summary className='cursor-pointer text-base font-semibold text-ink'>
+          {t('kinshipLearnMore')}
+        </summary>
+        <div className='mt-4 space-y-4'>
+          <KinshipGuideSections />
+          {session.isAdmin &&
+            (settings.status === 'ok' ? (
+              <KinshipTermsEditor terms={settings.kinshipTerms} />
+            ) : (
+              <p className='vui-alert text-sm' data-tone='accent'>
+                {t(
+                  settings.status === 'missing'
+                    ? 'familySettingsUpgrade'
+                    : 'familySettingsLoadFailed'
+                )}
+              </p>
+            ))}
         </div>
-      )}
+      </details>
     </main>
   )
 }

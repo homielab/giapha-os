@@ -84,8 +84,8 @@ export default function KinshipTermsEditor({
   }
 
   return (
-    <details className='vui-card p-4 sm:p-6'>
-      <summary className='cursor-pointer text-base font-semibold text-ink'>
+    <details className='border-t border-line pt-4'>
+      <summary className='cursor-pointer text-sm font-medium text-ink'>
         {t('kinshipTermsTitle')}
       </summary>
       <form
