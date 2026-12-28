@@ -25,7 +25,7 @@ Gia Phả OS có hai cách dùng. "App" là bản cài trên máy tính và đi�
 | Bắt đầu            | Đặt tên gia phả là dùng được ngay                        | Dòng họ cần một người cài bản web trước ([Cài đặt](docs/vi/cai-dat.md))       |
 | Sao lưu            | Bạn tự sao lưu ra file; app nhắc khi đã lâu chưa sao lưu | Người quản trị máy chủ của dòng họ lo; quản trị viên vẫn tải được bản sao lưu |
 
-- **App** có cho Windows và Mac; bản cho iPhone, iPad và Android sắp ra mắt. Link tải nằm ở trang chủ và trang Giới thiệu của bản web khi app phát hành.
+- **App** có cho Windows và Mac; bản cho iPhone, iPad và Android sắp ra mắt. [Tải app](https://github.com/homielab/giapha-os/releases/latest): chọn file `.dmg` cho Mac, `setup.exe` cho Windows 10 và 11. Bản Windows chưa có chữ ký số nên Windows hiện cảnh báo khi mở: bấm "Thông tin thêm" (More info) rồi "Vẫn chạy" (Run anyway).
 - **Web** là phần còn lại của tài liệu này: cài một lần cho cả dòng họ, mỗi người đăng nhập bằng trình duyệt.
 - **App cũng mở được gia phả chung của dòng họ**: chọn "Kết nối" ở màn hình bắt đầu của app, nhập địa chỉ trang web của dòng họ (trang "Dùng app" trong bảng điều khiển có ghi), kiểm tra tên hiện ra rồi đăng nhập bằng email và mật khẩu quen dùng. Quyền hạn giống hệt trên web. Đăng nhập bằng Google và Facebook, cài đặt và nâng cấp vẫn làm trên trang web.
 - Hai cách này không đồng bộ với nhau: gia phả trên máy và gia phả của dòng họ là hai bộ dữ liệu riêng. Muốn chuyển dữ liệu từ bên này sang bên kia, hãy sao lưu ở một bên rồi phục hồi ở bên còn lại.

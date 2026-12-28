@@ -7,7 +7,7 @@ export const APP_LINKS = {
   /** The app's page in the Microsoft Store: the first choice on Windows. */
   microsoftStore: '',
   /** The GitHub release that carries the installers for Windows and Mac. */
-  githubRelease: ''
+  githubRelease: 'https://github.com/homielab/giapha-os/releases/latest'
 }
 
 export type AppLinks = typeof APP_LINKS
