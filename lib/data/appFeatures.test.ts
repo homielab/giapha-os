@@ -6,7 +6,7 @@ import {
   CLOUD_APP_FEATURES,
   LOCAL_APP_FEATURES,
   WEB_FEATURES
-} from './AppConfigProvider'
+} from './appFeatures'
 
 describe('what the web has and a family tree on the device has not', () => {
   test('accounts: sign-out and the users page', () => {

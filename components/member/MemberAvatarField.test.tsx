@@ -2,12 +2,12 @@ import { describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import MemberAvatarField from '@/components/member/MemberAvatarField'
+import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
 import {
-  AppConfigProvider,
   LOCAL_APP_FEATURES,
   WEB_FEATURES,
   type AppFeatures
-} from '@/lib/data/AppConfigProvider'
+} from '@/lib/data/appFeatures'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'

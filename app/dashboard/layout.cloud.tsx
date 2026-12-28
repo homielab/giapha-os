@@ -11,7 +11,8 @@ import { UserProvider } from '@/components/layout/UserProvider'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { CloudConnectorProvider } from '@/connectors/cloud/CloudConnectorProvider'
 import { getProfile, getUser } from '@/connectors/cloud/serverSession'
-import { AppConfigProvider, WEB_FEATURES } from '@/lib/data/AppConfigProvider'
+import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
+import { WEB_FEATURES } from '@/lib/data/appFeatures'
 import { getServerTranslations } from '@/lib/i18n/server'
 
 export default async function DashboardLayout({

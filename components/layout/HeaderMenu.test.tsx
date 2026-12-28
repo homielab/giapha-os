@@ -6,12 +6,12 @@ import HeaderMenu from '@/components/layout/HeaderMenu'
 import { UserProvider } from '@/components/layout/UserProvider'
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
 import type { Profile } from '@/core/types'
+import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
 import {
-  AppConfigProvider,
   LOCAL_APP_FEATURES,
   WEB_FEATURES,
   type AppFeatures
-} from '@/lib/data/AppConfigProvider'
+} from '@/lib/data/appFeatures'
 import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'

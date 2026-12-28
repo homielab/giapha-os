@@ -8,12 +8,8 @@ import DashboardFrame from '@/components/layout/DashboardFrame'
 import LoadingComponent from '@/components/layout/LoadingComponent'
 import { UserProvider } from '@/components/layout/UserProvider'
 import PendingAccount from '@/components/sources/PendingAccount'
-import {
-  AppConfigProvider,
-  CLOUD_APP_FEATURES,
-  LOCAL_APP_FEATURES,
-  type AppConfig
-} from '@/lib/data/AppConfigProvider'
+import { AppConfigProvider, type AppConfig } from '@/lib/data/AppConfigProvider'
+import { CLOUD_APP_FEATURES, LOCAL_APP_FEATURES } from '@/lib/data/appFeatures'
 import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
 import SignedUrlRefresh from '@/lib/data/SignedUrlRefresh'
 import { useI18n } from '@/lib/i18n/useI18n'
