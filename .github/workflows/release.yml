@@ -118,6 +118,7 @@ jobs:
       # The app's own database and file code on this system, through its real commands.
       # test.yml cannot run this: it needs the compiled shell.
       - name: Data contract of the app
+        timeout-minutes: 20
         run: |
           cargo build --locked --manifest-path src-tauri/Cargo.toml --example bridge
           export SHELL_BRIDGE="$PWD/src-tauri/target/debug/examples/bridge"

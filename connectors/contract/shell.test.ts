@@ -45,6 +45,18 @@ if (!binary) {
     folders.forEach((folder) => folder.remove())
   })
 
+  /**
+   * What the call failed with. Not `expect(...).rejects`: it waits by running the event loop
+   * inside itself, which on Windows can hang for good while the bridge's answer comes in.
+   */
+  const refusal = (call: Promise<unknown>) =>
+    call.then(
+      () => {
+        throw new Error('the call was not refused')
+      },
+      (failure: unknown) => failure
+    )
+
   interface Tree {
     id: string
     name: string
@@ -144,24 +156,28 @@ if (!binary) {
     test('a path out of the photo folder is refused by the shell itself', async () => {
       const { bridge, tree } = await connect()
       for (const path of ['../giapha.db', '/etc/hosts', 'avatars/../../x']) {
-        await expect(
-          bridge.invoke('file_read', { tree: tree.id, path })
-        ).rejects.toMatchObject({ kind: 'io' })
+        expect(
+          await refusal(bridge.invoke('file_read', { tree: tree.id, path }))
+        ).toMatchObject({ kind: 'io' })
       }
     })
 
     test('a tree id that is not one of the trees is refused', async () => {
       const { bridge } = await connect()
       for (const tree of ['..', '../..', '', 'A', 'none', 'a/b']) {
-        await expect(
-          bridge.invoke('sql_query', { tree, sql: 'SELECT 1', params: [] })
-        ).rejects.toMatchObject({ kind: 'io' })
-        await expect(
-          bridge.invoke('file_read', { tree, path: 'avatars/a.jpg' })
-        ).rejects.toMatchObject({ kind: 'io' })
-        await expect(
-          bridge.invoke('tree_remove', { tree })
-        ).rejects.toMatchObject({ kind: 'io' })
+        expect(
+          await refusal(
+            bridge.invoke('sql_query', { tree, sql: 'SELECT 1', params: [] })
+          )
+        ).toMatchObject({ kind: 'io' })
+        expect(
+          await refusal(
+            bridge.invoke('file_read', { tree, path: 'avatars/a.jpg' })
+          )
+        ).toMatchObject({ kind: 'io' })
+        expect(
+          await refusal(bridge.invoke('tree_remove', { tree }))
+        ).toMatchObject({ kind: 'io' })
       }
     })
 
@@ -200,12 +216,16 @@ if (!binary) {
       await bridge.invoke('tree_remove', { tree: other.id })
       expect(await bridge.invoke<Tree[]>('tree_list')).toEqual([first.tree])
       // A page still open on the removed tree cannot bring it back.
-      await expect(second.gateway.select('persons', {})).rejects.toThrow()
-      await expect(
-        second.files.upload('avatars', 'c.jpg', photo, {
-          contentType: 'image/jpeg'
-        })
-      ).rejects.toThrow()
+      expect(
+        await refusal(second.gateway.select('persons', {}))
+      ).toBeInstanceOf(Error)
+      expect(
+        await refusal(
+          second.files.upload('avatars', 'c.jpg', photo, {
+            contentType: 'image/jpeg'
+          })
+        )
+      ).toBeInstanceOf(Error)
       const stored = await first.connector.gateway.select('persons', {})
       expect(stored.map((row) => row.id)).toEqual([kept.id])
       expect(
@@ -216,9 +236,9 @@ if (!binary) {
     test('a tree needs a name', async () => {
       const { bridge } = await connect()
       for (const name of ['', '   ', 'x'.repeat(101)]) {
-        await expect(
-          bridge.invoke('tree_create', { name })
-        ).rejects.toMatchObject({ kind: 'io' })
+        expect(
+          await refusal(bridge.invoke('tree_create', { name }))
+        ).toMatchObject({ kind: 'io' })
       }
     })
 
