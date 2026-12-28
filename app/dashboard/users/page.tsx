@@ -1,13 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { redirect } from 'next/navigation'
 
-import AdminUserList from '@/components/AdminUserList'
-import { buttonProps } from '@/components/ui/vui'
-import { getConnector } from '@/connectors/cloud/serverConnector'
-import { getProfile } from '@/connectors/cloud/serverSession'
+import UsersView from '@/components/admin/UsersView'
 import { getServerTranslations } from '@/lib/i18n/server'
-import { AdminUserData } from '@/types'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations()
@@ -15,30 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('manageUsers') }
 }
 
+// The page loads and changes the accounts in the browser (components/admin/UsersView.tsx).
 export default async function AdminUsersPage() {
-  const [{ t }, profile] = await Promise.all([
-    getServerTranslations(),
-    getProfile()
-  ])
-  const isAdmin = profile?.role === 'admin' && profile.is_active
-
-  if (!isAdmin) {
-    redirect('/dashboard')
-  }
-
-  const { accounts } = await getConnector()
-  if (!accounts) redirect('/dashboard')
-
-  // An empty list would look like "no users" (e.g. migration not applied yet),
-  // so show the error with a retry instead.
-  let typedUsers: AdminUserData[] = []
-  let error: unknown = null
-  try {
-    typedUsers = await accounts.list()
-  } catch (err) {
-    error = err
-    console.error('Error fetching users:', err)
-  }
+  const { t } = await getServerTranslations()
 
   return (
     <main className='flex w-full flex-1 flex-col overflow-auto pt-8'>
@@ -53,20 +26,7 @@ export default async function AdminUsersPage() {
             </p>
           </div>
         </div>
-        {error ? (
-          <div role='alert' className='vui-alert' data-tone='danger'>
-            <p className='vui-alert-text'>{t('manageUsersLoadError')}</p>
-            <div className='vui-alert-actions'>
-              <Link
-                href='/dashboard/users'
-                {...buttonProps({ variant: 'secondary', size: 'sm' })}>
-                {t('tryAgain')}
-              </Link>
-            </div>
-          </div>
-        ) : (
-          <AdminUserList initialUsers={typedUsers} currentUserId={profile.id} />
-        )}
+        <UsersView />
       </div>
     </main>
   )

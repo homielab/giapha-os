@@ -2,12 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import {
-  adminCreateUser,
-  changeUserRole,
-  deleteUser,
-  toggleUserStatus
-} from '@/app/actions/user'
 import config from '@/app/config'
 import AdminCreateUserModal from '@/components/admin/AdminCreateUserModal'
 import AdminNotificationToast, {
@@ -16,15 +10,24 @@ import AdminNotificationToast, {
 import AdminUserRow from '@/components/admin/AdminUserRow'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Table, TableEmpty } from '@/components/ui/table'
+import type { Accounts } from '@/connectors'
 import { useI18n } from '@/lib/i18n/useI18n'
+import {
+  createAccount,
+  removeAccount,
+  setAccountActive,
+  setAccountRole
+} from '@/services/accounts'
 import { AdminUserData, UserRole } from '@/types'
 
 interface AdminUserListProps {
+  accounts: Accounts
   initialUsers: AdminUserData[]
   currentUserId: string
 }
 
 export default function AdminUserList({
+  accounts,
   initialUsers,
   currentUserId
 }: AdminUserListProps) {
@@ -65,10 +68,10 @@ export default function AdminUserList({
     }
     try {
       setLoadingId(userId)
-      const result = await changeUserRole(userId, newRole)
+      const result = await setAccountRole(accounts, userId, newRole)
 
-      if (result?.error) {
-        showNotification(result.error, 'error')
+      if (result.error) {
+        showNotification(t(result.error), 'error')
         return
       }
 
@@ -91,10 +94,10 @@ export default function AdminUserList({
     }
     try {
       setLoadingId(userId)
-      const result = await toggleUserStatus(userId, newStatus)
+      const result = await setAccountActive(accounts, userId, newStatus)
 
-      if (result?.error) {
-        showNotification(result.error, 'error')
+      if (result.error) {
+        showNotification(t(result.error), 'error')
         return
       }
 
@@ -121,10 +124,10 @@ export default function AdminUserList({
     if (!confirm(t('adminConfirmDelete'))) return
     try {
       setLoadingId(userId)
-      const result = await deleteUser(userId)
+      const result = await removeAccount(accounts, userId)
 
-      if (result?.error) {
-        showNotification(result.error, 'error')
+      if (result.error) {
+        showNotification(t(result.error), 'error')
         return
       }
 
@@ -148,16 +151,26 @@ export default function AdminUserList({
     setIsCreating(true)
     const formData = new FormData(e.currentTarget)
     try {
-      const result = await adminCreateUser(formData)
+      const result = await createAccount(accounts, {
+        email: formData.get('email')?.toString(),
+        password: formData.get('password')?.toString(),
+        role: formData.get('role')?.toString(),
+        active: formData.get('is_active')?.toString() !== 'false'
+      })
 
-      if (result?.error) {
-        showNotification(result.error, 'error')
+      if (result.error) {
+        showNotification(t(result.error), 'error')
         return
       }
 
       showNotification(t('adminCreated'), 'success')
       setIsCreateModalOpen(false)
-      setTimeout(() => window.location.reload(), 1500)
+      // The new account's row; the list as it was stays when this read fails.
+      try {
+        setUsers(await accounts.list())
+      } catch (error: unknown) {
+        console.error('Cannot reload the users:', error)
+      }
     } catch (error: unknown) {
       console.error(error)
       showNotification(t('adminUnknownCreateError'), 'error')

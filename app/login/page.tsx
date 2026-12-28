@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState, useSyncExternalStore } from 'react'
 
-import { notifyAdminIfAccountPending } from '@/app/actions/user'
 import config from '@/app/config'
 import {
   AuthAlerts,
@@ -94,7 +93,10 @@ export default function LoginPage() {
   // password sign-in and a sign-up without email confirmation skip
   // /auth/callback). A failure never blocks the sign-in.
   const notifyIfPending = () =>
-    notifyAdminIfAccountPending().catch((err: unknown) => console.error(err))
+    fetch('/api/account/pending', { method: 'POST' }).then(
+      () => undefined,
+      (err: unknown) => console.error(err)
+    )
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
