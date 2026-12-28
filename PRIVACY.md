@@ -16,6 +16,7 @@ Gia Phả OS là mã nguồn mở. Tác giả không vận hành máy chủ nào
 - **Liên kết ra ngoài** (ví dụ trang dự án) mở trong trình duyệt của máy, không mở trong app.
 - **Bạn lấy được toàn bộ dữ liệu ra bất cứ lúc nào:** bản sao lưu đầy đủ kèm ảnh (Zip), JSON, GEDCOM hoặc CSV. File được lưu vào nơi bạn chọn.
 - **Xoá là xoá hẳn:** khi bạn xoá một gia phả trên máy, thư mục của nó bị xoá khỏi máy. App hỏi lại và mời bạn lưu một bản sao lưu trước.
+- **Gỡ app tải từ Microsoft Store không xoá gia phả.** Bản này giữ gia phả trong thư mục `GiaPhaOS` nằm trong thư mục người dùng của bạn (`C:\Users\<tên bạn>\GiaPhaOS`), và thư mục đó vẫn còn sau khi gỡ app. Muốn xoá hết, hãy xoá từng gia phả trong app trước khi gỡ, hoặc tự xoá thư mục đó.
 - **Hai cách dùng không đồng bộ với nhau.** Gia phả trên máy và gia phả của dòng họ là hai bộ dữ liệu riêng; app không tự chép dữ liệu từ bên này sang bên kia.
 
 ### Bản web tự cài đặt
@@ -46,6 +47,7 @@ Gia Phả OS is open source. The author runs no server that receives your data, 
 - **Links to websites** (the project page, for example) open in your system's browser, not inside the app.
 - **You can take all your data out at any time:** a full backup with photos (Zip), JSON, GEDCOM or CSV. The file is saved where you choose.
 - **Deleting really deletes:** when you delete a tree on this device, its folder is removed from the computer. The app asks first and offers to save a backup.
+- **Uninstalling the app from the Microsoft Store does not delete your family trees.** That version keeps them in the folder `GiaPhaOS` in your user folder (`C:\Users\<your name>\GiaPhaOS`), and the folder stays after the app is uninstalled. To remove everything, delete each family tree in the app before uninstalling, or delete that folder yourself.
 - **The two ways do not sync with each other.** A tree on this device and your family's tree are two separate sets of data; the app never copies data from one to the other by itself.
 
 ### The self-hosted web version

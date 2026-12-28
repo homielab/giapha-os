@@ -14,6 +14,7 @@ import {
   chooseTree,
   createTree,
   currentTree,
+  keptFolder,
   listTrees,
   MAX_TREE_NAME,
   type Tree
@@ -36,6 +37,7 @@ export default function StartScreen({ siteName }: { siteName: string }) {
   const nameId = useId()
   const [loaded, setLoaded] = useState<{
     trees: Tree[]
+    folder: string | null
     sites: CloudSource[]
     current: string | null
   }>()
@@ -48,11 +50,12 @@ export default function StartScreen({ siteName }: { siteName: string }) {
 
   const load = useCallback(
     () =>
-      listTrees().then(
-        (trees) => {
+      Promise.all([listTrees(), keptFolder()]).then(
+        ([trees, folder]) => {
           setLoadFailed(false)
           setLoaded({
             trees,
+            folder,
             sites: listCloudSources(),
             current: currentTree()
           })
@@ -187,6 +190,11 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                     />
                   ))}
                 </ul>
+                {loaded.folder && loaded.trees.length > 0 && (
+                  <p className='text-sm leading-relaxed break-words text-ink-muted'>
+                    {t('treesKeptIn', { folder: loaded.folder })}
+                  </p>
+                )}
               </section>
             )}
 

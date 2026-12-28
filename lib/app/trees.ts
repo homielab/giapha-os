@@ -55,6 +55,7 @@ export function parsePreviewTrees(text: string | null): Tree[] {
 // data of each tree is in memory (`source.ts`).
 const previewTrees = {
   list: async () => parsePreviewTrees(stored(PREVIEW_KEY)),
+  keptFolder: async (): Promise<string | null> => null,
   async create(name: string) {
     const trees = parsePreviewTrees(stored(PREVIEW_KEY))
     let stamp = Date.now()
@@ -90,6 +91,9 @@ export function chooseTree(id: string | null) {
 }
 
 export const listTrees = (): Promise<Tree[]> => trees().list()
+
+/** The folder to tell people about, if the trees stay in it after an uninstall. */
+export const keptFolder = (): Promise<string | null> => trees().keptFolder()
 
 export const createTree = (name: string): Promise<Tree> =>
   trees().create(name.trim().slice(0, MAX_TREE_NAME))

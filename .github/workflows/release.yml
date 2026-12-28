@@ -126,6 +126,12 @@ jobs:
           fi
           bun test connectors/contract/shell.test.ts
 
+      # Where the family trees are kept: another folder would look like lost trees.
+      # The choice is the same code on every system, so one of them is enough.
+      - name: Data folder of the app
+        if: runner.os == 'macOS'
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib
+
       # Tauri signs the app with the certificate, has Apple notarize it and staples the
       # ticket, then packs the dmg and the signed update file from it.
       - name: Build for macOS

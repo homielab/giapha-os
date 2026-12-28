@@ -11,6 +11,8 @@ export const appMessages = {
       'Không đọc được danh sách gia phả trên máy này. Vui lòng thử lại.',
     treeUntitled: 'Gia phả chưa đặt tên',
     treeOnDevice: 'Trên máy này',
+    treesKeptIn:
+      'Gia phả trên máy này nằm trong thư mục {folder}. Gỡ app thì thư mục này vẫn còn.',
     treeCurrent: 'Đang dùng',
     treeOpen: 'Mở',
     treeOpenNamed: 'Mở {name}',
@@ -116,6 +118,8 @@ export const appMessages = {
       'Could not read the family trees on this device. Please try again.',
     treeUntitled: 'Untitled family tree',
     treeOnDevice: 'On this device',
+    treesKeptIn:
+      'The family trees on this device are in the folder {folder}. Uninstalling the app leaves them there.',
     treeCurrent: 'In use',
     treeOpen: 'Open',
     treeOpenNamed: 'Open {name}',

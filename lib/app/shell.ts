@@ -39,6 +39,10 @@ export const shellTrees = {
   async list() {
     return (await api()).invoke<Tree[]>('tree_list')
   },
+  /** Where the trees stay after an uninstall; `null` outside the Microsoft Store's app. */
+  async keptFolder() {
+    return (await api()).invoke<string | null>('kept_folder')
+  },
   async create(name: string) {
     return (await api()).invoke<Tree>('tree_create', { name })
   },

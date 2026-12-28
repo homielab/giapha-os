@@ -49,7 +49,11 @@ A fork that publishes its own app needs its own key, its own `endpoints` address
 
 ## The Microsoft Store package
 
-Tauri has no MSIX output. `src-tauri/msix/build-msix.ps1` (on Windows, with the Windows SDK) runs a plain `tauri build --no-bundle`, puts the program next to `AppxManifest.xml` and the logos, and packs them with `makeappx`. The package is unsigned, because the Store signs what it publishes. `-Install` also signs a copy with a throwaway certificate, installs it, starts it, and removes it again.
+Tauri has no MSIX output. `src-tauri/msix/build-msix.ps1` (on Windows, with the Windows SDK) runs `tauri build --no-bundle --features microsoft-store`, puts the program next to `AppxManifest.xml` and the logos, and packs them with `makeappx`. The package is unsigned, because the Store signs what it publishes. `-Install` also signs a copy with a throwaway certificate, installs it, starts it, and removes it again.
+
+Windows deletes a packaged app's AppData when the app is uninstalled, so this build (Cargo feature `microsoft-store`) keeps the family trees in `%USERPROFILE%\GiaPhaOS`, and "My family trees" says so. Every other build uses the system's folder for app data; `GIAPHA_OS_DATA_DIR` wins in all of them. `-Install` fails when that folder is missing after the start or gone after the uninstall, then deletes it. It refuses to run on a computer where the folder already exists, because it may hold real family trees.
+
+The choice of the folder has its own test: `cargo test --manifest-path src-tauri/Cargo.toml --lib` (the release workflow runs it on macOS).
 
 `Name` and `Publisher` in `AppxManifest.xml` must be the ones Partner Center shows under "Product identity"; the Store refuses a package with others.
 

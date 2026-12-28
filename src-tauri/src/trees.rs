@@ -64,6 +64,14 @@ impl Trees {
   }
 }
 
+/// The data folder, when it is one that stays after the app is uninstalled: the Microsoft
+/// Store package's. The start screen tells where it is.
+#[tauri::command]
+pub fn kept_folder(trees: State<Trees>) -> Option<String> {
+  let data = trees.0.parent().filter(|_| crate::FROM_STORE)?;
+  Some(data.to_string_lossy().into_owned())
+}
+
 /// The trees on this device, oldest first.
 #[tauri::command(async)]
 pub fn tree_list(trees: State<Trees>) -> Result<Vec<Tree>, Failure> {

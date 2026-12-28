@@ -18,6 +18,9 @@ tauri-build = { version = "2", features = [] }
 # The app finds, checks and installs its own new versions. On in the downloads from GitHub
 # (tauri.release.conf.json), off in the Microsoft Store package: the Store updates that one.
 self-update = ["dep:tauri-plugin-updater"]
+# The Microsoft Store package (msix/build-msix.ps1): the family trees are kept in the home
+# folder, because Windows deletes a packaged app's AppData when the app is uninstalled.
+microsoft-store = []
 
 [dependencies]
 percent-encoding = "2"
