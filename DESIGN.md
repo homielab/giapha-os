@@ -1,6 +1,6 @@
 # GiaPha-OS design system
 
-GiaPha-OS uses [Vietnam UI](https://vui.homielab.com) (`@homielab/vui`): tokens, CSS components and two themes from one set of tokens, **Men ngọc** (light, celadon) and **Sơn mài** (dark, black lacquer). `app/globals.css` loads it; `<html data-theme>` picks the theme (`THEME_INIT_SCRIPT` in `app/layout.tsx`, toggle in the dashboard header). Don't invent new tokens.
+GiaPha-OS uses [Vietnam UI](https://vui.homielab.com) (`@homielab/vui`): tokens, CSS components and two themes from one set of tokens, **Men ngọc** (light, celadon) and **Sơn mài** (dark, black lacquer). `app/globals.css` loads it; `<html data-theme>` picks the theme (`THEME_INIT_SCRIPT` in `app/RootDocument.tsx`, toggle in the dashboard header). Don't invent new tokens.
 
 ## Colours
 

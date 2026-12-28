@@ -46,7 +46,7 @@ describe('web app manifest', () => {
   })
 
   test('is served where the pages point to it', () => {
-    // app/manifest.ts is a metadata route, mapped to this fixed URL.
+    // app/manifest.webmanifest/route.cloud.ts serves this fixed URL.
     expect(MANIFEST_PATH).toBe('/manifest.webmanifest')
   })
 })

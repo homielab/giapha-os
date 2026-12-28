@@ -39,6 +39,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@sqlite.org/sqlite-wasm": "^3.55.0-build1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/bun": "^1.4.5",
     "@types/d3-drag": "^3.0.7",

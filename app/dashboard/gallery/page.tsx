@@ -1,16 +1,11 @@
-import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
 import GalleryView from '@/components/GalleryView'
-import { getServerTranslations } from '@/lib/i18n/server'
+import { pageMetadata } from '@/lib/pageMetadata'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getServerTranslations()
-  return {
-    title: t('galleryTitle'),
-    description: t('galleryDescription')
-  }
-}
+export const generateMetadata = pageMetadata('/dashboard/gallery', {
+  description: 'galleryDescription'
+})
 
 // The page loads its data in the browser (components/GalleryView.tsx).
 export default function GalleryPage() {

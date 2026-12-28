@@ -1,24 +1,19 @@
 import FamilyStatsView from '@/components/FamilyStatsView'
-import { getServerTranslations } from '@/lib/i18n/server'
+import T from '@/components/T'
+import { pageMetadata } from '@/lib/pageMetadata'
 
-export async function generateMetadata() {
-  const { t } = await getServerTranslations()
-
-  return { title: t('statsPageTitle') }
-}
+export const generateMetadata = pageMetadata('/dashboard/stats')
 
 // The page loads its data in the browser (components/FamilyStatsView.tsx).
-export default async function StatsPage() {
-  const { t } = await getServerTranslations()
-
+export default function StatsPage() {
   return (
     <div className='relative flex w-full flex-1 flex-col pb-12'>
       <div className='relative z-20 mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8'>
         <h1 className='font-display text-title font-semibold text-ink'>
-          {t('statsPageTitle')}
+          <T k='statsPageTitle' />
         </h1>
         <p className='mt-1 text-sm text-ink-muted'>
-          {t('statsPageDescription')}
+          <T k='statsPageDescription' />
         </p>
       </div>
 

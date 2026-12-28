@@ -4,10 +4,11 @@ import { AnimatePresence, m } from 'framer-motion'
 import { ChevronDown, Info, UserCircle } from 'lucide-react'
 import Link from 'next/link'
 
-import { ADMIN_LINKS, MENU_LINKS } from '@/components/dashboardLinks'
+import { adminLinks, MENU_LINKS } from '@/components/dashboardLinks'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
+import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 import LogoutButton from './LogoutButton'
@@ -16,6 +17,7 @@ import { useUser } from './UserProvider'
 export default function HeaderMenu() {
   const { user, isAdmin } = useUser()
   const { t } = useI18n()
+  const config = useAppConfig()
   const userEmail = user?.email
   const {
     isOpen,
@@ -91,7 +93,7 @@ export default function HeaderMenu() {
               {isAdmin && (
                 <>
                   <p className='vui-menu-label'>{t('admin')}</p>
-                  {ADMIN_LINKS.map(({ href, icon: Icon, labelKey }) => (
+                  {adminLinks(config).map(({ href, icon: Icon, labelKey }) => (
                     <Link
                       key={href}
                       href={href}

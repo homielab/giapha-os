@@ -38,13 +38,25 @@ export const MENU_LINKS: DashboardLink[] = [
   { href: '/dashboard/stats', icon: BarChart2, labelKey: 'statistics' }
 ]
 
-/** Account menu, for admins. */
-export const ADMIN_LINKS: DashboardLink[] = [
+export const UPGRADE_HREF = '/dashboard/upgrade'
+
+const ADMIN_LINKS: DashboardLink[] = [
   { href: '/dashboard/users', icon: Users, labelKey: 'manageUsers' },
   { href: '/dashboard/lineage', icon: ListOrdered, labelKey: 'lineageOrder' },
   { href: '/dashboard/data', icon: Database, labelKey: 'backupRestore' },
-  { href: '/dashboard/upgrade', icon: ArrowUpCircle, labelKey: 'upgrade' }
+  { href: UPGRADE_HREF, icon: ArrowUpCircle, labelKey: 'upgrade' }
 ]
+
+/** Account menu, for admins; `upgradePage` comes from `useAppConfig()`. */
+export function adminLinks({
+  upgradePage
+}: {
+  upgradePage: boolean
+}): DashboardLink[] {
+  return upgradePage
+    ? ADMIN_LINKS
+    : ADMIN_LINKS.filter((link) => link.href !== UPGRADE_HREF)
+}
 
 /** Pages the search offers: the menu plus the ones reached from the dashboard. */
 export const SEARCH_LINKS: DashboardLink[] = [

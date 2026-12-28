@@ -10,6 +10,11 @@ export interface AppConfig {
   siteName: string
   shortName: string
   locale: Locale
+  /**
+   * The administrator upgrades the database on `/dashboard/upgrade`, a page of the web's
+   * server. The app has no such page: it upgrades the device's database when it opens it.
+   */
+  upgradePage: boolean
   session: {
     userId: string
     isAdmin: boolean

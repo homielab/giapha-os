@@ -41,7 +41,7 @@ Arrows point down only, and only `connectors/` knows which database is in use:
 
 `bun run lint` fails when a file breaks one of these (`no-restricted-imports` in `eslint.config.mjs`; `eslint.config.test.ts` tests the rules).
 
-Everything that exists only on the web version lives in `connectors/cloud/` too: the Supabase clients and their environment names, the session check of each request (`middleware.ts`, called by `proxy.ts`), the per-request session of the server (`serverSession.ts`), the sign-in callback, the approval email and link, and the health check.
+Everything that exists only on the web version lives in `connectors/cloud/` too: the Supabase clients and their environment names, the session check of each request (`middleware.ts`, called by `proxy.cloud.ts`), the per-request session of the server (`serverSession.ts`), the sign-in callback, the approval email and link, and the health check.
 
 ## The gateway
 
@@ -104,7 +104,7 @@ Screens load their data in the browser, through the connector, so the same scree
 - **Server-rendered pages on the web.** Next keeps the pages it rendered on the server in the browser, for Back and Forward. `CloudConnectorProvider` passes `onWrite` to the provider and calls `router.refresh()` there once the writes have settled (`lib/data/settled.ts`: one request for a save of several writes), which drops those copies; so no component calls it after writing through `useConnector()`. A refresh also renders the page behind an open form again, so a form keeps the data it was opened with for the whole edit (`saveBaseline` in `utils/memberForm/`) instead of following its props. The cache itself knows nothing of Next.
 - `AppConfigProvider` / `useAppConfig()` carry what the server knows when it serves the page: `siteName`, `shortName` (read from the environment at request time, so a Docker image keeps the names of its installation), `locale` and the `session` (user id, admin, editor).
 
-The events page is the reference: `app/dashboard/events/page.tsx` keeps the title and metadata, `components/events/EventsView.tsx` loads the list, `components/modal/CustomEventModal.tsx` writes. The members list and tree, a member's page and forms, the lineage tools, the family book, the statistics and the kinship page load the same way (`services/family/`, `services/members/load.ts`), and so do the dashboard's first screen, the gallery, the ancestral hall and the family introduction (`services/gallery/screen.ts`, `loadHallPage`, `loadFamilySettings`). The data page (`components/DataView.tsx`) and the accounts page (`components/admin/UsersView.tsx`) run in the browser too. Only the upgrade screen of the web's administrator still runs on the server (`app/actions/migrations.ts`, the one server action left), beside `proxy.ts`, `/api/*`, `/auth/callback` and `/setup`.
+The events page is the reference: `app/dashboard/events/page.tsx` keeps the title and metadata, `components/events/EventsView.tsx` loads the list, `components/modal/CustomEventModal.tsx` writes. The members list and tree, a member's page and forms, the lineage tools, the family book, the statistics and the kinship page load the same way (`services/family/`, `services/members/load.ts`), and so do the dashboard's first screen, the gallery, the ancestral hall and the family introduction (`services/gallery/screen.ts`, `loadHallPage`, `loadFamilySettings`). The data page (`components/DataView.tsx`) and the accounts page (`components/admin/UsersView.tsx`) run in the browser too. Only the upgrade screen of the web's administrator still runs on the server (`app/actions/migrations.ts`, the one server action left), beside `proxy.cloud.ts`, `/api/*`, `/auth/callback` and `/setup`.
 
 - **One page per screen, the id in the query.** A member's page is `/dashboard/members/detail?id=` and the edit form `/dashboard/members/edit?id=`, so no route is rendered per member; build the links with `memberHref()` / `memberEditHref()` (`utils/memberLinks.ts`). The web redirects the older `/dashboard/members/<id>` and `/<id>/edit` (`redirects()` in `next.config.ts`).
 - **A resource per id** is made by a function (`memberDetail(id, withPrivate)`): the key carries the id, and the view keeps the resource in `useMemo`.
@@ -123,6 +123,28 @@ if (!data) {
   return <LoadingComponent />
 }
 ```
+
+## Two builds
+
+One `app/` folder gives two builds (`next.config.ts`):
+
+- `bun run build`: the web version, a Next.js server.
+- `BUILD_TARGET=app bun run build`: the files the desktop and mobile app loads, a static export in `out/`. No server runs behind them, so nothing in this build may read a cookie or a header, redirect on the server, or be a route handler or a server action.
+
+The name of a route file says which build has it: `page.cloud.tsx`, `layout.cloud.tsx`, `route.cloud.ts` exist only on the web, `*.app.tsx` only in the app, a plain `page.tsx` in both. Never keep a plain file beside one of its variants (`app/buildTargets.test.ts` fails). Only the web has the request proxy (`proxy.cloud.ts`), `/api/*`, `/auth/callback`, `/setup`, `/login`, the landing page, the upgrade page, `robots.txt`, `sitemap.xml` and the web manifest. The dashboard pages are shared, so a shared page is a plain function that renders client components: no `async`, no server translations (text through `<T k='…' />`, `components/T.tsx`).
+
+What differs between the builds sits in one module each:
+
+|                         | Web                                                                                        | App                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Root layout             | `app/layout.cloud.tsx`                                                                     | `app/layout.app.tsx` (both render `app/RootDocument.tsx`)                                                               |
+| Language                | the `locale` cookie, read on the server; one dictionary sent (`lib/i18n/I18nProvider.tsx`) | the device's setting, read in the browser; both dictionaries bundled (`lib/i18n/AppI18nProvider.tsx`, `localLocale.ts`) |
+| Page title              | `generateMetadata` from `pageMetadata(route)` (`lib/pageMetadata.ts`)                      | `lib/app/AppTitle.tsx`; both read `lib/pageTitles.ts`                                                                   |
+| Session and data source | `app/dashboard/layout.cloud.tsx`: the signed-in user, the cloud connector                  | `app/dashboard/layout.app.tsx` → `lib/app/AppDashboard.tsx`: the local connector and its one user                       |
+
+A new shared page needs its title in `lib/pageTitles.ts` (`lib/pageTitles.test.ts` fails without it) and `export const generateMetadata = pageMetadata('<route>')`.
+
+Outside the desktop shell the app build has no database file: `lib/app/source.ts` opens SQLite compiled to WebAssembly in memory (`connectors/local/wasmSqliteDriver.ts`), so the family tree is empty and gone on reload. That is the preview for developing and checking the app build in a browser (CONTRIBUTING, "Checks"). The response headers of `next.config.ts` belong to the web server; the shell sets its own.
 
 ## Where does my code go?
 
@@ -146,5 +168,7 @@ Gia Phả OS là một bộ mã cho hai sản phẩm: bản **web** tự host (N
 Gateway (`connectors/types.ts`) là giao diện chung của hai nguồn dữ liệu: đọc ghi từng bảng với bộ lọc có cấu trúc, không có chuỗi SQL hay PostgREST đi qua. `core/schema.ts` mô tả mọi bảng; database viết tay hai lần (Postgres ở `docs/`, SQLite ở `connectors/local/migrations/`) và test `connectors/contract/schemaParity.test.ts` báo lỗi khi ba nơi lệch nhau; `connectors/contract` là bộ kịch bản mà cả hai gateway phải qua (`bun run test` chạy trên SQLite; trước khi phát hành chạy thêm trên Supabase thử nghiệm, lệnh ở phần tiếng Anh). Ngoài gateway, connector còn có `queries` (vài truy vấn nối bảng, mỗi nguồn dữ liệu viết một lần), `files` (tải lên, xoá, lấy địa chỉ và tải về ảnh), `session` (ai đang dùng), `accounts` (đăng nhập và quản lý người dùng) và `procedures` (thao tác ghi trọn vẹn trong một transaction: cập nhật đời, khôi phục sao lưu, nhập thêm, gộp hai thành viên; mỗi thao tác viết hai lần, plpgsql cho Supabase và TypeScript cho SQLite, và `connectors/contract/procedures.test.ts` so kết quả của hai bản).
 
 Quy tắc: `repositories/` và `services/` không import `@supabase/*`, `connectors/cloud` hay `connectors/local`; ngoài `connectors/cloud/` không tệp nào import `@supabase/*`. `bun run lint` báo lỗi khi vi phạm. Mọi thứ chỉ bản web có (client Supabase, kiểm tra phiên đăng nhập, đăng nhập, duyệt tài khoản, quản lý người dùng, kiểm tra sức khoẻ) nằm trong `connectors/cloud/`; màn hình dùng `connector.session` và `connector.accounts` (`null` khi nguồn dữ liệu không có tài khoản).
+
+Hai bản build từ một thư mục `app/`: `bun run build` cho web, `BUILD_TARGET=app bun run build` xuất file tĩnh vào `out/` cho app. Tệp `*.cloud.tsx` chỉ có ở web, `*.app.tsx` chỉ có ở app, tệp thường có ở cả hai; không để tệp thường cạnh biến thể của nó. Trang dùng chung không đọc cookie, không `async`, chữ hiển thị qua `<T k='…' />`, tiêu đề khai trong `lib/pageTitles.ts`.
 
 Thêm mã mới: hàm thuần vào `core/`; truy vấn mới vào `repositories/`; quy tắc nghiệp vụ hoặc thao tác nhiều bước vào `services/`; màn hình vào `app/` và `components/`. Dữ liệu màn hình hiển thị: khai một resource trong `lib/data/resources.ts`, đọc bằng `useData`; ghi qua `useConnector()` thì danh sách tự tải lại, không gọi `router.refresh()` hay `revalidatePath`.

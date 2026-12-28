@@ -1,13 +1,9 @@
-import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
 import HallEditView from '@/components/hall/HallEditView'
-import { getServerTranslations } from '@/lib/i18n/server'
+import { pageMetadata } from '@/lib/pageMetadata'
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getServerTranslations()
-  return { title: t('hallEditTitle') }
-}
+export const generateMetadata = pageMetadata('/dashboard/hall/edit')
 
 // The page loads its data in the browser (components/hall/HallEditView.tsx).
 export default function HallEditPage() {

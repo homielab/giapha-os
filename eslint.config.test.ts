@@ -16,7 +16,7 @@ describe('layer import rules', () => {
   test('nothing outside connectors/cloud imports Supabase', async () => {
     for (const file of [
       'app/dashboard/layer-rule/page.tsx',
-      'app/api/health/route.ts',
+      'app/api/health/route.cloud.ts',
       'components/LayerRule.tsx',
       'components/UserProvider.tsx',
       'hooks/useLayerRule.ts',
@@ -24,7 +24,7 @@ describe('layer import rules', () => {
       'utils/layerRule.ts',
       'connectors/local/layerRule.ts',
       'connectors/contract/layerRule.test.ts',
-      'proxy.ts'
+      'proxy.cloud.ts'
     ]) {
       expect(await restricted(file, supabase)).toBe(1)
     }

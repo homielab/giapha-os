@@ -28,6 +28,7 @@ const page = (
         siteName: 'Họ Vạn',
         shortName: 'Vạn',
         locale: 'vi',
+        upgradePage: true,
         session: { userId: 'u1', isAdmin: false, isEditor: false }
       }}>
       <EventsView />

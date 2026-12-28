@@ -1,15 +1,18 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
 
-import config from '@/app/config'
 import GlobalMemberSearch from '@/components/GlobalMemberSearch'
 import HeaderMenu from '@/components/HeaderMenu'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
-import { getServerTranslations } from '@/lib/i18n/server'
+import { useAppConfig } from '@/lib/data/AppConfigProvider'
+import { useI18n } from '@/lib/i18n/useI18n'
 
-export default async function DashboardHeader() {
-  const { t } = await getServerTranslations()
+export default function DashboardHeader() {
+  const { t } = useI18n()
+  const { siteName } = useAppConfig()
   return (
     <header className='sticky top-0 z-30 border-b border-line bg-raised print:hidden'>
       <div className='mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8'>
@@ -29,7 +32,7 @@ export default async function DashboardHeader() {
             {/* Logo only on phones, where the header has no room for the
                 name; screen readers still hear it. */}
             <span className='sr-only truncate font-display text-2xl font-semibold text-ink transition-colors group-hover:text-primary sm:not-sr-only'>
-              {config.siteName}
+              {siteName}
             </span>
           </Link>
         </div>

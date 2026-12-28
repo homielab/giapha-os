@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import { NextRequest } from 'next/server'
 
-import { proxy } from './proxy'
+import { proxy } from './proxy.cloud'
 
 // Without Supabase settings updateSession passes /missing-db-config through,
 // so the proxy runs without a Supabase mock.

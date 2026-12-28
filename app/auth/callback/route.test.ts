@@ -14,7 +14,7 @@ mock.module('@/connectors/cloud/server', () => ({
   })
 }))
 
-const { GET } = await import('./route')
+const { GET } = await import('./route.cloud')
 
 const callback = async (query: string) => {
   const res = await GET(

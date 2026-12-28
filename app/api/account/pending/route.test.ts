@@ -49,7 +49,7 @@ mock.module('@/connectors/cloud/admin', () => ({
   })
 }))
 
-const { POST } = await import('./route')
+const { POST } = await import('./route.cloud')
 
 const post = (
   headers: Record<string, string> = { 'sec-fetch-site': 'same-origin' }

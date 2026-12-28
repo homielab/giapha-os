@@ -58,7 +58,7 @@ describe('createSessionQueries', () => {
       id: 'user-1'
     })
 
-    // app/dashboard/layout.tsx
+    // app/dashboard/layout.cloud.tsx
     const user = await queries.getUser()
     const layoutProfile = await queries.getProfile()
     // A page such as members/page.tsx, plus an admin check.

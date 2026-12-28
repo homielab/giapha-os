@@ -1,11 +1,9 @@
 import { FileQuestion } from 'lucide-react'
 import Link from 'next/link'
 
-import { getServerTranslations } from '@/lib/i18n/server'
+import T from '@/components/T'
 
-export default async function NotFound() {
-  const { t } = await getServerTranslations()
-
+export default function NotFound() {
   return (
     <main className='flex min-h-screen flex-col items-center justify-center bg-canvas p-4'>
       <div className='vui-card w-full max-w-md p-8 text-center'>
@@ -13,15 +11,17 @@ export default async function NotFound() {
           <FileQuestion className='size-7' aria-hidden='true' />
         </div>
         <h1 className='mb-2 font-display text-title font-semibold text-ink'>
-          {t('notFoundTitle')}
+          <T k='notFoundTitle' />
         </h1>
-        <p className='text-sm text-ink-muted'>{t('notFoundDescription')}</p>
+        <p className='text-sm text-ink-muted'>
+          <T k='notFoundDescription' />
+        </p>
         <div className='mt-6 flex flex-wrap justify-center gap-3'>
           <Link href='/dashboard' className='vui-btn' data-variant='primary'>
-            {t('dashboard')}
+            <T k='dashboard' />
           </Link>
           <Link href='/' className='vui-btn' data-variant='secondary'>
-            {t('home')}
+            <T k='home' />
           </Link>
         </div>
       </div>

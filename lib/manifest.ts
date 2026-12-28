@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 import config from '@/app/config'
 import { messages } from '@/lib/i18n/messages'
 
-// app/manifest.ts is a metadata route, served at this fixed URL.
+// app/manifest.webmanifest/route.cloud.ts serves it at this fixed URL.
 export const MANIFEST_PATH = '/manifest.webmanifest'
 
 // Vietnam UI canvas (men ngọc light, sơn mài dark): the manifest needs hex,

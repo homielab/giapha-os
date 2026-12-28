@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { Fragment, useEffect, useId, useMemo, useState } from 'react'
 
 import {
-  ADMIN_LINKS,
+  adminLinks,
   SEARCH_LINKS,
   type DashboardLink
 } from '@/components/dashboardLinks'
@@ -14,6 +14,7 @@ import DefaultAvatar from '@/components/DefaultAvatar'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useUser } from '@/components/UserProvider'
 import { useModalA11y } from '@/hooks/useModalA11y'
+import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { personsRepository } from '@/repositories'
@@ -63,6 +64,7 @@ export default function MemberSearchDialog({
 }) {
   const { t } = useI18n()
   const { isAdmin } = useUser()
+  const { upgradePage } = useAppConfig()
   const { gateway } = useConnector()
   const router = useRouter()
   const [query, setQuery] = useState('')
@@ -111,7 +113,7 @@ export default function MemberSearchDialog({
   if (typed) {
     const q = normalizeSearchText(typed)
     const pages = (
-      isAdmin ? [...SEARCH_LINKS, ...ADMIN_LINKS] : SEARCH_LINKS
+      isAdmin ? [...SEARCH_LINKS, ...adminLinks({ upgradePage })] : SEARCH_LINKS
     ).filter((link) =>
       ` ${normalizeSearchText(t(link.labelKey))}`.includes(` ${q}`)
     )

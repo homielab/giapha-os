@@ -107,7 +107,7 @@ mock.module('@/connectors/cloud/admin', () => ({
   getAdminSupabase: () => fakeSupabase(respond).client
 }))
 
-const { GET, POST } = await import('./route')
+const { GET, POST } = await import('./route.cloud')
 
 const token = createApprovalToken()
 

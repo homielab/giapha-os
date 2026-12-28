@@ -23,6 +23,7 @@ import {
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
+import { UPGRADE_HREF } from '@/components/dashboardLinks'
 import LoadingComponent from '@/components/LoadingComponent'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
@@ -68,7 +69,8 @@ const eventTypeConfig = {
  */
 export default function DashboardHome() {
   const { t } = useI18n()
-  const { isAdmin } = useAppConfig().session
+  const { session, upgradePage } = useAppConfig()
+  const { isAdmin } = session
   const { data, error } = useData(eventSources)
   // The route's error screen; its "try again" starts a fresh load.
   if (!data && error !== undefined) throw error
@@ -146,7 +148,7 @@ export default function DashboardHome() {
     }
   ]
 
-  const adminFeatures: Feature[] = [
+  const adminFeatures = [
     {
       title: t('manageUsers'),
       description: t('manageUsersDescription'),
@@ -169,9 +171,9 @@ export default function DashboardHome() {
       title: t('upgrade'),
       description: t('upgradeDescriptionShort'),
       icon: ArrowUpCircle,
-      href: '/dashboard/upgrade'
+      href: UPGRADE_HREF
     }
-  ]
+  ].filter((feature: Feature) => upgradePage || feature.href !== UPGRADE_HREF)
 
   return (
     <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 sm:p-8'>

@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import React from 'react'
 
 import config from '@/app/config'
-import DashboardHeader from '@/components/DashboardHeader'
+import DashboardFrame from '@/components/DashboardFrame'
 import Footer from '@/components/Footer'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import LogoutButton from '@/components/LogoutButton'
@@ -96,6 +96,7 @@ export default async function DashboardLayout({
         siteName: config.siteName,
         shortName: config.shortName,
         locale,
+        upgradePage: true,
         session: {
           userId: user.id,
           isAdmin,
@@ -106,14 +107,7 @@ export default async function DashboardLayout({
         <UserProvider
           user={{ id: user.id, email: user.email }}
           profile={profile}>
-          <div className='flex min-h-screen flex-col bg-canvas font-sans text-ink print:bg-transparent'>
-            <DashboardHeader />
-            {children}
-            <Footer
-              className='mt-auto border-t border-line bg-raised'
-              showDisclaimer={true}
-            />
-          </div>
+          <DashboardFrame>{children}</DashboardFrame>
         </UserProvider>
       </CloudConnectorProvider>
     </AppConfigProvider>

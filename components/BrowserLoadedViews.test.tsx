@@ -33,6 +33,7 @@ const page = (view: ReactNode) => (
         siteName: 'Họ Vạn',
         shortName: 'Vạn',
         locale: 'vi',
+        upgradePage: true,
         session: { userId: 'u1', isAdmin: true, isEditor: true }
       }}>
       {view}
