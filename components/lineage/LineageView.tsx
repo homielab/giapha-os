@@ -40,7 +40,11 @@ const RULES = [
   },
   {
     title: 'lineageRulesInLawTitle',
-    rules: ['lineageRuleInLawWho', 'lineageRuleInLawTag']
+    rules: [
+      'lineageRuleInLawWho',
+      'lineageRuleInLawFounders',
+      'lineageRuleInLawTag'
+    ]
   }
 ] as const
 

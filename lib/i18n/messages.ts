@@ -289,6 +289,8 @@ export const messages = {
     lineageRulesInLawTitle: 'Dâu, rể',
     lineageRuleInLawWho:
       'Người có vợ hoặc chồng trong gia phả nhưng chưa ghi cha mẹ được tính là dâu hoặc rể.',
+    lineageRuleInLawFounders:
+      'Vợ chồng đời đầu, cả hai đều chưa ghi cha mẹ: chồng thuộc dòng họ, vợ là dâu. Nếu bạn đã ghi một trong hai người là dâu hoặc rể thì giữ nguyên như vậy.',
     lineageRuleInLawTag: 'Nhờ vậy danh sách thành viên ghi đúng ai là dâu, rể.',
     lineageRenumber: 'Đánh số lại theo ngày sinh',
     lineageRenumberHint:
@@ -1844,6 +1846,8 @@ export const messages = {
     lineageRulesInLawTitle: 'Married in',
     lineageRuleInLawWho:
       'Someone with a husband or wife in the family tree but no parents recorded counts as married in.',
+    lineageRuleInLawFounders:
+      'A first couple with no parents recorded for either: the husband is the family line and the wife married in. If you marked just one of them as married in, that is kept.',
     lineageRuleInLawTag: 'The member list then marks them as in-laws.',
     lineageRenumber: 'Number again by birth date',
     lineageRenumberHint:

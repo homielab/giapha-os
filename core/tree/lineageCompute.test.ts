@@ -23,6 +23,8 @@ function rel(type: Relationship['type'], a: string, b: string): Relationship {
   }
 }
 
+const flags = (inLaws: Map<string, boolean>) => Object.fromEntries(inLaws)
+
 // Three generations: grandparents, their son (married to an in-law) and
 // aunt, then the son's two children and an adopted child.
 const persons = [
@@ -155,6 +157,97 @@ describe('computeInLaws', () => {
     ]
     const swapped = computeInLaws(ps, [rel('marriage', 'h', 'w')])
     expect(swapped.get('w')).toBe(false)
+  })
+
+  test('unmarked founders: the wife married in, the husband did not', () => {
+    const ps = [
+      person('h', 'male'),
+      person('w', 'female'),
+      person('son', 'male'),
+      person('sonWife', 'female')
+    ]
+    const rs = [
+      rel('marriage', 'h', 'w'),
+      rel('biological_child', 'h', 'son'),
+      rel('biological_child', 'w', 'son'),
+      rel('marriage', 'son', 'sonWife')
+    ]
+    expect(flags(computeInLaws(ps, rs))).toEqual({
+      h: false,
+      w: true,
+      son: false,
+      sonWife: true
+    })
+  })
+
+  test('a founding couple with one of them marked is kept, both ways', () => {
+    const couple = (husband: boolean, wife: boolean) =>
+      flags(
+        computeInLaws(
+          [
+            person('h', 'male', { is_in_law: husband }),
+            person('w', 'female', { is_in_law: wife })
+          ],
+          [rel('marriage', 'w', 'h')]
+        )
+      )
+    expect(couple(false, true)).toEqual({ h: false, w: true })
+    expect(couple(true, false)).toEqual({ h: true, w: false })
+  })
+
+  test('each wife of an unmarked founder married in', () => {
+    const ps = [
+      person('h', 'male'),
+      person('w1', 'female'),
+      person('w2', 'female')
+    ]
+    const rs = [rel('marriage', 'h', 'w1'), rel('marriage', 'w2', 'h')]
+    expect(flags(computeInLaws(ps, rs))).toEqual({
+      h: false,
+      w1: true,
+      w2: true
+    })
+  })
+
+  test('no founding couple is left with two in-laws, and a second run agrees', () => {
+    const rs = [
+      rel('marriage', 'h', 'w1'),
+      rel('marriage', 'h', 'w2'),
+      rel('marriage', 'h2', 'w2')
+    ]
+    const marks = [false, true]
+    for (const h of marks)
+      for (const w1 of marks)
+        for (const w2 of marks)
+          for (const h2 of marks) {
+            const ps = [
+              person('h', 'male', { is_in_law: h }),
+              person('w1', 'female', { is_in_law: w1 }),
+              person('w2', 'female', { is_in_law: w2 }),
+              person('h2', 'male', { is_in_law: h2 })
+            ]
+            const first = computeInLaws(ps, rs)
+            for (const r of rs)
+              expect(first.get(r.person_a) && first.get(r.person_b)).toBe(false)
+            const saved = ps.map((p) => ({ ...p, is_in_law: first.get(p.id)! }))
+            expect(flags(computeInLaws(saved, rs))).toEqual(flags(first))
+          }
+  })
+
+  test('founders of the same gender, or of gender "other", stay as stored', () => {
+    const same = [person('a', 'female'), person('b', 'female')]
+    expect(flags(computeInLaws(same, [rel('marriage', 'a', 'b')]))).toEqual({
+      a: false,
+      b: false
+    })
+    const other = [
+      person('a', 'other', { is_in_law: true }),
+      person('b', 'female')
+    ]
+    expect(flags(computeInLaws(other, [rel('marriage', 'a', 'b')]))).toEqual({
+      a: true,
+      b: false
+    })
   })
 
   test('a person with no parents and no spouse is not an in-law', () => {

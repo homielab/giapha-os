@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
 import { solarToLunar } from '@/core/lunar/lunarCalendar'
-import { Person } from '@/core/types'
+import { Person, Relationship } from '@/core/types'
 
 import { burialPlaceOf, deathLunarDate, mostCommonSurname } from './bookFacts'
 import {
@@ -12,6 +12,7 @@ import {
   type LineageBook,
   type LineageBookPerson
 } from './lineageBook'
+import { computeGenerations, computeInLaws } from './lineageCompute'
 import { buildAdjacencyLists } from './treeHelpers'
 
 const person = (over: Partial<LineageBookPerson>): LineageBookPerson => ({
@@ -705,5 +706,34 @@ describe('spouse order', () => {
     expect(adj.spousesByPersonId.get('h')!.map((s) => s.person.id)).toEqual(
       bookOrder
     )
+  })
+})
+
+describe('a tree imported without in-law marks, after the lineage tool', () => {
+  test('the founding couple is one entry', () => {
+    const unmarked = [
+      person({ id: 'h', full_name: 'Nguyễn Tổ' }),
+      person({ id: 'w', full_name: 'Trần Bà', gender: 'female' }),
+      person({ id: 'son', full_name: 'Nguyễn Con' }),
+      person({ id: 'sonWife', full_name: 'Lê Dâu', gender: 'female' })
+    ]
+    const rels = [
+      rel('marriage', 'h', 'w'),
+      rel('biological_child', 'h', 'son'),
+      rel('biological_child', 'w', 'son'),
+      rel('marriage', 'son', 'sonWife')
+    ]
+    const tool = [unmarked as Person[], rels as Relationship[]] as const
+    const generations = computeGenerations(...tool)
+    const inLaws = computeInLaws(...tool)
+    const saved = unmarked.map((p) => ({
+      ...p,
+      generation: generations.get(p.id) ?? null,
+      is_in_law: inLaws.get(p.id) ?? false
+    }))
+
+    const book = buildLineageBook(saved, rels)
+    expect(entriesOf(book).map((e) => e.person.id)).toEqual(['h', 'son'])
+    expect(describedIn(book)).toEqual(['h', 'w', 'son', 'sonWife'])
   })
 })

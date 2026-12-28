@@ -141,47 +141,60 @@ export function computeInLaws(
     }
   }
 
+  const byId = new Map(persons.map((p) => [p.id, p]))
+  const isRoot = (id: string) => !childParents.has(id)
+  /** No parents in the tree, but a spouse who has: married in, whatever is stored. */
+  const marriedIntoAFamily = (id: string) =>
+    isRoot(id) && (spouseMap.get(id) ?? []).some((s) => !isRoot(s))
+  /** The husbands or wives of a founder who are founders too: the couple the rule decides. */
+  const founderSpouses = (p: Person, gender: 'male' | 'female') =>
+    (spouseMap.get(p.id) ?? [])
+      .map((id) => byId.get(id))
+      .filter(
+        (s): s is Person =>
+          s?.gender === gender && isRoot(s.id) && !marriedIntoAFamily(s.id)
+      )
+  /**
+   * A founding husband is the family line, unless he alone is marked as married in.
+   * Looks at all his wives at once, so a second run decides the same.
+   */
+  const husbandIsLine = (man: Person) =>
+    !man.is_in_law || founderSpouses(man, 'female').some((w) => w.is_in_law)
+
   const inLawMap = new Map<string, boolean>()
 
-  // Identify "roots" - people with no parents
   for (const p of persons) {
-    const hasParents = childParents.has(p.id)
-    const hasSpouse = spouseMap.has(p.id)
-
-    // Rule: If they have parents in the tree, they are bloodline (NOT in-law)
-    if (hasParents) {
+    // Parents in the tree: the family line.
+    if (!isRoot(p.id)) {
       inLawMap.set(p.id, false)
       continue
     }
-
-    // Rule: If they have no parents but DO have a spouse
-    if (hasSpouse) {
-      // Ambiguity check: If NEITHER spouse has parents, one is root, one is in-law.
-      // Usually, we keep the one already marked as NOT in-law as the root,
-      // or we use gender as a fallback (male = bloodline in many traditional Vietnamese genealogies).
-      const spouses = spouseMap.get(p.id) || []
-      const anySpouseHasParents = spouses.some((sId) => childParents.has(sId))
-
-      if (anySpouseHasParents) {
-        // Spouse is bloodline -> this person is definitely an in-law
-        inLawMap.set(p.id, true)
-      } else {
-        // Neither has parents. Identify the "core" ancestor.
-        // If one is already marked as not in-law in DB, keep it.
-        // Otherwise, prioritize male.
-        const spousesData = spouses.map((sId) =>
-          persons.find((per) => per.id === sId)
-        )
-        const shouldBeBloodline =
-          !p.is_in_law ||
-          (p.gender === 'male' &&
-            spousesData.every((s) => s?.gender !== 'male'))
-
-        inLawMap.set(p.id, !shouldBeBloodline)
-      }
-    } else {
-      // No parents and no spouse -> Root (Generation 1) -> NOT in-law
+    const spouses = spouseMap.get(p.id) ?? []
+    // A founder with no spouse is the family line.
+    if (spouses.length === 0) {
       inLawMap.set(p.id, false)
+      continue
+    }
+    if (spouses.some((id) => !isRoot(id))) {
+      inLawMap.set(p.id, true)
+      continue
+    }
+
+    // A couple of founders: one of the two is the family line, never neither.
+    const wives = p.gender === 'male' ? founderSpouses(p, 'female') : []
+    const husbands = p.gender === 'female' ? founderSpouses(p, 'male') : []
+    if (wives.length > 0) {
+      inLawMap.set(p.id, !husbandIsLine(p))
+    } else if (husbands.length > 0) {
+      // The wife married in, unless a husband is the one marked.
+      inLawMap.set(p.id, husbands.every(husbandIsLine))
+    } else {
+      // Same gender, "other", or a spouse who married into another family: as stored.
+      const isLine =
+        !p.is_in_law ||
+        (p.gender === 'male' &&
+          spouses.every((id) => byId.get(id)?.gender !== 'male'))
+      inLawMap.set(p.id, !isLine)
     }
   }
 
