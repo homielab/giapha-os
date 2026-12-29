@@ -1,9 +1,9 @@
 'use client'
 
+import { LogOutIcon } from '@homielab/vui-react/icons'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { LogOutIcon } from '@/components/ui/icons'
 import { useSignedOutPage } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'

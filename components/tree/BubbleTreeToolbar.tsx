@@ -1,15 +1,15 @@
 'use client'
 
-import type { ZoomBehavior } from 'd3-zoom'
-import type { CSSProperties, RefObject } from 'react'
-
 import {
   Maximize2Icon,
   Minimize2Icon,
   MinusIcon,
   PlusIcon,
   ScanIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import type { ZoomBehavior } from 'd3-zoom'
+import type { CSSProperties, RefObject } from 'react'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface BubbleTreeToolbarProps {

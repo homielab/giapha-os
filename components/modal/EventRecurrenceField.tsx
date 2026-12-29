@@ -1,6 +1,7 @@
 'use client'
 
-import { RepeatIcon } from '@/components/ui/icons'
+import { RepeatIcon } from '@homielab/vui-react/icons'
+
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {

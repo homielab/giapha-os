@@ -1,4 +1,4 @@
-import type { IconComponent } from '@/components/ui/icon'
+import type { IconProps } from '@homielab/vui-react/icon'
 import {
   BookOpenIcon,
   CalendarDaysIcon,
@@ -13,12 +13,14 @@ import {
   NetworkIcon,
   ScrollTextIcon,
   UsersIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import type { ComponentType } from 'react'
+
 import type { TranslationKey } from '@/lib/i18n/messages'
 
 export interface DashboardLink {
   href: string
-  icon: IconComponent
+  icon: ComponentType<IconProps>
   labelKey: TranslationKey
 }
 

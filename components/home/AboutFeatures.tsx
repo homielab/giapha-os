@@ -1,6 +1,11 @@
 'use client'
 
-import { NetworkIcon, ShieldCheckIcon, UsersIcon } from '@/components/ui/icons'
+import {
+  NetworkIcon,
+  ShieldCheckIcon,
+  UsersIcon
+} from '@homielab/vui-react/icons'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 
 /** What the software does, in three cards: part of the page about the software. */

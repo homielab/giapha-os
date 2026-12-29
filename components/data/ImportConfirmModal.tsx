@@ -1,13 +1,13 @@
 'use client'
 
-import { AnimatePresence, m } from 'framer-motion'
-import { useId } from 'react'
-
 import {
   DownloadIcon,
   TriangleAlertIcon,
   UserPlusIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import { AnimatePresence, m } from 'framer-motion'
+import { useId } from 'react'
+
 import type { GedcomImportStats } from '@/core/gedcom'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import type { Locale } from '@/lib/i18n/messages'
@@ -101,9 +101,12 @@ export default function ImportConfirmModal({
                   : 'bg-danger-soft text-danger'
               }`}>
               {append ? (
-                <UserPlusIcon className='size-6' aria-hidden='true' />
+                <UserPlusIcon className='block size-6' aria-hidden='true' />
               ) : (
-                <TriangleAlertIcon className='size-6' aria-hidden='true' />
+                <TriangleAlertIcon
+                  className='block size-6'
+                  aria-hidden='true'
+                />
               )}
             </div>
             <div>

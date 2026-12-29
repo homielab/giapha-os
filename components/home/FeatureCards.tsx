@@ -1,10 +1,10 @@
+import { ArrowRightIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
 import FeatureIcon, {
   type FeatureIconName
 } from '@/components/home/FeatureIcon'
-import { ArrowRightIcon } from '@/components/ui/icons'
 import { TREE_VIEW_HREF } from '@/utils/viewMode'
 
 export interface Feature {

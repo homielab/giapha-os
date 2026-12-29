@@ -1,11 +1,11 @@
 'use client'
 
+import { ShieldCheckIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 import { useState } from 'react'
 
 import { DataRow } from '@/components/data/DataTool'
 import ImportStatusMessage from '@/components/data/ImportStatusMessage'
-import { ShieldCheckIcon } from '@/components/ui/icons'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'

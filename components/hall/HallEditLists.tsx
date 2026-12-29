@@ -1,15 +1,15 @@
 'use client'
 
-import type { ReactNode } from 'react'
-
-import PersonSelector from '@/components/member/PersonSelector'
 import {
   ArrowDownIcon,
   ArrowUpIcon,
   PlusIcon,
   Trash2Icon,
   UserXIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import type { ReactNode } from 'react'
+
+import PersonSelector from '@/components/member/PersonSelector'
 import type { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { HALL_LIMITS } from '@/utils/hall/parse'

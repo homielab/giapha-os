@@ -1,16 +1,16 @@
 'use client'
 
-import dayjs from 'dayjs'
-import Link from 'next/link'
-import { useId } from 'react'
-
-import GalleryImage from '@/components/gallery/GalleryImage'
 import {
   CalendarDaysIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   XIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import dayjs from 'dayjs'
+import Link from 'next/link'
+import { useId } from 'react'
+
+import GalleryImage from '@/components/gallery/GalleryImage'
 import { GalleryItem } from '@/core/types'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -73,7 +73,7 @@ export default function GalleryLightbox({
         aria-label={t('close')}
         title={t('close')}
         className='absolute top-4 right-4 z-10 rounded-full bg-scrim/40 p-3 text-snow transition-colors hover:bg-scrim/60 sm:top-8 sm:right-8'>
-        <XIcon className='size-6' aria-hidden='true' />
+        <XIcon className='block size-6' aria-hidden='true' />
       </button>
 
       <div className='flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-scrim shadow-md lg:flex-row'>
@@ -94,7 +94,7 @@ export default function GalleryLightbox({
                 aria-label={t('galleryPrevImage')}
                 title={t('galleryPrevImage')}
                 className={`${navButton} left-3`}>
-                <ChevronLeftIcon className='size-6' aria-hidden='true' />
+                <ChevronLeftIcon className='block size-6' aria-hidden='true' />
               </button>
               <button
                 type='button'
@@ -103,7 +103,7 @@ export default function GalleryLightbox({
                 aria-label={t('galleryNextImage')}
                 title={t('galleryNextImage')}
                 className={`${navButton} right-3`}>
-                <ChevronRightIcon className='size-6' aria-hidden='true' />
+                <ChevronRightIcon className='block size-6' aria-hidden='true' />
               </button>
               <p
                 aria-live='polite'

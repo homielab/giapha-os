@@ -1,8 +1,8 @@
 'use client'
 
+import { ShieldCheckIcon } from '@homielab/vui-react/icons'
 import { Table } from '@homielab/vui-react/table'
 
-import { ShieldCheckIcon } from '@/components/ui/icons'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
 

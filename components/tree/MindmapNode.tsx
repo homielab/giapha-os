@@ -1,14 +1,14 @@
 'use client'
 
-import { AnimatePresence, m } from 'framer-motion'
-import Image from 'next/image'
-import { memo, useMemo, useState } from 'react'
-
 import {
   CalendarIcon,
   ChevronDownIcon,
   ChevronRightIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import { AnimatePresence, m } from 'framer-motion'
+import Image from 'next/image'
+import { memo, useMemo, useState } from 'react'
+
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { deathYearOf, lifeYearsLabel } from '@/core/members/memberSearch'
 import {

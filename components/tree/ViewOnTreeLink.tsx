@@ -1,8 +1,8 @@
 'use client'
 
+import { NetworkIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 
-import { NetworkIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { treeViewHref } from '@/utils/viewMode'
 

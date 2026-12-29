@@ -1,10 +1,10 @@
 'use client'
 
+import { GitMergeIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 
 import { PersonNode } from '@/components/kinship/kinshipTypes'
-import { GitMergeIcon } from '@/components/ui/icons'
 import type {
   KinshipDescription,
   KinshipPathStep

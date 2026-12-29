@@ -1,10 +1,10 @@
 'use client'
 
+import { SearchIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence } from 'framer-motion'
 import { useEffect, useSyncExternalStore } from 'react'
 
 import MemberSearchDialog from '@/components/member/MemberSearchDialog'
-import { SearchIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
   setMemberSearchOpen,

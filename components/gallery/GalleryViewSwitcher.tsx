@@ -1,6 +1,7 @@
 'use client'
 
-import { ClockIcon, LayoutGridIcon } from '@/components/ui/icons'
+import { ClockIcon, LayoutGridIcon } from '@homielab/vui-react/icons'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 import { toggleButtonProps } from '@/utils/a11y'
 import type { GalleryView } from '@/utils/galleryView'

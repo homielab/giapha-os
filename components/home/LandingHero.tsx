@@ -1,17 +1,17 @@
 'use client'
 
+import {
+  ArrowRightIcon,
+  NetworkIcon,
+  ShieldCheckIcon,
+  UsersIcon
+} from '@homielab/vui-react/icons'
 import { Lotus } from '@homielab/vui-react/lotus'
 import { buttonProps } from '@homielab/vui-react/vui'
 import Image from 'next/image'
 import Link from 'next/link'
 
 import { PLATFORM_NAMES, STORE_LABELS } from '@/components/sources/AppDownloads'
-import {
-  ArrowRightIcon,
-  NetworkIcon,
-  ShieldCheckIcon,
-  UsersIcon
-} from '@/components/ui/icons'
 import { appDownloads } from '@/lib/appLinks'
 import { useI18n } from '@/lib/i18n/useI18n'
 

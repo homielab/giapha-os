@@ -1,11 +1,11 @@
 'use client'
 
+import { HourglassIcon } from '@homielab/vui-react/icons'
 import Image from 'next/image'
 import Link from 'next/link'
 
 import DefaultAvatar from '@/components/member/DefaultAvatar'
 import { MemberAvatarUrls } from '@/components/member/MemberAvatarUrl'
-import { HourglassIcon } from '@/components/ui/icons'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useI18n } from '@/lib/i18n/useI18n'
 import type { FamilyStatsResult, LifespanPerson } from '@/utils/familyStats'

@@ -1,5 +1,11 @@
 'use client'
 
+import {
+  ArrowLeftIcon,
+  InfoIcon,
+  MailIcon,
+  ShieldAlertIcon
+} from '@homielab/vui-react/icons'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import { m } from 'framer-motion'
 import Link from 'next/link'
@@ -9,12 +15,6 @@ import AboutPrivacy from '@/components/home/AboutPrivacy'
 import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import TwoWays from '@/components/sources/TwoWays'
-import {
-  ArrowLeftIcon,
-  InfoIcon,
-  MailIcon,
-  ShieldAlertIcon
-} from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface AboutContentProps {
@@ -56,7 +56,7 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
           <div className='vui-card mt-6 mb-8 p-8 sm:p-12'>
             <div className='mb-6 flex items-center gap-3'>
               <div className='rounded-md bg-fill p-3 text-ink-muted'>
-                <InfoIcon className='size-6' aria-hidden='true' />
+                <InfoIcon className='block size-6' aria-hidden='true' />
               </div>
               <h1 className='font-display text-title font-semibold text-ink'>
                 {t('aboutTitle')}
@@ -70,7 +70,10 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
 
               <div className='mt-8 mb-4 flex items-center gap-3 border-t border-line pt-8'>
                 <div className='rounded-md bg-success-soft p-2.5 text-success'>
-                  <ShieldAlertIcon className='size-5' aria-hidden='true' />
+                  <ShieldAlertIcon
+                    className='block size-5'
+                    aria-hidden='true'
+                  />
                 </div>
                 <h2 className='font-display text-heading font-semibold text-ink'>
                   {t('privacyTitle')}
@@ -81,7 +84,7 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
 
               <div className='mt-8 mb-4 flex items-center gap-3 border-t border-line pt-8'>
                 <div className='rounded-md bg-info-soft p-2.5 text-info'>
-                  <MailIcon className='size-5' aria-hidden='true' />
+                  <MailIcon className='block size-5' aria-hidden='true' />
                 </div>
                 <h2 className='font-display text-heading font-semibold text-ink'>
                   {t('contactTitle')}

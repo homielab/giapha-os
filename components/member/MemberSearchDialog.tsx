@@ -1,5 +1,10 @@
 'use client'
 
+import {
+  CornerDownLeftIcon,
+  SearchIcon,
+  XIcon
+} from '@homielab/vui-react/icons'
 import { Skeleton } from '@homielab/vui-react/skeleton'
 import { m } from 'framer-motion'
 import { useRouter } from 'next/navigation'
@@ -12,7 +17,6 @@ import {
 } from '@/components/layout/dashboardLinks'
 import { useUser } from '@/components/layout/UserProvider'
 import DefaultAvatar from '@/components/member/DefaultAvatar'
-import { CornerDownLeftIcon, SearchIcon, XIcon } from '@/components/ui/icons'
 import { highlightMatch } from '@/core/members/highlightMatch'
 import {
   formatLifeYears,

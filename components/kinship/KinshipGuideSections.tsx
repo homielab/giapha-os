@@ -1,14 +1,14 @@
 'use client'
 
-import { Table } from '@homielab/vui-react/table'
-import { AnimatePresence, m } from 'framer-motion'
-import { useState } from 'react'
-
 import {
   ArrowLeftRightIcon,
   BookOpenIcon,
   InfoIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import { Table } from '@homielab/vui-react/table'
+import { AnimatePresence, m } from 'framer-motion'
+import { useState } from 'react'
+
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
 

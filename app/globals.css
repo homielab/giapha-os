@@ -89,6 +89,26 @@ select {
   cursor: pointer;
 }
 
+/* Small icons get a heavier line, so it does not fade. Vietnam UI does this for
+   its `size` prop only; here icons are sized with `size-*` classes. */
+@layer components {
+  .vui-icon.size-2\.5 {
+    stroke-width: calc(28 / 10);
+  }
+  .vui-icon.size-3 {
+    stroke-width: calc(28 / 12);
+  }
+  .vui-icon.size-3\.5 {
+    stroke-width: 2;
+  }
+  .vui-icon.size-4 {
+    stroke-width: 1.75;
+  }
+  .vui-icon.size-4\.5 {
+    stroke-width: calc(28 / 18);
+  }
+}
+
 /* Printing a member profile: plain white A4 page, no chrome */
 @media print {
   :root {

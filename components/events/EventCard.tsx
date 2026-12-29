@@ -1,7 +1,5 @@
 'use client'
 
-import { m } from 'framer-motion'
-
 import {
   AlignLeftIcon,
   CakeIcon,
@@ -9,7 +7,9 @@ import {
   FlowerIcon,
   MapPinIcon,
   StarIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import { m } from 'framer-motion'
+
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { clickableProps } from '@/utils/a11y'

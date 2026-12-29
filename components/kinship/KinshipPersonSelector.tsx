@@ -1,11 +1,11 @@
 'use client'
 
+import { SearchIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { PersonNode } from '@/components/kinship/kinshipTypes'
 import PersonAvatar from '@/components/kinship/PersonAvatar'
-import { SearchIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
   filterPickerPersons,

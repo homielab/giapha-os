@@ -1,5 +1,11 @@
 'use client'
 
+import {
+  CloudIcon,
+  HardDriveIcon,
+  Trash2Icon,
+  UnplugIcon
+} from '@homielab/vui-react/icons'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -8,12 +14,6 @@ import { useCallback, useEffect, useId, useState, type FormEvent } from 'react'
 
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import LoadingComponent from '@/components/layout/LoadingComponent'
-import {
-  CloudIcon,
-  HardDriveIcon,
-  Trash2Icon,
-  UnplugIcon
-} from '@/components/ui/icons'
 import { listCloudSources, type CloudSource } from '@/lib/app/cloudSources'
 import {
   chooseTree,
@@ -167,7 +167,7 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                   {loaded.trees.map((tree) => (
                     <SourceRow
                       key={tree.id}
-                      icon={<HardDriveIcon className='size-5' />}
+                      icon={<HardDriveIcon className='block size-5' />}
                       name={nameOf(tree)}
                       where={t('treeOnDevice')}
                       current={tree.id === loaded.current}
@@ -182,7 +182,7 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                   {loaded.sites.map((site) => (
                     <SourceRow
                       key={site.id}
-                      icon={<CloudIcon className='size-5' />}
+                      icon={<CloudIcon className='block size-5' />}
                       name={site.name}
                       where={`${t('treeOnFamilySite')}: ${new URL(site.site).host}`}
                       current={site.id === loaded.current}

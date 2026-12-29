@@ -1,8 +1,8 @@
 'use client'
 
+import { XIcon } from '@homielab/vui-react/icons'
 import { useId } from 'react'
 
-import { XIcon } from '@/components/ui/icons'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
 

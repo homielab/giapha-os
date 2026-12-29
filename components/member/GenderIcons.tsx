@@ -1,49 +1,29 @@
+import { Icon } from '@homielab/vui-react/icon'
+import { cx } from '@homielab/vui-react/vui'
+
 interface GenderIconProps {
   className?: string
   /** Spoken name ("Nam"/"Nữ") when no text says the gender; omit to hide the icon from screen readers. */
   label?: string
 }
 
-function a11yProps(label?: string) {
-  return label
-    ? ({ role: 'img', 'aria-label': label } as const)
-    : ({ 'aria-hidden': true } as const)
-}
-
-export function MaleIcon({ className = '', label }: GenderIconProps) {
+// Vietnam UI has no male or female icon. `stroke-2` keeps them clear at badge size.
+export function MaleIcon({ className, label }: GenderIconProps) {
   return (
-    <svg
-      className={className}
-      {...a11yProps(label)}
-      viewBox='0 0 24 24'
-      fill='none'
-      stroke='currentColor'
-      strokeWidth='2'
-      strokeLinecap='round'
-      strokeLinejoin='round'>
-      {label && <title>{label}</title>}
-      <circle cx='10' cy='14' r='5' />
-      <line x1='13.5' y1='10.5' x2='19' y2='5' />
-      <polyline points='15 5 19 5 19 9' />
-    </svg>
+    <Icon
+      d='M15 14a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM13.5 10.5 19 5M15 5h4v4'
+      className={cx('stroke-2', className)}
+      label={label}
+    />
   )
 }
 
-export function FemaleIcon({ className = '', label }: GenderIconProps) {
+export function FemaleIcon({ className, label }: GenderIconProps) {
   return (
-    <svg
-      className={className}
-      {...a11yProps(label)}
-      viewBox='0 0 24 24'
-      fill='none'
-      stroke='currentColor'
-      strokeWidth='2'
-      strokeLinecap='round'
-      strokeLinejoin='round'>
-      {label && <title>{label}</title>}
-      <circle cx='12' cy='10' r='5' />
-      <line x1='12' y1='15' x2='12' y2='21' />
-      <line x1='9' y1='18' x2='15' y2='18' />
-    </svg>
+    <Icon
+      d='M17 10a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 15v6M9 18h6'
+      className={cx('stroke-2', className)}
+      label={label}
+    />
   )
 }

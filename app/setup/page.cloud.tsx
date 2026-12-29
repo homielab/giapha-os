@@ -1,11 +1,15 @@
 import { promises as fs } from 'fs'
 import path from 'path'
 
+import {
+  ArrowLeftIcon,
+  DatabaseIcon,
+  PlayIcon
+} from '@homielab/vui-react/icons'
 import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 
 import Footer from '@/components/layout/Footer'
-import { ArrowLeftIcon, DatabaseIcon, PlayIcon } from '@/components/ui/icons'
 import { databaseUrl } from '@/connectors/cloud/env'
 import { getServerTranslations } from '@/lib/i18n/server'
 
@@ -55,7 +59,7 @@ export default async function SetupPage() {
         <div className='vui-card mb-8 w-full p-8 sm:p-10'>
           <div className='mb-6 flex items-center gap-4'>
             <div className='rounded-md bg-info-soft p-4 text-info'>
-              <DatabaseIcon className='size-8' aria-hidden='true' />
+              <DatabaseIcon className='block size-8' aria-hidden='true' />
             </div>
             <div>
               <h2 className='font-display text-title font-semibold text-ink'>

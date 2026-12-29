@@ -1,5 +1,6 @@
 'use client'
 
+import { DownloadIcon, UploadIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
@@ -11,7 +12,6 @@ import ExportActions, {
 } from '@/components/data/ExportActions'
 import ImportConfirmModal from '@/components/data/ImportConfirmModal'
 import ImportStatusMessage from '@/components/data/ImportStatusMessage'
-import { DownloadIcon, UploadIcon } from '@/components/ui/icons'
 import {
   openBackupArchive,
   type BackupArchive

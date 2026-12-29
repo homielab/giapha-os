@@ -1,8 +1,8 @@
 'use client'
 
+import { UnplugIcon } from '@homielab/vui-react/icons'
 import { useId, useState } from 'react'
 
-import { UnplugIcon } from '@/components/ui/icons'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { forgetCloud } from '@/lib/app/cloudSource'
 import type { CloudSource } from '@/lib/app/cloudSources'

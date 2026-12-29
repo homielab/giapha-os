@@ -1,14 +1,14 @@
 'use client'
 
-import { AnimatePresence, m } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
-
 import {
   DownloadIcon,
   FileImageIcon,
   FileTextIcon,
   XIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import { AnimatePresence, m } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { noticeAria } from '@/utils/a11y'

@@ -1,15 +1,15 @@
 'use client'
 
-import { buttonProps, cx } from '@homielab/vui-react/vui'
-import { AnimatePresence, m } from 'framer-motion'
-import { ReactNode, useState } from 'react'
-
 import {
   EyeIcon,
   EyeOffIcon,
   MailIcon,
   UserPlusIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
+import { AnimatePresence, m } from 'framer-motion'
+import { ReactNode, useState } from 'react'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 
 /** A labelled field; a password field gets a button that shows what was typed. */
@@ -126,7 +126,7 @@ export function AccountField({
             autoComplete: 'email',
             placeholder: 'name@example.com'
           })}
-      icon={<MailIcon className='size-5' />}
+      icon={<MailIcon className='block size-5' />}
       required
       value={value}
       onChange={onChange}

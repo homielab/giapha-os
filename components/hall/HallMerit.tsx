@@ -1,16 +1,16 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-
-import HallMeritDialog from '@/components/hall/HallMeritDialog'
-import { PersonName } from '@/components/hall/HallSections'
 import {
   CheckIcon,
   CopyIcon,
   PencilIcon,
   PlusIcon,
   Trash2Icon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import { useMemo, useState } from 'react'
+
+import HallMeritDialog from '@/components/hall/HallMeritDialog'
+import { PersonName } from '@/components/hall/HallSections'
 import { QrCode } from '@/components/ui/QrCode'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'

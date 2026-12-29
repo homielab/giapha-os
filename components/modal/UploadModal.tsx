@@ -1,5 +1,6 @@
 'use client'
 
+import { XIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import { useId, useRef, useState } from 'react'
 
@@ -8,7 +9,6 @@ import UploadDropzone from '@/components/modal/UploadDropzone'
 import UploadFormFields from '@/components/modal/UploadFormFields'
 import UploadModalActions from '@/components/modal/UploadModalActions'
 import UploadTagField from '@/components/modal/UploadTagField'
-import { XIcon } from '@/components/ui/icons'
 import { getGalleryStoragePath } from '@/core/gallery/galleryPath'
 import { sameIds } from '@/core/gallery/galleryTags'
 import { validateGallerySource } from '@/core/gallery/imageUpload'

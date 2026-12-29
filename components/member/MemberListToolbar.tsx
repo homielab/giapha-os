@@ -1,15 +1,16 @@
 'use client'
 
-import MemberListSelects, {
-  useFilterName,
-  type MemberListSelectsProps
-} from '@/components/member/MemberListSelects'
 import {
   PlusIcon,
   SearchIcon,
   SlidersHorizontalIcon,
   XIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+
+import MemberListSelects, {
+  useFilterName,
+  type MemberListSelectsProps
+} from '@/components/member/MemberListSelects'
 import { useMemberListView } from '@/context/useMemberListView'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'

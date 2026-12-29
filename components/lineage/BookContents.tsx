@@ -1,8 +1,8 @@
 'use client'
 
+import { ListIcon } from '@homielab/vui-react/icons'
 import { useEffect, useRef, useState } from 'react'
 
-import { ListIcon } from '@/components/ui/icons'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 

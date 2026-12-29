@@ -1,8 +1,8 @@
 'use client'
 
+import { PlusIcon, Trash2Icon } from '@homielab/vui-react/icons'
 import { useState } from 'react'
 
-import { PlusIcon, Trash2Icon } from '@/components/ui/icons'
 import {
   COMMON_KINSHIP_TERMS,
   MAX_CUSTOM_TERMS,

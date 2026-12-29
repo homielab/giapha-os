@@ -1,10 +1,10 @@
+import { ArrowRightIcon } from '@homielab/vui-react/icons'
 import { Lotus } from '@homielab/vui-react/lotus'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
-import { ArrowRightIcon } from '@/components/ui/icons'
 
 export interface FamilyFrontProps {
   siteName: string

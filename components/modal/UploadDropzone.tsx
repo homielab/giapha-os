@@ -1,9 +1,9 @@
 'use client'
 
+import { CloudUploadIcon, XIcon } from '@homielab/vui-react/icons'
 import Image from 'next/image'
 import { RefObject } from 'react'
 
-import { CloudUploadIcon, XIcon } from '@/components/ui/icons'
 import { IMAGE_ACCEPT } from '@/core/gallery/imageUpload'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -66,7 +66,7 @@ export default function UploadDropzone({
       ) : (
         <div className='flex flex-col items-center justify-center space-y-3'>
           <div className='rounded-full bg-raised p-4 text-ink-muted'>
-            <CloudUploadIcon className='size-8' aria-hidden='true' />
+            <CloudUploadIcon className='block size-8' aria-hidden='true' />
           </div>
           <div>
             <p className='text-sm font-medium text-ink'>{t('chooseImage')}</p>

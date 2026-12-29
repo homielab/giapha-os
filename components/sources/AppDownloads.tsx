@@ -1,6 +1,7 @@
 'use client'
 
-import { DownloadIcon } from '@/components/ui/icons'
+import { DownloadIcon } from '@homielab/vui-react/icons'
+
 import { appDownloads, type AppPlatform, type AppStore } from '@/lib/appLinks'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'

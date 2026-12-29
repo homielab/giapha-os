@@ -1,12 +1,12 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { IconProps } from '@homielab/vui-react/icon'
+import type { ComponentType, ReactNode } from 'react'
 
-import type { IconComponent } from '@/components/ui/icon'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface DataToolProps {
-  icon: IconComponent
+  icon: ComponentType<IconProps>
   title: string
   /** One line: what the tool is for. The rest goes into `details`. */
   description: string

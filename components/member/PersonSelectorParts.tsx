@@ -1,18 +1,18 @@
 'use client'
 
-import { m } from 'framer-motion'
-import Image from 'next/image'
-import { useEffect, useId, useRef, useState } from 'react'
-
-import DefaultAvatar from '@/components/member/DefaultAvatar'
-import { FemaleIcon, MaleIcon } from '@/components/member/GenderIcons'
-import type { IconComponent } from '@/components/ui/icon'
+import type { IconProps } from '@homielab/vui-react/icon'
 import {
   CheckIcon,
   ChevronDownIcon,
   DatabaseIcon,
   SearchIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import { m } from 'framer-motion'
+import Image from 'next/image'
+import { useEffect, useId, useRef, useState, type ComponentType } from 'react'
+
+import DefaultAvatar from '@/components/member/DefaultAvatar'
+import { FemaleIcon, MaleIcon } from '@/components/member/GenderIcons'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -144,7 +144,7 @@ export function SelectorTrigger({
   showAllOption: boolean
   resolvedLabel: string
   resolvedAllOptionLabel: string
-  allOptionIcon?: IconComponent
+  allOptionIcon?: ComponentType<IconProps>
   resolvedPlaceholder: string
   label?: string
   isOpen: boolean
@@ -203,7 +203,7 @@ export function SelectorTrigger({
         transition={{ duration: 0.3, ease: 'easeInOut' }}>
         <ChevronDownIcon
           aria-hidden='true'
-          className={`size-4 shrink-0 transition-colors ${isOpen ? 'text-primary' : 'text-ink-muted'}`}
+          className={`block size-4 shrink-0 transition-colors ${isOpen ? 'text-primary' : 'text-ink-muted'}`}
         />
       </m.div>
     </button>
@@ -226,7 +226,7 @@ export function SelectorDropdown({
   searchTerm: string
   onSearchTermChange: (value: string) => void
   resolvedAllOptionLabel: string
-  allOptionIcon?: IconComponent
+  allOptionIcon?: ComponentType<IconProps>
   selectedId?: string | null
   onSelect: (personId: string | null) => void
   onClose: () => void

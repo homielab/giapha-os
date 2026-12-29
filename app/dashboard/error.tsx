@@ -1,9 +1,9 @@
 'use client'
 
+import { CircleAlertIcon, RotateCcwIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 import { useEffect } from 'react'
 
-import { CircleAlertIcon, RotateCcwIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function DashboardError({

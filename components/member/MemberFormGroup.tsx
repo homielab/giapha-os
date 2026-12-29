@@ -1,6 +1,5 @@
+import { ChevronDownIcon } from '@homielab/vui-react/icons'
 import type { ReactNode } from 'react'
-
-import { ChevronDownIcon } from '@/components/ui/icons'
 
 interface MemberFormGroupProps {
   title: string

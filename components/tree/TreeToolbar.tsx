@@ -6,7 +6,8 @@ import {
   ScanIcon,
   ZoomInIcon,
   ZoomOutIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 
 import BaseToolbar, { type BaseToolbarProps } from './BaseToolbar'

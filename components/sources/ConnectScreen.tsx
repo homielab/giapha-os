@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowLeftIcon, CloudIcon, GlobeIcon } from '@homielab/vui-react/icons'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
@@ -13,7 +14,6 @@ import {
 
 import { AuthField } from '@/components/auth/AuthFormParts'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
-import { ArrowLeftIcon, CloudIcon, GlobeIcon } from '@/components/ui/icons'
 import { schemaStatus, type SchemaStatus } from '@/core/schemaVersion'
 import { cloudSourceFor, findCloudSource } from '@/lib/app/cloudSources'
 import {
@@ -142,7 +142,7 @@ export default function ConnectScreen() {
               <AuthField
                 id='site-address'
                 label={t('connectAddressLabel')}
-                icon={<GlobeIcon className='size-5' />}
+                icon={<GlobeIcon className='block size-5' />}
                 type='text'
                 autoComplete='url'
                 required

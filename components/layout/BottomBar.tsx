@@ -1,5 +1,6 @@
 'use client'
 
+import { SearchIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -10,7 +11,6 @@ import {
   currentBarHref
 } from '@/components/layout/bottomBarItems'
 import HeaderMenu from '@/components/layout/HeaderMenu'
-import { SearchIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { setMemberSearchOpen } from '@/utils/memberSearchOpen'
 import { watchTyping } from '@/utils/typingWatch'

@@ -1,5 +1,6 @@
 'use client'
 
+import { LeafIcon, MapPinIcon } from '@homielab/vui-react/icons'
 import { m } from 'framer-motion'
 
 import MemberDescendantsCard from '@/components/member/detail/MemberDescendantsCard'
@@ -8,7 +9,6 @@ import {
   RelationshipStats
 } from '@/components/member/detail/memberDetailShared'
 import { DescendantsSkeleton } from '@/components/member/detail/MemberDetailSkeleton'
-import { LeafIcon, MapPinIcon } from '@/components/ui/icons'
 import { isStoredLunarLeap } from '@/core/tree/bookFacts'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'

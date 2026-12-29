@@ -1,9 +1,9 @@
 'use client'
 
+import { FunnelIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useId, useRef, useState } from 'react'
 
-import { FunnelIcon } from '@/components/ui/icons'
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { disclosureButtonProps } from '@/utils/a11y'

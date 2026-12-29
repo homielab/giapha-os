@@ -1,11 +1,11 @@
 'use client'
 
+import { RefreshCwIcon, SparklesIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import { useState } from 'react'
 
 import LineageOpenOrders from '@/components/lineage/LineageOpenOrders'
 import LineagePreviewTable from '@/components/lineage/LineagePreviewTable'
-import { RefreshCwIcon, SparklesIcon } from '@/components/ui/icons'
 import { computeLineage, type LineagePreview } from '@/core/tree/lineageUpdates'
 import { Person, Relationship } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'

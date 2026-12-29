@@ -1,11 +1,11 @@
 'use client'
 
+import { PlusIcon } from '@homielab/vui-react/icons'
 import { useDeferredValue, useMemo, useState } from 'react'
 
 import MemberGenerationView from '@/components/member/MemberGenerationView'
 import MemberListToolbar from '@/components/member/MemberListToolbar'
 import PersonCard from '@/components/member/PersonCard'
-import { PlusIcon } from '@/components/ui/icons'
 import { useMemberListView } from '@/context/useMemberListView'
 import {
   listGenerations,

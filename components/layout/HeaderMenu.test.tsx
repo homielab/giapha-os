@@ -1,10 +1,10 @@
+import { CircleUserIcon } from '@homielab/vui-react/icons'
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import HeaderMenu from '@/components/layout/HeaderMenu'
 import { UserProvider } from '@/components/layout/UserProvider'
-import { CircleUserIcon } from '@/components/ui/icons'
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
 import type { Profile } from '@/core/types'
 import { AppConfigProvider } from '@/lib/data/AppConfigProvider'

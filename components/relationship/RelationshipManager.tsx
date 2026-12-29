@@ -1,10 +1,10 @@
 'use client'
 
+import { CheckIcon, PencilIcon } from '@homielab/vui-react/icons'
 import { useRouter } from 'next/navigation'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 
 import { FamilySkeleton } from '@/components/member/detail/MemberDetailSkeleton'
-import { CheckIcon, PencilIcon } from '@/components/ui/icons'
 import {
   AvatarUrlProvider,
   useInAvatarUrlProvider

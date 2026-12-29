@@ -1,5 +1,10 @@
 'use client'
 
+import {
+  ArrowLeftIcon,
+  InfoIcon,
+  KeyRoundIcon
+} from '@homielab/vui-react/icons'
 import { Seal } from '@homielab/vui-react/seal'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import { buttonProps } from '@homielab/vui-react/vui'
@@ -21,7 +26,6 @@ import {
 import SsoButtons from '@/components/auth/SsoButtons'
 import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
-import { ArrowLeftIcon, InfoIcon, KeyRoundIcon } from '@/components/ui/icons'
 import TextSizeControl from '@/components/ui/TextSizeControl'
 import { browserAccounts } from '@/connectors/cloud/browserConnector'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -248,7 +252,7 @@ export default function LoginPage() {
               <AuthField
                 id='password'
                 label={t('password')}
-                icon={<KeyRoundIcon className='size-5' />}
+                icon={<KeyRoundIcon className='block size-5' />}
                 type='password'
                 autoComplete={isLogin ? 'current-password' : 'new-password'}
                 required
@@ -268,7 +272,7 @@ export default function LoginPage() {
                     <AuthField
                       id='confirmPassword'
                       label={t('confirmPassword')}
-                      icon={<KeyRoundIcon className='size-5' />}
+                      icon={<KeyRoundIcon className='block size-5' />}
                       type='password'
                       autoComplete='new-password'
                       required={!isLogin}

@@ -1,12 +1,12 @@
 'use client'
 
+import { CalendarSyncIcon, TriangleAlertIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import { useState } from 'react'
 
 import { DataRow } from '@/components/data/DataTool'
 import ImportStatusMessage from '@/components/data/ImportStatusMessage'
 import LunarRecomputeTable from '@/components/data/LunarRecomputeTable'
-import { CalendarSyncIcon, TriangleAlertIcon } from '@/components/ui/icons'
 import {
   parseRecomputeIds,
   type LunarRecomputeRow
@@ -182,7 +182,10 @@ export default function LunarRecompute() {
               className='vui-dialog z-10 w-full max-w-md'>
               <div className='mb-5 flex items-start gap-4'>
                 <div className='mt-1 shrink-0 rounded-full bg-accent-soft p-3 text-accent'>
-                  <TriangleAlertIcon className='size-6' aria-hidden='true' />
+                  <TriangleAlertIcon
+                    className='block size-6'
+                    aria-hidden='true'
+                  />
                 </div>
                 <div>
                   <h3

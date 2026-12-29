@@ -5,7 +5,8 @@ import {
   ListIcon,
   ListTreeIcon,
   NetworkIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { toggleButtonProps } from '@/utils/a11y'
@@ -19,23 +20,23 @@ export default function ViewToggle() {
     {
       id: 'list',
       label: t('viewList'),
-      icon: <ListIcon className='size-5 sm:size-4' />
+      icon: <ListIcon className='block size-5 sm:size-4' />
     },
     {
       id: 'tree',
       label: t('viewTree'),
       shortLabel: t('viewTreeShort'),
-      icon: <NetworkIcon className='size-5 sm:size-4' />
+      icon: <NetworkIcon className='block size-5 sm:size-4' />
     },
     {
       id: 'mindmap',
       label: t('viewMindmap'),
-      icon: <ListTreeIcon className='size-5 sm:size-4' />
+      icon: <ListTreeIcon className='block size-5 sm:size-4' />
     },
     {
       id: 'bubble',
       label: t('viewBubble'),
-      icon: <CircleIcon className='size-5 sm:size-4' />
+      icon: <CircleIcon className='block size-5 sm:size-4' />
     }
   ] as const
 

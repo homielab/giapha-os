@@ -1,6 +1,7 @@
 'use client'
 
-import { ArrowUpDownIcon, FunnelIcon } from '@/components/ui/icons'
+import { ArrowUpDownIcon, FunnelIcon } from '@homielab/vui-react/icons'
+
 import { generationFilterOption } from '@/core/members/memberFilters'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'

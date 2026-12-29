@@ -1,6 +1,7 @@
 'use client'
 
 import { EmptyState } from '@homielab/vui-react/empty-state'
+import { PlusIcon } from '@homielab/vui-react/icons'
 import { useMemo, useState } from 'react'
 
 import CalendarExportMenu from '@/components/events/CalendarExportMenu'
@@ -9,7 +10,6 @@ import EventFilters, {
   type EventFilter
 } from '@/components/events/EventFilters'
 import CustomEventModal from '@/components/modal/CustomEventModal'
-import { PlusIcon } from '@/components/ui/icons'
 import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { canEditCustomEvent } from '@/utils/customEventMutations'

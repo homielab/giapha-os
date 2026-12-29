@@ -1,5 +1,11 @@
 'use client'
 
+import {
+  ArrowLeftIcon,
+  ExternalLinkIcon,
+  PencilIcon,
+  XIcon
+} from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 import {
@@ -19,12 +25,6 @@ import {
   LoadingPanel
 } from '@/components/modal/MemberDetailModalPanels'
 import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
-import {
-  ArrowLeftIcon,
-  ExternalLinkIcon,
-  PencilIcon,
-  XIcon
-} from '@/components/ui/icons'
 import { useMemberListView } from '@/context/useMemberListView'
 import { withPrivateDetails } from '@/core/members/privateDetails'
 import { Person } from '@/core/types'

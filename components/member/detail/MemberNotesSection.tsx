@@ -1,10 +1,10 @@
 'use client'
 
+import { ChevronDownIcon, InfoIcon } from '@homielab/vui-react/icons'
 import { m } from 'framer-motion'
 import { useState } from 'react'
 
 import { itemVariants } from '@/components/member/detail/memberDetailShared'
-import { ChevronDownIcon, InfoIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function MemberNotesSection({ note }: { note: string }) {
@@ -43,7 +43,10 @@ export default function MemberNotesSection({ note }: { note: string }) {
                 <m.div
                   animate={{ rotate: isNoteExpanded ? 180 : 0 }}
                   transition={{ duration: 0.3 }}>
-                  <ChevronDownIcon className='size-3.5' aria-hidden='true' />
+                  <ChevronDownIcon
+                    className='block size-3.5'
+                    aria-hidden='true'
+                  />
                 </m.div>
               </button>
             )}

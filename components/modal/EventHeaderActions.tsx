@@ -1,6 +1,7 @@
 'use client'
 
-import { XIcon } from '@/components/ui/icons'
+import { XIcon } from '@homielab/vui-react/icons'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface EventHeaderActionsProps {

@@ -1,8 +1,8 @@
 'use client'
 
+import { MinusIcon, PlusIcon } from '@homielab/vui-react/icons'
 import { memo, useMemo, useSyncExternalStore } from 'react'
 
-import { MinusIcon, PlusIcon } from '@/components/ui/icons'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { EXPORT_IGNORE_PROPS } from '@/utils/exportFilter'

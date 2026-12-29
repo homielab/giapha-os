@@ -1,14 +1,14 @@
 'use client'
 
-import Link from 'next/link'
-
 import {
   ArrowRightIcon,
   CakeIcon,
   FlowerIcon,
   LandmarkIcon,
   StarIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import Link from 'next/link'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 import { getTodayLunar, vnToday } from '@/utils/dateHelpers'
 import { eventTitle } from '@/utils/eventCardLabels'

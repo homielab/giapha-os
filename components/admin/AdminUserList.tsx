@@ -1,6 +1,7 @@
 'use client'
 
 import { EmptyState } from '@homielab/vui-react/empty-state'
+import { PlusIcon } from '@homielab/vui-react/icons'
 import { Table, TableEmpty } from '@homielab/vui-react/table'
 import { useEffect, useRef, useState } from 'react'
 
@@ -10,7 +11,6 @@ import AdminNotificationToast, {
   AdminNotification
 } from '@/components/admin/AdminNotificationToast'
 import AdminUserRow from '@/components/admin/AdminUserRow'
-import { PlusIcon } from '@/components/ui/icons'
 import type { Accounts } from '@/connectors'
 import { AdminUserData, UserRole } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'

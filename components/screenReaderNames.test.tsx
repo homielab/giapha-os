@@ -83,7 +83,7 @@ describe('screen readers hear each person once, with gender', () => {
   test('gender icon without a label is hidden', () => {
     expect(renderToStaticMarkup(<MaleIcon />)).toContain('aria-hidden="true"')
     expect(renderToStaticMarkup(<FemaleIcon label='Nữ' />)).toContain(
-      '<title>Nữ</title>'
+      'role="img" aria-label="Nữ"'
     )
   })
 })

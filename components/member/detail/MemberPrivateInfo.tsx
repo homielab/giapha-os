@@ -1,14 +1,14 @@
 'use client'
 
-import { m } from 'framer-motion'
-
-import { itemVariants } from '@/components/member/detail/memberDetailShared'
 import {
   BriefcaseIcon,
   LockIcon,
   MapPinIcon,
   PhoneIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import { m } from 'framer-motion'
+
+import { itemVariants } from '@/components/member/detail/memberDetailShared'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 

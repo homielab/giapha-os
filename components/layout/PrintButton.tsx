@@ -1,6 +1,7 @@
 'use client'
 
-import { PrinterIcon } from '@/components/ui/icons'
+import { PrinterIcon } from '@homielab/vui-react/icons'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 import { printWithTitle } from '@/utils/printWithTitle'
 

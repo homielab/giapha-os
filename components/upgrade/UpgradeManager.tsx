@@ -1,5 +1,6 @@
 'use client'
 
+import { CircleArrowUpIcon, RefreshCwIcon } from '@homielab/vui-react/icons'
 import { useMemo, useState } from 'react'
 
 import {
@@ -7,7 +8,6 @@ import {
   runPendingMigrations,
   type MigrationStatus
 } from '@/app/actions/migrations'
-import { CircleArrowUpIcon, RefreshCwIcon } from '@/components/ui/icons'
 import {
   DatabaseStatusCard,
   PendingMigrationsPanel,
@@ -81,7 +81,7 @@ export default function UpgradeManager({
         <div className='flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'>
           <div className='flex items-start gap-3'>
             <div className='rounded-lg bg-primary-soft p-2.5 text-primary'>
-              <CircleArrowUpIcon className='size-5' aria-hidden='true' />
+              <CircleArrowUpIcon className='block size-5' aria-hidden='true' />
             </div>
             <div>
               <h2 className='font-display text-xl font-semibold text-ink'>

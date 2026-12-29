@@ -1,6 +1,7 @@
 'use client'
 
-import { ImageIcon, Trash2Icon } from '@/components/ui/icons'
+import { ImageIcon, Trash2Icon } from '@homielab/vui-react/icons'
+
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { IMAGE_ACCEPT, readImageType } from '@/core/gallery/imageUpload'
 import { Gender } from '@/core/types'

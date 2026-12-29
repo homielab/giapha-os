@@ -1,16 +1,16 @@
 'use client'
 
-import Link from 'next/link'
-
-import PrintButton from '@/components/layout/PrintButton'
-import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
 import {
   EllipsisIcon,
   PencilIcon,
   PrinterIcon,
   Trash2Icon,
   XIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import Link from 'next/link'
+
+import PrintButton from '@/components/layout/PrintButton'
+import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
 import { useDeleteMember } from '@/hooks/useDeleteMember'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'

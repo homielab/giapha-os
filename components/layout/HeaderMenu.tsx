@@ -1,5 +1,12 @@
 'use client'
 
+import {
+  ChevronDownIcon,
+  CircleUserIcon,
+  FolderTreeIcon,
+  InfoIcon,
+  MenuIcon
+} from '@homielab/vui-react/icons'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
@@ -7,13 +14,6 @@ import Link from 'next/link'
 import { BAR_ITEM_CLASS } from '@/components/layout/bottomBarItems'
 import { adminLinks, MENU_LINKS } from '@/components/layout/dashboardLinks'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
-import {
-  ChevronDownIcon,
-  CircleUserIcon,
-  FolderTreeIcon,
-  InfoIcon,
-  MenuIcon
-} from '@/components/ui/icons'
 import TextSizeControl from '@/components/ui/TextSizeControl'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'

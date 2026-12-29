@@ -1,5 +1,10 @@
+import {
+  CalendarDaysIcon,
+  HouseIcon,
+  NetworkIcon
+} from '@homielab/vui-react/icons'
+
 import type { DashboardLink } from '@/components/layout/dashboardLinks'
-import { CalendarDaysIcon, HouseIcon, NetworkIcon } from '@/components/ui/icons'
 
 export const BAR_ITEM_CLASS =
   'relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-center text-xs leading-tight font-medium text-ink-muted before:absolute before:inset-x-3 before:top-0 before:h-0.5 before:rounded-full focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none focus-visible:ring-inset aria-[current=page]:font-semibold aria-[current=page]:text-primary aria-[current=page]:before:bg-primary forced-colors:aria-[current=page]:before:border-t-2 aria-expanded:text-ink'

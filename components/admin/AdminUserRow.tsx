@@ -1,8 +1,8 @@
 'use client'
 
+import { Trash2Icon } from '@homielab/vui-react/icons'
 import dayjs from 'dayjs'
 
-import { Trash2Icon } from '@/components/ui/icons'
 import { AdminUserData, UserRole } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { accountName } from '@/utils/username'

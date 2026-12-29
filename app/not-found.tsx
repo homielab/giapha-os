@@ -1,7 +1,7 @@
+import { FileQuestionIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 
 import T from '@/components/layout/T'
-import { FileQuestionIcon } from '@/components/ui/icons'
 
 export default function NotFound() {
   return (

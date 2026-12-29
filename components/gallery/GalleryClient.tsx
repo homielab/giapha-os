@@ -1,16 +1,16 @@
 'use client'
 
 import { EmptyState } from '@homielab/vui-react/empty-state'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useRef, useState } from 'react'
-
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
   PlusIcon,
   UsersIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState } from 'react'
+
 import {
   GALLERY_RESIGN_AFTER_MS,
   shouldResignGallery

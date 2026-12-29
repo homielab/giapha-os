@@ -1,9 +1,9 @@
 'use client'
 
+import { CheckIcon, ClipboardCopyIcon } from '@homielab/vui-react/icons'
 import { buttonProps } from '@homielab/vui-react/vui'
 import { useState } from 'react'
 
-import { CheckIcon, ClipboardCopyIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function CopyButton({ content }: { content: string }) {

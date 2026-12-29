@@ -1,8 +1,8 @@
 'use client'
 
+import { CalendarPlusIcon, DownloadIcon } from '@homielab/vui-react/icons'
 import { useState, useSyncExternalStore } from 'react'
 
-import { CalendarPlusIcon, DownloadIcon } from '@/components/ui/icons'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { vnToday } from '@/utils/dateHelpers'

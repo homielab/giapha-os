@@ -1,5 +1,6 @@
 'use client'
 
+import { UsersIcon } from '@homielab/vui-react/icons'
 import { m } from 'framer-motion'
 import { useCallback, useState } from 'react'
 
@@ -15,7 +16,6 @@ import MemberNotesSection from '@/components/member/detail/MemberNotesSection'
 import MemberPrivateInfo from '@/components/member/detail/MemberPrivateInfo'
 import MemberAvatarUrl from '@/components/member/MemberAvatarUrl'
 import RelationshipManager from '@/components/relationship/RelationshipManager'
-import { UsersIcon } from '@/components/ui/icons'
 import { withPrivateDetails } from '@/core/members/privateDetails'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'

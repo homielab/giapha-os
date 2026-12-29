@@ -1,8 +1,9 @@
 'use client'
 
+import { BriefcaseIcon, MapPinIcon, PhoneIcon } from '@homielab/vui-react/icons'
+
 import { DeceasedPhoneWarning } from '@/components/member/MemberDeathFields'
 import MemberFormGroup from '@/components/member/MemberFormGroup'
-import { BriefcaseIcon, MapPinIcon, PhoneIcon } from '@/components/ui/icons'
 import { MAX_PRIVATE } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
 

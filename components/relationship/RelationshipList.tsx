@@ -1,10 +1,10 @@
 'use client'
 
+import { Trash2Icon } from '@homielab/vui-react/icons'
 import Image from 'next/image'
 
 import DefaultAvatar from '@/components/member/DefaultAvatar'
 import { EnrichedRelationship } from '@/components/relationship/relationshipTypes'
-import { Trash2Icon } from '@/components/ui/icons'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { sortRelationshipGroup } from '@/utils/relationshipOrder'

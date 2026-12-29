@@ -1,12 +1,12 @@
 'use client'
 
-import { useId, useState } from 'react'
-
 import {
   DownloadIcon,
   Trash2Icon,
   TriangleAlertIcon
-} from '@/components/ui/icons'
+} from '@homielab/vui-react/icons'
+import { useId, useState } from 'react'
+
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { openSource } from '@/lib/app/source'
 import { removeTree, type Tree } from '@/lib/app/trees'
@@ -98,7 +98,7 @@ export default function RemoveTreeDialog({
       <div className='vui-dialog relative z-10 w-full max-w-md'>
         <div className='flex items-start gap-4'>
           <div className='mt-1 shrink-0 rounded-full bg-danger-soft p-3 text-danger'>
-            <TriangleAlertIcon className='size-6' aria-hidden='true' />
+            <TriangleAlertIcon className='block size-6' aria-hidden='true' />
           </div>
           <div className='min-w-0'>
             <h2 id={titleId} className='vui-dialog-title break-words'>

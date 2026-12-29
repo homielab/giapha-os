@@ -1,10 +1,10 @@
 'use client'
 
+import { ArrowDownIcon, ArrowUpIcon, PlusIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { ArrowDownIcon, ArrowUpIcon, PlusIcon } from '@/components/ui/icons'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { deleteHall, reorderHalls, type HallLink } from '@/services/hall'

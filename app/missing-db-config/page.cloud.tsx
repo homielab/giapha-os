@@ -1,5 +1,11 @@
 'use client'
 
+import {
+  ArrowLeftIcon,
+  DatabaseIcon,
+  SettingsIcon,
+  TerminalIcon
+} from '@homielab/vui-react/icons'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import { buttonProps } from '@homielab/vui-react/vui'
 import { m } from 'framer-motion'
@@ -7,12 +13,6 @@ import Link from 'next/link'
 
 import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
-import {
-  ArrowLeftIcon,
-  DatabaseIcon,
-  SettingsIcon,
-  TerminalIcon
-} from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function MissingDBConfigPage() {
@@ -37,7 +37,7 @@ export default function MissingDBConfigPage() {
           transition={{ duration: 0.5 }}>
           <div className='mb-6 flex items-center gap-4'>
             <div className='rounded-md bg-danger-soft p-4 text-danger'>
-              <DatabaseIcon className='size-8' aria-hidden='true' />
+              <DatabaseIcon className='block size-8' aria-hidden='true' />
             </div>
             <div>
               <h2 className='font-display text-title font-semibold text-ink'>

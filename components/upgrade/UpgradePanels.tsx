@@ -1,9 +1,9 @@
 'use client'
 
+import { CircleArrowUpIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 
 import type { MigrationStatus } from '@/app/actions/migrations'
-import { CircleArrowUpIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export function StatusCard({
@@ -165,7 +165,7 @@ export function PendingMigrationsPanel({
     <section className='vui-card p-5 sm:p-6'>
       <div className='flex items-start gap-3'>
         <div className='rounded-lg bg-primary-soft p-2.5 text-primary'>
-          <CircleArrowUpIcon className='size-5' aria-hidden='true' />
+          <CircleArrowUpIcon className='block size-5' aria-hidden='true' />
         </div>
         <div>
           <h2 className='text-base font-semibold text-ink'>

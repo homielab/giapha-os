@@ -1,6 +1,7 @@
 'use client'
 
-import { CalendarIcon, MoonIcon, SunIcon } from '@/components/ui/icons'
+import { CalendarIcon, MoonIcon, SunIcon } from '@homielab/vui-react/icons'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 import { hasLeapMonth } from '@/utils/memberFormHelpers'
 

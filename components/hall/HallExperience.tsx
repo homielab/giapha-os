@@ -1,5 +1,6 @@
 'use client'
 
+import { FlameIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
@@ -8,7 +9,6 @@ import HallScene, {
   type HallSpot,
   type SceneTablet
 } from '@/components/hall/HallScene'
-import { FlameIcon } from '@/components/ui/icons'
 import { useBurnProgress } from '@/hooks/useBurnProgress'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { burningOffering, burnProgress } from '@/utils/hall/incense'

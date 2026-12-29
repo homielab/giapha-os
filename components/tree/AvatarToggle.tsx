@@ -1,6 +1,7 @@
 'use client'
 
-import { EyeIcon, EyeOffIcon } from '@/components/ui/icons'
+import { EyeIcon, EyeOffIcon } from '@homielab/vui-react/icons'
+
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
 

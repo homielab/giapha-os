@@ -1,11 +1,11 @@
 'use client'
 
+import { CrownIcon, MoonIcon, StarIcon } from '@homielab/vui-react/icons'
 import { m } from 'framer-motion'
 
 import LifespanCard from '@/components/stats/LifespanCard'
 import StatComparisons from '@/components/stats/StatComparisons'
 import StatKeyNumbers from '@/components/stats/StatKeyNumbers'
-import { CrownIcon, MoonIcon, StarIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import type { FamilyStatsResult } from '@/utils/familyStats'
 

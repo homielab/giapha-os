@@ -1,7 +1,7 @@
+import { ImageOffIcon } from '@homielab/vui-react/icons'
 import Image from 'next/image'
 import { createContext, useContext } from 'react'
 
-import { ImageOffIcon } from '@/components/ui/icons'
 import type { GalleryItem } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 

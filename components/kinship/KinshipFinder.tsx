@@ -1,12 +1,12 @@
 'use client'
 
+import { ArrowLeftRightIcon } from '@homielab/vui-react/icons'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 
 import KinshipPersonSelector from '@/components/kinship/KinshipPersonSelector'
 import KinshipResult from '@/components/kinship/KinshipResult'
 import { PersonNode, RelEdge } from '@/components/kinship/kinshipTypes'
-import { ArrowLeftRightIcon } from '@/components/ui/icons'
 import {
   withCustomTerms,
   type KinshipTermMap

@@ -1,9 +1,9 @@
 'use client'
 
+import { ClockIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 
 import LogoutButton from '@/components/layout/LogoutButton'
-import { ClockIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 /**
