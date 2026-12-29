@@ -15,6 +15,7 @@ import SignedUrlRefresh from '@/lib/data/SignedUrlRefresh'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 import { noteChange } from './backupLog'
+import { dashboardNames } from './names'
 import { connectPage, openCurrent, type Opened } from './openCurrent'
 
 type Open = Extract<Opened, { kind: 'local' | 'cloud' }>
@@ -64,9 +65,10 @@ export default function AppDashboard({
     const { user, profile } = open.source.session
     const isAdmin = profile?.is_active === true && profile.role === 'admin'
     return {
-      // A family's site has its own name; a tree on the device carries the app's.
-      siteName: open.kind === 'cloud' ? open.cloud.name : siteName,
-      shortName,
+      ...dashboardNames(
+        { siteName, shortName },
+        open.kind === 'cloud' ? open.cloud.name : undefined
+      ),
       locale,
       ...(open.kind === 'cloud'
         ? { ...CLOUD_APP_FEATURES, signedOutPage: connectPage(open.cloud.id) }

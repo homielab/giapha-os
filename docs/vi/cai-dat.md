@@ -25,7 +25,7 @@ Không cần ai tự đăng ký thì bỏ qua bước này: admin tạo tài kho
 
 Thêm trong Vercel → project → **Settings → Environment Variables**, rồi deploy lại:
 
-- `SHORT_NAME`: tên ngắn dưới biểu tượng khi thêm vào màn hình chính (mặc định `Gia Phả`).
+- `SHORT_NAME`: tên ngắn dưới biểu tượng khi thêm vào màn hình chính và cạnh logo ở đầu trang trên điện thoại (mặc định `Gia Phả`).
 - `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `ADMIN_NOTIFICATION_EMAIL`: email báo admin khi có tài khoản mới chờ duyệt (xem bên dưới).
 - `NEXT_PUBLIC_DISABLE_SSO=false`: hiện nút đăng nhập Google/Facebook sau khi cấu hình ([tai-khoan.md](tai-khoan.md#đăng-nhập-bằng-google-và-facebook)).
 
@@ -49,7 +49,7 @@ Thêm trong Vercel → project → **Settings → Environment Variables**, rồi
 2. Nhấn nút Deploy bên trên.
 3. Điền các biến môi trường đã lưu ở **bước 1**:
    - `SITE_NAME` = tên site hiện ở tiêu đề và trang giới thiệu (mặc định `Gia Phả OS`)
-   - `SHORT_NAME` = tên ngắn dưới biểu tượng khi thêm vào màn hình chính (mặc định `Gia Phả`)
+   - `SHORT_NAME` = tên ngắn dưới biểu tượng khi thêm vào màn hình chính và cạnh logo ở đầu trang trên điện thoại (mặc định `Gia Phả`)
    - `NEXT_PUBLIC_SUPABASE_URL` = `Project URL`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` = `Publishable key` (hoặc key `anon` trong **Legacy API Keys**)
    - `NEXT_PUBLIC_DISABLE_SSO` = `false` để bật SSO; đặt `true` để ẩn SSO khi chưa cấu hình

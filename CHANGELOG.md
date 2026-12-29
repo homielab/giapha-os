@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Events are listed month by month, death anniversaries and family events stand out from birthdays, and "Add to calendar" is one button that opens the reminder choice.
 - The member form is much shorter: name, gender and birth date come first, rarely used fields open when you need them, and Save stays at the bottom of the screen.
 - The footer is one quiet line, and the tree, mind map and bubble views now use the whole window; the note about missing content sits on the family introduction and at the end of the family book.
-- On phones the header shows the family's short name beside the logo, so every page says whose family tree it is.
+- On phones the header shows the family's short name beside the logo, so every page says whose family tree it is; in the app connected to your family's website, it is your family's name.
 - Cards, boxes and borders stand apart from the page in both themes: near-white cards on a paler page in the light theme, lighter cards on a near-black page in the dark theme (Vietnam UI 0.12.0). The share image uses the same colours.
 - Colours are calmer and easier to read: the names of deceased members are no longer faded on the tree and the mind map (their photo turns grey and the years show under the name), red is kept for buttons, links and the chosen item, and the member page and form have fewer grey boxes.
 - The front page of a family's site now shows only the family's name, a short sentence and the Log in button. What the software does and how to get the app is on the About page.

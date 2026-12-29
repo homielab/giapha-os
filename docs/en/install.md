@@ -25,7 +25,7 @@ If nobody needs to register on their own, skip this: the admin creates accounts 
 
 Add them in Vercel → project → **Settings → Environment Variables**, then redeploy:
 
-- `SHORT_NAME`: the short name under the home-screen icon (default `Gia Phả`).
+- `SHORT_NAME`: the short name under the home-screen icon and beside the logo in the header on phones (default `Gia Phả`).
 - `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `ADMIN_NOTIFICATION_EMAIL`: email the administrators when a new account waits for approval (see below).
 - `NEXT_PUBLIC_DISABLE_SSO=false`: show Google/Facebook sign-in once configured ([accounts.md](accounts.md#sign-in-with-google-and-facebook)).
 
@@ -49,7 +49,7 @@ Add them in Vercel → project → **Settings → Environment Variables**, then 
 2. Click the Deploy button above.
 3. Enter the environment variables saved in **step 1**:
    - `SITE_NAME` = the site name shown in titles and on the about page (default `Gia Phả OS`)
-   - `SHORT_NAME` = the short name under the home-screen icon (default `Gia Phả`)
+   - `SHORT_NAME` = the short name under the home-screen icon and beside the logo in the header on phones (default `Gia Phả`)
    - `NEXT_PUBLIC_SUPABASE_URL` = `Project URL`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` = `Publishable key` (or the `anon` key under **Legacy API Keys** in older projects)
    - `NEXT_PUBLIC_DISABLE_SSO` = `false` to enable SSO; set it to `true` to hide SSO until it is configured
