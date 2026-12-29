@@ -1,6 +1,6 @@
 'use client'
 
-import { buttonProps } from '@homielab/vui-react/vui'
+import { Button } from '@homielab/vui-react/button'
 
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -23,12 +23,12 @@ export default function SsoButtons({
       </div>
 
       <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-        <button
-          type='button'
+        <Button
+          variant='secondary'
+          size='lg'
           disabled={loading}
           onClick={() => onOAuth('google')}
-          {...buttonProps({ variant: 'secondary', size: 'lg' })}
-          className='vui-btn w-full'>
+          className='w-full'>
           {/* Brand logos keep their own colours (provider brand rules) */}
           <svg aria-hidden='true' className='size-4' viewBox='0 0 24 24'>
             <path
@@ -49,14 +49,14 @@ export default function SsoButtons({
             />
           </svg>
           Google
-        </button>
+        </Button>
 
-        <button
-          type='button'
+        <Button
+          variant='secondary'
+          size='lg'
           disabled={loading}
           onClick={() => onOAuth('facebook')}
-          {...buttonProps({ variant: 'secondary', size: 'lg' })}
-          className='vui-btn w-full'>
+          className='w-full'>
           <svg aria-hidden='true' className='size-4' viewBox='0 0 24 24'>
             <path
               fill='#1877F2'
@@ -64,7 +64,7 @@ export default function SsoButtons({
             />
           </svg>
           Facebook
-        </button>
+        </Button>
       </div>
     </>
   )
