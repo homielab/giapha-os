@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import {
   Maximize2Icon,
   Minimize2Icon,
@@ -7,6 +8,7 @@ import {
   ZoomInIcon,
   ZoomOutIcon
 } from '@homielab/vui-react/icons'
+import { Join } from '@homielab/vui-react/join'
 
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -48,65 +50,54 @@ export function TreeToolbarControls({
   return (
     <>
       {/* Zoom Controls */}
-      <div className='vui-join'>
-        <button
-          type='button'
+      <Join>
+        <Button
+          variant='secondary'
+          icon={<ZoomOutIcon className='block size-4' />}
           onClick={handleZoomOut}
-          className='vui-btn'
-          data-variant='secondary'
-          data-icon
           aria-label={t('zoomOut')}
           title={t('zoomOut')}
-          disabled={scale <= 0.3}>
-          <ZoomOutIcon className='size-4' aria-hidden='true' />
-        </button>
-        <button
-          type='button'
+          disabled={scale <= 0.3}
+        />
+        <Button
+          variant='secondary'
           onClick={handleResetZoom}
-          className='vui-btn min-w-16 px-2 tabular-nums'
-          data-variant='secondary'
+          className='min-w-16 px-2 tabular-nums'
           title={t('resetZoom')}>
           {Math.round(scale * 100)}%
-        </button>
-        <button
-          type='button'
+        </Button>
+        <Button
+          variant='secondary'
+          icon={<ZoomInIcon className='block size-4' />}
           onClick={handleZoomIn}
-          className='vui-btn'
-          data-variant='secondary'
-          data-icon
           aria-label={t('zoomIn')}
           title={t('zoomIn')}
-          disabled={scale >= 2}>
-          <ZoomInIcon className='size-4' aria-hidden='true' />
-        </button>
-      </div>
+          disabled={scale >= 2}
+        />
+      </Join>
 
-      <button
-        type='button'
+      <Button
+        variant='secondary'
+        icon={<ScanIcon className='block size-4' />}
         onClick={handleFit}
-        className='vui-btn'
-        data-variant='secondary'
-        data-icon
         aria-label={t('fitTree')}
-        title={t('fitTree')}>
-        <ScanIcon className='size-4' aria-hidden='true' />
-      </button>
+        title={t('fitTree')}
+      />
 
       {onToggleFullscreen && (
-        <button
-          type='button'
+        <Button
+          variant='secondary'
+          icon={
+            isFullscreen ? (
+              <Minimize2Icon className='block size-4' />
+            ) : (
+              <Maximize2Icon className='block size-4' />
+            )
+          }
           onClick={onToggleFullscreen}
-          className='vui-btn'
-          data-variant='secondary'
-          data-icon
           aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
-          title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>
-          {isFullscreen ? (
-            <Minimize2Icon className='size-4' aria-hidden='true' />
-          ) : (
-            <Maximize2Icon className='size-4' aria-hidden='true' />
-          )}
-        </button>
+          title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
+        />
       )}
     </>
   )

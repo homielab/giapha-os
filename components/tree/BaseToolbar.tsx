@@ -1,6 +1,9 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+import { Checkbox } from '@homielab/vui-react/checkbox'
 import { FunnelIcon } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
 import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useId, useRef, useState } from 'react'
 
@@ -92,15 +95,14 @@ export default function BaseToolbar({
 
       {/* Filters */}
       <div className='relative'>
-        <button
-          type='button'
+        <Button
+          variant='secondary'
+          icon={<FunnelIcon className='block size-4' />}
           {...disclosureButtonProps(t('show'), showFilters, filtersPanelId)}
           onClick={() => setShowFilters(!showFilters)}
-          className='vui-btn aria-expanded:bg-primary-soft aria-expanded:text-primary'
-          data-variant='secondary'>
-          <FunnelIcon className='size-4' aria-hidden='true' />
+          className='aria-expanded:bg-primary-soft aria-expanded:text-primary'>
           <span className='hidden sm:inline'>{t('show')}</span>
-        </button>
+        </Button>
 
         <AnimatePresence>
           {showFilters && (
@@ -114,101 +116,76 @@ export default function BaseToolbar({
               <div className='text-sm font-medium text-ink-muted'>
                 {t('display')}
               </div>
-              <label className='vui-check text-sm select-none'>
-                <input
-                  type='checkbox'
-                  checked={!showAvatar}
-                  onChange={(e) => setShowAvatar(!e.target.checked)}
-                  className='vui-checkbox'
-                />
-                {t('minimal')}
-              </label>
+              <Checkbox
+                label={t('minimal')}
+                checked={!showAvatar}
+                onChange={(e) => setShowAvatar(!e.target.checked)}
+                fieldClassName='text-sm select-none'
+              />
               {setHideExpandButtons && (
-                <label className='vui-check text-sm select-none'>
-                  <input
-                    type='checkbox'
-                    checked={!!hideExpandButtons}
-                    onChange={(e) => setHideExpandButtons(e.target.checked)}
-                    className='vui-checkbox'
-                  />
-                  {t('hideExpandCollapse')}
-                </label>
+                <Checkbox
+                  label={t('hideExpandCollapse')}
+                  checked={!!hideExpandButtons}
+                  onChange={(e) => setHideExpandButtons(e.target.checked)}
+                  fieldClassName='text-sm select-none'
+                />
               )}
               {setAutoCollapseLevel && (
-                <label className='flex cursor-pointer items-center justify-between gap-2 text-sm text-ink select-none'>
-                  <span>{t('generations')}</span>
-                  <input
-                    type='number'
-                    min={0}
-                    max={99}
-                    value={autoCollapseLevel ?? 0}
-                    onChange={(e) => {
-                      const val = e.target.valueAsNumber
-                      setAutoCollapseLevel(Number.isFinite(val) ? val : 0)
-                    }}
-                    className='vui-input w-16 text-center text-sm'
-                  />
-                </label>
+                <Input
+                  label={t('generations')}
+                  type='number'
+                  min={0}
+                  max={99}
+                  value={autoCollapseLevel ?? 0}
+                  onChange={(e) => {
+                    const val = e.target.valueAsNumber
+                    setAutoCollapseLevel(Number.isFinite(val) ? val : 0)
+                  }}
+                  className='w-16 text-center text-sm'
+                  fieldClassName='flex-row items-center justify-between gap-2 select-none [&>label]:cursor-pointer [&>label]:text-sm [&>label]:font-normal'
+                />
               )}
 
               <div className='h-px w-full bg-line' aria-hidden='true'></div>
               <div className='text-sm font-medium text-ink-muted'>
                 {t('filters')}
               </div>
-              <label className='vui-check text-sm select-none'>
-                <input
-                  type='checkbox'
-                  checked={hideDaughtersInLaw}
-                  onChange={(e) => setHideDaughtersInLaw(e.target.checked)}
-                  className='vui-checkbox'
-                />
-                {t('hideDaughtersInLaw')}
-              </label>
-              <label className='vui-check text-sm select-none'>
-                <input
-                  type='checkbox'
-                  checked={hideSonsInLaw}
-                  onChange={(e) => setHideSonsInLaw(e.target.checked)}
-                  className='vui-checkbox'
-                />
-                {t('hideSonsInLaw')}
-              </label>
-              <label className='vui-check text-sm select-none'>
-                <input
-                  type='checkbox'
-                  checked={hideDaughters}
-                  onChange={(e) => setHideDaughters(e.target.checked)}
-                  className='vui-checkbox'
-                />
-                {t('hideDaughters')}
-              </label>
-              <label className='vui-check text-sm select-none'>
-                <input
-                  type='checkbox'
-                  checked={hideSons}
-                  onChange={(e) => setHideSons(e.target.checked)}
-                  className='vui-checkbox'
-                />
-                {t('hideSons')}
-              </label>
-              <label className='vui-check text-sm select-none'>
-                <input
-                  type='checkbox'
-                  checked={hideMales}
-                  onChange={(e) => setHideMales(e.target.checked)}
-                  className='vui-checkbox'
-                />
-                {t('hideMales')}
-              </label>
-              <label className='vui-check text-sm select-none'>
-                <input
-                  type='checkbox'
-                  checked={hideFemales}
-                  onChange={(e) => setHideFemales(e.target.checked)}
-                  className='vui-checkbox'
-                />
-                {t('hideFemales')}
-              </label>
+              <Checkbox
+                label={t('hideDaughtersInLaw')}
+                checked={hideDaughtersInLaw}
+                onChange={(e) => setHideDaughtersInLaw(e.target.checked)}
+                fieldClassName='text-sm select-none'
+              />
+              <Checkbox
+                label={t('hideSonsInLaw')}
+                checked={hideSonsInLaw}
+                onChange={(e) => setHideSonsInLaw(e.target.checked)}
+                fieldClassName='text-sm select-none'
+              />
+              <Checkbox
+                label={t('hideDaughters')}
+                checked={hideDaughters}
+                onChange={(e) => setHideDaughters(e.target.checked)}
+                fieldClassName='text-sm select-none'
+              />
+              <Checkbox
+                label={t('hideSons')}
+                checked={hideSons}
+                onChange={(e) => setHideSons(e.target.checked)}
+                fieldClassName='text-sm select-none'
+              />
+              <Checkbox
+                label={t('hideMales')}
+                checked={hideMales}
+                onChange={(e) => setHideMales(e.target.checked)}
+                fieldClassName='text-sm select-none'
+              />
+              <Checkbox
+                label={t('hideFemales')}
+                checked={hideFemales}
+                onChange={(e) => setHideFemales(e.target.checked)}
+                fieldClassName='text-sm select-none'
+              />
             </m.div>
           )}
         </AnimatePresence>

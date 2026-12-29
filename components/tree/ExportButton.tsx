@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import {
   DownloadIcon,
   FileImageIcon,
@@ -11,7 +13,6 @@ import { useEffect, useRef, useState } from 'react'
 
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { noticeAria } from '@/utils/a11y'
 import { exportElement, type ExportFormat } from '@/utils/exportFile'
 import {
   ExportCancelledError,
@@ -153,19 +154,14 @@ export default function ExportButton({
     // On a phone the menu and the message hang from the whole toolbar: the
     // button can sit too far left for them to fit beside it.
     <div className='sm:relative' ref={containerRef}>
-      <button
-        type='button'
+      <Button
+        variant='secondary'
         ref={buttonRef}
         {...buttonProps}
         onClick={toggleMenu}
-        disabled={isExporting}
-        className='vui-btn aria-expanded:bg-primary-soft aria-expanded:text-primary'
-        data-variant='secondary'>
-        {isExporting ? (
-          <span className='vui-spinner' data-size='sm' aria-hidden='true' />
-        ) : (
-          <DownloadIcon className='size-4 shrink-0' aria-hidden='true' />
-        )}
+        loading={isExporting}
+        icon={<DownloadIcon className='block size-4 shrink-0' />}
+        className='aria-expanded:bg-primary-soft aria-expanded:text-primary'>
         <span
           className={`min-w-max ${progress ? '' : 'hidden sm:inline'}`}
           aria-live='polite'>
@@ -175,15 +171,14 @@ export default function ExportButton({
               ? t('exportingPages', progress)
               : t('exporting')}
         </span>
-      </button>
+      </Button>
       {isExporting && (
-        <button
-          type='button'
+        <Button
+          variant='quiet'
           onClick={() => runRef.current?.abort()}
-          className='vui-btn ml-2'
-          data-variant='quiet'>
+          className='ml-2'>
           {t('cancel')}
-        </button>
+        </Button>
       )}
 
       <AnimatePresence>
@@ -223,37 +218,34 @@ export default function ExportButton({
       <AnimatePresence>
         {error && (
           <m.div
-            {...noticeAria('error')}
             initial={{ opacity: 0, scale: 0.95, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -10 }}
-            className='vui-alert absolute top-full right-4 z-50 mt-2 w-64 shadow-md sm:right-0'
-            data-tone='danger'>
-            <div className='flex items-start justify-between gap-2'>
-              <p className='vui-alert-text text-sm'>{error.message}</p>
-              <button
-                type='button'
-                onClick={() => setError(null)}
-                aria-label={t('clearError')}
-                title={t('clearError')}
-                className='vui-btn -my-1.5 -mr-2 shrink-0'
-                data-variant='quiet'
-                data-size='sm'
-                data-icon>
-                <XIcon className='size-4' aria-hidden='true' />
-              </button>
-            </div>
-            {error.offerPaged && (
-              <button
-                type='button'
-                onClick={() => handleExport(PAGED_FALLBACK)}
-                className='vui-btn mt-2'
-                data-variant='secondary'
-                data-size='sm'>
-                <FileTextIcon className='size-4 shrink-0' aria-hidden='true' />
-                {t('saveAsPdfA3')}
-              </button>
-            )}
+            className='absolute top-full right-4 z-50 mt-2 w-64 sm:right-0'>
+            <Alert tone='danger' live className='shadow-md'>
+              <div className='flex items-start justify-between gap-2'>
+                <p className='text-sm'>{error.message}</p>
+                <Button
+                  variant='quiet'
+                  size='sm'
+                  icon={<XIcon className='block size-4' />}
+                  onClick={() => setError(null)}
+                  aria-label={t('clearError')}
+                  title={t('clearError')}
+                  className='-my-1.5 -mr-2 shrink-0'
+                />
+              </div>
+              {error.offerPaged && (
+                <Button
+                  variant='secondary'
+                  size='sm'
+                  icon={<FileTextIcon className='block size-4 shrink-0' />}
+                  onClick={() => handleExport(PAGED_FALLBACK)}
+                  className='mt-2'>
+                  {t('saveAsPdfA3')}
+                </Button>
+              )}
+            </Alert>
           </m.div>
         )}
       </AnimatePresence>

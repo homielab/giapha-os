@@ -1,9 +1,11 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import {
   ChevronsDownUpIcon,
   ChevronsUpDownIcon
 } from '@homielab/vui-react/icons'
+import { Join } from '@homielab/vui-react/join'
 
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -21,28 +23,24 @@ export function MindmapExpandControls({
   const expandLabel = `${t('expand')} ${t('all')}`
 
   return (
-    <div className='vui-join'>
-      <button
-        type='button'
+    <Join>
+      <Button
+        variant='secondary'
+        icon={<ChevronsDownUpIcon className='block size-4' />}
         onClick={() => setExpandSignal({ type: 'collapse', ts: Date.now() })}
-        className='vui-btn'
-        data-variant='secondary'
         aria-label={collapseLabel}
         title={collapseLabel}>
-        <ChevronsDownUpIcon className='size-4' aria-hidden='true' />
         <span className='hidden sm:inline'>{t('collapse')}</span>
-      </button>
-      <button
-        type='button'
+      </Button>
+      <Button
+        variant='secondary'
+        icon={<ChevronsUpDownIcon className='block size-4' />}
         onClick={() => setExpandSignal({ type: 'expand', ts: Date.now() })}
-        className='vui-btn'
-        data-variant='secondary'
         aria-label={expandLabel}
         title={expandLabel}>
-        <ChevronsUpDownIcon className='size-4' aria-hidden='true' />
         <span className='hidden sm:inline'>{t('expand')}</span>
-      </button>
-    </div>
+      </Button>
+    </Join>
   )
 }
 

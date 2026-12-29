@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { EyeIcon, EyeOffIcon } from '@homielab/vui-react/icons'
 
 import { useMemberListView } from '@/context/useMemberListView'
@@ -14,19 +15,19 @@ export default function AvatarToggle() {
   }
 
   return (
-    <button
-      type='button'
-      onClick={toggleAvatar}
-      className='vui-btn'
-      data-variant='secondary'>
-      {showAvatar ? (
-        <EyeOffIcon className='size-4 shrink-0' aria-hidden='true' />
-      ) : (
-        <EyeIcon className='size-4 shrink-0' aria-hidden='true' />
-      )}
+    <Button
+      variant='secondary'
+      icon={
+        showAvatar ? (
+          <EyeOffIcon className='block size-4 shrink-0' />
+        ) : (
+          <EyeIcon className='block size-4 shrink-0' />
+        )
+      }
+      onClick={toggleAvatar}>
       <span className='inline-block min-w-max'>
         {showAvatar ? t('hidePhoto') : t('showPhoto')}
       </span>
-    </button>
+    </Button>
   )
 }
