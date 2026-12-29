@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { Ref } from 'react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -21,30 +22,21 @@ export default function RelationshipAddButtons({
   const { t } = useI18n()
   return (
     <div className='mt-4 flex flex-col gap-3 sm:flex-row print:hidden'>
-      <button
+      <Button
+        variant='secondary'
         ref={firstButtonRef}
         onClick={onAddRelation}
-        type='button'
-        className='vui-btn flex-1'
-        data-variant='secondary'>
+        className='flex-1'>
         + {t('addRelationship')}
-      </button>
+      </Button>
 
-      <button
-        onClick={onAddBulk}
-        type='button'
-        className='vui-btn flex-1'
-        data-variant='secondary'>
+      <Button variant='secondary' onClick={onAddBulk} className='flex-1'>
         + {t('addChildren')}
-      </button>
+      </Button>
 
-      <button
-        onClick={onAddSpouse}
-        type='button'
-        className='vui-btn flex-1'
-        data-variant='secondary'>
+      <Button variant='secondary' onClick={onAddSpouse} className='flex-1'>
         + {t('addSpouse')}
-      </button>
+      </Button>
     </div>
   )
 }

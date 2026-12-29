@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { useEffect, useMemo, useState } from 'react'
 
 import AddRelationshipForm, {
@@ -172,14 +173,13 @@ export default function AddRelationshipSection({
               onDismiss={() => setPendingWarning(null)}
             />
           </div>
-          <button
-            type='button'
+          <Button
+            variant='secondary'
             onClick={() => handleSave(true)}
             disabled={processing}
-            className='vui-btn mt-4 shrink-0'
-            data-variant='secondary'>
+            className='mt-4 shrink-0'>
             {t('continueAction')}
-          </button>
+          </Button>
         </div>
       )}
       <AddRelationshipForm

@@ -1,5 +1,8 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+import { Input } from '@homielab/vui-react/input'
+import { Select } from '@homielab/vui-react/select'
 import { useId, useState } from 'react'
 
 import { MAX_NOTE } from '@/core/members/limits'
@@ -92,72 +95,47 @@ export default function AddRelationshipForm({
       </h3>
 
       <div className='space-y-3'>
-        <div className='vui-field'>
-          <label htmlFor='rel-note' className='vui-label'>
-            {t('relationshipNote')}
-          </label>
-          <input
-            id='rel-note'
-            name='rel-note'
-            type='text'
-            placeholder={t('relationshipNotePlaceholder')}
-            maxLength={MAX_NOTE}
-            value={newRelNote}
-            onChange={(e) => onNoteChange(e.target.value)}
-            className='vui-input w-full'
-          />
-        </div>
+        <Input
+          id='rel-note'
+          label={t('relationshipNote')}
+          name='rel-note'
+          type='text'
+          placeholder={t('relationshipNotePlaceholder')}
+          maxLength={MAX_NOTE}
+          value={newRelNote}
+          onChange={(e) => onNoteChange(e.target.value)}
+        />
 
-        <div className='vui-field'>
-          <label htmlFor='rel-direction' className='vui-label'>
-            {t('relationshipType')}
-          </label>
-          <div className='vui-select-wrap'>
-            <select
-              id='rel-direction'
-              name='rel-direction'
-              value={newRelDirection}
-              onChange={(e) =>
-                onDirectionChange(
-                  e.target.value as 'parent' | 'child' | 'spouse'
-                )
-              }
-              className='vui-select w-full'>
-              <option value='parent'>{t('relationParentOption')}</option>
-              <option value='spouse'>{t('relationSpouseOption')}</option>
-              <option value='child'>{t('relationChildOption')}</option>
-            </select>
-          </div>
-        </div>
+        <Select
+          id='rel-direction'
+          label={t('relationshipType')}
+          name='rel-direction'
+          value={newRelDirection}
+          onChange={(e) =>
+            onDirectionChange(e.target.value as 'parent' | 'child' | 'spouse')
+          }>
+          <option value='parent'>{t('relationParentOption')}</option>
+          <option value='spouse'>{t('relationSpouseOption')}</option>
+          <option value='child'>{t('relationChildOption')}</option>
+        </Select>
 
         {/* Child Type Sub-selection */}
         {(newRelDirection === 'child' || newRelDirection === 'parent') && (
-          <div className='vui-field'>
-            <label htmlFor='rel-type' className='vui-label'>
-              {t('relationshipDetails')}
-            </label>
-            <div className='vui-select-wrap'>
-              <select
-                id='rel-type'
-                name='rel-type'
-                value={newRelType}
-                onChange={(e) =>
-                  onTypeChange(e.target.value as RelationshipType)
-                }
-                className='vui-select w-full'>
-                <option value='biological_child'>{t('biologicalChild')}</option>
-                <option value='adopted_child'>{t('adoptedChild')}</option>
-              </select>
-            </div>
-          </div>
+          <Select
+            id='rel-type'
+            label={t('relationshipDetails')}
+            name='rel-type'
+            value={newRelType}
+            onChange={(e) => onTypeChange(e.target.value as RelationshipType)}>
+            <option value='biological_child'>{t('biologicalChild')}</option>
+            <option value='adopted_child'>{t('adoptedChild')}</option>
+          </Select>
         )}
 
-        <div className='vui-field'>
-          <label htmlFor='rel-search' className='vui-label'>
-            {t('searchRelative')}
-          </label>
-          <input
+        <div className='flex flex-col gap-1'>
+          <Input
             id='rel-search'
+            label={t('searchRelative')}
             name='rel-search'
             type='text'
             placeholder={t('searchRelativePlaceholder')}
@@ -174,7 +152,6 @@ export default function AddRelationshipForm({
               setActive(0)
               setDismissed(false)
             }}
-            className='vui-input w-full'
           />
           {/* Search Results Dropdown */}
           {listOpen && (
@@ -245,21 +222,16 @@ export default function AddRelationshipForm({
         </div>
 
         <div className='flex gap-2 pt-2'>
-          <button
-            type='button'
+          <Button
             onClick={onSave}
-            disabled={!selectedTargetId || processing}
-            className='vui-btn flex-1'
-            data-variant='primary'>
+            loading={processing}
+            disabled={!selectedTargetId}
+            className='flex-1'>
             {processing ? t('saving') : t('save')}
-          </button>
-          <button
-            type='button'
-            onClick={onCancel}
-            className='vui-btn'
-            data-variant='secondary'>
+          </Button>
+          <Button variant='secondary' onClick={onCancel}>
             {t('cancel')}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

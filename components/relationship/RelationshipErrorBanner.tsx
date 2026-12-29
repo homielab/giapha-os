@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import { XIcon } from '@homielab/vui-react/icons'
 
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -20,24 +22,22 @@ export default function RelationshipErrorBanner({
 }) {
   const { t } = useI18n()
   return (
-    <div
+    <Alert
       role='alert'
-      className='vui-alert animate-in fade-in slide-in-from-top-2 mt-4 items-center'
-      data-tone={TONES[tone]}>
+      tone={TONES[tone]}
+      className='animate-in fade-in slide-in-from-top-2 mt-4 items-center'>
       <div className='flex items-center justify-between gap-2'>
-        <p className='vui-alert-text'>{error}</p>
-        <button
-          type='button'
+        <p>{error}</p>
+        <Button
+          variant='quiet'
+          size='sm'
+          icon={<XIcon className='block size-4' />}
           onClick={onDismiss}
           aria-label={t('clearError')}
           title={t('clearError')}
-          className='vui-btn shrink-0'
-          data-variant='quiet'
-          data-size='sm'
-          data-icon>
-          <XIcon className='size-4' aria-hidden='true' />
-        </button>
+          className='shrink-0'
+        />
       </div>
-    </div>
+    </Alert>
   )
 }

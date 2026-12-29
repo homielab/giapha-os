@@ -1,5 +1,6 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
 import { useState } from 'react'
 
 import BulkAddChildrenForm from '@/components/relationship/BulkAddChildrenForm'
@@ -125,12 +126,12 @@ export default function BulkAddChildrenSection({
   return (
     <>
       {error && (
-        <div
-          role='alert'
-          className='vui-alert animate-in fade-in slide-in-from-top-1 mt-2'
-          data-tone='danger'>
-          <p className='vui-alert-text whitespace-pre-line'>{error}</p>
-        </div>
+        <Alert
+          tone='danger'
+          live
+          className='animate-in fade-in slide-in-from-top-1 mt-2'>
+          <span className='whitespace-pre-line'>{error}</span>
+        </Alert>
       )}
       <BulkAddChildrenForm
         spouseOptions={spouseOptions}

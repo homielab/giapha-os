@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import { CheckIcon, PencilIcon } from '@homielab/vui-react/icons'
 import { useRouter } from 'next/navigation'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
@@ -187,19 +189,16 @@ export default function RelationshipManager({
 
   if (loadError)
     return (
-      <div role='alert' className='vui-alert' data-tone='danger'>
-        <p className='vui-alert-text'>{loadError}</p>
-        <div className='vui-alert-actions'>
-          <button
-            type='button'
-            onClick={handleRetry}
-            className='vui-btn'
-            data-variant='secondary'
-            data-size='sm'>
+      <Alert
+        tone='danger'
+        live
+        actions={
+          <Button variant='secondary' size='sm' onClick={handleRetry}>
             {t('tryAgain')}
-          </button>
-        </div>
-      </div>
+          </Button>
+        }>
+        {loadError}
+      </Alert>
     )
 
   const { toggle, controls } = relationshipControls(
@@ -222,23 +221,23 @@ export default function RelationshipManager({
     <div className='space-y-6'>
       {toggle && (
         <div className='flex justify-end print:hidden'>
-          <button
+          <Button
+            variant='secondary'
+            size='sm'
+            icon={
+              editing ? (
+                <CheckIcon className='block size-4' />
+              ) : (
+                <PencilIcon className='block size-4' />
+              )
+            }
             ref={toggleRef}
-            type='button'
             onClick={() => {
               if (editing) closeForms()
               setEditingFor(editing ? null : personId)
-            }}
-            className='vui-btn'
-            data-variant='secondary'
-            data-size='sm'>
-            {editing ? (
-              <CheckIcon className='size-4' aria-hidden='true' />
-            ) : (
-              <PencilIcon className='size-4' aria-hidden='true' />
-            )}
+            }}>
             {editing ? t('doneEditingRelationships') : t('editRelationships')}
-          </button>
+          </Button>
         </div>
       )}
 

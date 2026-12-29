@@ -1,6 +1,12 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
+import { Fieldset } from '@homielab/vui-react/fieldset'
 import { XIcon } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
+import { Select } from '@homielab/vui-react/select'
+import { Tag } from '@homielab/vui-react/tag'
 
 import {
   BulkChildRow,
@@ -62,136 +68,112 @@ export default function BulkAddChildrenForm({
       </h3>
 
       <div className='space-y-4'>
-        <div className='vui-field'>
-          <label htmlFor='bulk-spouse' className='vui-label'>
-            {t('otherParent')}
-          </label>
-          <div className='vui-select-wrap'>
-            <select
-              id='bulk-spouse'
-              name='bulk-spouse'
-              value={selectedSpouseId}
-              onChange={(e) => onSpouseChange(e.target.value)}
-              className='vui-select w-full'>
-              <option value='unknown'>{t('unknownOtherParent')}</option>
-              {spouseOptions.map((rel) => (
-                <option key={rel.id} value={rel.targetPerson.id}>
-                  {rel.targetPerson.full_name} {rel.note ? `(${rel.note})` : ''}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
+        <Select
+          id='bulk-spouse'
+          label={t('otherParent')}
+          name='bulk-spouse'
+          value={selectedSpouseId}
+          onChange={(e) => onSpouseChange(e.target.value)}>
+          <option value='unknown'>{t('unknownOtherParent')}</option>
+          {spouseOptions.map((rel) => (
+            <option key={rel.id} value={rel.targetPerson.id}>
+              {rel.targetPerson.full_name} {rel.note ? `(${rel.note})` : ''}
+            </option>
+          ))}
+        </Select>
 
-        <div className='space-y-3'>
-          <span className='vui-label block'>{t('childrenList')}</span>
+        <Fieldset legend={t('childrenList')} className='gap-3'>
           {bulkChildren.map((child, index) => (
-            <div
+            <Card
               key={child.id}
-              className='vui-card p-3 [--vui-focus-gap:var(--vui-color-bg-raised)] sm:p-4'>
+              role='none'
+              className='[--vui-focus-gap:var(--vui-color-bg-raised)] *:block *:p-3 sm:*:p-4'>
               {/* Header: number + remove */}
               <div className='mb-2.5 flex items-center justify-between'>
-                <span className='vui-tag' data-tone='info'>
-                  {t('nthChild', { count: index + 1 })}
-                </span>
-                <button
-                  type='button'
+                <Tag tone='info'>{t('nthChild', { count: index + 1 })}</Tag>
+                <Button
+                  variant='quiet'
+                  size='sm'
+                  icon={<XIcon className='block size-4' />}
                   onClick={() => removeRow(index)}
-                  className='vui-btn'
-                  data-variant='quiet'
-                  data-size='sm'
-                  data-icon
                   title={t('remove')}
-                  aria-label={t('remove')}>
-                  <XIcon className='size-4' aria-hidden='true' />
-                </button>
+                  aria-label={t('remove')}
+                />
               </div>
               {/* Fields */}
               <div className='flex flex-wrap gap-2 sm:flex-nowrap'>
-                <input
+                <Input
                   id={`child-birth-order-${child.id}`}
                   name={`child-birth-order-${child.id}`}
                   type='number'
-                  aria-label={t('birthOrder')}
+                  label={t('birthOrder')}
                   placeholder={t('birthOrderShort')}
                   min='1'
                   value={child.birthOrder}
                   onChange={(e) =>
                     updateRow(index, { birthOrder: e.target.value })
                   }
-                  className='vui-input w-14 shrink-0 px-1 text-center'
+                  className='px-1 text-center'
+                  fieldClassName='w-14 shrink-0 [&>label]:sr-only'
                 />
-                <input
+                <Input
                   id={`child-name-${child.id}`}
                   name={`child-name-${child.id}`}
                   type='text'
-                  aria-label={t('childName')}
+                  label={t('childName')}
                   placeholder={t('requiredFullName')}
                   maxLength={MAX_NAME}
                   value={child.name}
                   onChange={(e) => updateRow(index, { name: e.target.value })}
-                  className='vui-input w-[calc(100%-4rem)] min-w-0 sm:w-auto sm:flex-1'
+                  fieldClassName='w-[calc(100%-4rem)] min-w-0 sm:w-auto sm:flex-1 [&>label]:sr-only'
                 />
-                <div className='vui-select-wrap w-[calc(50%-0.25rem)] shrink-0 sm:w-28'>
-                  <select
-                    id={`child-gender-${child.id}`}
-                    name={`child-gender-${child.id}`}
-                    aria-label={t('gender')}
-                    value={child.gender}
-                    onChange={(e) =>
-                      updateRow(index, {
-                        gender: e.target.value as 'male' | 'female' | 'other'
-                      })
-                    }
-                    className='vui-select w-full'>
-                    <option value='male'>{t('male')}</option>
-                    <option value='female'>{t('female')}</option>
-                    <option value='other'>{t('otherGender')}</option>
-                  </select>
-                </div>
-                <input
+                <Select
+                  id={`child-gender-${child.id}`}
+                  name={`child-gender-${child.id}`}
+                  label={t('gender')}
+                  value={child.gender}
+                  onChange={(e) =>
+                    updateRow(index, {
+                      gender: e.target.value as 'male' | 'female' | 'other'
+                    })
+                  }
+                  fieldClassName='w-[calc(50%-0.25rem)] shrink-0 sm:w-28 [&>label]:sr-only'>
+                  <option value='male'>{t('male')}</option>
+                  <option value='female'>{t('female')}</option>
+                  <option value='other'>{t('otherGender')}</option>
+                </Select>
+                <Input
                   id={`child-birth-year-${child.id}`}
                   name={`child-birth-year-${child.id}`}
                   type='number'
-                  aria-label={t('birthYear')}
+                  label={t('birthYear')}
                   placeholder={t('birthYear')}
                   value={child.birthYear}
                   onChange={(e) =>
                     updateRow(index, { birthYear: e.target.value })
                   }
-                  className='vui-input w-[calc(50%-0.25rem)] shrink-0 sm:w-24'
+                  fieldClassName='w-[calc(50%-0.25rem)] shrink-0 sm:w-24 [&>label]:sr-only'
                 />
               </div>
-            </div>
+            </Card>
           ))}
 
-          <button
-            type='button'
-            onClick={addRow}
-            className='vui-btn w-full'
-            data-variant='secondary'>
+          <Button variant='secondary' onClick={addRow} className='w-full'>
             + {t('addRow')}
-          </button>
-        </div>
+          </Button>
+        </Fieldset>
 
         <div className='flex gap-2 border-t border-line pt-4'>
-          <button
-            type='button'
+          <Button
             onClick={onSave}
-            disabled={
-              processing || bulkChildren.every((c) => c.name.trim() === '')
-            }
-            className='vui-btn flex-1'
-            data-variant='primary'>
+            loading={processing}
+            disabled={bulkChildren.every((c) => c.name.trim() === '')}
+            className='flex-1'>
             {processing ? t('saving') : t('saveAll')}
-          </button>
-          <button
-            type='button'
-            onClick={onCancel}
-            className='vui-btn'
-            data-variant='secondary'>
+          </Button>
+          <Button variant='secondary' onClick={onCancel}>
             {t('cancel')}
-          </button>
+          </Button>
         </div>
       </div>
     </div>
