@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { m } from 'framer-motion'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -313,55 +314,52 @@ export default function MemberForm({
         const target = e.target as Node
         if (
           control &&
-          (control === target ||
-            control.closest('[role=group]')?.contains(target))
+          (control === target || control.closest('fieldset')?.contains(target))
         )
           clearInvalid()
       }}
       className='space-y-4 sm:space-y-6'>
-      <m.div
-        variants={formSectionVariants}
-        initial='hidden'
-        animate='show'
-        className='vui-card p-5 sm:p-8'>
-        <div className='grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6'>
-          <MemberMainFields
-            fullName={fullName}
-            onFullNameChange={setFullName}
-            gender={gender}
-            onGenderChange={setGender}
-            birthDay={birthDay}
-            onBirthDayChange={setBirthDay}
-            birthMonth={birthMonth}
-            onBirthMonthChange={setBirthMonth}
-            birthYear={birthYear}
-            onBirthYearChange={setBirthYear}
-          />
+      <m.div variants={formSectionVariants} initial='hidden' animate='show'>
+        <Card role='none' className='*:p-5 sm:*:p-8'>
+          <div className='grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6'>
+            <MemberMainFields
+              fullName={fullName}
+              onFullNameChange={setFullName}
+              gender={gender}
+              onGenderChange={setGender}
+              birthDay={birthDay}
+              onBirthDayChange={setBirthDay}
+              birthMonth={birthMonth}
+              onBirthMonthChange={setBirthMonth}
+              birthYear={birthYear}
+              onBirthYearChange={setBirthYear}
+            />
 
-          <MemberDeathFields
-            isDeceased={isDeceased}
-            onDeceasedChange={(checked) => {
-              setIsDeceased(checked)
-              if (!checked) death.clearAll()
-            }}
-            deathDay={death.deathDay}
-            deathMonth={death.deathMonth}
-            deathYear={death.deathYear}
-            deathLunarDay={death.deathLunarDay}
-            deathLunarMonth={death.deathLunarMonth}
-            deathLunarYear={death.deathLunarYear}
-            deathLunarLeap={death.deathLunarLeap}
-            onLunarLeapChange={death.setLunarLeap}
-            onSolarChange={(field, value) =>
-              death.setSolarField(field, toNumberOrEmpty(value))
-            }
-            onLunarChange={(field, value) =>
-              death.setLunarField(field, toNumberOrEmpty(value))
-            }
-            burialPlace={burialPlace}
-            onBurialPlaceChange={setBurialPlace}
-          />
-        </div>
+            <MemberDeathFields
+              isDeceased={isDeceased}
+              onDeceasedChange={(checked) => {
+                setIsDeceased(checked)
+                if (!checked) death.clearAll()
+              }}
+              deathDay={death.deathDay}
+              deathMonth={death.deathMonth}
+              deathYear={death.deathYear}
+              deathLunarDay={death.deathLunarDay}
+              deathLunarMonth={death.deathLunarMonth}
+              deathLunarYear={death.deathLunarYear}
+              deathLunarLeap={death.deathLunarLeap}
+              onLunarLeapChange={death.setLunarLeap}
+              onSolarChange={(field, value) =>
+                death.setSolarField(field, toNumberOrEmpty(value))
+              }
+              onLunarChange={(field, value) =>
+                death.setLunarField(field, toNumberOrEmpty(value))
+              }
+              burialPlace={burialPlace}
+              onBurialPlaceChange={setBurialPlace}
+            />
+          </div>
+        </Card>
       </m.div>
 
       <MemberFormGroup

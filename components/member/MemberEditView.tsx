@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowLeftIcon } from '@homielab/vui-react/icons'
-import { buttonProps } from '@homielab/vui-react/vui'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 import { notFound, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -16,6 +16,8 @@ import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { loadMemberForEdit } from '@/services/members'
 import { memberHref } from '@/utils/memberLinks'
+
+const backButton = buttonProps({ variant: 'quiet', iconOnly: true })
 
 /** The edit form of the member whose id is in the address (`?id=`). */
 export default function MemberEditView() {
@@ -62,8 +64,8 @@ function MemberEdit({ id }: { id: string }) {
         <div className='flex items-center gap-3'>
           <Link
             href={memberHref(id)}
-            {...buttonProps({ variant: 'quiet', iconOnly: true })}
-            className='vui-btn -ml-2'
+            {...backButton}
+            className={cx(backButton.className, '-ml-2')}
             title={t('backToMembers')}
             aria-label={t('backToMembers')}>
             <ArrowLeftIcon className='size-5' aria-hidden='true' />

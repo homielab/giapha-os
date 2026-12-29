@@ -1,5 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 
@@ -97,98 +100,79 @@ export default function MemberFormFooter({
         {error && (
           <m.div
             key='error'
-            role='alert'
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            className='vui-alert shadow-md'
-            data-tone='danger'>
-            <p id={MEMBER_ERROR_ID} className='vui-alert-text'>
-              {error}
-            </p>
-            {onReload && (
-              <div className='vui-alert-actions'>
-                <button
-                  type='button'
-                  onClick={onReload}
-                  className='vui-btn'
-                  data-variant='secondary'
-                  data-size='sm'>
-                  {t('reloadPage')}
-                </button>
-              </div>
-            )}
+            exit={{ opacity: 0, scale: 0.95 }}>
+            <Alert
+              tone='danger'
+              live
+              className='shadow-md'
+              actions={
+                onReload && (
+                  <Button variant='secondary' size='sm' onClick={onReload}>
+                    {t('reloadPage')}
+                  </Button>
+                )
+              }>
+              <span id={MEMBER_ERROR_ID}>{error}</span>
+            </Alert>
           </m.div>
         )}
         {confirmation && (
           <m.div
             key='confirmation'
-            role='alert'
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            className='vui-alert shadow-md'
-            data-tone='accent'>
-            <p className='vui-alert-text whitespace-pre-line'>{confirmation}</p>
-            <div className='vui-alert-actions'>
-              <button
-                type='button'
-                onClick={onConfirm}
-                className='vui-btn'
-                data-variant='secondary'
-                data-size='sm'>
-                {t('continueAction')}
-              </button>
-            </div>
+            exit={{ opacity: 0, scale: 0.95 }}>
+            <Alert
+              tone='accent'
+              role='alert'
+              className='shadow-md'
+              actions={
+                <Button variant='secondary' size='sm' onClick={onConfirm}>
+                  {t('continueAction')}
+                </Button>
+              }>
+              <span className='whitespace-pre-line'>{confirmation}</span>
+            </Alert>
           </m.div>
         )}
         {warning && (
           <m.div
             key='warning'
-            role='alert'
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            className='vui-alert shadow-md'
-            data-tone='accent'>
-            <p className='vui-alert-text'>{warning}</p>
-            <div className='vui-alert-actions'>
-              <button
-                type='button'
-                onClick={onContinue}
-                className='vui-btn'
-                data-variant='secondary'
-                data-size='sm'>
-                {t('continueAction')}
-              </button>
-            </div>
+            exit={{ opacity: 0, scale: 0.95 }}>
+            <Alert
+              tone='accent'
+              role='alert'
+              className='shadow-md'
+              actions={
+                <Button variant='secondary' size='sm' onClick={onContinue}>
+                  {t('continueAction')}
+                </Button>
+              }>
+              {warning}
+            </Alert>
           </m.div>
         )}
       </AnimatePresence>
 
-      <div className='vui-card flex justify-end gap-3 p-3 shadow-md sm:gap-4'>
-        <button
-          type='button'
-          onClick={onCancel}
-          className='vui-btn'
-          data-variant='secondary'>
+      {/* `role`: a bar of buttons, not an article */}
+      <Card
+        role='none'
+        className='shadow-md *:flex-row *:justify-end *:gap-3 *:p-3 sm:*:gap-4'>
+        <Button variant='secondary' onClick={onCancel}>
           {t('cancel')}
-        </button>
-        <button
-          type='submit'
-          disabled={loading || processingAvatar}
-          className='vui-btn'
-          data-variant='primary'>
-          {loading && (
-            <span className='vui-spinner' data-size='sm' aria-hidden='true' />
-          )}
+        </Button>
+        <Button type='submit' loading={loading} disabled={processingAvatar}>
           {loading
             ? t('saving')
             : isEditing
               ? t('saveChanges')
               : t('addMember')}
-        </button>
-      </div>
+        </Button>
+      </Card>
     </div>
   )
 }

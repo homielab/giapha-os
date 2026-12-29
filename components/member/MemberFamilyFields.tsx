@@ -1,5 +1,7 @@
 'use client'
 
+import { Checkbox } from '@homielab/vui-react/checkbox'
+import { Input } from '@homielab/vui-react/input'
 import { AnimatePresence, m } from 'framer-motion'
 
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -18,6 +20,13 @@ interface MemberFamilyFieldsProps {
 
 const toNumber = (value: string) => (value ? Number(value) : '')
 
+/**
+ * Label, input and error on the rows of the grid around the fields: the two inputs stay
+ * on one line when one label wraps or one field shows an error.
+ */
+const COUNT_FIELD =
+  'row-span-3 grid grid-cols-1 grid-rows-subgrid gap-y-1 [&>label]:self-end'
+
 /** Where the member stands in the family: birth order, generation, in-law. */
 export default function MemberFamilyFields({
   isInLaw,
@@ -33,44 +42,34 @@ export default function MemberFamilyFields({
   const { t } = useI18n()
   return (
     <div className='flex flex-col gap-4'>
-      {/* Side by side on phones too; `items-end` keeps the two inputs on one
-          line when one label wraps. */}
-      <div className='grid grid-cols-2 items-end gap-3 sm:gap-6'>
-        <div className='vui-field'>
-          <label htmlFor='member-birth-order' className='vui-label'>
-            {t('birthOrder')}
-          </label>
-          <input
-            id='member-birth-order'
-            type='number'
-            step='1'
-            min='1'
-            placeholder={t('birthOrderPlaceholder')}
-            value={birthOrder}
-            onChange={(e) => onBirthOrderChange(toNumber(e.target.value))}
-            aria-describedby='member-counts-hint'
-            className='vui-input w-full'
-          />
-        </div>
-
-        <div className='vui-field'>
-          <label htmlFor='member-generation' className='vui-label'>
-            {t('generation')}
-          </label>
-          <input
-            id='member-generation'
-            type='number'
-            step='1'
-            min='1'
-            placeholder={t('generationPlaceholder')}
-            value={generation}
-            onChange={(e) => onGenerationChange(toNumber(e.target.value))}
-            aria-describedby='member-counts-hint'
-            className='vui-input w-full'
-          />
-        </div>
+      {/* Side by side on phones too. */}
+      <div className='grid grid-cols-2 gap-x-3 gap-y-1 sm:gap-x-6'>
+        <Input
+          id='member-birth-order'
+          label={t('birthOrder')}
+          type='number'
+          step='1'
+          min='1'
+          placeholder={t('birthOrderPlaceholder')}
+          value={birthOrder}
+          onChange={(e) => onBirthOrderChange(toNumber(e.target.value))}
+          aria-describedby='member-counts-hint'
+          fieldClassName={COUNT_FIELD}
+        />
+        <Input
+          id='member-generation'
+          label={t('generation')}
+          type='number'
+          step='1'
+          min='1'
+          placeholder={t('generationPlaceholder')}
+          value={generation}
+          onChange={(e) => onGenerationChange(toNumber(e.target.value))}
+          aria-describedby='member-counts-hint'
+          fieldClassName={COUNT_FIELD}
+        />
       </div>
-      <p id='member-counts-hint' className='vui-hint -mt-2'>
+      <p id='member-counts-hint' className='vui-hint -mt-3'>
         {t('leaveBlank')}
       </p>
 
@@ -81,38 +80,30 @@ export default function MemberFamilyFields({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             className='overflow-hidden'>
-            <div className='vui-check-item rounded-md bg-accent-soft p-3'>
-              <label className='vui-check text-sm font-medium'>
-                <input
-                  type='checkbox'
-                  checked={updateDescendantGenerations}
-                  onChange={(e) =>
-                    onUpdateDescendantGenerationsChange(e.target.checked)
-                  }
-                  aria-describedby='member-update-descendants-hint'
-                  className='vui-checkbox'
-                />
-                {t('updateDescendant')}
-              </label>
-              <p
-                id='member-update-descendants-hint'
-                className='vui-check-hint mt-1'>
-                {t('updateDescendantDescription')}
-              </p>
-            </div>
+            <Checkbox
+              id='member-update-descendants'
+              label={
+                <span className='text-sm font-medium'>
+                  {t('updateDescendant')}
+                </span>
+              }
+              hint={t('updateDescendantDescription')}
+              checked={updateDescendantGenerations}
+              onChange={(e) =>
+                onUpdateDescendantGenerationsChange(e.target.checked)
+              }
+              fieldClassName='gap-1 rounded-md bg-accent-soft p-3'
+            />
           </m.div>
         )}
       </AnimatePresence>
 
-      <label className='vui-check text-sm'>
-        <input
-          type='checkbox'
-          checked={isInLaw}
-          onChange={(e) => onIsInLawChange(e.target.checked)}
-          className='vui-checkbox'
-        />
-        {t('inLaw')}
-      </label>
+      <Checkbox
+        label={t('inLaw')}
+        checked={isInLaw}
+        onChange={(e) => onIsInLawChange(e.target.checked)}
+        fieldClassName='text-sm'
+      />
     </div>
   )
 }

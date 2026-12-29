@@ -53,7 +53,8 @@ dialog,
     font-size: 130%;
   }
   /* Form labels are read, not skimmed */
-  .vui-label {
+  .vui-label,
+  .vui-legend {
     font-size: var(--vui-font-size-body);
   }
 

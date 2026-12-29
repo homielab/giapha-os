@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { ImageIcon, Trash2Icon } from '@homielab/vui-react/icons'
 
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
@@ -92,31 +93,20 @@ export default function MemberAvatarField({
                 onChange={handleFile}
                 className='absolute inset-0 h-full w-full opacity-0'
               />
-              <button
-                type='button'
-                className='vui-btn'
-                data-variant='secondary'>
-                {processingAvatar ? (
-                  <span
-                    className='vui-spinner'
-                    data-size='sm'
-                    aria-hidden='true'
-                  />
-                ) : (
-                  <ImageIcon className='size-4' aria-hidden='true' />
-                )}
+              <Button
+                variant='secondary'
+                loading={processingAvatar}
+                icon={<ImageIcon className='block size-4' />}>
                 {t('chooseNewPhoto')}
-              </button>
+              </Button>
             </div>
             {avatarPreview && (
-              <button
-                type='button'
+              <Button
+                variant='danger'
                 onClick={onRemove}
-                className='vui-btn'
-                data-variant='danger'>
-                <Trash2Icon className='size-4' aria-hidden='true' />
+                icon={<Trash2Icon className='block size-4' />}>
                 {t('removePhoto')}
-              </button>
+              </Button>
             )}
           </div>
           <p className='vui-hint mt-2'>{t('imageSupport')}</p>

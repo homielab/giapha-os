@@ -1,5 +1,8 @@
 'use client'
 
+import { Input } from '@homielab/vui-react/input'
+import { Textarea } from '@homielab/vui-react/textarea'
+
 import { MAX_NOTE } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -20,40 +23,27 @@ export default function MemberMoreFields({
   const { t } = useI18n()
   return (
     <div className='flex flex-col gap-6'>
-      <div className='vui-field'>
-        <label htmlFor='member-other-names' className='vui-label'>
-          {t('otherNames')}
-        </label>
-        <input
-          id='member-other-names'
-          type='text'
-          maxLength={MAX_NOTE}
-          value={otherNames}
-          onChange={(e) => onOtherNamesChange(e.target.value)}
-          className='vui-input w-full'
-          placeholder={t('otherNamesPlaceholder')}
-        />
-      </div>
+      <Input
+        id='member-other-names'
+        label={t('otherNames')}
+        type='text'
+        maxLength={MAX_NOTE}
+        value={otherNames}
+        onChange={(e) => onOtherNamesChange(e.target.value)}
+        placeholder={t('otherNamesPlaceholder')}
+      />
 
-      <div className='vui-field'>
-        <label htmlFor='member-note' className='vui-label'>
-          {t('note')}
-        </label>
-        <textarea
-          id='member-note'
-          rows={3}
-          maxLength={MAX_NOTE}
-          value={note}
-          onChange={(e) => onNoteChange(e.target.value)}
-          placeholder={t('notePlaceholder')}
-          className='vui-input w-full resize-none'
-        />
-        <div className='vui-field-foot justify-end'>
-          <p className='vui-field-count' aria-live='off'>
-            {note.length}/{MAX_NOTE}
-          </p>
-        </div>
-      </div>
+      <Textarea
+        id='member-note'
+        label={t('note')}
+        rows={3}
+        maxLength={MAX_NOTE}
+        showCount
+        value={note}
+        onChange={(e) => onNoteChange(e.target.value)}
+        placeholder={t('notePlaceholder')}
+        className='resize-none'
+      />
     </div>
   )
 }

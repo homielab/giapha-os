@@ -1,8 +1,12 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import type { IconProps } from '@homielab/vui-react/icon'
 import { BriefcaseIcon, MapPinIcon, PhoneIcon } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
+import { Tag } from '@homielab/vui-react/tag'
+import type { ComponentType, ReactNode } from 'react'
 
-import { DeceasedPhoneWarning } from '@/components/member/MemberDeathFields'
 import MemberFormGroup from '@/components/member/MemberFormGroup'
 import { MAX_PRIVATE } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -20,6 +24,21 @@ interface MemberPrivateFieldsProps {
   onOccupationChange: (value: string) => void
   currentResidence: string
   onCurrentResidenceChange: (value: string) => void
+}
+
+function IconLabel({
+  icon: Icon,
+  children
+}: {
+  icon: ComponentType<IconProps>
+  children: ReactNode
+}) {
+  return (
+    <span className='flex items-center gap-1.5'>
+      <Icon className='size-4 text-ink-muted' aria-hidden='true' />
+      {children}
+    </span>
+  )
 }
 
 export default function MemberPrivateFields({
@@ -42,79 +61,50 @@ export default function MemberPrivateFields({
       hint={t('memberGroupPrivateHint')}
       defaultOpen={defaultOpen}
       tag={
-        <span className='vui-tag font-sans' data-tone='primary'>
+        <Tag tone='primary' className='font-sans'>
           {t('adminOnly')}
-        </span>
+        </Tag>
       }>
       {locked && (
-        <div role='alert' className='vui-alert mb-4' data-tone='danger'>
-          <p className='vui-alert-text'>{t('privateLoadFailed')}</p>
-        </div>
+        <Alert tone='danger' live className='mb-4'>
+          {t('privateLoadFailed')}
+        </Alert>
       )}
       <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-        <div className='vui-field'>
-          <label
-            htmlFor='member-phone'
-            className='vui-label flex items-center gap-1.5'>
-            <PhoneIcon className='size-4 text-ink-muted' aria-hidden='true' />{' '}
-            {t('phone')}
-          </label>
-          <input
-            id='member-phone'
-            type='tel'
-            maxLength={MAX_PRIVATE}
-            value={phoneNumber}
-            onChange={(e) => onPhoneNumberChange(e.target.value)}
-            disabled={isDeceased || locked}
-            placeholder={t('phonePlaceholder')}
-            aria-describedby={
-              isDeceased && !locked ? 'member-phone-hint' : undefined
-            }
-            className='vui-input w-full'
-          />
-          {isDeceased && !locked && <DeceasedPhoneWarning />}
-        </div>
+        <Input
+          id='member-phone'
+          label={<IconLabel icon={PhoneIcon}>{t('phone')}</IconLabel>}
+          type='tel'
+          maxLength={MAX_PRIVATE}
+          value={phoneNumber}
+          onChange={(e) => onPhoneNumberChange(e.target.value)}
+          placeholder={t('phonePlaceholder')}
+          disabled={isDeceased || locked}
+          hint={isDeceased && !locked ? t('deceasedPhone') : undefined}
+        />
 
-        <div className='vui-field'>
-          <label
-            htmlFor='member-occupation'
-            className='vui-label flex items-center gap-1.5'>
-            <BriefcaseIcon
-              className='size-4 text-ink-muted'
-              aria-hidden='true'
-            />{' '}
-            {t('occupation')}
-          </label>
-          <input
-            id='member-occupation'
-            type='text'
-            maxLength={MAX_PRIVATE}
-            value={occupation}
-            onChange={(e) => onOccupationChange(e.target.value)}
-            disabled={locked}
-            placeholder={t('occupationPlaceholder')}
-            className='vui-input w-full'
-          />
-        </div>
+        <Input
+          id='member-occupation'
+          label={<IconLabel icon={BriefcaseIcon}>{t('occupation')}</IconLabel>}
+          type='text'
+          maxLength={MAX_PRIVATE}
+          value={occupation}
+          onChange={(e) => onOccupationChange(e.target.value)}
+          placeholder={t('occupationPlaceholder')}
+          disabled={locked}
+        />
 
-        <div className='vui-field md:col-span-2'>
-          <label
-            htmlFor='member-residence'
-            className='vui-label flex items-center gap-1.5'>
-            <MapPinIcon className='size-4 text-ink-muted' aria-hidden='true' />{' '}
-            {t('residence')}
-          </label>
-          <input
-            id='member-residence'
-            type='text'
-            maxLength={MAX_PRIVATE}
-            value={currentResidence}
-            onChange={(e) => onCurrentResidenceChange(e.target.value)}
-            disabled={locked}
-            placeholder={t('residencePlaceholder')}
-            className='vui-input w-full'
-          />
-        </div>
+        <Input
+          id='member-residence'
+          label={<IconLabel icon={MapPinIcon}>{t('residence')}</IconLabel>}
+          type='text'
+          maxLength={MAX_PRIVATE}
+          value={currentResidence}
+          onChange={(e) => onCurrentResidenceChange(e.target.value)}
+          placeholder={t('residencePlaceholder')}
+          disabled={locked}
+          fieldClassName='md:col-span-2'
+        />
       </div>
     </MemberFormGroup>
   )

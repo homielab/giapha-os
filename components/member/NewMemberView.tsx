@@ -1,13 +1,15 @@
 'use client'
 
 import { ArrowLeftIcon } from '@homielab/vui-react/icons'
-import { buttonProps } from '@homielab/vui-react/vui'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 
 import MemberAccessDenied from '@/components/member/MemberAccessDenied'
 import MemberForm from '@/components/member/MemberForm'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
+
+const backButton = buttonProps({ variant: 'quiet', iconOnly: true })
 
 /** The form that adds a member; editors and administrators only. */
 export default function NewMemberView() {
@@ -23,8 +25,8 @@ export default function NewMemberView() {
         <div className='flex items-center gap-3'>
           <Link
             href='/dashboard/members'
-            {...buttonProps({ variant: 'quiet', iconOnly: true })}
-            className='vui-btn -ml-2'
+            {...backButton}
+            className={cx(backButton.className, '-ml-2')}
             title={t('backToMembers')}
             aria-label={t('backToMembers')}>
             <ArrowLeftIcon className='size-5' aria-hidden='true' />

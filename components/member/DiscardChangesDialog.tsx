@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { TriangleAlertIcon } from '@homielab/vui-react/icons'
 import { useId } from 'react'
 
@@ -45,21 +46,12 @@ export default function DiscardChangesDialog({
           </div>
         </div>
         <div className='vui-dialog-actions'>
-          <button
-            type='button'
-            onClick={onDiscard}
-            className='vui-btn'
-            data-variant='danger'>
+          <Button variant='danger' onClick={onDiscard}>
             {t('discardChanges')}
-          </button>
-          <button
-            type='button'
-            onClick={onKeepEditing}
-            className='vui-btn'
-            data-variant='primary'
-            data-autofocus>
+          </Button>
+          <Button onClick={onKeepEditing} data-autofocus>
             {t('keepEditing')}
-          </button>
+          </Button>
         </div>
       </div>
     </dialog>
