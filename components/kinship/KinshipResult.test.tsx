@@ -56,7 +56,9 @@ describe('KinshipResult', () => {
     expect(html).toContain('Ông thông gia')
     expect(html).toContain('ông sui/bà sui')
     expect(html).toContain('Bình là con của Ông An.')
-    expect(html).not.toContain(dict.kinshipUnknownTerm)
+    expect(html).not.toContain(
+      interpolate(dict.kinshipSentenceUnknown, { other: 'Ông Dũng' })
+    )
   })
 
   test('two wives of one husband show the description, not Chưa xác định', () => {
@@ -87,8 +89,34 @@ describe('KinshipResult', () => {
       </I18nContext.Provider>
     )
     expect(html).toContain('Cùng chồng: hai người vợ của Ông Hải')
-    expect(html).toContain(dict.kinshipNoTerm)
-    expect(html).not.toContain(dict.kinshipUnknownTerm)
+    expect(html).toContain(
+      interpolate(dict.kinshipSentenceNoTerm, { other: 'Bà Mai' })
+    )
+    expect(html).not.toContain(
+      interpolate(dict.kinshipYouCall, { other: 'Bà Mai' })
+    )
+    expect(html).toContain('aria-live="polite"')
+  })
+
+  test('the live region is there before anyone is chosen', () => {
+    const dict = messages.vi
+    const html = renderToStaticMarkup(
+      <I18nContext.Provider
+        value={{
+          locale: 'vi',
+          messages: dict,
+          setLocale: noop,
+          t: (key, values) => interpolate(dict[key], values)
+        }}>
+        <KinshipResult
+          personA={person('An', 'male')}
+          personB={null}
+          result={null}
+        />
+      </I18nContext.Provider>
+    )
+    expect(html).toContain('aria-live="polite"')
+    expect(html).toContain(dict.chooseTwoMembers)
   })
 
   test('a spouse of gender Khác is Vợ/Chồng, with the reason', () => {
@@ -151,5 +179,34 @@ describe('KinshipResult', () => {
     expect(html).toContain(dict.kinshipSpouseOfAncestorHint)
     expect(html).toContain(`href="${memberHref('Bình')}"`)
     expect(html).toContain(dict.kinshipDisclaimer)
+  })
+
+  test('two unrelated people get one full sentence, in each language', () => {
+    const persons = [person('An', 'male'), person('Bình', 'male')]
+    const result = computeKinship(persons[0], persons[1], persons, [])
+    for (const locale of ['vi', 'en'] as const) {
+      const dict = messages[locale]
+      const html = renderToStaticMarkup(
+        <I18nContext.Provider
+          value={{
+            locale,
+            messages: dict,
+            setLocale: noop,
+            t: (key, values) => interpolate(dict[key], values)
+          }}>
+          <KinshipResult
+            personA={persons[0]}
+            personB={persons[1]}
+            result={result}
+          />
+        </I18nContext.Provider>
+      )
+      expect(html).toContain(
+        interpolate(dict.kinshipSentenceUnknown, { other: 'Bình' })
+      )
+      expect(html).not.toContain(
+        interpolate(dict.kinshipYouCall, { other: 'Bình' })
+      )
+    }
   })
 })

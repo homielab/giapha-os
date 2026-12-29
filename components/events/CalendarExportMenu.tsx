@@ -113,7 +113,7 @@ export default function CalendarExportMenu({
             type='button'
             onClick={handleDownload}
             className='vui-btn w-full'
-            data-variant='primary'>
+            data-variant='secondary'>
             <Download className='size-5' aria-hidden='true' />
             <span>{t('downloadCalendarFile')}</span>
           </button>

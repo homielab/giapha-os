@@ -140,7 +140,9 @@ function NodeCard({
                 />
               </svg>
               <span className='truncate'>
-                {lifeYearsLabel(person, t('unknownDate'))}
+                {person.is_deceased && deathYearOf(person) === null
+                  ? t('deceased')
+                  : lifeYearsLabel(person, t('unknownDate'))}
               </span>
             </span>
             <InLawBadge person={person} />

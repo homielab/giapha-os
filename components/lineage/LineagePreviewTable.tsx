@@ -26,7 +26,7 @@ export default function LineagePreviewTable({
       <div className='mb-3 flex items-center justify-between'>
         <p className='text-sm font-medium text-ink-muted'>
           <span className='font-medium text-ink'>{changedCount}</span>{' '}
-          {t('membersWillUpdate')} /&nbsp;
+          {t('membersWillUpdate', { count: changedCount })} /&nbsp;
           <span className='font-medium text-ink'>{updates.length}</span>{' '}
           {t('total')}
         </p>

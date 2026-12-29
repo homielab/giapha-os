@@ -92,3 +92,16 @@ describe('plural forms', () => {
     }
   })
 })
+
+describe('the generation order page counts in English', () => {
+  test('one change is singular, two are plural', () => {
+    const say = (key: string, count: number) =>
+      translateWith(messages.en, 'en', key, { count })
+    for (const key of ['applyChangesCount', 'lineageApplied']) {
+      expect(say(key, 1)).toContain('1 change')
+      expect(say(key, 1)).not.toContain('changes')
+      expect(say(key, 2)).toContain('2 changes')
+    }
+    expect(say('membersWillUpdate', 1)).toStartWith('member ')
+  })
+})

@@ -62,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lineage order keeps the birth orders you entered by hand. It fills in only the missing ones, and lists the people it needs you to number.
 - Sample family: loading it again works after a sample photo's image was replaced, and the sample photo comes back.
 - Family tree on phones: the years under a husband and his wife no longer run into each other.
+- Clearer wording: forms of address between two people with no specific term, "Save 1 change" on the generation order page, and "Deceased" on the mind map when the year is not known.
 
 ## [2.13.0] - 2026-12-28
 

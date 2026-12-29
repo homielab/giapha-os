@@ -373,7 +373,9 @@ export const messages = {
     kinshipDescCoWives: 'Cùng chồng: hai người vợ của {name}',
     kinshipDescCoHusbands: 'Cùng vợ: hai người chồng của {name}',
     kinshipDescCoSpouses: 'Cùng vợ/chồng: hai người cùng kết hôn với {name}',
-    kinshipNoTerm: 'Không có cách gọi riêng',
+    kinshipSentenceNoTerm: 'Giữa bạn và {other} không có cách gọi riêng.',
+    kinshipSentenceUnknown:
+      'Chưa xác định được cách xưng hô giữa bạn và {other}.',
     kinshipDescNone: 'Không tìm thấy quan hệ trong phạm vi dữ liệu',
     kinshipCommonAncestor: '(Tổ tiên chung: {name})',
     kinshipCommonAncestorFallback: 'Tổ tiên chung',
@@ -383,7 +385,6 @@ export const messages = {
     kinshipPathWifeOf: '{name} là vợ của {spouse}.',
     kinshipPathSpouseOf: '{name} là vợ/chồng của {spouse}.',
     kinshipPathChildOf: '{name} là con của {parent}.',
-    kinshipUnknownTerm: 'Chưa xác định',
     personNotUpdatedShort:
       'người này không còn tồn tại hoặc bạn không còn quyền sửa',
     csvZipInvalid:
@@ -538,11 +539,15 @@ export const messages = {
     lineagePreview: 'Xem trước thay đổi',
     updating: 'Đang cập nhật...',
     applyChangesCount: 'Lưu {count} thay đổi',
+    applyChangesCount_one: 'Lưu {count} thay đổi',
     lineageApplied: 'Đã lưu {count} thay đổi. Tải lại trang để xem kết quả.',
+    lineageApplied_one:
+      'Đã lưu {count} thay đổi. Tải lại trang để xem kết quả.',
     membersWillUpdate: 'thành viên sẽ được cập nhật',
+    membersWillUpdate_one: 'thành viên sẽ được cập nhật',
     total: 'tổng',
     name: 'Tên',
-    generationColumn: 'Thế hệ',
+    generationColumn: 'Đời',
     orderColumn: 'Thứ tự',
     inLawColumn: 'Dâu/Rể',
     status: 'Trạng thái',
@@ -870,7 +875,6 @@ export const messages = {
     icsRemindLabel: 'Nhắc trước',
     icsRemindNone: 'Không nhắc',
     icsRemindDays: '{days} ngày, lúc 8 giờ sáng',
-    lunarCalendar: 'Âm lịch',
     weekdaySunday: 'Chủ nhật',
     weekdayMonday: 'Thứ hai',
     weekdayTuesday: 'Thứ ba',
@@ -1979,7 +1983,9 @@ export const messages = {
     kinshipDescCoWives: 'Both are wives of {name}',
     kinshipDescCoHusbands: 'Both are husbands of {name}',
     kinshipDescCoSpouses: 'Both are married to {name}',
-    kinshipNoTerm: 'No specific term',
+    kinshipSentenceNoTerm: 'There is no specific term between you and {other}.',
+    kinshipSentenceUnknown:
+      'The form of address between you and {other} could not be worked out.',
     kinshipDescNone: 'No relationship found within the data',
     kinshipCommonAncestor: '(Common ancestor: {name})',
     kinshipCommonAncestorFallback: 'the common ancestor',
@@ -1989,7 +1995,6 @@ export const messages = {
     kinshipPathWifeOf: '{name} is the wife of {spouse}.',
     kinshipPathSpouseOf: '{name} is the spouse of {spouse}.',
     kinshipPathChildOf: '{name} is the child of {parent}.',
-    kinshipUnknownTerm: 'Undetermined',
     personNotUpdatedShort:
       'this person no longer exists or you may no longer edit them',
     csvZipInvalid:
@@ -2147,9 +2152,13 @@ export const messages = {
     lineagePreview: 'Preview changes',
     updating: 'Updating...',
     applyChangesCount: 'Save {count} changes',
+    applyChangesCount_one: 'Save {count} change',
     lineageApplied:
       'Saved {count} changes. Reload the page to see the results.',
+    lineageApplied_one:
+      'Saved {count} change. Reload the page to see the results.',
     membersWillUpdate: 'members will be updated',
+    membersWillUpdate_one: 'member will be updated',
     total: 'total',
     name: 'Name',
     generationColumn: 'Generation',
@@ -2481,7 +2490,6 @@ export const messages = {
     icsRemindLabel: 'Remind me',
     icsRemindNone: 'No reminder',
     icsRemindDays: '{days} day(s) before, 8 AM',
-    lunarCalendar: 'Lunar calendar',
     weekdaySunday: 'Sunday',
     weekdayMonday: 'Monday',
     weekdayTuesday: 'Tuesday',

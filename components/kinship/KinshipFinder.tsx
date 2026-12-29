@@ -168,11 +168,11 @@ export default function KinshipFinder({
 
       {/* The answer, right under the two choices */}
       <div className='border-t border-line pt-4'>
-        {personA && personB ? (
-          <KinshipResult personA={personA} personB={personB} result={result} />
-        ) : (
-          <p className='text-sm text-ink-muted'>{t('chooseTwoMembers')}</p>
-        )}
+        <KinshipResult
+          personA={personA ?? null}
+          personB={personB ?? null}
+          result={result}
+        />
       </div>
     </div>
   )
