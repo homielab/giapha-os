@@ -84,6 +84,7 @@ export function PersonOptionRow({
   const { t } = useI18n()
   return (
     <button
+      type='button'
       id={optionId}
       role='option'
       aria-selected={isSelected}
@@ -302,6 +303,7 @@ export function SelectorDropdown({
         className='custom-scrollbar flex-1 overflow-y-auto p-1'>
         {showAll && (
           <button
+            type='button'
             id={optionDomId(0)}
             role='option'
             aria-selected={selectedId === null}
