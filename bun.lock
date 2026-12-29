@@ -5,8 +5,8 @@
     "": {
       "name": "giapha-os",
       "dependencies": {
-        "@homielab/vietnam-ui-sans": "^1.0.1",
-        "@homielab/vui": "0.14.0",
+        "@homielab/vietnam-ui-sans": "^1.1.1",
+        "@homielab/vui": "0.15.0",
         "@supabase/ssr": "^0.12.7",
         "@supabase/supabase-js": "^2.121.0",
         "@tauri-apps/api": "^2.13.0",
@@ -121,9 +121,9 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
-    "@homielab/vietnam-ui-sans": ["@homielab/vietnam-ui-sans@1.0.1", "", {}, "sha512-GIRxSgVOIBN/WeNq3TQzjJlGe+/6gNeQNZJ10FytZ3Jmuw+YfRAquETfuqkhdBJRqoCUIwLOhRw5PByAJP7EKQ=="],
+    "@homielab/vietnam-ui-sans": ["@homielab/vietnam-ui-sans@1.1.1", "", {}, "sha512-mVwk/a/iOS4p3ovYMerkyBsT6pakaanAEq+Lk2Dx3nGki3BVPstyYYV8BPLhCg4e1xaKNfkdpE5wsOqKj6pBKg=="],
 
-    "@homielab/vui": ["@homielab/vui@0.14.0", "", {}, "sha512-v30Ff3BvklAbIG2XsmoHUdzxtWUdnFB67SjUGsX31EDpBXjaf/sGjY8k+3I62TB9VYEh7pUWQJBhjGZeFNp7bQ=="],
+    "@homielab/vui": ["@homielab/vui@0.15.0", "", {}, "sha512-NUg0rYWDTJRi7fS7Nm+8qowi+HL8aroM/zTFXR99TRMxKZAgV7wOTU1mlF2OkyIHfZkZmQDQVS28ydxG3GwCKA=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 

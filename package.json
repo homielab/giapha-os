@@ -18,8 +18,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@homielab/vietnam-ui-sans": "^1.0.1",
-    "@homielab/vui": "0.14.0",
+    "@homielab/vietnam-ui-sans": "^1.1.1",
+    "@homielab/vui": "0.15.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
     "@tauri-apps/api": "^2.13.0",
