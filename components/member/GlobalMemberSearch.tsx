@@ -3,7 +3,6 @@
 import { Button } from '@homielab/vui-react/button'
 import { SearchIcon } from '@homielab/vui-react/icons'
 import { Kbd } from '@homielab/vui-react/kbd'
-import { AnimatePresence } from 'framer-motion'
 import { useEffect, useSyncExternalStore } from 'react'
 
 import MemberSearchDialog from '@/components/member/MemberSearchDialog'
@@ -59,11 +58,10 @@ export default function GlobalMemberSearch() {
           {shortcut && <Kbd className='hidden lg:inline-block'>{shortcut}</Kbd>}
         </Button>
       </span>
-      <AnimatePresence>
-        {open && (
-          <MemberSearchDialog onClose={() => setMemberSearchOpen(false)} />
-        )}
-      </AnimatePresence>
+      <MemberSearchDialog
+        open={open}
+        onClose={() => setMemberSearchOpen(false)}
+      />
     </>
   )
 }

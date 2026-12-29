@@ -32,7 +32,7 @@ CI (`.github/workflows/test.yml`) runs these on every push to `main` and every p
 bun run lint          # eslint, no warnings allowed
 bun run format:check  # prettier; `bun run format` fixes it
 bun run typecheck     # tsc --noEmit
-bun run test          # bun test
+bun run test          # bun test --parallel (each file on its own)
 ```
 
 - CI also builds the Docker image without pushing it, which runs `bun run build` with placeholder Supabase values; run `bun run build` yourself if you touch `next.config.ts` or the `Dockerfile`.

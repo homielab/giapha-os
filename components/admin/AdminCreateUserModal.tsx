@@ -1,12 +1,18 @@
 'use client'
 
 import { Button } from '@homielab/vui-react/button'
-import { XIcon } from '@homielab/vui-react/icons'
+import {
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle
+} from '@homielab/vui-react/dialog'
 import { Input } from '@homielab/vui-react/input'
 import { Select } from '@homielab/vui-react/select'
-import { useId } from 'react'
+import { useRef, useState } from 'react'
 
-import { useModalA11y } from '@/hooks/useModalA11y'
+import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
+import { useDialogClose } from '@/hooks/useDialogClose'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface AdminCreateUserModalProps {
@@ -24,35 +30,29 @@ export default function AdminCreateUserModal({
   onSubmit
 }: AdminCreateUserModalProps) {
   const { t } = useI18n()
-  const titleId = useId()
-  const dialogRef = useModalA11y(onClose)
+  const formRef = useRef<HTMLFormElement>(null)
+  const nameRef = useRef<HTMLInputElement>(null)
+  const [askDiscard, setAskDiscard] = useState(false)
+  const requestClose = () => {
+    if (isCreating) return
+    const typed = new FormData(formRef.current ?? undefined)
+    if (typed.get('email') || typed.get('password')) setAskDiscard(true)
+    else onClose()
+  }
+  const onOpenChange = useDialogClose(true, requestClose)
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby={titleId}
-      className='items-center justify-center bg-scrim/60 p-4 transition-opacity duration-300 outline-none open:flex'>
-      <div className='vui-dialog w-full max-w-md'>
-        <h3 id={titleId} className='vui-dialog-title'>
-          {t('adminCreateTitle')}
-        </h3>
-        <Button
-          variant='quiet'
-          size='sm'
-          icon={<XIcon className='block size-4' />}
-          onClick={onClose}
-          aria-label={t('close')}
-          title={t('close')}
-          className='vui-dialog-close'
-        />
+    <Dialog open disablePointerDismissal onOpenChange={onOpenChange}>
+      <DialogContent initialFocus={nameRef} className='max-w-md'>
+        <DialogTitle>{t('adminCreateTitle')}</DialogTitle>
 
-        <form onSubmit={onSubmit} className='vui-dialog-body'>
+        <form ref={formRef} onSubmit={onSubmit} className='vui-dialog-body'>
           <div className='space-y-4'>
             <Input
               id='admin-create-email'
               label={t('usernameOrEmail')}
               hint={t('adminUsernameHint')}
               error={nameError ?? undefined}
-              data-autofocus
+              ref={nameRef}
               type='text'
               name='email'
               required
@@ -89,16 +89,25 @@ export default function AdminCreateUserModal({
             </Select>
           </div>
 
-          <div className='vui-dialog-actions'>
-            <Button variant='secondary' onClick={onClose}>
+          <DialogActions>
+            <Button
+              variant='secondary'
+              disabled={isCreating}
+              onClick={requestClose}>
               {t('adminCancel')}
             </Button>
             <Button type='submit' loading={isCreating}>
               {isCreating ? t('adminCreating') : t('adminCreateUser')}
             </Button>
-          </div>
+          </DialogActions>
         </form>
-      </div>
-    </dialog>
+        {askDiscard && (
+          <DiscardChangesDialog
+            onKeepEditing={() => setAskDiscard(false)}
+            onDiscard={onClose}
+          />
+        )}
+      </DialogContent>
+    </Dialog>
   )
 }

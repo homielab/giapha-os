@@ -1,33 +1,12 @@
 import { describe, expect, test } from 'bun:test'
-import type { ReactNode } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
 
-import UploadModal from '@/components/modal/UploadModal'
-import type { Connector } from '@/connectors'
 import type { GalleryItem } from '@/core/types'
-import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
-import { interpolate } from '@/lib/i18n/interpolate'
-import { messages } from '@/lib/i18n/messages'
-import { I18nContext } from '@/lib/i18n/useI18n'
+import { browserPage } from '@/utils/testing/browserPage'
 
+const page = browserPage()
 const noop = () => {}
-
-function render(node: ReactNode) {
-  const dict = messages.vi
-  return renderToStaticMarkup(
-    <ConnectorProvider connector={{ gateway: {}, procedures: {} } as Connector}>
-      <I18nContext.Provider
-        value={{
-          locale: 'vi',
-          messages: dict,
-          setLocale: noop,
-          t: (key, values) => interpolate(dict[key], values)
-        }}>
-        {node}
-      </I18nContext.Provider>
-    </ConnectorProvider>
-  )
-}
+const loadModal = async () =>
+  (await import('@/components/modal/UploadModal')).default
 
 const item: GalleryItem = {
   id: 'a1',
@@ -40,8 +19,9 @@ const item: GalleryItem = {
 }
 
 describe('UploadModal', () => {
-  test('editing fills the saved fields and shows the current photo', () => {
-    const html = render(
+  test('editing fills the saved fields and shows the current photo', async () => {
+    const UploadModal = await loadModal()
+    const html = await page.render(
       <UploadModal isOpen onClose={noop} onSuccess={noop} initialData={item} />
     )
     expect(html).toContain('value="Giỗ tổ 2024"')
@@ -50,8 +30,11 @@ describe('UploadModal', () => {
     expect(html).toContain('src="https://example.com/a.jpg"')
   })
 
-  test('adding starts blank with no photo', () => {
-    const html = render(<UploadModal isOpen onClose={noop} onSuccess={noop} />)
+  test('adding starts blank with no photo', async () => {
+    const UploadModal = await loadModal()
+    const html = await page.render(
+      <UploadModal isOpen onClose={noop} onSuccess={noop} />
+    )
     expect(html).not.toContain('Giỗ tổ 2024')
     expect(html).not.toContain('example.com')
   })

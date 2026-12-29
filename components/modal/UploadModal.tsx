@@ -1,12 +1,10 @@
 'use client'
 
 import { Alert } from '@homielab/vui-react/alert'
-import { Button } from '@homielab/vui-react/button'
 import { Checkbox } from '@homielab/vui-react/checkbox'
-import { XIcon } from '@homielab/vui-react/icons'
+import { Dialog, DialogContent, DialogTitle } from '@homielab/vui-react/dialog'
 import { Select } from '@homielab/vui-react/select'
-import { AnimatePresence, m } from 'framer-motion'
-import { useId, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 
 import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
 import UploadDropzone from '@/components/modal/UploadDropzone'
@@ -17,8 +15,8 @@ import { getGalleryStoragePath } from '@/core/gallery/galleryPath'
 import { sameIds } from '@/core/gallery/galleryTags'
 import { validateGallerySource } from '@/core/gallery/imageUpload'
 import type { GalleryItem, Person } from '@/core/types'
+import { useDialogClose } from '@/hooks/useDialogClose'
 import { useFilePreview } from '@/hooks/useFilePreview'
-import { useModalA11y } from '@/hooks/useModalA11y'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
@@ -247,141 +245,98 @@ export default function UploadModal({
     else handleClose()
   }
 
-  const titleId = useId()
-  const dialogRef = useModalA11y(requestClose)
+  const onOpenChange = useDialogClose(isOpen, requestClose)
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <m.dialog
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          ref={dialogRef}
-          aria-labelledby={titleId}
-          className='items-center justify-center p-4 outline-none open:flex sm:p-6'>
-          {/* Click-away backdrop */}
-          <button
-            type='button'
-            aria-label={t('close')}
-            disabled={isUploading}
-            className='absolute inset-0 cursor-pointer bg-scrim/60'
-            onClick={requestClose}
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+      <DialogContent className='flex max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-hidden p-0 sm:w-[calc(100%-3rem)]'>
+        {/* The title and the corner button stay while the form scrolls */}
+        <DialogTitle className='mb-0 px-4 pt-8 pb-3 sm:px-8'>
+          {initialData ? t('editImage') : t('addToGallery')}
+        </DialogTitle>
+        <div className='custom-scrollbar flex-1 overflow-y-auto px-4 pt-3 pb-8 sm:px-8'>
+          <form id='upload-form' onSubmit={handleSubmit} className='space-y-6'>
+            <UploadDropzone
+              preview={
+                preview ??
+                (showCurrent && initialData?.image_url
+                  ? initialData.image_url
+                  : null)
+              }
+              fileInputRef={fileInputRef}
+              onRemovePreview={() => {
+                setFile(null)
+                setShowCurrent(false)
+              }}
+              onFileChange={handleFileChange}
+              onDragOver={handleDragOver}
+              onDrop={handleDrop}
+            />
+
+            {error && (
+              <Alert tone='danger' live>
+                {error}
+              </Alert>
+            )}
+
+            <UploadFormFields
+              title={title}
+              eventDate={eventDate}
+              description={description}
+              onTitleChange={setTitle}
+              onEventDateChange={setEventDate}
+              onDescriptionChange={setDescription}
+            />
+
+            <UploadTagField
+              persons={persons}
+              selectedIds={personIds}
+              onChange={setPersonIds}
+            />
+
+            {halls.length === 1 && (
+              <Checkbox
+                label={t('hallPhotoCheckbox')}
+                checked={hallId !== null}
+                disabled={isUploading}
+                onChange={(e) =>
+                  setHallId(e.target.checked ? halls[0].id : null)
+                }
+                fieldClassName='gap-2.5 text-sm font-medium'
+              />
+            )}
+            {halls.length > 1 && (
+              <Select
+                label={t('hallPhotoOf')}
+                value={hallId ?? ''}
+                disabled={isUploading}
+                onChange={(e) => setHallId(e.target.value || null)}>
+                <option value=''>{t('hallPhotoOfNone')}</option>
+                {halls.map((hall) => (
+                  <option key={hall.id} value={hall.id}>
+                    {hall.name}
+                  </option>
+                ))}
+              </Select>
+            )}
+
+            <UploadModalActions
+              isUploading={isUploading}
+              canSubmit={
+                (Boolean(initialData) || Boolean(file)) && Boolean(title)
+              }
+              isEdit={Boolean(initialData)}
+              onClose={requestClose}
+            />
+          </form>
+        </div>
+        {askDiscard && (
+          <DiscardChangesDialog
+            onKeepEditing={() => setAskDiscard(false)}
+            onDiscard={handleClose}
           />
-
-          <m.div
-            layout
-            initial={{ scale: 0.96, opacity: 0, y: 15 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.96, opacity: 0, y: 15 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className='vui-dialog flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden p-0'>
-            <Button
-              variant='quiet'
-              size='sm'
-              icon={<XIcon className='block size-4' />}
-              onClick={requestClose}
-              disabled={isUploading}
-              className='vui-dialog-close z-20'
-              title={t('close')}
-              aria-label={t('close')}
-            />
-
-            {/* Title and close button stay while the form scrolls */}
-            <h2
-              id={titleId}
-              className='vui-dialog-title mb-0 px-4 pt-8 pb-3 sm:px-8'>
-              {initialData ? t('editImage') : t('addToGallery')}
-            </h2>
-            <div className='custom-scrollbar flex-1 overflow-y-auto px-4 pt-3 pb-8 sm:px-8'>
-              <form
-                id='upload-form'
-                onSubmit={handleSubmit}
-                className='space-y-6'>
-                <UploadDropzone
-                  preview={
-                    preview ??
-                    (showCurrent && initialData?.image_url
-                      ? initialData.image_url
-                      : null)
-                  }
-                  fileInputRef={fileInputRef}
-                  onRemovePreview={() => {
-                    setFile(null)
-                    setShowCurrent(false)
-                  }}
-                  onFileChange={handleFileChange}
-                  onDragOver={handleDragOver}
-                  onDrop={handleDrop}
-                />
-
-                {error && (
-                  <Alert tone='danger' live>
-                    {error}
-                  </Alert>
-                )}
-
-                <UploadFormFields
-                  title={title}
-                  eventDate={eventDate}
-                  description={description}
-                  onTitleChange={setTitle}
-                  onEventDateChange={setEventDate}
-                  onDescriptionChange={setDescription}
-                />
-
-                <UploadTagField
-                  persons={persons}
-                  selectedIds={personIds}
-                  onChange={setPersonIds}
-                />
-
-                {halls.length === 1 && (
-                  <Checkbox
-                    label={t('hallPhotoCheckbox')}
-                    checked={hallId !== null}
-                    disabled={isUploading}
-                    onChange={(e) =>
-                      setHallId(e.target.checked ? halls[0].id : null)
-                    }
-                    fieldClassName='gap-2.5 text-sm font-medium'
-                  />
-                )}
-                {halls.length > 1 && (
-                  <Select
-                    label={t('hallPhotoOf')}
-                    value={hallId ?? ''}
-                    disabled={isUploading}
-                    onChange={(e) => setHallId(e.target.value || null)}>
-                    <option value=''>{t('hallPhotoOfNone')}</option>
-                    {halls.map((hall) => (
-                      <option key={hall.id} value={hall.id}>
-                        {hall.name}
-                      </option>
-                    ))}
-                  </Select>
-                )}
-
-                <UploadModalActions
-                  isUploading={isUploading}
-                  canSubmit={
-                    (Boolean(initialData) || Boolean(file)) && Boolean(title)
-                  }
-                  isEdit={Boolean(initialData)}
-                  onClose={requestClose}
-                />
-              </form>
-            </div>
-          </m.div>
-          {askDiscard && (
-            <DiscardChangesDialog
-              onKeepEditing={() => setAskDiscard(false)}
-              onDiscard={handleClose}
-            />
-          )}
-        </m.dialog>
-      )}
-    </AnimatePresence>
+        )}
+      </DialogContent>
+    </Dialog>
   )
 }

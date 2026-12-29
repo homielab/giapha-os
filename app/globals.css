@@ -23,8 +23,9 @@
     --bottom-bar: calc(3.5rem + env(safe-area-inset-bottom, 0px));
   }
 }
-/* The top layer covers the bar */
-dialog,
+/* Dialogs and the top layer cover the bar */
+[role='dialog'],
+[role='alertdialog'],
 [popover],
 :fullscreen {
   --bottom-bar: 0px;
@@ -229,24 +230,25 @@ select {
   transition: none !important;
 }
 
-/* Modals are native <dialog>s opened with showModal() (hooks/useModalA11y.ts).
-   Each one is a full-viewport layer that paints its own scrim and panel. */
-@layer base {
-  dialog:modal {
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
+@layer components {
+  /* Vietnam UI dims the page once; a dialog over another one dims that one too */
+  .vui-dialog[data-nested] {
+    box-shadow: 0 0 0 100vmax
+      color-mix(in srgb, var(--vui-color-scrim) 55%, transparent);
+  }
+  /* Dialogs and popups raised above a full-screen part (hooks/useFullscreen.ts):
+     only a holder without a box, its fixed children place themselves */
+  [data-base-ui-portal][popover] {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
     background: transparent;
     color: inherit;
-    /* Scroll gestures in the dialog do not reach the page behind it */
-    overscroll-behavior: contain;
-  }
-  dialog::backdrop {
-    background: transparent;
-    /* A scroll container, so overscroll-behavior applies */
-    overflow: hidden;
-    overscroll-behavior: contain;
   }
 }
 

@@ -3,12 +3,19 @@
 import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
 import { Checkbox } from '@homielab/vui-react/checkbox'
+import {
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle
+} from '@homielab/vui-react/dialog'
 import { Input } from '@homielab/vui-react/input'
-import { useId, useState } from 'react'
+import { useState } from 'react'
 
 import { Field, PersonPick } from '@/components/hall/HallEditLists'
+import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
 import { MemberAvatarUrls } from '@/components/member/MemberAvatarUrl'
-import { useModalA11y } from '@/hooks/useModalA11y'
+import { useDialogClose } from '@/hooks/useDialogClose'
 import { useConnector, useData } from '@/lib/data/ConnectorProvider'
 import { galleryPickers } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -36,7 +43,6 @@ export default function HallMeritDialog({
   const { gateway } = useConnector()
   // The members the picker offers; the form works without them while they load.
   const { data: pickers } = useData(galleryPickers)
-  const titleId = useId()
   const [name, setName] = useState(entry?.name ?? '')
   const [personId, setPersonId] = useState(entry?.personId ?? null)
   const [anonymous, setAnonymous] = useState(entry?.anonymous ?? false)
@@ -46,10 +52,23 @@ export default function HallMeritDialog({
   const [note, setNote] = useState(entry?.note ?? '')
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [askDiscard, setAskDiscard] = useState(false)
+  const values = JSON.stringify([
+    name,
+    personId,
+    anonymous,
+    amount,
+    day,
+    purpose,
+    note
+  ])
+  const [savedValues] = useState(values)
   const requestClose = () => {
-    if (!isSaving) onClose()
+    if (isSaving) return
+    if (values !== savedValues) setAskDiscard(true)
+    else onClose()
   }
-  const dialogRef = useModalA11y(requestClose)
+  const onOpenChange = useDialogClose(true, requestClose)
 
   const message = (reason: MeritError) =>
     reason.code === 'tooLong'
@@ -92,101 +111,100 @@ export default function HallMeritDialog({
   }
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby={titleId}
-      className='items-center justify-center p-4 outline-none open:flex sm:p-6'>
-      <button
-        type='button'
-        aria-label={t('close')}
-        className='absolute inset-0 cursor-pointer bg-scrim/60'
-        onClick={requestClose}
-      />
-      <form
-        className='vui-dialog relative max-h-full w-full max-w-lg space-y-4 overflow-y-auto'
-        onSubmit={(e) => {
-          e.preventDefault()
-          void submit()
-        }}>
-        <h2 id={titleId} className='vui-dialog-title'>
-          {t(entry ? 'hallMeritEditTitle' : 'hallMeritAdd')}
-        </h2>
-        <Field
-          label={t('hallMeritName')}
-          value={name}
-          maxLength={MERIT_LIMITS.name}
-          onChange={setName}
-        />
-        {pickers && (
-          <MemberAvatarUrls members={pickers.persons} wholeList>
-            <PersonPick
-              persons={pickers.persons}
-              selectedId={personId}
-              onSelect={(person) => {
-                setPersonId(person?.id ?? null)
-                if (person && !name.trim()) setName(person.full_name)
-              }}
-            />
-          </MemberAvatarUrls>
-        )}
-        <Checkbox
-          label={
-            <span className='text-sm font-medium'>
-              {t('hallMeritAnonymousToggle')}
-            </span>
-          }
-          hint={t('hallMeritAnonymousHint')}
-          checked={anonymous}
-          onChange={(e) => setAnonymous(e.target.checked)}
-        />
-        <div className='grid gap-3 sm:grid-cols-2'>
+    <Dialog open onOpenChange={onOpenChange}>
+      <DialogContent closeLabel={null}>
+        <form
+          className='space-y-4'
+          onSubmit={(e) => {
+            e.preventDefault()
+            void submit()
+          }}>
+          <DialogTitle>
+            {t(entry ? 'hallMeritEditTitle' : 'hallMeritAdd')}
+          </DialogTitle>
           <Field
-            label={t('hallMeritAmount')}
-            value={amount}
-            inputMode='numeric'
-            required
-            hint={t('hallMeritAmountHint')}
-            onChange={setAmount}
+            label={t('hallMeritName')}
+            value={name}
+            maxLength={MERIT_LIMITS.name}
+            onChange={setName}
           />
-          <Input
-            label={t('hallMeritDay')}
-            type='date'
-            value={day}
-            required
-            onChange={(e) => setDay(e.target.value)}
+          {pickers && (
+            <MemberAvatarUrls members={pickers.persons} wholeList>
+              <PersonPick
+                persons={pickers.persons}
+                selectedId={personId}
+                onSelect={(person) => {
+                  setPersonId(person?.id ?? null)
+                  if (person && !name.trim()) setName(person.full_name)
+                }}
+              />
+            </MemberAvatarUrls>
+          )}
+          <Checkbox
+            label={
+              <span className='text-sm font-medium'>
+                {t('hallMeritAnonymousToggle')}
+              </span>
+            }
+            hint={t('hallMeritAnonymousHint')}
+            checked={anonymous}
+            onChange={(e) => setAnonymous(e.target.checked)}
           />
-        </div>
-        <Field
-          label={t('hallMeritPurpose')}
-          value={purpose}
-          maxLength={MERIT_LIMITS.purpose}
-          placeholder={t('hallMeritPurposePlaceholder')}
-          onChange={setPurpose}
-        />
-        <Field
-          label={t('hallMeritNote')}
-          value={note}
-          area
-          maxLength={MERIT_LIMITS.note}
-          onChange={setNote}
-        />
-        {error && (
-          <Alert tone='danger' live className='text-sm'>
-            {error}
-          </Alert>
+          <div className='grid gap-3 sm:grid-cols-2'>
+            <Field
+              label={t('hallMeritAmount')}
+              value={amount}
+              inputMode='numeric'
+              required
+              hint={t('hallMeritAmountHint')}
+              onChange={setAmount}
+            />
+            <Input
+              label={t('hallMeritDay')}
+              type='date'
+              value={day}
+              required
+              onChange={(e) => setDay(e.target.value)}
+            />
+          </div>
+          <Field
+            label={t('hallMeritPurpose')}
+            value={purpose}
+            maxLength={MERIT_LIMITS.purpose}
+            placeholder={t('hallMeritPurposePlaceholder')}
+            onChange={setPurpose}
+          />
+          <Field
+            label={t('hallMeritNote')}
+            value={note}
+            area
+            maxLength={MERIT_LIMITS.note}
+            onChange={setNote}
+          />
+          {error && (
+            <Alert tone='danger' live className='text-sm'>
+              {error}
+            </Alert>
+          )}
+          <DialogActions>
+            <Button
+              variant='secondary'
+              disabled={isSaving}
+              onClick={requestClose}>
+              {t('cancel')}
+            </Button>
+            <Button type='submit' loading={isSaving}>
+              {isSaving ? t('saving') : t('save')}
+            </Button>
+          </DialogActions>
+        </form>
+        {askDiscard && (
+          <DiscardChangesDialog
+            onKeepEditing={() => setAskDiscard(false)}
+            onDiscard={onClose}
+          />
         )}
-        <div className='vui-dialog-actions'>
-          <Button
-            variant='secondary'
-            disabled={isSaving}
-            onClick={requestClose}>
-            {t('cancel')}
-          </Button>
-          <Button type='submit' loading={isSaving}>
-            {isSaving ? t('saving') : t('save')}
-          </Button>
-        </div>
-      </form>
-    </dialog>
+      </DialogContent>
+    </Dialog>
   )
 }

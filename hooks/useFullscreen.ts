@@ -6,70 +6,72 @@ import {
 } from 'react'
 
 const noSubscribe = () => () => {}
-/** Whether one of the two ways below works in this browser. */
-const canShowFullscreen = () =>
-  document.fullscreenEnabled === true || 'showPopover' in HTMLElement.prototype
+const canCoverPage = () => 'showPopover' in HTMLElement.prototype
 
 /**
- * Shows an element on the whole screen. Where the browser has no full screen
- * for elements (iPhone, some app windows) the element covers the page instead,
- * as a manual popover: that puts it above everything without moving it, and
- * dialogs opened later still show on top. Esc leaves both. `isSupported` is
- * false where neither exists: show no button there.
+ * Shows an element on the whole screen: it covers the page as a manual popover, above
+ * everything without moving it, and the page goes full screen where the browser allows
+ * it (not on iPhone and in some app windows). The page, not the element: a browser lets
+ * nothing outside a full-screen element be used, dialogs included. Esc leaves both.
+ * `isSupported` is false where the browser has no popovers: show no button there.
  */
 export function useFullscreen(ref: React.RefObject<HTMLElement | null>) {
-  const [isNative, setIsNative] = useState(false)
-  const [isCover, setIsCover] = useState(false)
+  const [isFullscreen, setIsFullscreen] = useState(false)
   const isSupported = useSyncExternalStore(
     noSubscribe,
-    canShowFullscreen,
+    canCoverPage,
     () => true
   )
 
-  useEffect(() => {
-    const onChange = () =>
-      setIsNative(
-        ref.current !== null && document.fullscreenElement === ref.current
-      )
-    document.addEventListener('fullscreenchange', onChange)
-    return () => document.removeEventListener('fullscreenchange', onChange)
-  }, [ref])
-
   useLayoutEffect(() => {
     const el = ref.current
-    if (!isCover || !el) return
+    if (!isFullscreen || !el) return
     el.setAttribute('popover', 'manual')
     el.showPopover()
     return () => el.removeAttribute('popover')
-  }, [ref, isCover])
-
-  const isFullscreen = isNative || isCover
+  }, [ref, isFullscreen])
 
   useEffect(() => {
     if (!isFullscreen) return
+    const onChange = () => {
+      if (!document.fullscreenElement) setIsFullscreen(false)
+    }
     // On window, so an open menu or dialog handles its own Esc first. Most
     // browsers leave their full screen themselves, without a key event.
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || event.defaultPrevented) return
-      if (document.querySelector('dialog[open]')) return
-      setIsCover(false)
+      if (event.key === 'Escape' && !event.defaultPrevented)
+        setIsFullscreen(false)
+    }
+    // Popovers cover dialogs and popups, which are added at the end of <body>. Raise
+    // each one opened meanwhile. It stays raised until it is removed, also when the
+    // full screen ends first.
+    const observer = new MutationObserver((records) => {
+      for (const node of records.flatMap((record) => [...record.addedNodes])) {
+        if (!(node instanceof HTMLElement)) continue
+        if (!node.matches('[data-base-ui-portal]') || node.popover) continue
+        node.popover = 'manual'
+        node.showPopover()
+      }
+    })
+    document.addEventListener('fullscreenchange', onChange)
+    window.addEventListener('keydown', onKeyDown)
+    observer.observe(document.body, { childList: true })
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange)
+      window.removeEventListener('keydown', onKeyDown)
+      observer.disconnect()
       if (document.fullscreenElement) void document.exitFullscreen()
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
   }, [isFullscreen])
 
   const toggle = async () => {
-    const el = ref.current
-    if (!el) return
-    if (isCover) return setIsCover(false)
-    if (document.fullscreenElement === el) return document.exitFullscreen()
+    if (isFullscreen) return setIsFullscreen(false)
     try {
-      if (!el.requestFullscreen) throw new Error('not supported')
-      await el.requestFullscreen()
+      await document.documentElement.requestFullscreen()
     } catch {
-      if ('showPopover' in el) setIsCover(true)
+      // Not supported or refused: covering the page is enough
     }
+    setIsFullscreen(true)
   }
 
   return { isFullscreen, isSupported, toggle }

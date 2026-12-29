@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@homielab/vui-react/button'
+import { Dialog, DialogContent } from '@homielab/vui-react/dialog'
 import {
   ArrowLeftIcon,
   ExternalLinkIcon,
@@ -8,7 +9,6 @@ import {
   XIcon
 } from '@homielab/vui-react/icons'
 import { buttonProps } from '@homielab/vui-react/vui'
-import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 import {
   ReactNode,
@@ -30,7 +30,7 @@ import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
 import { useMemberListView } from '@/context/useMemberListView'
 import { withPrivateDetails } from '@/core/members/privateDetails'
 import { Person } from '@/core/types'
-import { useModalA11y } from '@/hooks/useModalA11y'
+import { useDialogClose } from '@/hooks/useDialogClose'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { personsRepository, privateDetailsRepository } from '@/repositories'
@@ -218,8 +218,8 @@ export default function MemberDetailModal() {
     setIsEditing(false)
   }, [setMemberModalId, setShowCreateMember])
 
-  // Escape closes the detail view, not a form being edited (see the helper)
-  const dialogRef = useModalA11y(() => {
+  // Esc and a press outside close the detail view, not a form being edited
+  const onOpenChange = useDialogClose(isOpen, () => {
     if (shouldCloseMemberModalOnEscape({ isEditing, showCreateMember })) {
       closeModal()
     }
@@ -335,69 +335,40 @@ export default function MemberDetailModal() {
     : undefined
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <m.dialog
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.15, ease: 'easeOut' }}
-          ref={dialogRef}
-          aria-label={dialogLabel}
-          className='items-center justify-center outline-none open:flex sm:p-6'>
-          {/* Backdrop scrim, also behind a form being edited */}
-          <div className='absolute inset-0 bg-scrim/60' aria-hidden='true' />
-          {/* Click-away backdrop (disabled while editing/creating to avoid accidental close) */}
-          {!isEditing && !showCreateMember && (
-            <button
-              type='button'
-              aria-label={t('close')}
-              className='absolute inset-0 cursor-pointer bg-transparent'
-              onClick={closeModal}
-            />
-          )}
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+      {/* The height is fixed (90% of the screen, all of a phone's) so the box does
+          not grow as the member, then the family and descendants, load: the
+          content scrolls inside instead. */}
+      <DialogContent
+        closeLabel={null}
+        aria-label={dialogLabel}
+        className='flex h-full max-h-none w-full max-w-4xl flex-col overflow-hidden rounded-none border-0 p-0 before:hidden sm:h-[90dvh] sm:w-[calc(100%-3rem)] sm:rounded-lg'>
+        <ModalHeaderActions
+          isEditing={isEditing}
+          canEdit={canEdit}
+          person={shownPerson}
+          onBack={() => setIsEditing(false)}
+          onStartEdit={() => setIsEditing(true)}
+          onClose={closeModal}
+        />
 
-          {/* Modal Content */}
-          {/* One short open/close: opacity and a 2% scale, both on the
-              compositor. No layout animation: the dialog grows when the
-              member loads and must not stretch while doing so. The height is
-              fixed (90% of the screen) so the dialog does not grow as the
-              member, then the family and descendants, load: the content
-              scrolls inside instead. */}
-          <m.div
-            initial={{ scale: 0.98, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.98, opacity: 0 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='relative flex h-full w-full max-w-4xl flex-col overflow-hidden bg-raised shadow-md [--vui-focus-gap:var(--vui-color-bg-raised)] sm:h-[90dvh] sm:rounded-lg'>
-            <ModalHeaderActions
-              isEditing={isEditing}
-              canEdit={canEdit}
-              person={shownPerson}
-              onBack={() => setIsEditing(false)}
-              onStartEdit={() => setIsEditing(true)}
-              onClose={closeModal}
-            />
-
-            <ModalBody
-              loading={loading}
-              error={error}
-              isEditing={isEditing}
-              showCreateMember={showCreateMember}
-              person={shownPerson}
-              privateData={privateData}
-              privateLoaded={privateLoaded}
-              formInitialData={formInitialData}
-              isAdmin={isAdmin}
-              canEdit={canEdit}
-              onClose={closeModal}
-              onEditSuccess={handleEditSuccess}
-              onCreateSuccess={handleCreateSuccess}
-              onEditCancel={() => setIsEditing(false)}
-            />
-          </m.div>
-        </m.dialog>
-      )}
-    </AnimatePresence>
+        <ModalBody
+          loading={loading}
+          error={error}
+          isEditing={isEditing}
+          showCreateMember={showCreateMember}
+          person={shownPerson}
+          privateData={privateData}
+          privateLoaded={privateLoaded}
+          formInitialData={formInitialData}
+          isAdmin={isAdmin}
+          canEdit={canEdit}
+          onClose={closeModal}
+          onEditSuccess={handleEditSuccess}
+          onCreateSuccess={handleCreateSuccess}
+          onEditCancel={() => setIsEditing(false)}
+        />
+      </DialogContent>
+    </Dialog>
   )
 }

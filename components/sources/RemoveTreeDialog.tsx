@@ -3,13 +3,20 @@
 import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
 import {
+  AlertDialog,
+  AlertDialogActions,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle
+} from '@homielab/vui-react/dialog'
+import {
   DownloadIcon,
   Trash2Icon,
   TriangleAlertIcon
 } from '@homielab/vui-react/icons'
-import { useId, useState } from 'react'
+import { useRef, useState } from 'react'
 
-import { useModalA11y } from '@/hooks/useModalA11y'
+import { useDialogClose } from '@/hooks/useDialogClose'
 import { openSource } from '@/lib/app/source'
 import { removeTree, type Tree } from '@/lib/app/trees'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -36,13 +43,13 @@ export default function RemoveTreeDialog({
   onRemoved: () => void
 }) {
   const { t } = useI18n()
-  const titleId = useId()
+  const cancelRef = useRef<HTMLButtonElement>(null)
   const [busy, setBusy] = useState<'backup' | 'remove' | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
   const close = () => {
     if (!busy) onClose()
   }
-  const dialogRef = useModalA11y(close)
+  const onOpenChange = useDialogClose(true, close)
 
   const backUp = async () => {
     setBusy('backup')
@@ -88,26 +95,19 @@ export default function RemoveTreeDialog({
   }
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby={titleId}
-      className='items-center justify-center p-4 outline-none open:flex'>
-      <div
-        className='absolute inset-0 cursor-pointer bg-scrim/60'
-        onClick={close}
-      />
-      <div className='vui-dialog relative z-10 w-full max-w-md'>
+    <AlertDialog open onOpenChange={onOpenChange}>
+      <AlertDialogContent initialFocus={cancelRef} className='max-w-md'>
         <div className='flex items-start gap-4'>
           <div className='mt-1 shrink-0 rounded-full bg-danger-soft p-3 text-danger'>
             <TriangleAlertIcon className='block size-6' aria-hidden='true' />
           </div>
           <div className='min-w-0'>
-            <h2 id={titleId} className='vui-dialog-title break-words'>
+            <AlertDialogTitle className='break-words'>
               {t('treeRemoveTitle', { name })}
-            </h2>
-            <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
+            </AlertDialogTitle>
+            <AlertDialogDescription className='mt-2 text-sm leading-relaxed'>
               {t('treeRemoveText')}
-            </p>
+            </AlertDialogDescription>
             <Button
               variant='secondary'
               icon={<DownloadIcon className='block size-4' />}
@@ -124,12 +124,12 @@ export default function RemoveTreeDialog({
             )}
           </div>
         </div>
-        <div className='vui-dialog-actions'>
+        <AlertDialogActions>
           <Button
+            ref={cancelRef}
             variant='quiet'
             onClick={close}
-            disabled={busy !== null}
-            data-autofocus>
+            disabled={busy !== null}>
             {t('cancel')}
           </Button>
           <Button
@@ -140,8 +140,8 @@ export default function RemoveTreeDialog({
             disabled={busy === 'backup'}>
             {busy === 'remove' ? t('processing') : t('treeRemoveConfirm')}
           </Button>
-        </div>
-      </div>
-    </dialog>
+        </AlertDialogActions>
+      </AlertDialogContent>
+    </AlertDialog>
   )
 }

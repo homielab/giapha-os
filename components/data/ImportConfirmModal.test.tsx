@@ -1,50 +1,43 @@
 import { describe, expect, test } from 'bun:test'
-import { renderToStaticMarkup } from 'react-dom/server'
 
-import ImportConfirmModal from '@/components/data/ImportConfirmModal'
 import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
-import { I18nContext } from '@/lib/i18n/useI18n'
 import type { ImportMode } from '@/utils/appendImport'
 import {
   onDuplicateScanRequest,
   requestDuplicateScan
 } from '@/utils/duplicateScanTrigger'
+import { browserPage } from '@/utils/testing/browserPage'
 
+const page = browserPage()
 const noop = () => {}
 const dict = messages.vi
 
-function render(mode?: ImportMode) {
-  return renderToStaticMarkup(
-    <I18nContext.Provider
-      value={{
-        locale: 'vi',
-        messages: dict,
-        setLocale: noop,
-        t: (key, values) => interpolate(dict[key], values)
-      }}>
-      <ImportConfirmModal
-        fileName='nhanh.ged'
-        summary={{ persons: 3, relationships: 2, events: 0, exportedAt: null }}
-        mode={mode}
-        onModeChange={noop}
-        locale='vi'
-        isImporting={false}
-        isDownloading={false}
-        downloadError={null}
-        onDownloadBackup={noop}
-        onCancel={noop}
-        onConfirm={noop}
-      />
-    </I18nContext.Provider>
+async function render(mode?: ImportMode) {
+  const { default: ImportConfirmModal } =
+    await import('@/components/data/ImportConfirmModal')
+  return page.render(
+    <ImportConfirmModal
+      fileName='nhanh.ged'
+      summary={{ persons: 3, relationships: 2, events: 0, exportedAt: null }}
+      mode={mode}
+      onModeChange={noop}
+      locale='vi'
+      isImporting={false}
+      isDownloading={false}
+      downloadError={null}
+      onDownloadBackup={noop}
+      onCancel={noop}
+      onConfirm={noop}
+    />
   )
 }
 
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ')
 
 describe('import confirmation modes', () => {
-  test('replace stays the default, with the old warnings', () => {
-    const html = text(render())
+  test('replace stays the default, with the old warnings', async () => {
+    const html = text(await render())
     expect(html).toContain(dict.restoreConfirmTitle)
     expect(html).toContain(dict.restoreIrreversible)
     expect(html).toContain(dict.restoreContinue)
@@ -53,8 +46,8 @@ describe('import confirmation modes', () => {
     expect(html).not.toContain(dict.appendNotes)
   })
 
-  test('append previews what is added and that photos are not', () => {
-    const html = text(render('append'))
+  test('append previews what is added and that photos are not', async () => {
+    const html = text(await render('append'))
     expect(html).toContain(dict.appendConfirmTitle)
     expect(html).toContain(
       interpolate(dict.appendFileContains, {
@@ -63,7 +56,7 @@ describe('import confirmation modes', () => {
         events: 0
       })
     )
-    expect(html).toContain(dict.appendNotes.replaceAll('"', '&quot;'))
+    expect(html).toContain(dict.appendNotes)
     expect(html).toContain(dict.appendConfirm)
     expect(html).not.toContain(dict.restoreIrreversible)
   })

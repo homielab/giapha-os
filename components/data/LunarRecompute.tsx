@@ -2,9 +2,15 @@
 
 import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
+import {
+  AlertDialog,
+  AlertDialogActions,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle
+} from '@homielab/vui-react/dialog'
 import { CalendarSyncIcon, TriangleAlertIcon } from '@homielab/vui-react/icons'
-import { AnimatePresence, m } from 'framer-motion'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { DataRow } from '@/components/data/DataTool'
 import ImportStatusMessage from '@/components/data/ImportStatusMessage'
@@ -13,7 +19,7 @@ import {
   parseRecomputeIds,
   type LunarRecomputeRow
 } from '@/core/lunar/lunarRecompute'
-import { useModalA11y } from '@/hooks/useModalA11y'
+import { useDialogClose } from '@/hooks/useDialogClose'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { applyLunarRecompute, listLunarMismatches } from '@/services/members'
@@ -32,7 +38,8 @@ export default function LunarRecompute() {
   const [status, setStatus] = useState<Status | null>(null)
 
   // Esc closes the confirmation unless the changes are being written.
-  const dialogRef = useModalA11y(() => {
+  const cancelRef = useRef<HTMLButtonElement>(null)
+  const onOpenChange = useDialogClose(showConfirm, () => {
     if (!isApplying) setShowConfirm(false)
   })
 
@@ -146,63 +153,40 @@ export default function LunarRecompute() {
         </div>
       )}
 
-      <AnimatePresence>
-        {showConfirm && (
-          <dialog
-            ref={dialogRef}
-            aria-labelledby='lunar-recompute-confirm-title'
-            className='items-center justify-center p-4 outline-none open:flex'>
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className='absolute inset-0 cursor-pointer bg-scrim/60'
-              onClick={() => !isApplying && setShowConfirm(false)}
-            />
-            <m.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className='vui-dialog z-10 w-full max-w-md'>
-              <div className='mb-5 flex items-start gap-4'>
-                <div className='mt-1 shrink-0 rounded-full bg-accent-soft p-3 text-accent'>
-                  <TriangleAlertIcon
-                    className='block size-6'
-                    aria-hidden='true'
-                  />
-                </div>
-                <div>
-                  <h3
-                    id='lunar-recompute-confirm-title'
-                    className='vui-dialog-title'>
-                    {t('lunarRecomputeConfirmTitle')}
-                  </h3>
-                  <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
-                    {t('lunarRecomputeConfirmText', { count: selected.size })}
-                  </p>
-                  <p className='mt-2 text-sm font-medium text-accent'>
-                    {t('lunarRecomputeBackupHint')}
-                  </p>
-                </div>
-              </div>
-              <div className='vui-dialog-actions'>
-                <Button
-                  variant='secondary'
-                  onClick={() => setShowConfirm(false)}
-                  disabled={isApplying}
-                  data-autofocus>
-                  {t('cancel')}
-                </Button>
-                <Button onClick={handleApply} loading={isApplying}>
-                  {isApplying
-                    ? t('lunarRecomputeApplying')
-                    : t('lunarRecomputeConfirmContinue')}
-                </Button>
-              </div>
-            </m.div>
-          </dialog>
-        )}
-      </AnimatePresence>
+      <AlertDialog open={showConfirm} onOpenChange={onOpenChange}>
+        <AlertDialogContent initialFocus={cancelRef} className='max-w-md'>
+          <div className='mb-5 flex items-start gap-4'>
+            <div className='mt-1 shrink-0 rounded-full bg-accent-soft p-3 text-accent'>
+              <TriangleAlertIcon className='block size-6' aria-hidden='true' />
+            </div>
+            <div>
+              <AlertDialogTitle>
+                {t('lunarRecomputeConfirmTitle')}
+              </AlertDialogTitle>
+              <AlertDialogDescription className='mt-2 text-sm leading-relaxed'>
+                {t('lunarRecomputeConfirmText', { count: selected.size })}
+              </AlertDialogDescription>
+              <p className='mt-2 text-sm font-medium text-accent'>
+                {t('lunarRecomputeBackupHint')}
+              </p>
+            </div>
+          </div>
+          <AlertDialogActions>
+            <Button
+              ref={cancelRef}
+              variant='secondary'
+              onClick={() => setShowConfirm(false)}
+              disabled={isApplying}>
+              {t('cancel')}
+            </Button>
+            <Button onClick={handleApply} loading={isApplying}>
+              {isApplying
+                ? t('lunarRecomputeApplying')
+                : t('lunarRecomputeConfirmContinue')}
+            </Button>
+          </AlertDialogActions>
+        </AlertDialogContent>
+      </AlertDialog>
     </DataRow>
   )
 }

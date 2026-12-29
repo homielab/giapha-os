@@ -2,11 +2,18 @@
 
 import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
+import {
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle
+} from '@homielab/vui-react/dialog'
 import { Input } from '@homielab/vui-react/input'
 import { Textarea } from '@homielab/vui-react/textarea'
-import { useId, useState } from 'react'
+import { useRef, useState } from 'react'
 
-import { useModalA11y } from '@/hooks/useModalA11y'
+import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
+import { useDialogClose } from '@/hooks/useDialogClose'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -35,15 +42,18 @@ export default function HallOfferDialog({
   const { t } = useI18n()
   const { gateway } = useConnector()
   const { session } = useAppConfig()
-  const titleId = useId()
+  const nameRef = useRef<HTMLInputElement>(null)
   const [name, setName] = useState(defaultName)
   const [prayer, setPrayer] = useState('')
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [askDiscard, setAskDiscard] = useState(false)
   const requestClose = () => {
-    if (!isSaving) onClose()
+    if (isSaving) return
+    if (prayer.trim() || name !== defaultName) setAskDiscard(true)
+    else onClose()
   }
-  const dialogRef = useModalA11y(requestClose)
+  const onOpenChange = useDialogClose(true, requestClose)
 
   const submit = async () => {
     if (!name.trim()) {
@@ -82,61 +92,61 @@ export default function HallOfferDialog({
   }
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby={titleId}
-      className='items-center justify-center p-4 outline-none open:flex sm:p-6'>
-      <button
-        type='button'
-        aria-label={t('close')}
-        className='absolute inset-0 cursor-pointer bg-scrim/60'
-        onClick={requestClose}
-      />
-      <form
-        className='vui-dialog relative w-full max-w-md space-y-4'
-        onSubmit={(e) => {
-          e.preventDefault()
-          void submit()
-        }}>
-        <h2 id={titleId} className='vui-dialog-title'>
-          {t('hallOfferDialogTitle')}
-        </h2>
-        <Input
-          label={t('hallOfferName')}
-          hint={t('hallOfferNameHint')}
-          data-autofocus
-          value={name}
-          maxLength={MAX_OFFERED_BY}
-          autoComplete='name'
-          disabled={isSaving}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <Textarea
-          label={t('hallOfferPrayer')}
-          hint={t('hallOfferPrayerHint')}
-          rows={4}
-          value={prayer}
-          maxLength={MAX_PRAYER}
-          disabled={isSaving}
-          onChange={(e) => setPrayer(e.target.value)}
-        />
-        {error && (
-          <Alert tone='danger' live className='text-sm'>
-            {error}
-          </Alert>
-        )}
-        <div className='vui-dialog-actions'>
-          <Button
-            variant='secondary'
+    <Dialog open onOpenChange={onOpenChange}>
+      <DialogContent
+        closeLabel={null}
+        initialFocus={nameRef}
+        className='max-w-md'>
+        <form
+          className='space-y-4'
+          onSubmit={(e) => {
+            e.preventDefault()
+            void submit()
+          }}>
+          <DialogTitle>{t('hallOfferDialogTitle')}</DialogTitle>
+          <Input
+            label={t('hallOfferName')}
+            hint={t('hallOfferNameHint')}
+            ref={nameRef}
+            value={name}
+            maxLength={MAX_OFFERED_BY}
+            autoComplete='name'
             disabled={isSaving}
-            onClick={requestClose}>
-            {t('cancel')}
-          </Button>
-          <Button type='submit' loading={isSaving}>
-            {t('hallOffer')}
-          </Button>
-        </div>
-      </form>
-    </dialog>
+            onChange={(e) => setName(e.target.value)}
+          />
+          <Textarea
+            label={t('hallOfferPrayer')}
+            hint={t('hallOfferPrayerHint')}
+            rows={4}
+            value={prayer}
+            maxLength={MAX_PRAYER}
+            disabled={isSaving}
+            onChange={(e) => setPrayer(e.target.value)}
+          />
+          {error && (
+            <Alert tone='danger' live className='text-sm'>
+              {error}
+            </Alert>
+          )}
+          <DialogActions>
+            <Button
+              variant='secondary'
+              disabled={isSaving}
+              onClick={requestClose}>
+              {t('cancel')}
+            </Button>
+            <Button type='submit' loading={isSaving}>
+              {t('hallOffer')}
+            </Button>
+          </DialogActions>
+        </form>
+        {askDiscard && (
+          <DiscardChangesDialog
+            onKeepEditing={() => setAskDiscard(false)}
+            onDiscard={onClose}
+          />
+        )}
+      </DialogContent>
+    </Dialog>
   )
 }
