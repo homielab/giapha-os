@@ -1,7 +1,6 @@
 'use client'
 
-import { ShieldCheck } from 'lucide-react'
-
+import { ShieldCheckIcon } from '@/components/ui/icons'
 import { Table } from '@/components/ui/table'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -81,7 +80,7 @@ export default function SourceComparison({
 
       <section className='vui-card space-y-3 p-5 sm:p-6'>
         <h2 className='flex items-center gap-2 font-display text-lg font-semibold text-ink'>
-          <ShieldCheck className='size-5 text-success' aria-hidden='true' />
+          <ShieldCheckIcon className='size-5 text-success' aria-hidden='true' />
           {t('promiseTitle')}
         </h2>
         <ul className='list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink'>

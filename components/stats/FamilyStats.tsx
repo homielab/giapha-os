@@ -1,11 +1,11 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { Crown, Moon, Star } from 'lucide-react'
 
 import LifespanCard from '@/components/stats/LifespanCard'
 import StatComparisons from '@/components/stats/StatComparisons'
 import StatKeyNumbers from '@/components/stats/StatKeyNumbers'
+import { CrownIcon, MoonIcon, StarIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import type { FamilyStatsResult } from '@/utils/familyStats'
 
@@ -68,7 +68,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
           transition={{ duration: 0.4, delay: 0.5 }}
           className='vui-card p-8'>
           <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-            <Crown className='size-4 text-ink-muted' aria-hidden='true' />
+            <CrownIcon className='size-4 text-ink-muted' aria-hidden='true' />
             {t('generationDistribution')}
           </h2>
           <div className='space-y-3'>
@@ -100,7 +100,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
             transition={{ duration: 0.4, delay: 0.8 }}
             className='vui-card p-8'>
             <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-              <Star className='size-4 text-ink-muted' aria-hidden='true' />
+              <StarIcon className='size-4 text-ink-muted' aria-hidden='true' />
               {t('zodiacSigns')}
             </h2>
             <div className='space-y-3'>
@@ -145,7 +145,7 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
             transition={{ duration: 0.4, delay: 0.95 }}
             className='vui-card p-8'>
             <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-              <Moon className='size-4 text-ink-muted' aria-hidden='true' />
+              <MoonIcon className='size-4 text-ink-muted' aria-hidden='true' />
               {t('chineseZodiac')}
             </h2>
             <div className='space-y-3'>

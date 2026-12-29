@@ -1,10 +1,10 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { ChevronDown, Info } from 'lucide-react'
 import { useState } from 'react'
 
 import { itemVariants } from '@/components/member/detail/memberDetailShared'
+import { ChevronDownIcon, InfoIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function MemberNotesSection({ note }: { note: string }) {
@@ -15,7 +15,7 @@ export default function MemberNotesSection({ note }: { note: string }) {
   return (
     <m.section variants={itemVariants}>
       <h2 className='mb-4 flex items-center gap-2 text-base font-semibold text-ink sm:text-lg'>
-        <Info className='size-5 text-ink-muted' aria-hidden='true' />
+        <InfoIcon className='size-5 text-ink-muted' aria-hidden='true' />
         {t('notes')}
       </h2>
       <div className='vui-card p-5 sm:p-6'>
@@ -43,7 +43,7 @@ export default function MemberNotesSection({ note }: { note: string }) {
                 <m.div
                   animate={{ rotate: isNoteExpanded ? 180 : 0 }}
                   transition={{ duration: 0.3 }}>
-                  <ChevronDown className='size-3.5' aria-hidden='true' />
+                  <ChevronDownIcon className='size-3.5' aria-hidden='true' />
                 </m.div>
               </button>
             )}

@@ -1,10 +1,10 @@
 'use client'
 
-import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 
 import MemberAccessDenied from '@/components/member/MemberAccessDenied'
 import MemberForm from '@/components/member/MemberForm'
+import { ArrowLeftIcon } from '@/components/ui/icons'
 import { buttonProps } from '@/components/ui/vui'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -27,7 +27,7 @@ export default function NewMemberView() {
             className='vui-btn -ml-2'
             title={t('backToMembers')}
             aria-label={t('backToMembers')}>
-            <ArrowLeft className='size-5' aria-hidden='true' />
+            <ArrowLeftIcon className='size-5' aria-hidden='true' />
           </Link>
           <h1 className='font-display text-title font-semibold text-ink'>
             {t('newMember')}

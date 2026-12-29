@@ -1,8 +1,8 @@
 'use client'
 
-import { AlertTriangle } from 'lucide-react'
 import { useId } from 'react'
 
+import { TriangleAlertIcon } from '@/components/ui/icons'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -33,7 +33,7 @@ export default function DiscardChangesDialog({
       <div className='vui-dialog z-10 w-full max-w-md'>
         <div className='flex items-start gap-4'>
           <div className='mt-1 shrink-0 rounded-full bg-accent-soft p-3 text-accent'>
-            <AlertTriangle className='size-6' aria-hidden='true' />
+            <TriangleAlertIcon className='size-6' aria-hidden='true' />
           </div>
           <div>
             <h3 id={titleId} className='vui-dialog-title'>

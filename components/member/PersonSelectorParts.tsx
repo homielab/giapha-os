@@ -1,18 +1,18 @@
 'use client'
 
 import { m } from 'framer-motion'
-import {
-  Check,
-  ChevronDown,
-  Database,
-  Search,
-  type LucideIcon
-} from 'lucide-react'
 import Image from 'next/image'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import DefaultAvatar from '@/components/member/DefaultAvatar'
 import { FemaleIcon, MaleIcon } from '@/components/member/GenderIcons'
+import type { IconComponent } from '@/components/ui/icon'
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  DatabaseIcon,
+  SearchIcon
+} from '@/components/ui/icons'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -116,7 +116,10 @@ export function PersonOptionRow({
       </div>
 
       {isSelected && (
-        <Check className='size-4 shrink-0 text-primary' aria-hidden='true' />
+        <CheckIcon
+          className='size-4 shrink-0 text-primary'
+          aria-hidden='true'
+        />
       )}
     </button>
   )
@@ -128,7 +131,7 @@ export function SelectorTrigger({
   showAllOption,
   resolvedLabel,
   resolvedAllOptionLabel,
-  allOptionIcon: AllIcon = Database,
+  allOptionIcon: AllIcon = DatabaseIcon,
   resolvedPlaceholder,
   label,
   isOpen,
@@ -141,7 +144,7 @@ export function SelectorTrigger({
   showAllOption: boolean
   resolvedLabel: string
   resolvedAllOptionLabel: string
-  allOptionIcon?: LucideIcon
+  allOptionIcon?: IconComponent
   resolvedPlaceholder: string
   label?: string
   isOpen: boolean
@@ -198,7 +201,7 @@ export function SelectorTrigger({
       <m.div
         animate={{ rotate: isOpen ? 180 : 0 }}
         transition={{ duration: 0.3, ease: 'easeInOut' }}>
-        <ChevronDown
+        <ChevronDownIcon
           aria-hidden='true'
           className={`size-4 shrink-0 transition-colors ${isOpen ? 'text-primary' : 'text-ink-muted'}`}
         />
@@ -212,7 +215,7 @@ export function SelectorDropdown({
   searchTerm,
   onSearchTermChange,
   resolvedAllOptionLabel,
-  allOptionIcon: AllIcon = Database,
+  allOptionIcon: AllIcon = DatabaseIcon,
   selectedId,
   onSelect,
   onClose,
@@ -223,7 +226,7 @@ export function SelectorDropdown({
   searchTerm: string
   onSearchTermChange: (value: string) => void
   resolvedAllOptionLabel: string
-  allOptionIcon?: LucideIcon
+  allOptionIcon?: IconComponent
   selectedId?: string | null
   onSelect: (personId: string | null) => void
   onClose: () => void
@@ -264,7 +267,7 @@ export function SelectorDropdown({
       className='vui-menu absolute z-50 mt-2 flex max-h-80 w-full flex-col overflow-hidden p-0'>
       <div className='sticky top-0 z-10 border-b border-line bg-raised p-2'>
         <div className='relative'>
-          <Search
+          <SearchIcon
             className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted'
             aria-hidden='true'
           />
@@ -317,7 +320,7 @@ export function SelectorDropdown({
               <p className='truncate font-medium'>{resolvedAllOptionLabel}</p>
             </div>
             {selectedId === null && (
-              <Check
+              <CheckIcon
                 className='size-4 shrink-0 text-primary'
                 aria-hidden='true'
               />
@@ -342,7 +345,10 @@ export function SelectorDropdown({
         ) : (
           <div className='flex flex-col items-center justify-center gap-2 px-4 py-8 text-center'>
             <div className='mb-1 flex size-10 items-center justify-center rounded-full bg-fill'>
-              <Search className='size-5 text-line-strong' aria-hidden='true' />
+              <SearchIcon
+                className='size-5 text-line-strong'
+                aria-hidden='true'
+              />
             </div>
             <div className='text-sm font-medium text-ink-muted'>
               {t('noSearchResults')}

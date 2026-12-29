@@ -1,10 +1,10 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { GitMerge } from 'lucide-react'
 import Link from 'next/link'
 
 import { PersonNode } from '@/components/kinship/kinshipTypes'
+import { GitMergeIcon } from '@/components/ui/icons'
 import type {
   KinshipDescription,
   KinshipPathStep
@@ -103,7 +103,7 @@ export default function KinshipResult({
                 transition={{ delay: 0.25 }}
                 className='rounded-lg bg-fill px-4 py-4 sm:px-6 sm:py-5'>
                 <div className='mb-4 flex items-center gap-2'>
-                  <GitMerge
+                  <GitMergeIcon
                     className='size-4 text-ink-muted'
                     aria-hidden='true'
                   />

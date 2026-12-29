@@ -1,7 +1,6 @@
 'use client'
 
-import { Image as ImageIcon, Trash2 } from 'lucide-react'
-
+import { ImageIcon, Trash2Icon } from '@/components/ui/icons'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { IMAGE_ACCEPT, readImageType } from '@/core/gallery/imageUpload'
 import { Gender } from '@/core/types'
@@ -114,7 +113,7 @@ export default function MemberAvatarField({
                 onClick={onRemove}
                 className='vui-btn'
                 data-variant='danger'>
-                <Trash2 className='size-4' aria-hidden='true' />
+                <Trash2Icon className='size-4' aria-hidden='true' />
                 {t('removePhoto')}
               </button>
             )}

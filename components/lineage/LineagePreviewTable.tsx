@@ -1,8 +1,8 @@
 'use client'
 
-import { ChevronDown, ChevronUp } from 'lucide-react'
 import { useState } from 'react'
 
+import { ChevronDownIcon, ChevronUpIcon } from '@/components/ui/icons'
 import { Seal } from '@/components/ui/seal'
 import { Table } from '@/components/ui/table'
 import type { ComputedUpdate } from '@/core/tree/lineageUpdates'
@@ -137,12 +137,12 @@ export default function LineagePreviewTable({
           data-size='sm'>
           {showAll ? (
             <>
-              <ChevronUp className='size-4' aria-hidden='true' />{' '}
+              <ChevronUpIcon className='size-4' aria-hidden='true' />{' '}
               {t('collapse')}
             </>
           ) : (
             <>
-              <ChevronDown className='size-4' aria-hidden='true' />{' '}
+              <ChevronDownIcon className='size-4' aria-hidden='true' />{' '}
               {t('showAllMembers', { count: updates.length })}
             </>
           )}

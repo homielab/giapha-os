@@ -1,6 +1,5 @@
 'use client'
 
-import { Flame } from 'lucide-react'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
@@ -9,6 +8,7 @@ import HallScene, {
   type HallSpot,
   type SceneTablet
 } from '@/components/hall/HallScene'
+import { FlameIcon } from '@/components/ui/icons'
 import { useBurnProgress } from '@/hooks/useBurnProgress'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { burningOffering, burnProgress } from '@/utils/hall/incense'
@@ -130,7 +130,7 @@ export default function HallExperience({
           {incenseEnabled &&
             (myIncense ? (
               <p className='hall-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium text-snow'>
-                <Flame className='size-4' aria-hidden='true' />
+                <FlameIcon className='size-4' aria-hidden='true' />
                 {t('hallYourIncense')}
               </p>
             ) : (
@@ -139,7 +139,7 @@ export default function HallExperience({
                 className='vui-btn hall-offer pointer-events-auto'
                 data-variant='primary'
                 onClick={() => setIsOffering(true)}>
-                <Flame className='size-4' aria-hidden='true' />
+                <FlameIcon className='size-4' aria-hidden='true' />
                 {t('hallOffer')}
               </button>
             ))}

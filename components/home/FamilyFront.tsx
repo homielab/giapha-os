@@ -1,7 +1,7 @@
-import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
+import { ArrowRightIcon } from '@/components/ui/icons'
 import { Lotus } from '@/components/ui/lotus'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { buttonProps } from '@/components/ui/vui'
@@ -63,7 +63,7 @@ export default function FamilyFront({
           className='enter vui-btn mt-2'
           style={{ '--enter-order': 2 } as React.CSSProperties}>
           {action.label}
-          <ArrowRight className='size-5' aria-hidden='true' />
+          <ArrowRightIcon className='size-5' aria-hidden='true' />
         </Link>
       </main>
 

@@ -1,10 +1,16 @@
 'use client'
 
-import { MoreHorizontal, Pencil, Printer, Trash2, X } from 'lucide-react'
 import Link from 'next/link'
 
 import PrintButton from '@/components/layout/PrintButton'
 import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
+import {
+  EllipsisIcon,
+  PencilIcon,
+  PrinterIcon,
+  Trash2Icon,
+  XIcon
+} from '@/components/ui/icons'
 import { useDeleteMember } from '@/hooks/useDeleteMember'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -75,7 +81,7 @@ export default function MemberActions({
             href={memberEditHref(memberId)}
             className='vui-btn flex-1 whitespace-nowrap sm:flex-none'
             data-variant='secondary'>
-            <Pencil className='size-4 sm:hidden' aria-hidden='true' />
+            <PencilIcon className='size-4 sm:hidden' aria-hidden='true' />
             <span className='sm:hidden'>{t('edit')}</span>
             <span className='hidden sm:inline'>{t('editMember')}</span>
           </Link>
@@ -107,7 +113,7 @@ export default function MemberActions({
                   aria-hidden='true'
                 />
               ) : (
-                <MoreHorizontal className='size-5' aria-hidden='true' />
+                <EllipsisIcon className='size-5' aria-hidden='true' />
               )}
             </button>
             {isOpen && (
@@ -118,7 +124,7 @@ export default function MemberActions({
                   type='button'
                   onClick={() => runFromMenu(() => printWithTitle(printTitle))}
                   className='vui-menu-item'>
-                  <Printer className='size-4' aria-hidden='true' />
+                  <PrinterIcon className='size-4' aria-hidden='true' />
                   {t('printProfile')}
                 </button>
                 <div className='vui-menu-separator' />
@@ -127,7 +133,7 @@ export default function MemberActions({
                   onClick={() => runFromMenu(() => void deleteMember())}
                   className='vui-menu-item'
                   data-tone='danger'>
-                  <Trash2 className='size-4' aria-hidden='true' />
+                  <Trash2Icon className='size-4' aria-hidden='true' />
                   {t('deleteProfile')}
                 </button>
               </div>
@@ -152,7 +158,7 @@ export default function MemberActions({
               data-variant='quiet'
               data-size='sm'
               data-icon>
-              <X className='size-4' aria-hidden='true' />
+              <XIcon className='size-4' aria-hidden='true' />
             </button>
           </div>
         </div>

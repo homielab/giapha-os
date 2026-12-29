@@ -1,7 +1,6 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { X } from 'lucide-react'
 import { useId, useRef, useState } from 'react'
 
 import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
@@ -9,6 +8,7 @@ import UploadDropzone from '@/components/modal/UploadDropzone'
 import UploadFormFields from '@/components/modal/UploadFormFields'
 import UploadModalActions from '@/components/modal/UploadModalActions'
 import UploadTagField from '@/components/modal/UploadTagField'
+import { XIcon } from '@/components/ui/icons'
 import { getGalleryStoragePath } from '@/core/gallery/galleryPath'
 import { sameIds } from '@/core/gallery/galleryTags'
 import { validateGallerySource } from '@/core/gallery/imageUpload'
@@ -283,7 +283,7 @@ export default function UploadModal({
               data-icon
               title={t('close')}
               aria-label={t('close')}>
-              <X className='size-4' aria-hidden='true' />
+              <XIcon className='size-4' aria-hidden='true' />
             </button>
 
             {/* Title and close button stay while the form scrolls */}

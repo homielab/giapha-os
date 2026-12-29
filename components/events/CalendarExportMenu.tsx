@@ -1,8 +1,8 @@
 'use client'
 
-import { CalendarPlus, Download } from 'lucide-react'
 import { useState, useSyncExternalStore } from 'react'
 
+import { CalendarPlusIcon, DownloadIcon } from '@/components/ui/icons'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { vnToday } from '@/utils/dateHelpers'
@@ -80,7 +80,7 @@ export default function CalendarExportMenu({
         onClick={toggle}
         className='vui-btn w-full whitespace-nowrap'
         data-variant='secondary'>
-        <CalendarPlus className='size-5' aria-hidden='true' />
+        <CalendarPlusIcon className='size-5' aria-hidden='true' />
         <span>{t('addToCalendar')}</span>
       </button>
       {isOpen && (
@@ -114,7 +114,7 @@ export default function CalendarExportMenu({
             onClick={handleDownload}
             className='vui-btn w-full'
             data-variant='secondary'>
-            <Download className='size-5' aria-hidden='true' />
+            <DownloadIcon className='size-5' aria-hidden='true' />
             <span>{t('downloadCalendarFile')}</span>
           </button>
           <p className='text-small text-ink-muted'>

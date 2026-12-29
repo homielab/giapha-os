@@ -1,7 +1,12 @@
 'use client'
 
-import { Maximize2, Minimize2, Scan, ZoomIn, ZoomOut } from 'lucide-react'
-
+import {
+  Maximize2Icon,
+  Minimize2Icon,
+  ScanIcon,
+  ZoomInIcon,
+  ZoomOutIcon
+} from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 import BaseToolbar, { type BaseToolbarProps } from './BaseToolbar'
@@ -52,7 +57,7 @@ export function TreeToolbarControls({
           aria-label={t('zoomOut')}
           title={t('zoomOut')}
           disabled={scale <= 0.3}>
-          <ZoomOut className='size-4' aria-hidden='true' />
+          <ZoomOutIcon className='size-4' aria-hidden='true' />
         </button>
         <button
           type='button'
@@ -71,7 +76,7 @@ export function TreeToolbarControls({
           aria-label={t('zoomIn')}
           title={t('zoomIn')}
           disabled={scale >= 2}>
-          <ZoomIn className='size-4' aria-hidden='true' />
+          <ZoomInIcon className='size-4' aria-hidden='true' />
         </button>
       </div>
 
@@ -83,7 +88,7 @@ export function TreeToolbarControls({
         data-icon
         aria-label={t('fitTree')}
         title={t('fitTree')}>
-        <Scan className='size-4' aria-hidden='true' />
+        <ScanIcon className='size-4' aria-hidden='true' />
       </button>
 
       {onToggleFullscreen && (
@@ -96,9 +101,9 @@ export function TreeToolbarControls({
           aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
           title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>
           {isFullscreen ? (
-            <Minimize2 className='size-4' aria-hidden='true' />
+            <Minimize2Icon className='size-4' aria-hidden='true' />
           ) : (
-            <Maximize2 className='size-4' aria-hidden='true' />
+            <Maximize2Icon className='size-4' aria-hidden='true' />
           )}
         </button>
       )}

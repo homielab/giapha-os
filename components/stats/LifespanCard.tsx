@@ -1,11 +1,11 @@
 'use client'
 
-import { Hourglass } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
 import DefaultAvatar from '@/components/member/DefaultAvatar'
 import { MemberAvatarUrls } from '@/components/member/MemberAvatarUrl'
+import { HourglassIcon } from '@/components/ui/icons'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useI18n } from '@/lib/i18n/useI18n'
 import type { FamilyStatsResult, LifespanPerson } from '@/utils/familyStats'
@@ -75,7 +75,7 @@ export default function LifespanCard({
   return (
     <div className='vui-card p-5 sm:p-8'>
       <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-        <Hourglass className='size-4 text-ink-muted' aria-hidden='true' />
+        <HourglassIcon className='size-4 text-ink-muted' aria-hidden='true' />
         {t('lifespanTitle')}
       </h2>
       <MemberAvatarUrls members={people}>

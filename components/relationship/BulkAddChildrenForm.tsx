@@ -1,12 +1,11 @@
 'use client'
 
-import { X } from 'lucide-react'
-
 import {
   BulkChildRow,
   emptyBulkChildRow,
   EnrichedRelationship
 } from '@/components/relationship/relationshipTypes'
+import { XIcon } from '@/components/ui/icons'
 import { MAX_NAME } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -103,7 +102,7 @@ export default function BulkAddChildrenForm({
                   data-icon
                   title={t('remove')}
                   aria-label={t('remove')}>
-                  <X className='size-4' aria-hidden='true' />
+                  <XIcon className='size-4' aria-hidden='true' />
                 </button>
               </div>
               {/* Fields */}

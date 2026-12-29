@@ -1,8 +1,12 @@
 'use client'
 
-import { AlertTriangle, Download, Trash2 } from 'lucide-react'
 import { useId, useState } from 'react'
 
+import {
+  DownloadIcon,
+  Trash2Icon,
+  TriangleAlertIcon
+} from '@/components/ui/icons'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { openSource } from '@/lib/app/source'
 import { removeTree, type Tree } from '@/lib/app/trees'
@@ -94,7 +98,7 @@ export default function RemoveTreeDialog({
       <div className='vui-dialog relative z-10 w-full max-w-md'>
         <div className='flex items-start gap-4'>
           <div className='mt-1 shrink-0 rounded-full bg-danger-soft p-3 text-danger'>
-            <AlertTriangle className='size-6' aria-hidden='true' />
+            <TriangleAlertIcon className='size-6' aria-hidden='true' />
           </div>
           <div className='min-w-0'>
             <h2 id={titleId} className='vui-dialog-title break-words'>
@@ -116,7 +120,7 @@ export default function RemoveTreeDialog({
                   aria-hidden='true'
                 />
               ) : (
-                <Download className='size-4' aria-hidden='true' />
+                <DownloadIcon className='size-4' aria-hidden='true' />
               )}
               {busy === 'backup' ? t('processing') : t('treeRemoveBackup')}
             </button>
@@ -148,7 +152,7 @@ export default function RemoveTreeDialog({
             disabled={busy !== null}
             className='vui-btn'
             data-variant='danger'>
-            <Trash2 className='size-4' aria-hidden='true' />
+            <Trash2Icon className='size-4' aria-hidden='true' />
             {busy === 'remove' ? t('processing') : t('treeRemoveConfirm')}
           </button>
         </div>

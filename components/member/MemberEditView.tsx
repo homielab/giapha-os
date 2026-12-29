@@ -1,6 +1,5 @@
 'use client'
 
-import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -8,6 +7,7 @@ import { useEffect, useState } from 'react'
 import LoadingComponent from '@/components/layout/LoadingComponent'
 import MemberAccessDenied from '@/components/member/MemberAccessDenied'
 import MemberForm from '@/components/member/MemberForm'
+import { ArrowLeftIcon } from '@/components/ui/icons'
 import { buttonProps } from '@/components/ui/vui'
 import type { Person } from '@/core/types'
 import { isUuid } from '@/core/uuid'
@@ -66,7 +66,7 @@ function MemberEdit({ id }: { id: string }) {
             className='vui-btn -ml-2'
             title={t('backToMembers')}
             aria-label={t('backToMembers')}>
-            <ArrowLeft className='size-5' aria-hidden='true' />
+            <ArrowLeftIcon className='size-5' aria-hidden='true' />
           </Link>
           <h1 className='font-display text-title font-semibold text-ink'>
             {t('editMember')}

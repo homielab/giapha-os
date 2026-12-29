@@ -1,9 +1,9 @@
 'use client'
 
-import { UploadCloud, X } from 'lucide-react'
 import Image from 'next/image'
 import { RefObject } from 'react'
 
+import { CloudUploadIcon, XIcon } from '@/components/ui/icons'
 import { IMAGE_ACCEPT } from '@/core/gallery/imageUpload'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -60,13 +60,13 @@ export default function UploadDropzone({
             data-variant='secondary'
             data-size='sm'
             data-icon>
-            <X className='size-4' aria-hidden='true' />
+            <XIcon className='size-4' aria-hidden='true' />
           </button>
         </div>
       ) : (
         <div className='flex flex-col items-center justify-center space-y-3'>
           <div className='rounded-full bg-raised p-4 text-ink-muted'>
-            <UploadCloud className='size-8' aria-hidden='true' />
+            <CloudUploadIcon className='size-8' aria-hidden='true' />
           </div>
           <div>
             <p className='text-sm font-medium text-ink'>{t('chooseImage')}</p>

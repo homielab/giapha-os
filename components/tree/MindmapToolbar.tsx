@@ -1,7 +1,6 @@
 'use client'
 
-import { ChevronsDownUp, ChevronsUpDown } from 'lucide-react'
-
+import { ChevronsDownUpIcon, ChevronsUpDownIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 import BaseToolbar, { type BaseToolbarProps } from './BaseToolbar'
@@ -26,7 +25,7 @@ export function MindmapExpandControls({
         data-variant='secondary'
         aria-label={collapseLabel}
         title={collapseLabel}>
-        <ChevronsDownUp className='size-4' aria-hidden='true' />
+        <ChevronsDownUpIcon className='size-4' aria-hidden='true' />
         <span className='hidden sm:inline'>{t('collapse')}</span>
       </button>
       <button
@@ -36,7 +35,7 @@ export function MindmapExpandControls({
         data-variant='secondary'
         aria-label={expandLabel}
         title={expandLabel}>
-        <ChevronsUpDown className='size-4' aria-hidden='true' />
+        <ChevronsUpDownIcon className='size-4' aria-hidden='true' />
         <span className='hidden sm:inline'>{t('expand')}</span>
       </button>
     </div>

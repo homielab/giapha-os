@@ -1,9 +1,14 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { Eye, EyeOff, Mail, UserPlus } from 'lucide-react'
 import { ReactNode, useState } from 'react'
 
+import {
+  EyeIcon,
+  EyeOffIcon,
+  MailIcon,
+  UserPlusIcon
+} from '@/components/ui/icons'
 import { buttonProps, cx } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -81,9 +86,9 @@ export function AuthField({
             {...buttonProps({ variant: 'quiet', iconOnly: true })}
             className='vui-btn absolute right-1'>
             {shown ? (
-              <EyeOff className='size-5' aria-hidden='true' />
+              <EyeOffIcon className='size-5' aria-hidden='true' />
             ) : (
-              <Eye className='size-5' aria-hidden='true' />
+              <EyeIcon className='size-5' aria-hidden='true' />
             )}
           </button>
         )}
@@ -121,7 +126,7 @@ export function AccountField({
             autoComplete: 'email',
             placeholder: 'name@example.com'
           })}
-      icon={<Mail className='size-5' />}
+      icon={<MailIcon className='size-5' />}
       required
       value={value}
       onChange={onChange}
@@ -231,7 +236,7 @@ export function AuthSubmitButton({
       ) : (
         <>
           {isLogin ? t('login') : t('createAccount')}
-          {!isLogin && <UserPlus className='size-4' aria-hidden='true' />}
+          {!isLogin && <UserPlusIcon className='size-4' aria-hidden='true' />}
         </>
       )}
     </button>

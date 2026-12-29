@@ -1,10 +1,10 @@
 'use client'
 
-import { Check, Pencil } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 
 import { FamilySkeleton } from '@/components/member/detail/MemberDetailSkeleton'
+import { CheckIcon, PencilIcon } from '@/components/ui/icons'
 import {
   AvatarUrlProvider,
   useInAvatarUrlProvider
@@ -233,9 +233,9 @@ export default function RelationshipManager({
             data-variant='secondary'
             data-size='sm'>
             {editing ? (
-              <Check className='size-4' aria-hidden='true' />
+              <CheckIcon className='size-4' aria-hidden='true' />
             ) : (
-              <Pencil className='size-4' aria-hidden='true' />
+              <PencilIcon className='size-4' aria-hidden='true' />
             )}
             {editing ? t('doneEditingRelationships') : t('editRelationships')}
           </button>

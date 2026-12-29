@@ -1,7 +1,6 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { Leaf, MapPin } from 'lucide-react'
 
 import MemberDescendantsCard from '@/components/member/detail/MemberDescendantsCard'
 import {
@@ -9,6 +8,7 @@ import {
   RelationshipStats
 } from '@/components/member/detail/memberDetailShared'
 import { DescendantsSkeleton } from '@/components/member/detail/MemberDetailSkeleton'
+import { LeafIcon, MapPinIcon } from '@/components/ui/icons'
 import { isStoredLunarLeap } from '@/core/tree/bookFacts'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -176,7 +176,7 @@ function DeathCard({ person }: { person: Person }) {
         )}
         {burialPlace && (
           <p className='flex items-start gap-1.5 text-sm font-medium text-ink-muted'>
-            <MapPin
+            <MapPinIcon
               className='mt-0.5 size-3.5 shrink-0 text-ink-muted'
               aria-hidden='true'
             />
@@ -220,7 +220,7 @@ function AgeCard({
       variants={itemVariants}
       className='vui-card flex flex-col justify-center p-4'>
       <div className='mb-1.5 flex items-center gap-2'>
-        <Leaf className='size-4 text-ink-muted' aria-hidden='true' />
+        <LeafIcon className='size-4 text-ink-muted' aria-hidden='true' />
         <p className='text-sm font-medium text-ink-muted'>
           {ageData.isDeceased
             ? ageData.age >= 60

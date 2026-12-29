@@ -1,11 +1,16 @@
 'use client'
 
-import { ChevronLeft, ChevronRight, Plus, Users } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { EmptyState } from '@/components/ui/EmptyState'
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PlusIcon,
+  UsersIcon
+} from '@/components/ui/icons'
 import {
   GALLERY_RESIGN_AFTER_MS,
   shouldResignGallery
@@ -131,7 +136,7 @@ export default function GalleryClient({
                 showAllOption
                 label={t('galleryFilterMember')}
                 allOptionLabel={t('galleryAllMembers')}
-                allOptionIcon={Users}
+                allOptionIcon={UsersIcon}
                 onSelect={(id) => router.push(galleryHref({ member: id }))}
                 className='w-full sm:w-64'
               />
@@ -145,7 +150,7 @@ export default function GalleryClient({
                 onClick={() => setIsModalOpen(true)}
                 className='vui-btn'
                 data-variant='primary'>
-                <Plus className='size-4' aria-hidden='true' />
+                <PlusIcon className='size-4' aria-hidden='true' />
                 <span>{t('addImage')}</span>
               </button>
             )}
@@ -186,7 +191,7 @@ export default function GalleryClient({
                 data-icon
                 aria-label={t('previousPage')}
                 title={t('previousPage')}>
-                <ChevronLeft className='size-4' aria-hidden='true' />
+                <ChevronLeftIcon className='size-4' aria-hidden='true' />
               </Link>
             ) : (
               <span
@@ -195,7 +200,7 @@ export default function GalleryClient({
                 className='vui-btn pointer-events-none'
                 data-variant='secondary'
                 data-icon>
-                <ChevronLeft className='size-4' aria-hidden='true' />
+                <ChevronLeftIcon className='size-4' aria-hidden='true' />
               </span>
             )}
             <span className='text-sm text-ink-muted'>
@@ -209,7 +214,7 @@ export default function GalleryClient({
                 data-icon
                 aria-label={t('nextPage')}
                 title={t('nextPage')}>
-                <ChevronRight className='size-4' aria-hidden='true' />
+                <ChevronRightIcon className='size-4' aria-hidden='true' />
               </Link>
             ) : (
               <span
@@ -218,7 +223,7 @@ export default function GalleryClient({
                 className='vui-btn pointer-events-none'
                 data-variant='secondary'
                 data-icon>
-                <ChevronRight className='size-4' aria-hidden='true' />
+                <ChevronRightIcon className='size-4' aria-hidden='true' />
               </span>
             )}
           </nav>

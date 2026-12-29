@@ -4,3 +4,4 @@ out
 build
 src-tauri/target
 src-tauri/gen
+components/ui/icons.ts

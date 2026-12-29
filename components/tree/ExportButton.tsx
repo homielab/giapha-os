@@ -1,9 +1,14 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { Download, FileImage, FileText, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
+import {
+  DownloadIcon,
+  FileImageIcon,
+  FileTextIcon,
+  XIcon
+} from '@/components/ui/icons'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { noticeAria } from '@/utils/a11y'
@@ -159,7 +164,7 @@ export default function ExportButton({
         {isExporting ? (
           <span className='vui-spinner' data-size='sm' aria-hidden='true' />
         ) : (
-          <Download className='size-4 shrink-0' aria-hidden='true' />
+          <DownloadIcon className='size-4 shrink-0' aria-hidden='true' />
         )}
         <span
           className={`min-w-max ${progress ? '' : 'hidden sm:inline'}`}
@@ -194,7 +199,7 @@ export default function ExportButton({
               type='button'
               onClick={() => handleExport('png')}
               className='vui-menu-item'>
-              <FileImage className='size-4' aria-hidden='true' />
+              <FileImageIcon className='size-4' aria-hidden='true' />
               {t('saveAsImage')}
             </button>
             {PDF_FORMATS.map((format) => (
@@ -203,7 +208,7 @@ export default function ExportButton({
                 key={format}
                 onClick={() => handleExport(format)}
                 className={`vui-menu-item ${pdfFormat === format ? 'text-primary' : ''}`}>
-                <FileText className='size-4 shrink-0' aria-hidden='true' />
+                <FileTextIcon className='size-4 shrink-0' aria-hidden='true' />
                 {format === 'single'
                   ? t('saveAsPdf')
                   : format === 'a4'
@@ -235,7 +240,7 @@ export default function ExportButton({
                 data-variant='quiet'
                 data-size='sm'
                 data-icon>
-                <X className='size-4' aria-hidden='true' />
+                <XIcon className='size-4' aria-hidden='true' />
               </button>
             </div>
             {error.offerPaged && (
@@ -245,7 +250,7 @@ export default function ExportButton({
                 className='vui-btn mt-2'
                 data-variant='secondary'
                 data-size='sm'>
-                <FileText className='size-4 shrink-0' aria-hidden='true' />
+                <FileTextIcon className='size-4 shrink-0' aria-hidden='true' />
                 {t('saveAsPdfA3')}
               </button>
             )}

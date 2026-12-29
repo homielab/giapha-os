@@ -1,11 +1,11 @@
 'use client'
 
-import { Plus } from 'lucide-react'
 import { useDeferredValue, useMemo, useState } from 'react'
 
 import MemberGenerationView from '@/components/member/MemberGenerationView'
 import MemberListToolbar from '@/components/member/MemberListToolbar'
 import PersonCard from '@/components/member/PersonCard'
+import { PlusIcon } from '@/components/ui/icons'
 import { useMemberListView } from '@/context/useMemberListView'
 import {
   listGenerations,
@@ -216,7 +216,7 @@ export default function MemberList({
                 onClick={() => setShowCreateMember(true)}
                 className='vui-btn'
                 data-variant='secondary'>
-                <Plus className='size-4' strokeWidth={2.5} aria-hidden='true' />
+                <PlusIcon className='size-4' aria-hidden='true' />
                 {t('addMember')}
               </button>
             )}

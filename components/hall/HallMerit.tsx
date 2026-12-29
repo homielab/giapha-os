@@ -1,10 +1,16 @@
 'use client'
 
-import { Check, Copy, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
 import HallMeritDialog from '@/components/hall/HallMeritDialog'
 import { PersonName } from '@/components/hall/HallSections'
+import {
+  CheckIcon,
+  CopyIcon,
+  PencilIcon,
+  PlusIcon,
+  Trash2Icon
+} from '@/components/ui/icons'
 import { QrCode } from '@/components/ui/QrCode'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -46,9 +52,9 @@ function CopyRow({ label, value }: { label: string; value: string }) {
         aria-label={t('hallMeritCopy', { what: label })}
         onClick={() => void copy()}>
         {copied ? (
-          <Check className='size-4' aria-hidden='true' />
+          <CheckIcon className='size-4' aria-hidden='true' />
         ) : (
-          <Copy className='size-4' aria-hidden='true' />
+          <CopyIcon className='size-4' aria-hidden='true' />
         )}
         <span aria-live='polite' className={copied ? '' : 'sr-only'}>
           {copied ? t('hallMeritCopied') : ''}
@@ -162,7 +168,7 @@ export default function HallMerit({
             className='vui-btn'
             data-variant='primary'
             onClick={() => setEditing('new')}>
-            <Plus className='size-4' aria-hidden='true' />
+            <PlusIcon className='size-4' aria-hidden='true' />
             {t('hallMeritAdd')}
           </button>
         )}
@@ -243,7 +249,7 @@ export default function HallMerit({
                             name: shownName(entry)
                           })}
                           onClick={() => setEditing(entry)}>
-                          <Pencil className='size-4' aria-hidden='true' />
+                          <PencilIcon className='size-4' aria-hidden='true' />
                         </button>
                         <button
                           type='button'
@@ -254,7 +260,7 @@ export default function HallMerit({
                             name: shownName(entry)
                           })}
                           onClick={() => void remove(entry)}>
-                          <Trash2 className='size-4' aria-hidden='true' />
+                          <Trash2Icon className='size-4' aria-hidden='true' />
                         </button>
                       </div>
                     )}

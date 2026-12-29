@@ -1,8 +1,8 @@
 'use client'
 
-import { Check, ClipboardCopy } from 'lucide-react'
 import { useState } from 'react'
 
+import { CheckIcon, ClipboardCopyIcon } from '@/components/ui/icons'
 import { buttonProps } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -32,12 +32,12 @@ export default function CopyButton({ content }: { content: string }) {
         className='vui-btn w-full'>
         {copied ? (
           <>
-            <Check className='size-5 text-success' aria-hidden='true' />
+            <CheckIcon className='size-5 text-success' aria-hidden='true' />
             {t('copySuccess')}
           </>
         ) : (
           <>
-            <ClipboardCopy className='size-5' aria-hidden='true' />
+            <ClipboardCopyIcon className='size-5' aria-hidden='true' />
             {t('copyAllSql')}
           </>
         )}

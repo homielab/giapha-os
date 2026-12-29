@@ -1,8 +1,8 @@
 'use client'
 
-import { Network } from 'lucide-react'
 import Link from 'next/link'
 
+import { NetworkIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { treeViewHref } from '@/utils/viewMode'
 
@@ -31,7 +31,7 @@ export default function ViewOnTreeLink({
       data-variant={variant}
       aria-label={compact ? label : undefined}
       title={compact ? label : undefined}>
-      <Network className='size-4' aria-hidden='true' />
+      <NetworkIcon className='size-4' aria-hidden='true' />
       {compact ? <span className='hidden sm:inline'>{label}</span> : label}
     </Link>
   )

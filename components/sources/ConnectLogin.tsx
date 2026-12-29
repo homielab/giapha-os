@@ -1,6 +1,5 @@
 'use client'
 
-import { KeyRound } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 
@@ -11,6 +10,7 @@ import {
   AuthModeToggle,
   AuthSubmitButton
 } from '@/components/auth/AuthFormParts'
+import { KeyRoundIcon } from '@/components/ui/icons'
 import { notifyIfPending, openCloud } from '@/lib/app/cloudSource'
 import { keepCloudSource, type CloudSource } from '@/lib/app/cloudSources'
 import { chooseTree } from '@/lib/app/trees'
@@ -88,7 +88,7 @@ export default function ConnectLogin({ source }: { source: CloudSource }) {
         <AuthField
           id='password'
           label={t('password')}
-          icon={<KeyRound className='size-5' />}
+          icon={<KeyRoundIcon className='size-5' />}
           type='password'
           autoComplete={isLogin ? 'current-password' : 'new-password'}
           required
@@ -100,7 +100,7 @@ export default function ConnectLogin({ source }: { source: CloudSource }) {
           <AuthField
             id='confirmPassword'
             label={t('confirmPassword')}
-            icon={<KeyRound className='size-5' />}
+            icon={<KeyRoundIcon className='size-5' />}
             type='password'
             autoComplete='new-password'
             required

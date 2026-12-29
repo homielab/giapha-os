@@ -1,7 +1,6 @@
 'use client'
 
-import { Printer } from 'lucide-react'
-
+import { PrinterIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { printWithTitle } from '@/utils/printWithTitle'
 
@@ -21,7 +20,7 @@ export default function PrintButton({ title, label }: PrintButtonProps) {
       onClick={() => printWithTitle(title)}
       className='vui-btn flex-1 sm:flex-none print:hidden'
       data-variant='secondary'>
-      <Printer className='size-4' aria-hidden='true' />
+      <PrinterIcon className='size-4' aria-hidden='true' />
       {label ?? t('printProfile')}
     </button>
   )

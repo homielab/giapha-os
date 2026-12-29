@@ -1,9 +1,15 @@
 'use client'
 
 import type { ZoomBehavior } from 'd3-zoom'
-import { Maximize2, Minimize2, Minus, Plus, Scan } from 'lucide-react'
 import type { CSSProperties, RefObject } from 'react'
 
+import {
+  Maximize2Icon,
+  Minimize2Icon,
+  MinusIcon,
+  PlusIcon,
+  ScanIcon
+} from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface BubbleTreeToolbarProps {
@@ -36,7 +42,7 @@ export default function BubbleTreeToolbar({
         data-icon
         aria-label={t('zoomOut')}
         title={t('zoomOut')}>
-        <Minus className='size-4' aria-hidden='true' />
+        <MinusIcon className='size-4' aria-hidden='true' />
       </button>
       <input
         type='range'
@@ -66,7 +72,7 @@ export default function BubbleTreeToolbar({
         data-icon
         aria-label={t('zoomIn')}
         title={t('zoomIn')}>
-        <Plus className='size-4' aria-hidden='true' />
+        <PlusIcon className='size-4' aria-hidden='true' />
       </button>
       <div className='mx-0.5 h-5 w-px bg-line' aria-hidden='true' />
       <button
@@ -78,7 +84,7 @@ export default function BubbleTreeToolbar({
         data-icon
         aria-label={t('resetZoomLevel')}
         title={t('resetZoomLevel')}>
-        <Scan className='size-4' aria-hidden='true' />
+        <ScanIcon className='size-4' aria-hidden='true' />
       </button>
       {onToggleFullscreen && (
         <>
@@ -94,9 +100,9 @@ export default function BubbleTreeToolbar({
             aria-pressed={isFullscreen}
             title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>
             {isFullscreen ? (
-              <Minimize2 className='size-4' aria-hidden='true' />
+              <Minimize2Icon className='size-4' aria-hidden='true' />
             ) : (
-              <Maximize2 className='size-4' aria-hidden='true' />
+              <Maximize2Icon className='size-4' aria-hidden='true' />
             )}
           </button>
         </>

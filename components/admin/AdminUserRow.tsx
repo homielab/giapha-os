@@ -1,8 +1,8 @@
 'use client'
 
 import dayjs from 'dayjs'
-import { Trash } from 'lucide-react'
 
+import { Trash2Icon } from '@/components/ui/icons'
 import { AdminUserData, UserRole } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { accountName } from '@/utils/username'
@@ -127,7 +127,7 @@ function RowActions({
         data-variant='danger'
         data-size='sm'
         data-icon>
-        <Trash className='size-4' aria-hidden='true' />
+        <Trash2Icon className='size-4' aria-hidden='true' />
       </button>
     </div>
   )

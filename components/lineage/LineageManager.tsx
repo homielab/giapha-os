@@ -1,11 +1,11 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { RefreshCw, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 
 import LineageOpenOrders from '@/components/lineage/LineageOpenOrders'
 import LineagePreviewTable from '@/components/lineage/LineagePreviewTable'
+import { RefreshCwIcon, SparklesIcon } from '@/components/ui/icons'
 import { computeLineage, type LineagePreview } from '@/core/tree/lineageUpdates'
 import { Person, Relationship } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
@@ -47,7 +47,7 @@ function LineageActionButtons({
         {computing ? (
           <span className='vui-spinner' data-size='sm' aria-hidden='true' />
         ) : (
-          <Sparkles className='size-4' aria-hidden='true' />
+          <SparklesIcon className='size-4' aria-hidden='true' />
         )}
         {computing ? t('lineagePreviewing') : t('lineagePreview')}
       </button>
@@ -62,7 +62,7 @@ function LineageActionButtons({
           {applying ? (
             <span className='vui-spinner' data-size='sm' aria-hidden='true' />
           ) : (
-            <RefreshCw className='size-4' aria-hidden='true' />
+            <RefreshCwIcon className='size-4' aria-hidden='true' />
           )}
           {applying
             ? t('updating')

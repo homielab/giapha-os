@@ -1,7 +1,11 @@
 'use client'
 
-import { Circle, List, ListTree, Network } from 'lucide-react'
-
+import {
+  CircleIcon,
+  ListIcon,
+  ListTreeIcon,
+  NetworkIcon
+} from '@/components/ui/icons'
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { toggleButtonProps } from '@/utils/a11y'
@@ -15,23 +19,23 @@ export default function ViewToggle() {
     {
       id: 'list',
       label: t('viewList'),
-      icon: <List className='size-5 sm:size-4' />
+      icon: <ListIcon className='size-5 sm:size-4' />
     },
     {
       id: 'tree',
       label: t('viewTree'),
       shortLabel: t('viewTreeShort'),
-      icon: <Network className='size-5 sm:size-4' />
+      icon: <NetworkIcon className='size-5 sm:size-4' />
     },
     {
       id: 'mindmap',
       label: t('viewMindmap'),
-      icon: <ListTree className='size-5 sm:size-4' />
+      icon: <ListTreeIcon className='size-5 sm:size-4' />
     },
     {
       id: 'bubble',
       label: t('viewBubble'),
-      icon: <Circle className='size-5 sm:size-4' />
+      icon: <CircleIcon className='size-5 sm:size-4' />
     }
   ] as const
 

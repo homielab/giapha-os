@@ -1,5 +1,6 @@
-import { ChevronDown } from 'lucide-react'
 import type { ReactNode } from 'react'
+
+import { ChevronDownIcon } from '@/components/ui/icons'
 
 interface MemberFormGroupProps {
   title: string
@@ -40,7 +41,7 @@ export default function MemberFormGroup({
             {hint}
           </span>
         </span>
-        <ChevronDown
+        <ChevronDownIcon
           className='size-5 shrink-0 text-ink-muted transition-transform group-open/fields:rotate-180 motion-reduce:transition-none'
           aria-hidden='true'
         />

@@ -1,7 +1,7 @@
-import { ImageOff } from 'lucide-react'
 import Image from 'next/image'
 import { createContext, useContext } from 'react'
 
+import { ImageOffIcon } from '@/components/ui/icons'
 import type { GalleryItem } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -34,7 +34,7 @@ export default function GalleryImage({
         role='img'
         aria-label={`${item.title}: ${t('galleryImageUnavailable')}`}
         className='flex aspect-4/3 h-full w-full flex-col items-center justify-center gap-2 bg-fill p-4 text-center text-sm text-ink-muted'>
-        <ImageOff className='size-6' aria-hidden='true' />
+        <ImageOffIcon className='size-6' aria-hidden='true' />
         {t('galleryImageUnavailable')}
       </div>
     )

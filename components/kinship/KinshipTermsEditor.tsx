@@ -1,8 +1,8 @@
 'use client'
 
-import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
+import { PlusIcon, Trash2Icon } from '@/components/ui/icons'
 import {
   COMMON_KINSHIP_TERMS,
   MAX_CUSTOM_TERMS,
@@ -133,7 +133,7 @@ export default function KinshipTermsEditor({
               title={t('remove')}
               disabled={isSaving}
               onClick={() => change(rows.filter((r) => r.key !== row.key))}>
-              <Trash2 className='size-4' aria-hidden='true' />
+              <Trash2Icon className='size-4' aria-hidden='true' />
             </button>
           </div>
         ))}
@@ -155,7 +155,7 @@ export default function KinshipTermsEditor({
               change([...rows, { key: nextKey, from: '', to: '' }])
               setNextKey(nextKey + 1)
             }}>
-            <Plus className='size-4' aria-hidden='true' />
+            <PlusIcon className='size-4' aria-hidden='true' />
             {t('kinshipTermsAdd')}
           </button>
           <button

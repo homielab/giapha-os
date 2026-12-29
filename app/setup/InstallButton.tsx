@@ -1,10 +1,10 @@
 'use client'
 
-import { Database } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import { installDatabase } from '@/app/actions/migrations'
+import { DatabaseIcon } from '@/components/ui/icons'
 import { buttonProps } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -44,7 +44,7 @@ export default function InstallButton() {
         {installing ? (
           <span className='vui-spinner' data-size='sm' aria-hidden='true' />
         ) : (
-          <Database className='size-5' aria-hidden='true' />
+          <DatabaseIcon className='size-5' aria-hidden='true' />
         )}
         {installing ? t('setupInstalling') : t('setupInstallButton')}
       </button>

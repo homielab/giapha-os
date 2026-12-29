@@ -1,6 +1,5 @@
 'use client'
 
-import { ArrowUpCircle, RefreshCw } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
 import {
@@ -8,6 +7,7 @@ import {
   runPendingMigrations,
   type MigrationStatus
 } from '@/app/actions/migrations'
+import { CircleArrowUpIcon, RefreshCwIcon } from '@/components/ui/icons'
 import {
   DatabaseStatusCard,
   PendingMigrationsPanel,
@@ -81,7 +81,7 @@ export default function UpgradeManager({
         <div className='flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'>
           <div className='flex items-start gap-3'>
             <div className='rounded-lg bg-primary-soft p-2.5 text-primary'>
-              <ArrowUpCircle className='size-5' aria-hidden='true' />
+              <CircleArrowUpIcon className='size-5' aria-hidden='true' />
             </div>
             <div>
               <h2 className='font-display text-xl font-semibold text-ink'>
@@ -101,7 +101,7 @@ export default function UpgradeManager({
             {isRefreshing ? (
               <span className='vui-spinner' data-size='sm' aria-hidden='true' />
             ) : (
-              <RefreshCw className='size-4' aria-hidden='true' />
+              <RefreshCwIcon className='size-4' aria-hidden='true' />
             )}
             {t('checkAgain')}
           </button>

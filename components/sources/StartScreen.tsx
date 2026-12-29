@@ -1,6 +1,5 @@
 'use client'
 
-import { Cloud, HardDrive, Trash2, Unplug } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -8,6 +7,12 @@ import { useCallback, useEffect, useId, useState, type FormEvent } from 'react'
 
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import LoadingComponent from '@/components/layout/LoadingComponent'
+import {
+  CloudIcon,
+  HardDriveIcon,
+  Trash2Icon,
+  UnplugIcon
+} from '@/components/ui/icons'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { listCloudSources, type CloudSource } from '@/lib/app/cloudSources'
 import {
@@ -162,14 +167,14 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                   {loaded.trees.map((tree) => (
                     <SourceRow
                       key={tree.id}
-                      icon={<HardDrive className='size-5' />}
+                      icon={<HardDriveIcon className='size-5' />}
                       name={nameOf(tree)}
                       where={t('treeOnDevice')}
                       current={tree.id === loaded.current}
                       onOpen={() => open(tree)}
                       removeLabel={t('treeRemoveNamed', { name: nameOf(tree) })}
                       removeIcon={
-                        <Trash2 className='size-4' aria-hidden='true' />
+                        <Trash2Icon className='size-4' aria-hidden='true' />
                       }
                       onRemove={() => setRemoving(tree)}
                     />
@@ -177,14 +182,14 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                   {loaded.sites.map((site) => (
                     <SourceRow
                       key={site.id}
-                      icon={<Cloud className='size-5' />}
+                      icon={<CloudIcon className='size-5' />}
                       name={site.name}
                       where={`${t('treeOnFamilySite')}: ${new URL(site.site).host}`}
                       current={site.id === loaded.current}
                       onOpen={() => open(site)}
                       removeLabel={t('sourceForgetNamed', { name: site.name })}
                       removeIcon={
-                        <Unplug className='size-4' aria-hidden='true' />
+                        <UnplugIcon className='size-4' aria-hidden='true' />
                       }
                       onRemove={() => setForgetting(site)}
                     />
@@ -208,7 +213,7 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                 <form onSubmit={create} className='vui-card space-y-4 p-5'>
                   <div>
                     <h3 className='flex items-center gap-2 text-base font-semibold text-ink'>
-                      <HardDrive
+                      <HardDriveIcon
                         className='size-5 text-primary'
                         aria-hidden='true'
                       />
@@ -250,7 +255,7 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                 <div className='vui-card flex flex-col items-start gap-4 p-5'>
                   <div>
                     <h3 className='flex items-center gap-2 text-base font-semibold text-ink'>
-                      <Cloud
+                      <CloudIcon
                         className='size-5 text-primary'
                         aria-hidden='true'
                       />

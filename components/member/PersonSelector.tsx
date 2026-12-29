@@ -1,7 +1,6 @@
 'use client'
 
 import { AnimatePresence } from 'framer-motion'
-import type { LucideIcon } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import { MemberAvatarUrls } from '@/components/member/MemberAvatarUrl'
@@ -9,6 +8,7 @@ import {
   SelectorDropdown,
   SelectorTrigger
 } from '@/components/member/PersonSelectorParts'
+import type { IconComponent } from '@/components/ui/icon'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { filterRootPersons } from '@/utils/pickerNavigation'
@@ -33,7 +33,7 @@ export default function PersonSelector({
   showAllOption?: boolean
   allOptionLabel?: string
   /** Icon of the "all" option (default: a database, for all data). */
-  allOptionIcon?: LucideIcon
+  allOptionIcon?: IconComponent
 }) {
   const { t } = useI18n()
   const resolvedPlaceholder = placeholder ?? t('choosePerson')

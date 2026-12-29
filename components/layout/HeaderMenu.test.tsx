@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 
 import HeaderMenu from '@/components/layout/HeaderMenu'
 import { UserProvider } from '@/components/layout/UserProvider'
+import { CircleUserIcon } from '@/components/ui/icons'
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
 import type { Profile } from '@/core/types'
 import { AppConfigProvider } from '@/lib/data/AppConfigProvider'
@@ -24,7 +25,9 @@ beforeEach(async () => {
 afterEach(() => db.close())
 
 const EMAIL = 'van@example.com'
-const PERSON_ICON = 'lucide-circle-user'
+const PERSON_ICON = renderToStaticMarkup(<CircleUserIcon />).match(
+  /<path.*<\/path>/
+)![0]
 const LOCALES = ['vi', 'en'] as const
 const router = {} as NonNullable<React.ContextType<typeof AppRouterContext>>
 const admin = { role: 'admin', is_active: true } as Profile

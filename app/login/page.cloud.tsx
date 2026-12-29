@@ -1,7 +1,6 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { ArrowLeft, Info, KeyRound } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState, useSyncExternalStore } from 'react'
@@ -19,6 +18,7 @@ import {
 import SsoButtons from '@/components/auth/SsoButtons'
 import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
+import { ArrowLeftIcon, InfoIcon, KeyRoundIcon } from '@/components/ui/icons'
 import { Seal } from '@/components/ui/seal'
 import TextSizeControl from '@/components/ui/TextSizeControl'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
@@ -192,7 +192,7 @@ export default function LoginPage() {
           href='/'
           {...buttonProps({ variant: 'quiet' })}
           className='vui-btn shrink-0'>
-          <ArrowLeft className='size-4' aria-hidden='true' />
+          <ArrowLeftIcon className='size-4' aria-hidden='true' />
           {t('home')}
         </Link>
 
@@ -210,7 +210,7 @@ export default function LoginPage() {
             {...buttonProps({ variant: 'quiet' })}
             className='vui-btn'
             aria-label={t('about')}>
-            <Info className='size-4' aria-hidden='true' />
+            <InfoIcon className='size-4' aria-hidden='true' />
             <span className='hidden sm:inline'>{t('about')}</span>
           </Link>
         </div>
@@ -248,7 +248,7 @@ export default function LoginPage() {
               <AuthField
                 id='password'
                 label={t('password')}
-                icon={<KeyRound className='size-5' />}
+                icon={<KeyRoundIcon className='size-5' />}
                 type='password'
                 autoComplete={isLogin ? 'current-password' : 'new-password'}
                 required
@@ -268,7 +268,7 @@ export default function LoginPage() {
                     <AuthField
                       id='confirmPassword'
                       label={t('confirmPassword')}
-                      icon={<KeyRound className='size-5' />}
+                      icon={<KeyRoundIcon className='size-5' />}
                       type='password'
                       autoComplete='new-password'
                       required={!isLogin}

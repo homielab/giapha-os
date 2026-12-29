@@ -1,12 +1,12 @@
 'use client'
 
-import { ArrowLeftRight } from 'lucide-react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 
 import KinshipPersonSelector from '@/components/kinship/KinshipPersonSelector'
 import KinshipResult from '@/components/kinship/KinshipResult'
 import { PersonNode, RelEdge } from '@/components/kinship/kinshipTypes'
+import { ArrowLeftRightIcon } from '@/components/ui/icons'
 import {
   withCustomTerms,
   type KinshipTermMap
@@ -152,7 +152,7 @@ export default function KinshipFinder({
           className='vui-btn shrink-0'
           data-variant='secondary'
           data-icon>
-          <ArrowLeftRight
+          <ArrowLeftRightIcon
             className='size-4 rotate-90 sm:rotate-0'
             aria-hidden='true'
           />

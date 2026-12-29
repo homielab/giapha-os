@@ -1,7 +1,6 @@
 'use client'
 
-import { X } from 'lucide-react'
-
+import { XIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface EventHeaderActionsProps {
@@ -22,7 +21,7 @@ export default function EventHeaderActions({
       data-icon
       title={t('close')}
       aria-label={t('close')}>
-      <X className='size-4' aria-hidden='true' />
+      <XIcon className='size-4' aria-hidden='true' />
     </button>
   )
 }

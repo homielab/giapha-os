@@ -1,6 +1,5 @@
 'use client'
 
-import { Search } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -11,6 +10,7 @@ import {
   currentBarHref
 } from '@/components/layout/bottomBarItems'
 import HeaderMenu from '@/components/layout/HeaderMenu'
+import { SearchIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { setMemberSearchOpen } from '@/utils/memberSearchOpen'
 import { watchTyping } from '@/utils/typingWatch'
@@ -97,7 +97,7 @@ export default function BottomBar() {
         aria-haspopup='dialog'
         onClick={() => setMemberSearchOpen(true)}
         className={BAR_ITEM_CLASS}>
-        <Search className='size-5 shrink-0' aria-hidden='true' />
+        <SearchIcon className='size-5 shrink-0' aria-hidden='true' />
         <span className='max-w-full break-words'>{t('navSearch')}</span>
       </button>
       <HeaderMenu placement='bar' />

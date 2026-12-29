@@ -1,7 +1,6 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { CornerDownLeft, Search, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { Fragment, useEffect, useId, useMemo, useState } from 'react'
 
@@ -12,6 +11,7 @@ import {
 } from '@/components/layout/dashboardLinks'
 import { useUser } from '@/components/layout/UserProvider'
 import DefaultAvatar from '@/components/member/DefaultAvatar'
+import { CornerDownLeftIcon, SearchIcon, XIcon } from '@/components/ui/icons'
 import { Skeleton } from '@/components/ui/skeleton'
 import { highlightMatch } from '@/core/members/highlightMatch'
 import {
@@ -196,7 +196,7 @@ export default function MemberSearchDialog({
         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
         className='vui-dialog vui-command flex max-h-[min(36rem,75dvh)] w-full max-w-xl flex-col'>
         <div className='vui-command-search'>
-          <Search className='vui-command-icon size-5' aria-hidden='true' />
+          <SearchIcon className='vui-command-icon size-5' aria-hidden='true' />
           <input
             data-autofocus
             type='text'
@@ -234,7 +234,7 @@ export default function MemberSearchDialog({
               setActive(0)
               e.currentTarget.parentElement?.querySelector('input')?.focus()
             }}>
-            <X className='size-4' aria-hidden='true' />
+            <XIcon className='size-4' aria-hidden='true' />
           </button>
         </div>
 
@@ -300,7 +300,7 @@ export default function MemberSearchDialog({
                           </span>
                         </>
                       )}
-                      <CornerDownLeft
+                      <CornerDownLeftIcon
                         aria-hidden='true'
                         className={`size-4 shrink-0 text-ink-muted transition-opacity ${isActive ? 'opacity-100' : 'opacity-0'}`}
                       />

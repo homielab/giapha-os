@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- New look from Vietnam UI 0.14: our own set of icons on every screen, text in the Vietnam UI Sans font with digits that line up, and even corners on fields and secondary buttons.
+- Updated Next.js to 16.5, framer-motion to 15 and the other libraries.
+
 ## [2.15.0] - 2026-12-29
 
 ### Added

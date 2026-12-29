@@ -1,7 +1,6 @@
 'use client'
 
 import dayjs from 'dayjs'
-import { CalendarDays, Maximize2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
 import {
@@ -11,6 +10,7 @@ import {
 import GalleryImage from '@/components/gallery/GalleryImage'
 import GalleryLightbox from '@/components/gallery/GalleryLightbox'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { CalendarDaysIcon, Maximize2Icon } from '@/components/ui/icons'
 import { GalleryItemNotDeletedError } from '@/core/gallery/gallery'
 import { GalleryItem, Person } from '@/core/types'
 import { useConnector } from '@/lib/data/ConnectorProvider'
@@ -181,7 +181,10 @@ export default function GalleryGrid({
                   </h3>
                   {item.event_date && (
                     <p className='flex items-center gap-1.5 text-sm font-medium text-snow'>
-                      <CalendarDays className='size-3.5' aria-hidden='true' />
+                      <CalendarDaysIcon
+                        className='size-3.5'
+                        aria-hidden='true'
+                      />
                       {dayjs(item.event_date).format('DD/MM/YYYY')}
                     </p>
                   )}
@@ -192,7 +195,7 @@ export default function GalleryGrid({
               <div
                 className={`absolute top-4 right-4 opacity-0 transition-opacity delay-100 duration-300 ${revealOnInteract}`}>
                 <div className='rounded-full bg-scrim/40 p-2 text-snow'>
-                  <Maximize2 className='size-4' aria-hidden='true' />
+                  <Maximize2Icon className='size-4' aria-hidden='true' />
                 </div>
               </div>
 
@@ -240,7 +243,10 @@ export default function GalleryGrid({
                         />
                         <div
                           className={`absolute top-2 right-2 rounded-full bg-scrim/40 p-1.5 text-snow opacity-0 transition-opacity ${revealOnInteract}`}>
-                          <Maximize2 className='size-3.5' aria-hidden='true' />
+                          <Maximize2Icon
+                            className='size-3.5'
+                            aria-hidden='true'
+                          />
                         </div>
                       </div>
 
@@ -248,7 +254,10 @@ export default function GalleryGrid({
                         <span
                           className='vui-tag mb-2 gap-1.5'
                           data-tone='primary'>
-                          <CalendarDays className='size-3' aria-hidden='true' />
+                          <CalendarDaysIcon
+                            className='size-3'
+                            aria-hidden='true'
+                          />
                           {dayjs(item.event_date).format('DD/MM/YYYY')}
                         </span>
                       )}

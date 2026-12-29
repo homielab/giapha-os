@@ -1,7 +1,6 @@
 'use client'
 
-import { CalendarIcon, Moon, Sun } from 'lucide-react'
-
+import { CalendarIcon, MoonIcon, SunIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { hasLeapMonth } from '@/utils/memberFormHelpers'
 
@@ -65,12 +64,12 @@ export default function EventDateFields({
           data-size='sm'>
           {dateMode === 'solar' ? (
             <>
-              <Moon className='size-4' aria-hidden='true' />
+              <MoonIcon className='size-4' aria-hidden='true' />
               {t('enterLunar')}
             </>
           ) : (
             <>
-              <Sun className='size-4' aria-hidden='true' />
+              <SunIcon className='size-4' aria-hidden='true' />
               {t('enterSolar')}
             </>
           )}
@@ -164,7 +163,7 @@ export default function EventDateFields({
           )}
           {lunarSolarDate && (
             <p className='flex items-center gap-1.5 text-sm text-ink-muted'>
-              <Sun className='size-4 text-ink-muted' aria-hidden='true' />
+              <SunIcon className='size-4 text-ink-muted' aria-hidden='true' />
               {t('solarDate')}:{' '}
               <span className='font-medium text-ink'>
                 {lunarSolarDate.split('-').reverse().join('/')}

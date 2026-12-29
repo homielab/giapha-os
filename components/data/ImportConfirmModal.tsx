@@ -1,9 +1,13 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { AlertTriangle, Download, UserPlus } from 'lucide-react'
 import { useId } from 'react'
 
+import {
+  DownloadIcon,
+  TriangleAlertIcon,
+  UserPlusIcon
+} from '@/components/ui/icons'
 import type { GedcomImportStats } from '@/core/gedcom'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import type { Locale } from '@/lib/i18n/messages'
@@ -97,9 +101,9 @@ export default function ImportConfirmModal({
                   : 'bg-danger-soft text-danger'
               }`}>
               {append ? (
-                <UserPlus className='size-6' aria-hidden='true' />
+                <UserPlusIcon className='size-6' aria-hidden='true' />
               ) : (
-                <AlertTriangle className='size-6' aria-hidden='true' />
+                <TriangleAlertIcon className='size-6' aria-hidden='true' />
               )}
             </div>
             <div>
@@ -236,7 +240,7 @@ export default function ImportConfirmModal({
                 className='vui-btn mt-3'
                 data-variant='secondary'
                 data-size='sm'>
-                <Download className='size-4' aria-hidden='true' />
+                <DownloadIcon className='size-4' aria-hidden='true' />
                 {isDownloading
                   ? t('processingData')
                   : t('restoreDownloadCurrent')}

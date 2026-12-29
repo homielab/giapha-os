@@ -1,8 +1,8 @@
 'use client'
 
-import { Minus, Plus } from 'lucide-react'
 import { memo, useMemo, useSyncExternalStore } from 'react'
 
+import { MinusIcon, PlusIcon } from '@/components/ui/icons'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { EXPORT_IGNORE_PROPS } from '@/utils/exportFilter'
@@ -55,9 +55,9 @@ export function TreeExpandToggle({
       aria-label={t('branchOf', { name })}
       aria-expanded={!isCollapsed}>
       {isCollapsed ? (
-        <Plus className='size-3.5' aria-hidden='true' />
+        <PlusIcon className='size-3.5' aria-hidden='true' />
       ) : (
-        <Minus className='size-3.5' aria-hidden='true' />
+        <MinusIcon className='size-3.5' aria-hidden='true' />
       )}
     </button>
   )

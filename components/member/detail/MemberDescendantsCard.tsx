@@ -1,13 +1,13 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { Baby, UserPlus, Users } from 'lucide-react'
 
 import {
   itemVariants,
   RelationshipStats
 } from '@/components/member/detail/memberDetailShared'
 import { FemaleIcon, MaleIcon } from '@/components/member/GenderIcons'
+import { BabyIcon, UserPlusIcon, UsersIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function MemberDescendantsCard({
@@ -32,7 +32,7 @@ export default function MemberDescendantsCard({
           <div className='flex flex-col justify-between rounded-md border border-line p-3'>
             <div className='mb-2 flex items-center gap-3'>
               <div className='text-ink-muted'>
-                <Users className='size-4' aria-hidden='true' />
+                <UsersIcon className='size-4' aria-hidden='true' />
               </div>
               <div className='flex-1'>
                 <p className='text-sm leading-tight font-medium text-ink-muted'>
@@ -66,7 +66,7 @@ export default function MemberDescendantsCard({
           <div className='flex flex-col rounded-md border border-line p-3'>
             <div className='mb-2 flex items-center gap-3'>
               <div className='text-ink-muted'>
-                <UserPlus className='size-4' aria-hidden='true' />
+                <UserPlusIcon className='size-4' aria-hidden='true' />
               </div>
               <p className='text-sm font-medium text-ink-muted'>
                 {t('inLaws')}
@@ -104,7 +104,7 @@ export default function MemberDescendantsCard({
           <div className='flex flex-col rounded-md border border-line p-3'>
             <div className='mb-2 flex items-center gap-3'>
               <div className='text-ink-muted'>
-                <Baby className='size-4' aria-hidden='true' />
+                <BabyIcon className='size-4' aria-hidden='true' />
               </div>
               <p className='text-sm font-medium text-ink-muted'>
                 {t('grandchildren')}

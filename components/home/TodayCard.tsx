@@ -1,8 +1,14 @@
 'use client'
 
-import { ArrowRight, Cake, Flower2, Landmark, Star } from 'lucide-react'
 import Link from 'next/link'
 
+import {
+  ArrowRightIcon,
+  CakeIcon,
+  FlowerIcon,
+  LandmarkIcon,
+  StarIcon
+} from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { getTodayLunar, vnToday } from '@/utils/dateHelpers'
 import { eventTitle } from '@/utils/eventCardLabels'
@@ -17,17 +23,17 @@ import type { Hall } from '@/utils/hall/types'
 /* ── Event type helpers ───────────────────────────────────────────── */
 const eventTypeConfig = {
   birthday: {
-    icon: Cake,
+    icon: CakeIcon,
     color: 'text-accent',
     bg: 'bg-accent-soft'
   },
   death_anniversary: {
-    icon: Flower2,
+    icon: FlowerIcon,
     color: 'text-highlight',
     bg: 'bg-highlight-soft'
   },
   custom_event: {
-    icon: Star,
+    icon: StarIcon,
     color: 'text-success',
     bg: 'bg-success-soft'
   }
@@ -88,7 +94,7 @@ export default function TodayCard({
                 </span>
                 {t('upcomingEvents', { count: events.length })}
               </span>
-              <ArrowRight
+              <ArrowRightIcon
                 aria-hidden='true'
                 className='size-5 text-line-strong transition duration-300 group-hover:text-ink-muted'
               />
@@ -139,7 +145,7 @@ export default function TodayCard({
                     <Link
                       href={href}
                       className='inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-2 hover:underline'>
-                      <Landmark className='size-4' aria-hidden='true' />
+                      <LandmarkIcon className='size-4' aria-hidden='true' />
                       {eventTitle(evt, t)} · {t('hallOfferFromEvent')}
                     </Link>
                   </li>
@@ -161,7 +167,7 @@ export default function TodayCard({
               href='/dashboard/events'
               className='inline-flex items-center gap-1.5 text-primary after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-focus'>
               {t('viewYearEvents')}
-              <ArrowRight className='size-4' aria-hidden='true' />
+              <ArrowRightIcon className='size-4' aria-hidden='true' />
             </Link>
           </p>
         )}

@@ -1,6 +1,5 @@
 'use client'
 
-import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
@@ -9,6 +8,7 @@ import LoadingComponent from '@/components/layout/LoadingComponent'
 import MemberActions from '@/components/member/MemberActions'
 import MemberDetailContent from '@/components/member/MemberDetailContent'
 import MemberPhotoStrip from '@/components/member/MemberPhotoStrip'
+import { ArrowLeftIcon } from '@/components/ui/icons'
 import { buttonProps } from '@/components/ui/vui'
 import { isUuid } from '@/core/uuid'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
@@ -62,7 +62,7 @@ function MemberDetail({ id }: { id: string }) {
             className='vui-btn -ml-2'
             title={t('backToMembers')}
             aria-label={t('backToMembers')}>
-            <ArrowLeft className='size-5' aria-hidden='true' />
+            <ArrowLeftIcon className='size-5' aria-hidden='true' />
           </Link>
           {/* The page's heading is the member's name, below. */}
           <p className='text-sm font-medium text-ink-muted'>

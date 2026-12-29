@@ -1,10 +1,15 @@
 'use client'
 
-import { ArrowRight, Network, ShieldCheck, Users } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
 import { PLATFORM_NAMES, STORE_LABELS } from '@/components/sources/AppDownloads'
+import {
+  ArrowRightIcon,
+  NetworkIcon,
+  ShieldCheckIcon,
+  UsersIcon
+} from '@/components/ui/icons'
 import { Lotus } from '@/components/ui/lotus'
 import { buttonProps } from '@/components/ui/vui'
 import { appDownloads } from '@/lib/appLinks'
@@ -35,17 +40,17 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
   const { t, locale } = useI18n()
   const features = [
     {
-      icon: Users,
+      icon: UsersIcon,
       title: t('featureMembers'),
       text: t('featureMembersDescription')
     },
     {
-      icon: Network,
+      icon: NetworkIcon,
       title: t('featureTree'),
       text: t('featureTreeDescription')
     },
     {
-      icon: ShieldCheck,
+      icon: ShieldCheckIcon,
       title: t('featureSecurity'),
       text: t('featureSecurityDescription')
     }
@@ -73,7 +78,7 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
               {...buttonProps({ size: 'lg' })}
               className='vui-btn whitespace-nowrap'>
               {t('landingCta')}
-              <ArrowRight className='size-5' aria-hidden='true' />
+              <ArrowRightIcon className='size-5' aria-hidden='true' />
             </Link>
             <a
               href={INSTALL_GUIDE[locale]}
@@ -172,7 +177,7 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
           href='/about'
           className='inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline'>
           {t('landingCompareLink')}
-          <ArrowRight className='size-4' aria-hidden='true' />
+          <ArrowRightIcon className='size-4' aria-hidden='true' />
         </Link>
       </section>
     </div>

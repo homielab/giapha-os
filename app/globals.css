@@ -8,7 +8,7 @@
    next/font in app/RootDocument.tsx, whose variables sit on <html> so :root can
    read them. */
 :root {
-  --vui-font-family-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --vui-font-family-sans: var(--font-vietnam-ui-sans), system-ui, sans-serif;
   --vui-font-family-display: var(--font-alegreya), 'Noto Serif', Georgia, serif;
 }
 

@@ -1,7 +1,6 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { ArrowLeft, Edit2, ExternalLink, X } from 'lucide-react'
 import Link from 'next/link'
 import {
   ReactNode,
@@ -20,6 +19,12 @@ import {
   LoadingPanel
 } from '@/components/modal/MemberDetailModalPanels'
 import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
+import {
+  ArrowLeftIcon,
+  ExternalLinkIcon,
+  PencilIcon,
+  XIcon
+} from '@/components/ui/icons'
 import { useMemberListView } from '@/context/useMemberListView'
 import { withPrivateDetails } from '@/core/members/privateDetails'
 import { Person } from '@/core/types'
@@ -57,7 +62,7 @@ export function ModalHeaderActions({
           className='vui-btn shrink-0'
           data-variant='secondary'
           aria-label={t('backToPrevious')}>
-          <ArrowLeft className='size-4' aria-hidden='true' />
+          <ArrowLeftIcon className='size-4' aria-hidden='true' />
           <span className='hidden sm:inline'>{t('backToPrevious')}</span>
         </button>
       ) : (
@@ -77,7 +82,7 @@ export function ModalHeaderActions({
                   className='vui-btn'
                   data-variant='secondary'
                   aria-label={t('view')}>
-                  <ExternalLink className='size-4' aria-hidden='true' />
+                  <ExternalLinkIcon className='size-4' aria-hidden='true' />
                   <span className='hidden sm:inline'>{t('view')}</span>
                 </Link>
                 <button
@@ -86,7 +91,7 @@ export function ModalHeaderActions({
                   className='vui-btn'
                   data-variant='secondary'
                   aria-label={t('editMember')}>
-                  <Edit2 className='size-4' aria-hidden='true' />
+                  <PencilIcon className='size-4' aria-hidden='true' />
                   <span className='hidden sm:inline'>{t('editMember')}</span>
                 </button>
               </>
@@ -102,7 +107,7 @@ export function ModalHeaderActions({
         data-icon
         title={t('close')}
         aria-label={t('close')}>
-        <X className='size-5' aria-hidden='true' />
+        <XIcon className='size-5' aria-hidden='true' />
       </button>
     </div>
   )

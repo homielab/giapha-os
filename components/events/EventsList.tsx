@@ -1,6 +1,5 @@
 'use client'
 
-import { Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
 import CalendarExportMenu from '@/components/events/CalendarExportMenu'
@@ -10,6 +9,7 @@ import EventFilters, {
 } from '@/components/events/EventFilters'
 import CustomEventModal from '@/components/modal/CustomEventModal'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { PlusIcon } from '@/components/ui/icons'
 import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { canEditCustomEvent } from '@/utils/customEventMutations'
@@ -183,7 +183,7 @@ export default function EventsList({
               onClick={handleOpenCreateModal}
               className='vui-btn flex-1 whitespace-nowrap sm:flex-none'
               data-variant='primary'>
-              <Plus className='size-5' aria-hidden='true' />
+              <PlusIcon className='size-5' aria-hidden='true' />
               <span>{t('addEvent')}</span>
             </button>
           )}

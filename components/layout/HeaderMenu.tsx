@@ -1,12 +1,18 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { ChevronDown, FolderTree, Info, Menu, UserCircle } from 'lucide-react'
 import Link from 'next/link'
 
 import { BAR_ITEM_CLASS } from '@/components/layout/bottomBarItems'
 import { adminLinks, MENU_LINKS } from '@/components/layout/dashboardLinks'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
+import {
+  ChevronDownIcon,
+  CircleUserIcon,
+  FolderTreeIcon,
+  InfoIcon,
+  MenuIcon
+} from '@/components/ui/icons'
 import TextSizeControl from '@/components/ui/TextSizeControl'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
@@ -56,7 +62,7 @@ export default function HeaderMenu({
           {...buttonProps}
           onClick={toggle}
           className={`${BAR_ITEM_CLASS} w-full`}>
-          <Menu className='size-5 shrink-0' aria-hidden='true' />
+          <MenuIcon className='size-5 shrink-0' aria-hidden='true' />
           <span className='max-w-full break-words'>{t('navMore')}</span>
         </button>
       ) : (
@@ -73,13 +79,13 @@ export default function HeaderMenu({
               {userEmail ? (
                 userEmail.charAt(0).toUpperCase()
               ) : (
-                <UserCircle className='size-5' aria-hidden='true' />
+                <CircleUserIcon className='size-5' aria-hidden='true' />
               )}
             </span>
           ) : (
-            <Menu className='size-5' aria-hidden='true' />
+            <MenuIcon className='size-5' aria-hidden='true' />
           )}
-          <ChevronDown
+          <ChevronDownIcon
             aria-hidden='true'
             className={`size-4 text-ink-muted transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
           />
@@ -152,12 +158,12 @@ export default function HeaderMenu({
 
               <div className='vui-menu-separator' />
               <Link href='/about' onClick={close} className='vui-menu-item'>
-                <Info className='size-4' aria-hidden='true' />
+                <InfoIcon className='size-4' aria-hidden='true' />
                 {t('about')}
               </Link>
               {config.treesPage && (
                 <Link href='/trees' onClick={close} className='vui-menu-item'>
-                  <FolderTree className='size-4' aria-hidden='true' />
+                  <FolderTreeIcon className='size-4' aria-hidden='true' />
                   {t('myTreesTitle')}
                 </Link>
               )}

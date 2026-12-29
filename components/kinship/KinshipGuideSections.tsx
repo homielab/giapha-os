@@ -1,9 +1,13 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { ArrowLeftRight, BookOpen, Info } from 'lucide-react'
 import { useState } from 'react'
 
+import {
+  ArrowLeftRightIcon,
+  BookOpenIcon,
+  InfoIcon
+} from '@/components/ui/icons'
 import { Table } from '@/components/ui/table'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -57,7 +61,7 @@ export default function KinshipGuideSections() {
           }}
           aria-pressed={showGuide}
           className='vui-toggle'>
-          <Info className='size-4' aria-hidden='true' />
+          <InfoIcon className='size-4' aria-hidden='true' />
           {t('usageGuide')}
         </button>
         <button
@@ -71,7 +75,7 @@ export default function KinshipGuideSections() {
           }}
           aria-pressed={showReference}
           className='vui-toggle'>
-          <BookOpen className='size-4' aria-hidden='true' />
+          <BookOpenIcon className='size-4' aria-hidden='true' />
           {t('kinshipReference')}
         </button>
         <button
@@ -85,7 +89,7 @@ export default function KinshipGuideSections() {
           }}
           aria-pressed={showRegional}
           className='vui-toggle'>
-          <ArrowLeftRight className='size-4' aria-hidden='true' />
+          <ArrowLeftRightIcon className='size-4' aria-hidden='true' />
           {t('regionalTerms')}
         </button>
       </div>

@@ -1,9 +1,9 @@
 'use client'
 
-import { Pencil } from 'lucide-react'
 import { useState } from 'react'
 
 import { EmptyState } from '@/components/ui/EmptyState'
+import { PencilIcon } from '@/components/ui/icons'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { saveFamilyIntroduction } from '@/services/settings'
@@ -112,7 +112,7 @@ export default function FamilyIntroduction({
       className='vui-btn'
       data-variant='secondary'
       onClick={() => setDraft(introduction)}>
-      <Pencil className='size-4' aria-hidden='true' />
+      <PencilIcon className='size-4' aria-hidden='true' />
       {introduction ? t('edit') : t('familyIntroWrite')}
     </button>
   )

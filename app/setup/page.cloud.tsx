@@ -1,10 +1,10 @@
 import { promises as fs } from 'fs'
 import path from 'path'
 
-import { ArrowLeft, Database, Play } from 'lucide-react'
 import Link from 'next/link'
 
 import Footer from '@/components/layout/Footer'
+import { ArrowLeftIcon, DatabaseIcon, PlayIcon } from '@/components/ui/icons'
 import { buttonProps } from '@/components/ui/vui'
 import { databaseUrl } from '@/connectors/cloud/env'
 import { getServerTranslations } from '@/lib/i18n/server'
@@ -55,7 +55,7 @@ export default async function SetupPage() {
         <div className='vui-card mb-8 w-full p-8 sm:p-10'>
           <div className='mb-6 flex items-center gap-4'>
             <div className='rounded-md bg-info-soft p-4 text-info'>
-              <Database className='size-8' aria-hidden='true' />
+              <DatabaseIcon className='size-8' aria-hidden='true' />
             </div>
             <div>
               <h2 className='font-display text-title font-semibold text-ink'>
@@ -84,7 +84,10 @@ export default async function SetupPage() {
             <div className='space-y-6'>
               <div className='h-full rounded-lg border border-line p-6'>
                 <h3 className='mb-4 flex items-center gap-2 text-base font-semibold text-ink'>
-                  <Play className='size-5 text-ink-muted' aria-hidden='true' />
+                  <PlayIcon
+                    className='size-5 text-ink-muted'
+                    aria-hidden='true'
+                  />
                   {t('setupInstructions')}
                 </h3>
 
@@ -138,7 +141,7 @@ export default async function SetupPage() {
         href='/login'
         {...buttonProps({ variant: 'quiet' })}
         className='vui-btn absolute top-6 left-6 z-20'>
-        <ArrowLeft className='size-4' aria-hidden='true' />
+        <ArrowLeftIcon className='size-4' aria-hidden='true' />
         {t('backToLogin')}
       </Link>
 

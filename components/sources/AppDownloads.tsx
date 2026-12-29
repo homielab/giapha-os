@@ -1,7 +1,6 @@
 'use client'
 
-import { Download } from 'lucide-react'
-
+import { DownloadIcon } from '@/components/ui/icons'
 import { appDownloads, type AppPlatform, type AppStore } from '@/lib/appLinks'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -28,7 +27,7 @@ export default function AppDownloads() {
   return (
     <section className='vui-card space-y-3 p-5 sm:p-6'>
       <h2 className='flex items-center gap-2 font-display text-lg font-semibold text-ink'>
-        <Download className='size-5 text-primary' aria-hidden='true' />
+        <DownloadIcon className='size-5 text-primary' aria-hidden='true' />
         {t('appGetTitle')}
       </h2>
       <ul className='divide-y divide-line'>

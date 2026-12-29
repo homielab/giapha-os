@@ -1,7 +1,6 @@
 'use client'
 
-import { Network, ShieldCheck, Users } from 'lucide-react'
-
+import { NetworkIcon, ShieldCheckIcon, UsersIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 /** What the software does, in three cards: part of the page about the software. */
@@ -9,17 +8,17 @@ export default function AboutFeatures() {
   const { t } = useI18n()
   const features = [
     {
-      icon: Users,
+      icon: UsersIcon,
       title: t('featureMembers'),
       text: t('featureMembersDescription')
     },
     {
-      icon: Network,
+      icon: NetworkIcon,
       title: t('featureTree'),
       text: t('featureTreeDescription')
     },
     {
-      icon: ShieldCheck,
+      icon: ShieldCheckIcon,
       title: t('featureSecurity'),
       text: t('featureSecurityDescription')
     }

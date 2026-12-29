@@ -1,7 +1,6 @@
 'use client'
 
-import { ArrowUpDown, Filter } from 'lucide-react'
-
+import { ArrowUpDownIcon, FunnelIcon } from '@/components/ui/icons'
 import { generationFilterOption } from '@/core/members/memberFilters'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -61,7 +60,7 @@ export default function MemberListSelects({
   return (
     <>
       <div className='vui-select-wrap'>
-        <Filter
+        <FunnelIcon
           className='pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-ink-muted'
           aria-hidden='true'
         />
@@ -88,7 +87,7 @@ export default function MemberListSelects({
       </div>
 
       <div className='vui-select-wrap'>
-        <ArrowUpDown
+        <ArrowUpDownIcon
           className='pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-ink-muted'
           aria-hidden='true'
         />

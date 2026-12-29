@@ -1,7 +1,6 @@
 'use client'
 
-import { X } from 'lucide-react'
-
+import { XIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 const TONES = {
@@ -35,7 +34,7 @@ export default function RelationshipErrorBanner({
           data-variant='quiet'
           data-size='sm'
           data-icon>
-          <X className='size-4' aria-hidden='true' />
+          <XIcon className='size-4' aria-hidden='true' />
         </button>
       </div>
     </div>

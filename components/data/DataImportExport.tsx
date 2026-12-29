@@ -1,7 +1,6 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { Download, Upload } from 'lucide-react'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 
@@ -12,6 +11,7 @@ import ExportActions, {
 } from '@/components/data/ExportActions'
 import ImportConfirmModal from '@/components/data/ImportConfirmModal'
 import ImportStatusMessage from '@/components/data/ImportStatusMessage'
+import { DownloadIcon, UploadIcon } from '@/components/ui/icons'
 import {
   openBackupArchive,
   type BackupArchive
@@ -456,7 +456,7 @@ export default function DataImportExport() {
     <div className='space-y-6'>
       <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
         <DataCard
-          icon={Download}
+          icon={DownloadIcon}
           title={t('backupData')}
           description={t('backupDataDescription')}
           details={[
@@ -508,7 +508,7 @@ export default function DataImportExport() {
         </DataCard>
 
         <DataCard
-          icon={Upload}
+          icon={UploadIcon}
           title={t('restoreData')}
           description={t('restoreDataDescription')}
           details={[t('restoreDetailFiles'), t('restoreDetailModes')]}>

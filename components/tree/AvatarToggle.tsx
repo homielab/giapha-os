@@ -1,7 +1,6 @@
 'use client'
 
-import { Eye, EyeOff } from 'lucide-react'
-
+import { EyeIcon, EyeOffIcon } from '@/components/ui/icons'
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -20,9 +19,9 @@ export default function AvatarToggle() {
       className='vui-btn'
       data-variant='secondary'>
       {showAvatar ? (
-        <EyeOff className='size-4 shrink-0' aria-hidden='true' />
+        <EyeOffIcon className='size-4 shrink-0' aria-hidden='true' />
       ) : (
-        <Eye className='size-4 shrink-0' aria-hidden='true' />
+        <EyeIcon className='size-4 shrink-0' aria-hidden='true' />
       )}
       <span className='inline-block min-w-max'>
         {showAvatar ? t('hidePhoto') : t('showPhoto')}

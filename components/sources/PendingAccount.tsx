@@ -1,9 +1,9 @@
 'use client'
 
-import { Clock } from 'lucide-react'
 import Link from 'next/link'
 
 import LogoutButton from '@/components/layout/LogoutButton'
+import { ClockIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 /**
@@ -18,7 +18,7 @@ export default function PendingAccount({ siteName }: { siteName: string }) {
       <main className='flex flex-1 flex-col items-center justify-center p-4'>
         <div className='vui-card w-full max-w-md p-8 text-center'>
           <div className='mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-accent-soft text-accent'>
-            <Clock className='size-8' aria-hidden='true' />
+            <ClockIcon className='size-8' aria-hidden='true' />
           </div>
           <p className='mb-1 text-sm font-medium break-words text-ink-muted'>
             {siteName}

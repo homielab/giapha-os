@@ -1,11 +1,15 @@
 'use client'
 
-import { Plus, Search, SlidersHorizontal, X } from 'lucide-react'
-
 import MemberListSelects, {
   useFilterName,
   type MemberListSelectsProps
 } from '@/components/member/MemberListSelects'
+import {
+  PlusIcon,
+  SearchIcon,
+  SlidersHorizontalIcon,
+  XIcon
+} from '@/components/ui/icons'
 import { useMemberListView } from '@/context/useMemberListView'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -43,7 +47,7 @@ export default function MemberListToolbar({
     // The panel hangs from the whole row, so it is as wide as the row on phones.
     <div className='relative z-20 mb-4 flex items-center gap-2 sm:mb-6 sm:gap-3'>
       <div className='group relative min-w-0 flex-1 xl:max-w-sm'>
-        <Search
+        <SearchIcon
           className='pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-muted transition-colors group-focus-within:text-primary'
           aria-hidden='true'
         />
@@ -68,7 +72,7 @@ export default function MemberListToolbar({
             data-icon
             aria-label={t('clearSearch')}
             title={t('clearSearch')}>
-            <X className='size-4' aria-hidden='true' />
+            <XIcon className='size-4' aria-hidden='true' />
           </button>
         )}
       </div>
@@ -88,7 +92,7 @@ export default function MemberListToolbar({
           className='vui-btn relative'
           data-variant='secondary'
           data-icon>
-          <SlidersHorizontal className='size-5' aria-hidden='true' />
+          <SlidersHorizontalIcon className='size-5' aria-hidden='true' />
           {filterName && (
             <span
               className='vui-badge absolute -top-2 -right-2'
@@ -112,7 +116,7 @@ export default function MemberListToolbar({
                 }}
                 className='vui-btn'
                 data-variant='quiet'>
-                <X className='size-4' aria-hidden='true' />
+                <XIcon className='size-4' aria-hidden='true' />
                 {t('clearFilters')}
               </button>
             )}
@@ -128,11 +132,7 @@ export default function MemberListToolbar({
           title={t('addMember')}
           className='vui-btn shrink-0 max-sm:aspect-square max-sm:px-0 xl:ml-auto'
           data-variant='primary'>
-          <Plus
-            className='size-5 sm:size-4'
-            strokeWidth={2.5}
-            aria-hidden='true'
-          />
+          <PlusIcon className='size-5 sm:size-4' aria-hidden='true' />
           <span className='hidden sm:inline'>{t('addMember')}</span>
         </button>
       )}

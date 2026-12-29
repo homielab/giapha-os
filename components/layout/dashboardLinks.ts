@@ -1,41 +1,48 @@
+import type { IconComponent } from '@/components/ui/icon'
 import {
-  ArrowUpCircle,
-  BarChart2,
-  BookOpen,
-  CalendarDays,
-  Database,
-  GitMerge,
-  Image as ImageIcon,
-  Landmark,
-  LayoutDashboard,
-  ListOrdered,
-  Network,
-  ScrollText,
-  Users,
-  type LucideIcon
-} from 'lucide-react'
-
+  BookOpenIcon,
+  CalendarDaysIcon,
+  ChartNoAxesColumnIcon,
+  CircleArrowUpIcon,
+  DatabaseIcon,
+  GitMergeIcon,
+  ImageIcon,
+  LandmarkIcon,
+  LayoutDashboardIcon,
+  ListOrderedIcon,
+  NetworkIcon,
+  ScrollTextIcon,
+  UsersIcon
+} from '@/components/ui/icons'
 import type { TranslationKey } from '@/lib/i18n/messages'
 
 export interface DashboardLink {
   href: string
-  icon: LucideIcon
+  icon: IconComponent
   labelKey: TranslationKey
 }
 
 /** Account menu, for every member. */
 export const MENU_LINKS: DashboardLink[] = [
-  { href: '/dashboard', icon: LayoutDashboard, labelKey: 'dashboard' },
-  { href: '/dashboard/members', icon: Network, labelKey: 'familyTree' },
-  { href: '/dashboard/family', icon: ScrollText, labelKey: 'familyIntroTitle' },
-  { href: '/dashboard/hall', icon: Landmark, labelKey: 'hallTitle' },
+  { href: '/dashboard', icon: LayoutDashboardIcon, labelKey: 'dashboard' },
+  { href: '/dashboard/members', icon: NetworkIcon, labelKey: 'familyTree' },
+  {
+    href: '/dashboard/family',
+    icon: ScrollTextIcon,
+    labelKey: 'familyIntroTitle'
+  },
+  { href: '/dashboard/hall', icon: LandmarkIcon, labelKey: 'hallTitle' },
   {
     href: '/dashboard/lineage/book',
-    icon: BookOpen,
+    icon: BookOpenIcon,
     labelKey: 'lineageBookTitle'
   },
-  { href: '/dashboard/kinship', icon: GitMerge, labelKey: 'kinship' },
-  { href: '/dashboard/stats', icon: BarChart2, labelKey: 'statistics' }
+  { href: '/dashboard/kinship', icon: GitMergeIcon, labelKey: 'kinship' },
+  {
+    href: '/dashboard/stats',
+    icon: ChartNoAxesColumnIcon,
+    labelKey: 'statistics'
+  }
 ]
 
 export const UPGRADE_HREF = '/dashboard/upgrade'
@@ -46,10 +53,14 @@ export const USE_APP_HREF = '/dashboard/app'
 export const USERS_HREF = '/dashboard/users'
 
 const ADMIN_LINKS: DashboardLink[] = [
-  { href: USERS_HREF, icon: Users, labelKey: 'manageUsers' },
-  { href: '/dashboard/lineage', icon: ListOrdered, labelKey: 'lineageOrder' },
-  { href: '/dashboard/data', icon: Database, labelKey: 'backupRestore' },
-  { href: UPGRADE_HREF, icon: ArrowUpCircle, labelKey: 'upgrade' }
+  { href: USERS_HREF, icon: UsersIcon, labelKey: 'manageUsers' },
+  {
+    href: '/dashboard/lineage',
+    icon: ListOrderedIcon,
+    labelKey: 'lineageOrder'
+  },
+  { href: '/dashboard/data', icon: DatabaseIcon, labelKey: 'backupRestore' },
+  { href: UPGRADE_HREF, icon: CircleArrowUpIcon, labelKey: 'upgrade' }
 ]
 
 /** Account menu, for admins; pass `useAppConfig()`. */
@@ -70,6 +81,10 @@ export function adminLinks({
 /** Pages the search offers: the menu plus the ones reached from the dashboard. */
 export const SEARCH_LINKS: DashboardLink[] = [
   ...MENU_LINKS,
-  { href: '/dashboard/events', icon: CalendarDays, labelKey: 'eventsTitle' },
+  {
+    href: '/dashboard/events',
+    icon: CalendarDaysIcon,
+    labelKey: 'eventsTitle'
+  },
   { href: '/dashboard/gallery', icon: ImageIcon, labelKey: 'galleryTitle' }
 ]

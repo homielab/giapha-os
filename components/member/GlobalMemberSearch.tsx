@@ -1,10 +1,10 @@
 'use client'
 
 import { AnimatePresence } from 'framer-motion'
-import { Search } from 'lucide-react'
 import { useEffect, useSyncExternalStore } from 'react'
 
 import MemberSearchDialog from '@/components/member/MemberSearchDialog'
+import { SearchIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
   setMemberSearchOpen,
@@ -51,7 +51,7 @@ export default function GlobalMemberSearch() {
           title={t('globalSearchOpen')}
           className='vui-btn px-3 lg:w-64 lg:justify-start lg:font-normal lg:text-ink-muted'
           data-variant='secondary'>
-          <Search className='size-4 shrink-0' aria-hidden='true' />
+          <SearchIcon className='size-4 shrink-0' aria-hidden='true' />
           <span className='hidden flex-1 text-left lg:inline'>
             {t('globalSearchTitle')}
           </span>

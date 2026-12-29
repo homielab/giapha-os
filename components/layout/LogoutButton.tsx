@@ -1,9 +1,9 @@
 'use client'
 
-import { LogOut } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
+import { LogOutIcon } from '@/components/ui/icons'
 import { useSignedOutPage } from '@/lib/data/AppConfigProvider'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -50,7 +50,7 @@ export default function LogoutButton({
         onClick={handleLogout}
         disabled={isLoggingOut}
         className={className}>
-        <LogOut className='size-4' aria-hidden='true' />
+        <LogOutIcon className='size-4' aria-hidden='true' />
         {isLoggingOut ? t('processing') : t('logout')}
       </button>
       {error && (

@@ -1,7 +1,6 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { ArrowLeft, Info, Mail, ShieldAlert } from 'lucide-react'
 import Link from 'next/link'
 
 import AboutFeatures from '@/components/home/AboutFeatures'
@@ -9,6 +8,12 @@ import AboutPrivacy from '@/components/home/AboutPrivacy'
 import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import TwoWays from '@/components/sources/TwoWays'
+import {
+  ArrowLeftIcon,
+  InfoIcon,
+  MailIcon,
+  ShieldAlertIcon
+} from '@/components/ui/icons'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -39,7 +44,7 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
         href='/dashboard'
         className='vui-btn absolute top-6 left-6 z-20'
         data-variant='secondary'>
-        <ArrowLeft className='size-4' aria-hidden='true' />
+        <ArrowLeftIcon className='size-4' aria-hidden='true' />
         {t('back')}
       </Link>
 
@@ -51,7 +56,7 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
           <div className='vui-card mt-6 mb-8 p-8 sm:p-12'>
             <div className='mb-6 flex items-center gap-3'>
               <div className='rounded-md bg-fill p-3 text-ink-muted'>
-                <Info className='size-6' aria-hidden='true' />
+                <InfoIcon className='size-6' aria-hidden='true' />
               </div>
               <h1 className='font-display text-title font-semibold text-ink'>
                 {t('aboutTitle')}
@@ -65,7 +70,7 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
 
               <div className='mt-8 mb-4 flex items-center gap-3 border-t border-line pt-8'>
                 <div className='rounded-md bg-success-soft p-2.5 text-success'>
-                  <ShieldAlert className='size-5' aria-hidden='true' />
+                  <ShieldAlertIcon className='size-5' aria-hidden='true' />
                 </div>
                 <h2 className='font-display text-heading font-semibold text-ink'>
                   {t('privacyTitle')}
@@ -76,7 +81,7 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
 
               <div className='mt-8 mb-4 flex items-center gap-3 border-t border-line pt-8'>
                 <div className='rounded-md bg-info-soft p-2.5 text-info'>
-                  <Mail className='size-5' aria-hidden='true' />
+                  <MailIcon className='size-5' aria-hidden='true' />
                 </div>
                 <h2 className='font-display text-heading font-semibold text-ink'>
                   {t('contactTitle')}

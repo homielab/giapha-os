@@ -1,6 +1,5 @@
 'use client'
 
-import { Navigation, Pencil } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
@@ -22,6 +21,7 @@ import {
 import HallTabs from '@/components/hall/HallTabs'
 import LoadingComponent from '@/components/layout/LoadingComponent'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { NavigationIcon, PencilIcon } from '@/components/ui/icons'
 import { isUuid } from '@/core/uuid'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
@@ -273,7 +273,7 @@ export default function HallView() {
               rel='noreferrer'
               className='vui-btn'
               data-variant='secondary'>
-              <Navigation className='size-4' aria-hidden='true' />
+              <NavigationIcon className='size-4' aria-hidden='true' />
               {t('hallDirections')}
             </a>
           )}
@@ -282,7 +282,7 @@ export default function HallView() {
               href={hallEditHref(hall.id)}
               className='vui-btn'
               data-variant='secondary'>
-              <Pencil className='size-4' aria-hidden='true' />
+              <PencilIcon className='size-4' aria-hidden='true' />
               {t('hallEdit')}
             </Link>
           )}

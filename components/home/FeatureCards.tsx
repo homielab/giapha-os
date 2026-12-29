@@ -1,10 +1,10 @@
-import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
 import FeatureIcon, {
   type FeatureIconName
 } from '@/components/home/FeatureIcon'
+import { ArrowRightIcon } from '@/components/ui/icons'
 import { TREE_VIEW_HREF } from '@/utils/viewMode'
 
 export interface Feature {
@@ -40,7 +40,7 @@ export function TreeCard({
         </span>
         <span className='mt-1 block text-sm text-ink-muted'>{description}</span>
       </span>
-      <ArrowRight
+      <ArrowRightIcon
         className='hidden size-5 shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-1 sm:block'
         aria-hidden='true'
       />

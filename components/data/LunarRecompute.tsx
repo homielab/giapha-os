@@ -1,12 +1,12 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { AlertTriangle, CalendarSync } from 'lucide-react'
 import { useState } from 'react'
 
 import { DataRow } from '@/components/data/DataTool'
 import ImportStatusMessage from '@/components/data/ImportStatusMessage'
 import LunarRecomputeTable from '@/components/data/LunarRecomputeTable'
+import { CalendarSyncIcon, TriangleAlertIcon } from '@/components/ui/icons'
 import {
   parseRecomputeIds,
   type LunarRecomputeRow
@@ -104,7 +104,7 @@ export default function LunarRecompute() {
 
   return (
     <DataRow
-      icon={CalendarSync}
+      icon={CalendarSyncIcon}
       title={t('lunarRecomputeTitle')}
       description={t('lunarRecomputeDescription')}
       details={[t('lunarRecomputeDetailWhy'), t('lunarRecomputeDetailHow')]}
@@ -182,7 +182,7 @@ export default function LunarRecompute() {
               className='vui-dialog z-10 w-full max-w-md'>
               <div className='mb-5 flex items-start gap-4'>
                 <div className='mt-1 shrink-0 rounded-full bg-accent-soft p-3 text-accent'>
-                  <AlertTriangle className='size-6' aria-hidden='true' />
+                  <TriangleAlertIcon className='size-6' aria-hidden='true' />
                 </div>
                 <div>
                   <h3

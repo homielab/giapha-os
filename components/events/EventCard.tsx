@@ -1,8 +1,15 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { AlignLeft, Cake, Clock, Flower, MapPin, Star } from 'lucide-react'
 
+import {
+  AlignLeftIcon,
+  CakeIcon,
+  ClockIcon,
+  FlowerIcon,
+  MapPinIcon,
+  StarIcon
+} from '@/components/ui/icons'
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { clickableProps } from '@/utils/a11y'
@@ -78,7 +85,7 @@ function BirthdayRow({ event, index, onOpen }: EventLookProps) {
           month: twoDigits(date.getMonth() + 1)
         })}
       </span>
-      <Cake className='size-4 shrink-0 text-ink-muted' aria-hidden='true' />
+      <CakeIcon className='size-4 shrink-0 text-ink-muted' aria-hidden='true' />
       <p
         className={`min-w-0 flex-1 truncate text-sm ${isPast ? 'text-ink-muted' : 'text-ink'}`}>
         {eventTitle(event, t)}
@@ -108,7 +115,7 @@ function OccasionCard({ event, index, onOpen }: EventLookProps) {
   const isPast = event.daysUntil < 0
   const isSoon = event.daysUntil > 0 && event.daysUntil <= 7
   const tone = getTone(event)
-  const Icon = isCustom ? Star : Flower
+  const Icon = isCustom ? StarIcon : FlowerIcon
 
   const yearsInfo = getEventYearsInfo(event, false, t)
 
@@ -144,7 +151,7 @@ function OccasionCard({ event, index, onOpen }: EventLookProps) {
                 <span className='relative inline-flex size-1.5 rounded-full bg-primary' />
               </span>
             ) : (
-              <Clock className='size-2.5' aria-hidden='true' />
+              <ClockIcon className='size-2.5' aria-hidden='true' />
             )}
             {daysUntilLabel(event.daysUntil, t)}
           </span>
@@ -160,13 +167,13 @@ function OccasionCard({ event, index, onOpen }: EventLookProps) {
 
           {event.location && (
             <p className='flex items-center gap-1.5 text-sm leading-snug text-ink-muted'>
-              <MapPin className='size-3.5 shrink-0' aria-hidden='true' />
+              <MapPinIcon className='size-3.5 shrink-0' aria-hidden='true' />
               <span className='truncate'>{event.location}</span>
             </p>
           )}
           {event.content && (
             <p className='mt-0.5 flex items-start gap-1.5 text-sm leading-snug text-ink-muted'>
-              <AlignLeft
+              <AlignLeftIcon
                 className='mt-0.5 size-3.5 shrink-0'
                 aria-hidden='true'
               />

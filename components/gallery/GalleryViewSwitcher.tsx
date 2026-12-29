@@ -1,7 +1,6 @@
 'use client'
 
-import { Clock, LayoutGrid } from 'lucide-react'
-
+import { ClockIcon, LayoutGridIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { toggleButtonProps } from '@/utils/a11y'
 import type { GalleryView } from '@/utils/galleryView'
@@ -16,8 +15,8 @@ export default function GalleryViewSwitcher({
 }) {
   const { t } = useI18n()
   const options = [
-    { view: 'timeline' as const, label: t('timelineView'), Icon: Clock },
-    { view: 'grid' as const, label: t('gridView'), Icon: LayoutGrid }
+    { view: 'timeline' as const, label: t('timelineView'), Icon: ClockIcon },
+    { view: 'grid' as const, label: t('gridView'), Icon: LayoutGridIcon }
   ]
   return (
     <div className='vui-join vui-toggle-group'>

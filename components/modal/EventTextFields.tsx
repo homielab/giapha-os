@@ -1,7 +1,6 @@
 'use client'
 
-import { AlignLeft, MapPin } from 'lucide-react'
-
+import { AlignLeftIcon, MapPinIcon } from '@/components/ui/icons'
 import { MAX_NOTE } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -26,7 +25,7 @@ export default function EventTextFields({
           {t('location')}
         </label>
         <div className='relative'>
-          <MapPin
+          <MapPinIcon
             className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted'
             aria-hidden='true'
           />
@@ -47,7 +46,7 @@ export default function EventTextFields({
           {t('details')}
         </label>
         <div className='relative'>
-          <AlignLeft
+          <AlignLeftIcon
             className='pointer-events-none absolute top-3 left-3 size-4 text-ink-muted'
             aria-hidden='true'
           />

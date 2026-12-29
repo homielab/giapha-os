@@ -8,6 +8,7 @@ import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import LogoutButton from '@/components/layout/LogoutButton'
 import { UserProvider } from '@/components/layout/UserProvider'
+import { LockIcon } from '@/components/ui/icons'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { CloudConnectorProvider } from '@/connectors/cloud/CloudConnectorProvider'
 import { getProfile, getUser } from '@/connectors/cloud/serverSession'
@@ -61,19 +62,7 @@ export default async function DashboardLayout({
         <main className='flex flex-1 flex-col items-center justify-center p-4'>
           <div className='vui-card w-full max-w-md p-8 text-center'>
             <div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent'>
-              <svg
-                aria-hidden='true'
-                className='size-8'
-                fill='none'
-                stroke='currentColor'
-                viewBox='0 0 24 24'>
-                <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  strokeWidth={2}
-                  d='M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'
-                />
-              </svg>
+              <LockIcon className='size-8' aria-hidden='true' />
             </div>
             <h2 className='mb-2 font-display text-title font-semibold text-ink'>
               {t('pendingTitle')}

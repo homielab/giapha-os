@@ -1,11 +1,16 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { ArrowLeft, Database, Settings, Terminal } from 'lucide-react'
 import Link from 'next/link'
 
 import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
+import {
+  ArrowLeftIcon,
+  DatabaseIcon,
+  SettingsIcon,
+  TerminalIcon
+} from '@/components/ui/icons'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { buttonProps } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -32,7 +37,7 @@ export default function MissingDBConfigPage() {
           transition={{ duration: 0.5 }}>
           <div className='mb-6 flex items-center gap-4'>
             <div className='rounded-md bg-danger-soft p-4 text-danger'>
-              <Database className='size-8' aria-hidden='true' />
+              <DatabaseIcon className='size-8' aria-hidden='true' />
             </div>
             <div>
               <h2 className='font-display text-title font-semibold text-ink'>
@@ -47,7 +52,7 @@ export default function MissingDBConfigPage() {
           <div className='space-y-6'>
             <div className='rounded-lg border border-line p-6'>
               <h3 className='mb-4 flex items-center gap-2 text-base font-semibold text-ink'>
-                <Settings
+                <SettingsIcon
                   className='size-5 text-ink-muted'
                   aria-hidden='true'
                 />
@@ -71,7 +76,7 @@ export default function MissingDBConfigPage() {
                 <li className='leading-relaxed'>
                   {t('addConfig')}
                   <div className='mt-3 flex items-start gap-3 overflow-x-auto rounded-md bg-fill p-4 font-mono text-sm text-ink'>
-                    <Terminal
+                    <TerminalIcon
                       className='mt-0.5 size-5 shrink-0 text-ink-muted'
                       aria-hidden='true'
                     />
@@ -103,7 +108,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY=your_supabase_anon_key`}
         href='/'
         {...buttonProps({ variant: 'quiet' })}
         className='vui-btn absolute top-6 left-6 z-20'>
-        <ArrowLeft className='size-4' aria-hidden='true' />
+        <ArrowLeftIcon className='size-4' aria-hidden='true' />
         {t('home')}
       </Link>
 

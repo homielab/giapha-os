@@ -1,9 +1,8 @@
 'use client'
 
-import { Briefcase, MapPin, Phone } from 'lucide-react'
-
 import { DeceasedPhoneWarning } from '@/components/member/MemberDeathFields'
 import MemberFormGroup from '@/components/member/MemberFormGroup'
+import { BriefcaseIcon, MapPinIcon, PhoneIcon } from '@/components/ui/icons'
 import { MAX_PRIVATE } from '@/core/members/limits'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -56,7 +55,7 @@ export default function MemberPrivateFields({
           <label
             htmlFor='member-phone'
             className='vui-label flex items-center gap-1.5'>
-            <Phone className='size-4 text-ink-muted' aria-hidden='true' />{' '}
+            <PhoneIcon className='size-4 text-ink-muted' aria-hidden='true' />{' '}
             {t('phone')}
           </label>
           <input
@@ -79,7 +78,10 @@ export default function MemberPrivateFields({
           <label
             htmlFor='member-occupation'
             className='vui-label flex items-center gap-1.5'>
-            <Briefcase className='size-4 text-ink-muted' aria-hidden='true' />{' '}
+            <BriefcaseIcon
+              className='size-4 text-ink-muted'
+              aria-hidden='true'
+            />{' '}
             {t('occupation')}
           </label>
           <input
@@ -98,7 +100,7 @@ export default function MemberPrivateFields({
           <label
             htmlFor='member-residence'
             className='vui-label flex items-center gap-1.5'>
-            <MapPin className='size-4 text-ink-muted' aria-hidden='true' />{' '}
+            <MapPinIcon className='size-4 text-ink-muted' aria-hidden='true' />{' '}
             {t('residence')}
           </label>
           <input

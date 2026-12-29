@@ -1,10 +1,10 @@
 'use client'
 
-import { ArrowDown, ArrowUp, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
+import { ArrowDownIcon, ArrowUpIcon, PlusIcon } from '@/components/ui/icons'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { deleteHall, reorderHalls, type HallLink } from '@/services/hall'
@@ -93,10 +93,10 @@ export default function HallManage({
               </span>
               {(
                 [
-                  ['hallMoveHallUp', ArrowUp, index === 0, index - 1],
+                  ['hallMoveHallUp', ArrowUpIcon, index === 0, index - 1],
                   [
                     'hallMoveHallDown',
-                    ArrowDown,
+                    ArrowDownIcon,
                     index === halls.length - 1,
                     index + 1
                   ]
@@ -132,7 +132,7 @@ export default function HallManage({
           href={hallEditHref('new')}
           className='vui-btn'
           data-variant='secondary'>
-          <Plus className='size-4' aria-hidden='true' />
+          <PlusIcon className='size-4' aria-hidden='true' />
           {t('hallAddAnother')}
         </Link>
         <button

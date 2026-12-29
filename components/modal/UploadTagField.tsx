@@ -1,9 +1,9 @@
 'use client'
 
-import { X } from 'lucide-react'
 import { useId } from 'react'
 
 import PersonSelector from '@/components/member/PersonSelector'
+import { XIcon } from '@/components/ui/icons'
 import type { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -48,7 +48,7 @@ export default function UploadTagField({
                 }
                 aria-label={t('galleryTagRemove', { name: person.full_name })}
                 className='flex size-6 items-center justify-center rounded-sm transition-colors hover:bg-raised'>
-                <X className='size-3.5' aria-hidden='true' />
+                <XIcon className='size-3.5' aria-hidden='true' />
               </button>
             </li>
           ))}

@@ -1,10 +1,10 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { ChevronDown, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import { memo, useMemo, useState } from 'react'
 
+import { ChevronDownIcon, ChevronRightIcon } from '@/components/ui/icons'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { deathYearOf, lifeYearsLabel } from '@/core/members/memberSearch'
 import {
@@ -272,17 +272,9 @@ export function ExpandToggle({
       aria-label={t('branchOf', { name })}
       aria-expanded={isExpanded}>
       {isExpanded ? (
-        <ChevronDown
-          strokeWidth={2.5}
-          className='size-3.5'
-          aria-hidden='true'
-        />
+        <ChevronDownIcon className='size-3.5' aria-hidden='true' />
       ) : (
-        <ChevronRight
-          strokeWidth={2.5}
-          className='size-3.5'
-          aria-hidden='true'
-        />
+        <ChevronRightIcon className='size-3.5' aria-hidden='true' />
       )}
     </button>
   )

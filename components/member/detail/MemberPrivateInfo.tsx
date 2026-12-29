@@ -1,9 +1,14 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { Briefcase, Lock, MapPin, Phone } from 'lucide-react'
 
 import { itemVariants } from '@/components/member/detail/memberDetailShared'
+import {
+  BriefcaseIcon,
+  LockIcon,
+  MapPinIcon,
+  PhoneIcon
+} from '@/components/ui/icons'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -22,13 +27,13 @@ export default function MemberPrivateInfo({
       {isAdmin ? (
         <div className='vui-card p-5 sm:p-6'>
           <h3 className='mb-4 flex items-center gap-2 border-b border-line pb-3 text-base font-semibold text-ink'>
-            <Lock className='size-4 text-ink-muted' aria-hidden='true' />
+            <LockIcon className='size-4 text-ink-muted' aria-hidden='true' />
             {t('contactInfo')}
           </h3>
           <dl className='space-y-4 text-sm'>
             <div>
               <dt className='mb-1 flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
-                <Phone className='size-3.5' aria-hidden='true' />{' '}
+                <PhoneIcon className='size-3.5' aria-hidden='true' />{' '}
                 {t('phoneNumber')}
               </dt>
               <dd className='rounded-md bg-ink/5 px-3 py-2 font-medium text-ink'>
@@ -41,7 +46,7 @@ export default function MemberPrivateInfo({
             </div>
             <div>
               <dt className='mb-1 flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
-                <Briefcase className='size-3.5' aria-hidden='true' />{' '}
+                <BriefcaseIcon className='size-3.5' aria-hidden='true' />{' '}
                 {t('occupation')}
               </dt>
               <dd className='rounded-md bg-ink/5 px-3 py-2 font-medium text-ink'>
@@ -54,7 +59,7 @@ export default function MemberPrivateInfo({
             </div>
             <div>
               <dt className='mb-1 flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
-                <MapPin className='size-3.5' aria-hidden='true' />{' '}
+                <MapPinIcon className='size-3.5' aria-hidden='true' />{' '}
                 {t('currentResidence')}
               </dt>
               <dd className='rounded-md bg-ink/5 px-3 py-2 font-medium text-ink'>
@@ -69,7 +74,7 @@ export default function MemberPrivateInfo({
         </div>
       ) : (
         <div className='flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-ink/5 p-5 text-center'>
-          <Lock className='size-4 text-ink-muted' aria-hidden='true' />
+          <LockIcon className='size-4 text-ink-muted' aria-hidden='true' />
           <p className='text-sm font-medium text-ink-muted'>
             {t('contactAdminOnly')}
           </p>

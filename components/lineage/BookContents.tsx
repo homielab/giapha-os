@@ -1,8 +1,8 @@
 'use client'
 
-import { List } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
+import { ListIcon } from '@/components/ui/icons'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -79,7 +79,7 @@ export default function BookContents({ items }: { items: BookContentsItem[] }) {
         className='vui-btn w-full justify-between lg:hidden'
         data-variant='secondary'>
         <span className='flex shrink-0 items-center gap-2'>
-          <List className='size-4' aria-hidden='true' />
+          <ListIcon className='size-4' aria-hidden='true' />
           {t('lineageBookToc')}
         </span>
         <span className='min-w-0 truncate font-normal text-ink-muted'>

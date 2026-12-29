@@ -1,9 +1,15 @@
 'use client'
 
-import { ArrowDown, ArrowUp, Plus, Trash2, UserX } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import PersonSelector from '@/components/member/PersonSelector'
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  PlusIcon,
+  Trash2Icon,
+  UserXIcon
+} from '@/components/ui/icons'
 import type { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { HALL_LIMITS } from '@/utils/hall/parse'
@@ -103,19 +109,19 @@ export function ListEditor<T>({
               [
                 [
                   'hallMoveUp',
-                  ArrowUp,
+                  ArrowUpIcon,
                   index === 0,
                   () => move(index, index - 1)
                 ],
                 [
                   'hallMoveDown',
-                  ArrowDown,
+                  ArrowDownIcon,
                   index === items.length - 1,
                   () => move(index, index + 1)
                 ],
                 [
                   'hallRemoveItem',
-                  Trash2,
+                  Trash2Icon,
                   false,
                   () => onChange(items.filter((_, i) => i !== index))
                 ]
@@ -148,7 +154,7 @@ export function ListEditor<T>({
               data-variant='secondary'
               data-size='sm'
               onClick={() => onChange([...items, make()])}>
-              <Plus className='size-4' aria-hidden='true' />
+              <PlusIcon className='size-4' aria-hidden='true' />
               {label}
             </button>
           ))}
@@ -178,7 +184,7 @@ export function PersonPick({
       className='w-full'
       showAllOption
       allOptionLabel={t('hallNoProfile')}
-      allOptionIcon={UserX}
+      allOptionIcon={UserXIcon}
     />
   )
 }

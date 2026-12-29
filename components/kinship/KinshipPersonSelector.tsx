@@ -1,11 +1,11 @@
 'use client'
 
 import { AnimatePresence, m } from 'framer-motion'
-import { Search } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { PersonNode } from '@/components/kinship/kinshipTypes'
 import PersonAvatar from '@/components/kinship/PersonAvatar'
+import { SearchIcon } from '@/components/ui/icons'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
   filterPickerPersons,
@@ -117,7 +117,7 @@ export default function KinshipPersonSelector({
             className='vui-menu absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden p-0'>
             <div className='border-b border-line p-3'>
               <div className='relative'>
-                <Search
+                <SearchIcon
                   className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted'
                   aria-hidden='true'
                 />

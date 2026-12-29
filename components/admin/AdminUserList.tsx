@@ -9,6 +9,7 @@ import AdminNotificationToast, {
 } from '@/components/admin/AdminNotificationToast'
 import AdminUserRow from '@/components/admin/AdminUserRow'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { PlusIcon } from '@/components/ui/icons'
 import { Table, TableEmpty } from '@/components/ui/table'
 import type { Accounts } from '@/connectors'
 import { AdminUserData, UserRole } from '@/core/types'
@@ -202,19 +203,7 @@ export default function AdminUserList({
           }}
           className='vui-btn'
           data-variant='primary'>
-          <svg
-            className='size-4'
-            aria-hidden='true'
-            fill='none'
-            viewBox='0 0 24 24'
-            stroke='currentColor'>
-            <path
-              strokeLinecap='round'
-              strokeLinejoin='round'
-              strokeWidth={2}
-              d='M12 4v16m8-8H4'
-            />
-          </svg>
+          <PlusIcon className='size-4' aria-hidden='true' />
           {t('adminAddUser')}
         </button>
       </div>

@@ -1,6 +1,5 @@
 'use client'
 
-import { ArrowLeft, Cloud, Globe } from 'lucide-react'
 import Link from 'next/link'
 import {
   useCallback,
@@ -12,6 +11,7 @@ import {
 
 import { AuthField } from '@/components/auth/AuthFormParts'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
+import { ArrowLeftIcon, CloudIcon, GlobeIcon } from '@/components/ui/icons'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { buttonProps } from '@/components/ui/vui'
 import { schemaStatus, type SchemaStatus } from '@/core/schemaVersion'
@@ -110,7 +110,7 @@ export default function ConnectScreen() {
           href='/trees'
           {...buttonProps({ variant: 'quiet' })}
           className='vui-btn shrink-0'>
-          <ArrowLeft className='size-4' aria-hidden='true' />
+          <ArrowLeftIcon className='size-4' aria-hidden='true' />
           {t('myTreesTitle')}
         </Link>
         <div className='flex shrink-0 items-center gap-2 sm:gap-3'>
@@ -129,7 +129,10 @@ export default function ConnectScreen() {
             <form className='space-y-5' onSubmit={submit}>
               <div>
                 <h1 className='flex items-center gap-2 font-display text-title font-semibold text-ink'>
-                  <Cloud className='size-6 text-primary' aria-hidden='true' />
+                  <CloudIcon
+                    className='size-6 text-primary'
+                    aria-hidden='true'
+                  />
                   {t('connectTitle')}
                 </h1>
                 <p className='mt-3 text-sm leading-relaxed text-ink-muted'>
@@ -139,7 +142,7 @@ export default function ConnectScreen() {
               <AuthField
                 id='site-address'
                 label={t('connectAddressLabel')}
-                icon={<Globe className='size-5' />}
+                icon={<GlobeIcon className='size-5' />}
                 type='text'
                 autoComplete='url'
                 required

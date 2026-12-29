@@ -1,4 +1,5 @@
-import { Alegreya, Be_Vietnam_Pro } from 'next/font/google'
+import { Alegreya } from 'next/font/google'
+import localFont from 'next/font/local'
 
 import MotionProvider from '@/components/layout/MotionProvider'
 import { THEME_INIT_SCRIPT } from '@/components/ui/vui'
@@ -7,11 +8,12 @@ import { TEXT_SIZE_INIT_SCRIPT } from '@/utils/textSize'
 
 import './globals.css'
 
-// Vietnam UI fonts: Be Vietnam Pro for UI text, Alegreya for headings.
-const beVietnamPro = Be_Vietnam_Pro({
-  subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-be-vietnam-pro'
+// Vietnam UI fonts: Vietnam UI Sans for UI text, Alegreya for headings. The italic file is
+// left out: every page would preload its 68 KB for a few lines that browsers slant themselves.
+const vietnamUiSans = localFont({
+  src: '../node_modules/@homielab/vietnam-ui-sans/fonts/web/files/vietnam-ui-sans.woff2',
+  weight: '100 900',
+  variable: '--font-vietnam-ui-sans'
 })
 const alegreya = Alegreya({
   subsets: ['latin', 'vietnamese'],
@@ -31,7 +33,7 @@ export default function RootDocument({
     // html attributes differ from the server render on purpose.
     <html
       lang={lang}
-      className={`${beVietnamPro.variable} ${alegreya.variable}`}
+      className={`${vietnamUiSans.variable} ${alegreya.variable}`}
       suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

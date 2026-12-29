@@ -1,8 +1,8 @@
 'use client'
 
-import { Unplug } from 'lucide-react'
 import { useId, useState } from 'react'
 
+import { UnplugIcon } from '@/components/ui/icons'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { forgetCloud } from '@/lib/app/cloudSource'
 import type { CloudSource } from '@/lib/app/cloudSources'
@@ -81,7 +81,7 @@ export default function ForgetSourceDialog({
             disabled={busy}
             className='vui-btn'
             data-variant='danger'>
-            <Unplug className='size-4' aria-hidden='true' />
+            <UnplugIcon className='size-4' aria-hidden='true' />
             {busy ? t('processing') : t('sourceForgetConfirm')}
           </button>
         </div>

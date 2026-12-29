@@ -1,11 +1,16 @@
 'use client'
 
 import dayjs from 'dayjs'
-import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import Link from 'next/link'
 import { useId } from 'react'
 
 import GalleryImage from '@/components/gallery/GalleryImage'
+import {
+  CalendarDaysIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  XIcon
+} from '@/components/ui/icons'
 import { GalleryItem } from '@/core/types'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -68,7 +73,7 @@ export default function GalleryLightbox({
         aria-label={t('close')}
         title={t('close')}
         className='absolute top-4 right-4 z-10 rounded-full bg-scrim/40 p-3 text-snow transition-colors hover:bg-scrim/60 sm:top-8 sm:right-8'>
-        <X className='size-6' aria-hidden='true' />
+        <XIcon className='size-6' aria-hidden='true' />
       </button>
 
       <div className='flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-scrim shadow-md lg:flex-row'>
@@ -89,7 +94,7 @@ export default function GalleryLightbox({
                 aria-label={t('galleryPrevImage')}
                 title={t('galleryPrevImage')}
                 className={`${navButton} left-3`}>
-                <ChevronLeft className='size-6' aria-hidden='true' />
+                <ChevronLeftIcon className='size-6' aria-hidden='true' />
               </button>
               <button
                 type='button'
@@ -98,7 +103,7 @@ export default function GalleryLightbox({
                 aria-label={t('galleryNextImage')}
                 title={t('galleryNextImage')}
                 className={`${navButton} right-3`}>
-                <ChevronRight className='size-6' aria-hidden='true' />
+                <ChevronRightIcon className='size-6' aria-hidden='true' />
               </button>
               <p
                 aria-live='polite'
@@ -120,7 +125,7 @@ export default function GalleryLightbox({
 
             {item.event_date && (
               <div className='mb-6 flex items-center gap-2 border-b border-line pb-6 text-sm font-medium text-ink-muted'>
-                <CalendarDays className='size-4' aria-hidden='true' />
+                <CalendarDaysIcon className='size-4' aria-hidden='true' />
                 <span>{dayjs(item.event_date).format('DD/MM/YYYY')}</span>
               </div>
             )}

@@ -1,8 +1,8 @@
 'use client'
 
-import { X } from 'lucide-react'
 import { useId } from 'react'
 
+import { XIcon } from '@/components/ui/icons'
 import { useModalA11y } from '@/hooks/useModalA11y'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -41,7 +41,7 @@ export default function AdminCreateUserModal({
           data-variant='quiet'
           data-size='sm'
           data-icon>
-          <X className='size-4' aria-hidden='true' />
+          <XIcon className='size-4' aria-hidden='true' />
         </button>
 
         <form onSubmit={onSubmit} className='vui-dialog-body'>

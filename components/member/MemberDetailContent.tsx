@@ -1,7 +1,6 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { Users } from 'lucide-react'
 import { useCallback, useState } from 'react'
 
 import MemberDetailCover from '@/components/member/detail/MemberDetailCover'
@@ -16,6 +15,7 @@ import MemberNotesSection from '@/components/member/detail/MemberNotesSection'
 import MemberPrivateInfo from '@/components/member/detail/MemberPrivateInfo'
 import MemberAvatarUrl from '@/components/member/MemberAvatarUrl'
 import RelationshipManager from '@/components/relationship/RelationshipManager'
+import { UsersIcon } from '@/components/ui/icons'
 import { withPrivateDetails } from '@/core/members/privateDetails'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -87,7 +87,10 @@ export default function MemberDetailContent({
 
             <m.section variants={itemVariants}>
               <h2 className='mb-4 flex items-center gap-2 text-base font-semibold text-ink sm:text-lg'>
-                <Users className='size-5 text-ink-muted' aria-hidden='true' />
+                <UsersIcon
+                  className='size-5 text-ink-muted'
+                  aria-hidden='true'
+                />
                 {t('family')}
               </h2>
               <div className='vui-card p-4 sm:p-6'>
