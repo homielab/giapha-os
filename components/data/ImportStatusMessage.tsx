@@ -1,9 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
 import { AnimatePresence, m } from 'framer-motion'
 import type { ReactNode } from 'react'
-
-import { noticeAria } from '@/utils/a11y'
 
 interface ImportStatus {
   type: 'success' | 'error'
@@ -24,14 +23,14 @@ export default function ImportStatusMessage({
         <m.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          {...noticeAria(status.type)}
-          className='vui-alert'
-          data-tone={status.type === 'success' ? 'success' : 'danger'}>
-          <p className='vui-alert-text text-sm whitespace-pre-line'>
+          exit={{ opacity: 0, y: -10 }}>
+          <Alert
+            tone={status.type === 'success' ? 'success' : 'danger'}
+            live
+            actions={action}
+            className='text-sm whitespace-pre-line'>
             {status.message}
-          </p>
-          {action ? <div className='vui-alert-actions'>{action}</div> : null}
+          </Alert>
         </m.div>
       )}
     </AnimatePresence>

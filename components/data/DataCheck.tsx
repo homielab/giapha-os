@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { ShieldCheckIcon } from '@homielab/vui-react/icons'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -129,15 +130,13 @@ export default function DataCheck() {
         t('dataCheckDetailViewOnly')
       ]}
       action={
-        <button
-          type='button'
+        <Button
+          variant='secondary'
           onClick={handleRun}
-          disabled={isRunning}
-          aria-label={isRunning ? undefined : t('dataCheckRun')}
-          className='vui-btn'
-          data-variant='secondary'>
+          loading={isRunning}
+          aria-label={isRunning ? undefined : t('dataCheckRun')}>
           {isRunning ? t('dataCheckRunning') : t('dataToolCheck')}
-        </button>
+        </Button>
       }>
       {error && (
         <div className='mt-4'>

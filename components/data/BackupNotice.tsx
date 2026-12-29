@@ -1,5 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 
 import { backupDue } from '@/core/backup/reminder'
@@ -19,14 +22,14 @@ export default function BackupNotice() {
   const log = useBackupLog()
   if (!backupDue(log)) return null
   return (
-    <div
-      role='status'
-      className='vui-alert mx-auto mt-4 w-[calc(100%-2rem)] max-w-5xl print:hidden'
-      data-tone='warning'>
+    <Alert
+      live
+      tone='accent'
+      className='mx-auto mt-4 w-[calc(100%-2rem)] max-w-5xl print:hidden'>
       <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
         <div>
           <p className='font-semibold text-ink'>{t('backupReminderTitle')}</p>
-          <p className='vui-alert-text text-sm'>
+          <p className='text-sm'>
             {t('backupReminderText', {
               days: log.changedDays.length,
               last: log.lastBackup
@@ -36,23 +39,14 @@ export default function BackupNotice() {
           </p>
         </div>
         <div className='flex shrink-0 gap-2'>
-          <button
-            type='button'
-            onClick={remindLater}
-            className='vui-btn'
-            data-variant='ghost'
-            data-size='sm'>
+          <Button variant='quiet' size='sm' onClick={remindLater}>
             {t('backupReminderLater')}
-          </button>
-          <Link
-            href='/dashboard/data'
-            className='vui-btn'
-            data-variant='primary'
-            data-size='sm'>
+          </Button>
+          <Link href='/dashboard/data' {...buttonProps({ size: 'sm' })}>
             {t('backupReminderAction')}
           </Link>
         </div>
       </div>
-    </div>
+    </Alert>
   )
 }

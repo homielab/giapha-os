@@ -1,6 +1,8 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { CopyCheckIcon } from '@homielab/vui-react/icons'
+import { Link as VuiLink } from '@homielab/vui-react/link'
 import { Table } from '@homielab/vui-react/table'
 import Link from 'next/link'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
@@ -85,16 +87,14 @@ export default function DuplicateScan() {
       description={t('duplicateScanDescription')}
       details={[t('duplicateScanDetailRule'), t('duplicateScanDetailViewOnly')]}
       action={
-        <button
-          type='button'
+        <Button
+          variant='secondary'
           ref={scanButtonRef}
           onClick={handleScan}
-          disabled={isScanning}
-          aria-label={isScanning ? undefined : t('duplicateScanRun')}
-          className='vui-btn'
-          data-variant='secondary'>
+          loading={isScanning}
+          aria-label={isScanning ? undefined : t('duplicateScanRun')}>
           {isScanning ? t('duplicateScanScanning') : t('dataToolScan')}
-        </button>
+        </Button>
       }>
       {error && (
         <div className='mt-4'>
@@ -135,16 +135,14 @@ export default function DuplicateScan() {
                       <span className='text-sm font-medium text-ink-muted'>
                         {t('duplicateScanGroup')}
                       </span>
-                      <button
-                        type='button'
+                      <Button
+                        variant='quiet'
+                        size='sm'
                         onClick={() =>
                           setMergingIds(group.members.map((m) => m.id))
-                        }
-                        className='vui-btn'
-                        data-variant='quiet'
-                        data-size='sm'>
+                        }>
                         {t('mergeButton')}
-                      </button>
+                      </Button>
                     </div>
                     <Table
                       label={t('duplicateScanGroup')}
@@ -170,13 +168,12 @@ export default function DuplicateScan() {
                               {member.relationshipCount}
                             </td>
                             <td data-align='end'>
-                              <Link
-                                href={memberHref(member.id)}
+                              <VuiLink
+                                render={<Link href={memberHref(member.id)} />}
                                 target='_blank'
-                                rel='noopener'
-                                className='vui-link'>
+                                rel='noopener'>
                                 {t('duplicateScanOpen')}
-                              </Link>
+                              </VuiLink>
                             </td>
                           </tr>
                         ))}

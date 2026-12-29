@@ -1,5 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Card } from '@homielab/vui-react/card'
+
 import DataCheck from '@/components/data/DataCheck'
 import DataImportExport from '@/components/data/DataImportExport'
 import DuplicateScan from '@/components/data/DuplicateScan'
@@ -14,9 +17,9 @@ export default function DataView() {
 
   if (!session.isAdmin)
     return (
-      <p role='alert' className='vui-alert text-sm' data-tone='danger'>
+      <Alert tone='danger' live className='text-sm'>
         {t('dataAccessDenied')}
-      </p>
+      </Alert>
     )
   return (
     <div className='space-y-6'>
@@ -26,11 +29,11 @@ export default function DataView() {
       </section>
       <section>
         <h2 className={GROUP_TITLE}>{t('dataCheckTitle')}</h2>
-        <div className='vui-card divide-y divide-line'>
+        <Card role='none' className='*:gap-0 *:divide-y *:divide-line *:p-0'>
           <DataCheck />
           <DuplicateScan />
           <LunarRecompute />
-        </div>
+        </Card>
       </section>
     </div>
   )

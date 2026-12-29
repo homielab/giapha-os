@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import { CalendarSyncIcon, TriangleAlertIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import { useState } from 'react'
@@ -84,22 +86,6 @@ export default function LunarRecompute() {
     }
   }
 
-  const toggle = (id: string) => {
-    setSelected((prev) => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
-  }
-
-  const toggleAll = () => {
-    if (!rows) return
-    setSelected((prev) =>
-      prev.size === rows.length ? new Set() : new Set(rows.map((r) => r.id))
-    )
-  }
-
   const busy = isChecking || isApplying
 
   return (
@@ -109,15 +95,14 @@ export default function LunarRecompute() {
       description={t('lunarRecomputeDescription')}
       details={[t('lunarRecomputeDetailWhy'), t('lunarRecomputeDetailHow')]}
       action={
-        <button
-          type='button'
+        <Button
+          variant='secondary'
           onClick={handleCheck}
-          disabled={busy}
-          aria-label={isChecking ? undefined : t('lunarRecomputeCheck')}
-          className='vui-btn'
-          data-variant='secondary'>
+          loading={isChecking}
+          disabled={isApplying}
+          aria-label={isChecking ? undefined : t('lunarRecomputeCheck')}>
           {isChecking ? t('lunarRecomputeChecking') : t('dataToolCheck')}
-        </button>
+        </Button>
       }>
       {rows && (
         <div className='mt-4 space-y-3'>
@@ -131,26 +116,25 @@ export default function LunarRecompute() {
                   selected: selected.size
                 })}
               </p>
-              <div className='vui-alert' data-tone='accent'>
-                <div className='space-y-1 text-sm'>
-                  <p>{t('lunarRecomputeWarning')}</p>
-                  <p className='font-medium'>{t('lunarRecomputeBackupHint')}</p>
-                </div>
-              </div>
+              <Alert tone='accent' className='text-sm'>
+                <p>{t('lunarRecomputeWarning')}</p>
+                <p className='mt-1 font-medium'>
+                  {t('lunarRecomputeBackupHint')}
+                </p>
+              </Alert>
               <LunarRecomputeTable
                 rows={rows}
                 selected={selected}
                 disabled={busy}
-                onToggle={toggle}
-                onToggleAll={toggleAll}
+                onSelect={(ids) => setSelected(new Set(ids))}
               />
-              <button
+              <Button
+                variant='secondary'
                 onClick={() => setShowConfirm(true)}
                 disabled={busy || selected.size === 0}
-                className='vui-btn w-full sm:w-auto'
-                data-variant='secondary'>
+                className='w-full sm:w-auto'>
                 {t('lunarRecomputeApply', { count: selected.size })}
-              </button>
+              </Button>
             </>
           )}
         </div>
@@ -202,25 +186,18 @@ export default function LunarRecompute() {
                 </div>
               </div>
               <div className='vui-dialog-actions'>
-                <button
-                  type='button'
+                <Button
+                  variant='secondary'
                   onClick={() => setShowConfirm(false)}
                   disabled={isApplying}
-                  data-autofocus
-                  className='vui-btn'
-                  data-variant='secondary'>
+                  data-autofocus>
                   {t('cancel')}
-                </button>
-                <button
-                  type='button'
-                  onClick={handleApply}
-                  disabled={isApplying}
-                  className='vui-btn'
-                  data-variant='primary'>
+                </Button>
+                <Button onClick={handleApply} loading={isApplying}>
                   {isApplying
                     ? t('lunarRecomputeApplying')
                     : t('lunarRecomputeConfirmContinue')}
-                </button>
+                </Button>
               </div>
             </m.div>
           </dialog>

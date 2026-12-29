@@ -1,5 +1,11 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger
+} from '@homielab/vui-react/collapsible'
 import type { IconProps } from '@homielab/vui-react/icon'
 import type { ComponentType, ReactNode } from 'react'
 
@@ -25,11 +31,11 @@ export function DataCard({
   children
 }: DataToolProps) {
   return (
-    <div className='vui-card flex flex-col p-4 sm:p-5'>
+    <Card role='none' className='*:gap-0 *:p-4 sm:*:p-5'>
       <ToolHeading icon={icon} title={title} description={description} />
       <div className='mt-4'>{children}</div>
       <ToolDetails title={title} facts={details} />
-    </div>
+    </Card>
   )
 }
 
@@ -73,16 +79,18 @@ function ToolHeading({
 function ToolDetails({ title, facts }: { title: string; facts: string[] }) {
   const { t } = useI18n()
   return (
-    <details className='vui-collapsible -mb-2'>
-      <summary className='vui-collapsible-trigger text-sm'>
+    <Collapsible className='-mb-2'>
+      <CollapsibleTrigger className='text-sm'>
         {t('dataDetails')}
         <span className='sr-only'>: {title}</span>
-      </summary>
-      <ul className='list-disc space-y-1 pb-2 pl-5 text-sm text-ink-muted'>
-        {facts.map((fact) => (
-          <li key={fact}>{fact}</li>
-        ))}
-      </ul>
-    </details>
+      </CollapsibleTrigger>
+      <CollapsiblePanel hiddenUntilFound className='p-0'>
+        <ul className='list-disc space-y-1 pb-2 pl-5 text-sm text-ink-muted'>
+          {facts.map((fact) => (
+            <li key={fact}>{fact}</li>
+          ))}
+        </ul>
+      </CollapsiblePanel>
+    </Collapsible>
   )
 }

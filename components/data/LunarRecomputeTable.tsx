@@ -1,6 +1,11 @@
 'use client'
 
-import { Table } from '@homielab/vui-react/table'
+import {
+  Table,
+  TableRow,
+  TableSelectAll,
+  TableSelectCell
+} from '@homielab/vui-react/table'
 
 import type { DateParts, LunarRecomputeRow } from '@/core/lunar/lunarRecompute'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -9,8 +14,7 @@ interface LunarRecomputeTableProps {
   rows: LunarRecomputeRow[]
   selected: Set<string>
   disabled: boolean
-  onToggle: (id: string) => void
-  onToggleAll: () => void
+  onSelect: (ids: string[]) => void
 }
 
 function formatDate({ day, month, year }: DateParts): string {
@@ -21,26 +25,23 @@ export default function LunarRecomputeTable({
   rows,
   selected,
   disabled,
-  onToggle,
-  onToggleAll
+  onSelect
 }: LunarRecomputeTableProps) {
   const { t } = useI18n()
-  const allSelected = rows.length > 0 && selected.size === rows.length
 
   return (
-    <Table label={t('lunarRecomputeTitle')} sticky='header'>
+    <Table
+      label={t('lunarRecomputeTitle')}
+      sticky='header'
+      labels={{ selectAll: t('lunarRecomputeSelectAll') }}
+      rowIds={rows.map((row) => row.id)}
+      selected={[...selected]}
+      onSelectedChange={(ids) => {
+        if (!disabled) onSelect(ids)
+      }}>
       <thead>
         <tr>
-          <th scope='col' className='vui-table-select'>
-            <input
-              type='checkbox'
-              checked={allSelected}
-              onChange={onToggleAll}
-              disabled={disabled}
-              aria-label={t('lunarRecomputeSelectAll')}
-              className='vui-checkbox'
-            />
-          </th>
+          <TableSelectAll />
           <th scope='col'>{t('name')}</th>
           <th scope='col'>{t('lunarRecomputeSolar')}</th>
           <th scope='col'>{t('lunarRecomputeStored')}</th>
@@ -49,19 +50,11 @@ export default function LunarRecomputeTable({
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.id} data-selected={selected.has(row.id) || undefined}>
-            <td className='vui-table-select'>
-              <input
-                type='checkbox'
-                checked={selected.has(row.id)}
-                onChange={() => onToggle(row.id)}
-                disabled={disabled}
-                aria-label={t('lunarRecomputeSelectRow', {
-                  name: row.fullName
-                })}
-                className='vui-checkbox'
-              />
-            </td>
+          <TableRow key={row.id} rowId={row.id}>
+            <TableSelectCell
+              label={t('lunarRecomputeSelectRow', { name: row.fullName })}
+              disabled={disabled}
+            />
             <th scope='row'>{row.fullName}</th>
             <td className='vui-table-muted'>{formatDate(row.solar)}</td>
             <td className='vui-table-muted'>{formatDate(row.stored)}</td>
@@ -69,7 +62,7 @@ export default function LunarRecomputeTable({
               {formatDate(row.recomputed)}
               {row.recomputed.leap && ` (${t('lunarRecomputeLeap')})`}
             </td>
-          </tr>
+          </TableRow>
         ))}
       </tbody>
     </Table>

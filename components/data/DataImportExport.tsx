@@ -1,6 +1,9 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import { DownloadIcon, UploadIcon } from '@homielab/vui-react/icons'
+import { buttonProps } from '@homielab/vui-react/vui'
 import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
@@ -487,9 +490,9 @@ export default function DataImportExport() {
             </p>
           ) : null}
           {exportWarning ? (
-            <div role='alert' className='vui-alert mt-4' data-tone='accent'>
-              <p className='vui-alert-text text-sm'>{exportWarning}</p>
-            </div>
+            <Alert role='alert' tone='accent' className='mt-4 text-sm'>
+              {exportWarning}
+            </Alert>
           ) : null}
 
           <AnimatePresence>
@@ -499,9 +502,9 @@ export default function DataImportExport() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 className='mt-4'>
-                <div role='alert' className='vui-alert' data-tone='danger'>
-                  <p className='vui-alert-text text-sm'>{exportError}</p>
-                </div>
+                <Alert tone='danger' live className='text-sm'>
+                  {exportError}
+                </Alert>
               </m.div>
             )}
           </AnimatePresence>
@@ -519,16 +522,15 @@ export default function DataImportExport() {
             ref={fileInputRef}
             onChange={handleFileChange}
           />
-          <button
-            type='button'
+          <Button
+            variant='secondary'
             onClick={() => fileInputRef.current?.click()}
-            disabled={isImporting || isReadingFile}
-            className='vui-btn w-full'
-            data-variant='secondary'>
+            loading={isImporting || isReadingFile}
+            className='w-full'>
             {isImporting || isReadingFile
               ? t('processingData')
               : t('chooseRestoreFile')}
-          </button>
+          </Button>
         </DataCard>
       </div>
 
@@ -568,21 +570,17 @@ export default function DataImportExport() {
               {importStatus.lineageHint && (
                 <Link
                   href='/dashboard/lineage'
-                  className='vui-btn'
-                  data-variant='secondary'
-                  data-size='sm'>
+                  {...buttonProps({ variant: 'secondary', size: 'sm' })}>
                   {t('lineageOrder')}
                 </Link>
               )}
               {importStatus.appended && (
-                <button
-                  type='button'
-                  onClick={() => requestDuplicateScan()}
-                  className='vui-btn'
-                  data-variant='secondary'
-                  data-size='sm'>
+                <Button
+                  variant='secondary'
+                  size='sm'
+                  onClick={() => requestDuplicateScan()}>
                   {t('scanDuplicatesNow')}
-                </button>
+                </Button>
               )}
             </>
           ) : null

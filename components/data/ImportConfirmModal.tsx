@@ -1,10 +1,13 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import {
   DownloadIcon,
   TriangleAlertIcon,
   UserPlusIcon
 } from '@homielab/vui-react/icons'
+import { RadioGroup } from '@homielab/vui-react/radio-group'
 import { AnimatePresence, m } from 'framer-motion'
 import { useId } from 'react'
 
@@ -46,6 +49,10 @@ interface ImportConfirmModalProps {
   onCancel: () => void
   onConfirm: () => void
 }
+
+/** A question between two paragraphs: its legend and answers in the size of the text. */
+const CHOICES =
+  'mt-3 gap-1 text-sm [&>legend]:pb-1 [&>legend]:text-sm [&>legend]:font-medium'
 
 export default function ImportConfirmModal({
   fileName,
@@ -114,27 +121,17 @@ export default function ImportConfirmModal({
                 {t(append ? 'appendConfirmTitle' : 'restoreConfirmTitle')}
               </h3>
               {onModeChange ? (
-                <fieldset className='mt-3' disabled={isImporting}>
-                  <legend className='text-sm font-medium text-ink'>
-                    {t('importModeLegend')}
-                  </legend>
-                  {(['replace', 'append'] as const).map((value) => (
-                    <label key={value} className='vui-check mt-1 flex text-sm'>
-                      <input
-                        type='radio'
-                        className='vui-radio'
-                        name={`${titleId}-mode`}
-                        checked={mode === value}
-                        onChange={() => onModeChange(value)}
-                      />
-                      {t(
-                        value === 'append'
-                          ? 'importModeAppend'
-                          : 'importModeReplace'
-                      )}
-                    </label>
-                  ))}
-                </fieldset>
+                <RadioGroup
+                  legend={t('importModeLegend')}
+                  disabled={isImporting}
+                  value={mode}
+                  onValueChange={(value) => onModeChange(value as ImportMode)}
+                  options={[
+                    { value: 'replace', label: t('importModeReplace') },
+                    { value: 'append', label: t('importModeAppend') }
+                  ]}
+                  className={CHOICES}
+                />
               ) : null}
               <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
                 {t(append ? 'appendConfirmText' : 'restoreConfirmText', {
@@ -154,100 +151,74 @@ export default function ImportConfirmModal({
                 </p>
               ) : null}
               {append && (
-                <div className='vui-alert mt-3' data-tone='info'>
-                  <p className='vui-alert-text text-sm'>{t('appendNotes')}</p>
-                </div>
+                <Alert className='mt-3 text-sm'>{t('appendNotes')}</Alert>
               )}
               {warning && (
-                <p
-                  role='alert'
-                  className='vui-alert mt-3 text-sm'
-                  data-tone='accent'>
+                <Alert role='alert' tone='accent' className='mt-3 text-sm'>
                   {t(
                     warning === 'ansel'
                       ? 'restoreEncodingAnsel'
                       : 'restoreEncodingReplaced'
                   )}
-                </p>
+                </Alert>
               )}
               {truncated ? (
-                <p
-                  role='alert'
-                  className='vui-alert mt-3 text-sm'
-                  data-tone='accent'>
+                <Alert role='alert' tone='accent' className='mt-3 text-sm'>
                   {t('restoreTruncated', { count: truncated })}
-                </p>
+                </Alert>
               ) : null}
               {gedcom &&
               (gedcom.sources > 0 ||
                 gedcom.missingNotes > 0 ||
                 gedcom.droppedFamilyNotes > 0) ? (
-                <p
-                  role='alert'
-                  className='vui-alert mt-3 text-sm'
-                  data-tone='accent'>
+                <Alert role='alert' tone='accent' className='mt-3 text-sm'>
                   {t('restoreGedcomDropped', {
                     sources: gedcom.sources,
                     missingNotes: gedcom.missingNotes,
                     droppedFamilyNotes: gedcom.droppedFamilyNotes
                   })}
-                </p>
+                </Alert>
               ) : null}
               {gedcom && gedcom.unnamed > 0 ? (
-                <p
-                  role='alert'
-                  className='vui-alert mt-3 text-sm'
-                  data-tone='accent'>
+                <Alert role='alert' tone='accent' className='mt-3 text-sm'>
                   {t('restoreGedcomUnnamed', {
                     count: gedcom.unnamed,
                     name: t('gedcomUnnamedPerson')
                   })}
-                </p>
+                </Alert>
               ) : null}
               {gedcom && onSurnameFirstChange ? (
-                <fieldset
-                  className='mt-3'
-                  disabled={isImporting || isReadingFile}>
-                  <legend className='text-sm font-medium text-ink'>
-                    {t('restoreGedcomNameOrder')}
-                  </legend>
-                  {[true, false].map((value) => (
-                    <label
-                      key={String(value)}
-                      className='vui-check mt-1 flex text-sm'>
-                      <input
-                        type='radio'
-                        className='vui-radio'
-                        name={`${titleId}-name-order`}
-                        checked={surnameFirst === value}
-                        onChange={() => onSurnameFirstChange(value)}
-                      />
-                      {t(
-                        value
-                          ? 'restoreGedcomSurnameFirst'
-                          : 'restoreGedcomSurnameLast'
-                      )}
-                    </label>
-                  ))}
-                </fieldset>
+                <RadioGroup
+                  legend={t('restoreGedcomNameOrder')}
+                  disabled={isImporting || isReadingFile}
+                  value={surnameFirst ? 'first' : 'last'}
+                  onValueChange={(value) =>
+                    onSurnameFirstChange(value === 'first')
+                  }
+                  options={[
+                    { value: 'first', label: t('restoreGedcomSurnameFirst') },
+                    { value: 'last', label: t('restoreGedcomSurnameLast') }
+                  ]}
+                  className={CHOICES}
+                />
               ) : null}
               {exportedDate && (
                 <p className='mt-1 text-sm text-ink-muted'>
                   {t('restoreFileExportedAt', { date: exportedDate })}
                 </p>
               )}
-              <button
-                type='button'
+              <Button
+                variant='secondary'
+                size='sm'
+                icon={<DownloadIcon className='block size-4' />}
                 onClick={onDownloadBackup}
-                disabled={isDownloading || isImporting}
-                className='vui-btn mt-3'
-                data-variant='secondary'
-                data-size='sm'>
-                <DownloadIcon className='size-4' aria-hidden='true' />
+                loading={isDownloading}
+                disabled={isImporting}
+                className='mt-3'>
                 {isDownloading
                   ? t('processingData')
                   : t('restoreDownloadCurrent')}
-              </button>
+              </Button>
               {downloadError && (
                 <p role='alert' className='mt-2 text-sm text-danger'>
                   {downloadError}
@@ -267,25 +238,22 @@ export default function ImportConfirmModal({
           </div>
 
           <div className='vui-dialog-actions'>
-            <button
-              type='button'
+            <Button
+              variant='secondary'
               onClick={onCancel}
               data-autofocus
-              disabled={isImporting}
-              className='vui-btn'
-              data-variant='secondary'>
+              disabled={isImporting}>
               {t('restoreCancel')}
-            </button>
-            <button
-              type='button'
+            </Button>
+            <Button
+              variant={append ? 'primary' : 'danger'}
               onClick={onConfirm}
-              disabled={isImporting || isReadingFile}
-              className='vui-btn'
-              data-variant={append ? 'primary' : 'danger'}>
+              loading={isImporting}
+              disabled={isReadingFile}>
               {append
                 ? t(isImporting ? 'appending' : 'appendConfirm')
                 : t(isImporting ? 'restoring' : 'restoreContinue')}
-            </button>
+            </Button>
           </div>
         </m.div>
       </dialog>
