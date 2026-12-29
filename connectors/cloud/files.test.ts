@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { beforeEach, describe, expect, test } from 'bun:test'
 
 import {
@@ -214,4 +215,23 @@ describe('cloud files: download', () => {
     ).rejects.toBeInstanceOf(ConnectorError)
     expect(calls).toEqual([])
   })
+})
+
+test('a photo without a type of its own is sent with the type it was given', async () => {
+  const sent: Blob[] = []
+  const client = {
+    storage: {
+      from: () => ({
+        upload: async (_path: string, body: Blob) => {
+          sent.push(body)
+          return { data: {}, error: null }
+        }
+      })
+    }
+  } as unknown as SupabaseClient
+  await createCloudFiles(client).upload('gallery', 'a.png', new Blob(['x']), {
+    contentType: 'image/png'
+  })
+  expect(sent[0].type).toBe('image/png')
+  expect(await sent[0].text()).toBe('x')
 })

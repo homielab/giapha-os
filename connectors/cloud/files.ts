@@ -165,7 +165,13 @@ export function createCloudFiles(
 
   return {
     async upload(bucket, path, file, { contentType }) {
-      const { error } = await client.storage.from(bucket).upload(path, file, {
+      // supabase-js sends a Blob with the type the Blob itself has and ignores
+      // `contentType`. A photo read from a zip has none, and the bucket refuses it.
+      const body =
+        file.type === contentType
+          ? file
+          : new Blob([file], { type: contentType })
+      const { error } = await client.storage.from(bucket).upload(path, body, {
         upsert: !NEVER_REPLACED.has(bucket),
         contentType
       })
