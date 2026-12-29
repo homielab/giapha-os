@@ -1,5 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Spinner } from '@homielab/vui-react/spinner'
 import { useEffect, useState } from 'react'
 
 import AdminUserList from '@/components/admin/AdminUserList'
@@ -23,9 +26,9 @@ export default function UsersView() {
 
   if (!session.isAdmin || !accounts)
     return (
-      <p role='alert' className='vui-alert text-sm' data-tone='danger'>
+      <Alert tone='danger' live className='text-sm'>
         {t('dataAccessDenied')}
-      </p>
+      </Alert>
     )
   return <Users accounts={accounts} currentUserId={session.userId} />
 }
@@ -57,11 +60,9 @@ function Users({
 
   if (!loaded)
     return (
-      <p
-        role='status'
-        className='flex items-center gap-3 text-sm text-ink-muted'>
-        <span className='vui-spinner text-primary' aria-hidden='true' />
-        {t('loading')}
+      <p className='flex items-center gap-3 text-sm text-ink-muted'>
+        <Spinner label={t('loading')} />
+        <span aria-hidden='true'>{t('loading')}</span>
       </p>
     )
 
@@ -69,22 +70,22 @@ function Users({
   // so show the error with a retry instead.
   if ('failed' in loaded)
     return (
-      <div role='alert' className='vui-alert' data-tone='danger'>
-        <p className='vui-alert-text'>{t('manageUsersLoadError')}</p>
-        <div className='vui-alert-actions'>
-          <button
-            type='button'
-            className='vui-btn'
-            data-variant='secondary'
-            data-size='sm'
+      <Alert
+        tone='danger'
+        live
+        actions={
+          <Button
+            variant='secondary'
+            size='sm'
             onClick={() => {
               setLoaded(null)
               setAttempt((count) => count + 1)
             }}>
             {t('tryAgain')}
-          </button>
-        </div>
-      </div>
+          </Button>
+        }>
+        {t('manageUsersLoadError')}
+      </Alert>
     )
 
   return (

@@ -1,5 +1,9 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
+import { Input } from '@homielab/vui-react/input'
 import { useEffect, useRef, useState } from 'react'
 
 import config from '@/app/config'
@@ -11,7 +15,6 @@ import {
   MIN_PASSWORD_LENGTH,
   setGuestAccount
 } from '@/services/accounts'
-import { noticeAria } from '@/utils/a11y'
 
 type Loaded = { enabled: boolean } | 'failed'
 
@@ -77,16 +80,16 @@ export default function GuestAccountCard({ accounts }: { accounts: Accounts }) {
         className='mb-3 font-display text-heading font-semibold text-ink'>
         {t('guestTitle')}
       </h2>
-      <div className='vui-card space-y-4 p-4 sm:p-5'>
+      <Card role='none' className='*:gap-4 *:p-4 sm:*:p-5'>
         <div className='max-w-prose space-y-2 text-sm text-ink-muted'>
           <p>{t('guestIntro')}</p>
           <p>{t('guestShareNote')}</p>
         </div>
 
         {loaded === 'failed' ? (
-          <p role='alert' className='vui-alert text-sm' data-tone='danger'>
+          <Alert tone='danger' live className='text-sm'>
             {t('guestLoadError')}
-          </p>
+          </Alert>
         ) : (
           <form
             className='space-y-4'
@@ -100,59 +103,51 @@ export default function GuestAccountCard({ accounts }: { accounts: Accounts }) {
                 : t('guestStateOff')}
             </p>
 
-            <div className='vui-field max-w-sm'>
-              <label htmlFor='guest-password' className='vui-label'>
-                {enabled ? t('guestNewPasswordLabel') : t('guestPasswordLabel')}
-              </label>
-              <input
-                ref={passwordRef}
-                id='guest-password'
-                type='text'
-                name='guest-password'
-                required
-                minLength={MIN_PASSWORD_LENGTH}
-                autoComplete='off'
-                autoCapitalize='none'
-                spellCheck={false}
-                aria-describedby='guest-password-hint'
-                className='vui-input w-full'
-              />
-              <p id='guest-password-hint' className='vui-hint'>
-                {t('guestPasswordHint')}
-              </p>
-            </div>
+            <Input
+              ref={passwordRef}
+              id='guest-password'
+              label={
+                enabled ? t('guestNewPasswordLabel') : t('guestPasswordLabel')
+              }
+              hint={t('guestPasswordHint')}
+              type='text'
+              name='guest-password'
+              required
+              minLength={MIN_PASSWORD_LENGTH}
+              autoComplete='off'
+              autoCapitalize='none'
+              spellCheck={false}
+              fieldClassName='max-w-sm'
+            />
 
             <div className='flex flex-wrap gap-3'>
-              <button
+              <Button
                 type='submit'
-                disabled={busy}
-                className='vui-btn'
-                data-variant={enabled ? 'secondary' : 'primary'}>
+                variant={enabled ? 'secondary' : 'primary'}
+                disabled={busy}>
                 {enabled ? t('guestChangePassword') : t('guestTurnOn')}
-              </button>
+              </Button>
               {enabled && (
-                <button
-                  type='button'
+                <Button
+                  variant='secondary'
                   disabled={busy}
-                  onClick={() => run(false, 'guestTurnedOff')}
-                  className='vui-btn'
-                  data-variant='secondary'>
+                  onClick={() => run(false, 'guestTurnedOff')}>
                   {t('guestTurnOff')}
-                </button>
+                </Button>
               )}
             </div>
           </form>
         )}
 
         {notice && (
-          <p
-            {...noticeAria(notice.type)}
-            className='vui-alert text-sm'
-            data-tone={notice.type === 'error' ? 'danger' : notice.type}>
+          <Alert
+            tone={notice.type === 'error' ? 'danger' : notice.type}
+            live
+            className='text-sm'>
             {t(notice.key, { name: GUEST_USERNAME })}
-          </p>
+          </Alert>
         )}
-      </div>
+      </Card>
     </section>
   )
 }

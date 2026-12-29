@@ -1,6 +1,9 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { Trash2Icon } from '@homielab/vui-react/icons'
+import { Select } from '@homielab/vui-react/select'
+import { Tag } from '@homielab/vui-react/tag'
 import dayjs from 'dayjs'
 
 import { AdminUserData, UserRole } from '@/core/types'
@@ -29,11 +32,7 @@ function RoleBadge({ role }: { role: UserRole }) {
       : role === 'editor'
         ? t('adminEditorRole')
         : t('adminMemberRole')
-  return (
-    <span className='vui-tag' data-tone={ROLE_TONES[role]}>
-      {label}
-    </span>
-  )
+  return <Tag tone={ROLE_TONES[role]}>{label}</Tag>
 }
 
 function RoleSelect({
@@ -47,18 +46,16 @@ function RoleSelect({
 }) {
   const { t } = useI18n()
   return (
-    <div className='vui-select-wrap inline-grid'>
-      <select
-        aria-label={`${t('adminRole')} — ${accountName(user.email)}`}
-        value={user.role}
-        onChange={(e) => onRoleChange(user.id, e.target.value as UserRole)}
-        disabled={disabled}
-        className='vui-select'>
-        <option value='admin'>{t('adminAdminRole')}</option>
-        <option value='editor'>{t('adminEditorRole')}</option>
-        <option value='member'>{t('adminMemberRole')}</option>
-      </select>
-    </div>
+    <Select
+      label={`${t('adminRole')} — ${accountName(user.email)}`}
+      value={user.role}
+      onChange={(e) => onRoleChange(user.id, e.target.value as UserRole)}
+      disabled={disabled}
+      fieldClassName='relative inline-flex [&>label]:sr-only'>
+      <option value='admin'>{t('adminAdminRole')}</option>
+      <option value='editor'>{t('adminEditorRole')}</option>
+      <option value='member'>{t('adminMemberRole')}</option>
+    </Select>
   )
 }
 
@@ -79,12 +76,9 @@ function StatusToggle({
   // One's own status cannot be changed: a plain tag, not a faded button.
   if (isSelf) {
     return (
-      <span
-        className='vui-tag'
-        data-tone={tone}
-        title={t('adminSelfStatusDisabled')}>
+      <Tag tone={tone} title={t('adminSelfStatusDisabled')}>
         {label}
-      </span>
+      </Tag>
     )
   }
   return (
@@ -92,10 +86,11 @@ function StatusToggle({
       type='button'
       disabled={disabled}
       onClick={() => onStatusChange(user.id, !user.is_active)}
-      className='vui-tag cursor-pointer hover:underline disabled:cursor-not-allowed disabled:opacity-50'
-      data-tone={tone}
+      className='group inline-flex cursor-pointer rounded-sm disabled:cursor-not-allowed disabled:opacity-50'
       title={user.is_active ? t('adminClickToLock') : t('adminClickToApprove')}>
-      {label}
+      <Tag tone={tone} className='group-hover:underline'>
+        {label}
+      </Tag>
     </button>
   )
 }
@@ -117,18 +112,15 @@ function RowActions({
   }
   return (
     <div className='flex items-center justify-end gap-2'>
-      <button
-        type='button'
+      <Button
+        variant='danger'
+        size='sm'
+        icon={<Trash2Icon className='block size-4' />}
         aria-label={t('adminDeleteUser')}
         title={t('adminDeleteUser')}
         disabled={disabled}
         onClick={onDelete}
-        className='vui-btn'
-        data-variant='danger'
-        data-size='sm'
-        data-icon>
-        <Trash2Icon className='size-4' aria-hidden='true' />
-      </button>
+      />
     </div>
   )
 }

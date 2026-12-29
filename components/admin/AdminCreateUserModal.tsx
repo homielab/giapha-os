@@ -1,6 +1,9 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { XIcon } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
+import { Select } from '@homielab/vui-react/select'
 import { useId } from 'react'
 
 import { useModalA11y } from '@/hooks/useModalA11y'
@@ -32,113 +35,67 @@ export default function AdminCreateUserModal({
         <h3 id={titleId} className='vui-dialog-title'>
           {t('adminCreateTitle')}
         </h3>
-        <button
-          type='button'
+        <Button
+          variant='quiet'
+          size='sm'
+          icon={<XIcon className='block size-4' />}
           onClick={onClose}
           aria-label={t('close')}
           title={t('close')}
-          className='vui-btn vui-dialog-close'
-          data-variant='quiet'
-          data-size='sm'
-          data-icon>
-          <XIcon className='size-4' aria-hidden='true' />
-        </button>
+          className='vui-dialog-close'
+        />
 
         <form onSubmit={onSubmit} className='vui-dialog-body'>
           <div className='space-y-4'>
-            <div
-              className='vui-field'
-              data-invalid={nameError ? '' : undefined}>
-              <label htmlFor='admin-create-email' className='vui-label'>
-                {t('usernameOrEmail')} <span className='vui-required'>*</span>
-              </label>
-              <input
-                id='admin-create-email'
-                data-autofocus
-                type='text'
-                name='email'
-                required
-                autoComplete='off'
-                autoCapitalize='none'
-                spellCheck={false}
-                aria-invalid={nameError ? true : undefined}
-                aria-describedby='admin-create-email-hint'
-                className='vui-input w-full'
-                placeholder='bactu'
-              />
-              {/* An invalid field draws its hint as the error. */}
-              <p
-                id='admin-create-email-hint'
-                role={nameError ? 'alert' : undefined}
-                className='vui-hint'>
-                {nameError || t('adminUsernameHint')}
-              </p>
-            </div>
-
-            <div className='vui-field'>
-              <label htmlFor='admin-create-password' className='vui-label'>
-                {t('password')} <span className='vui-required'>*</span>
-              </label>
-              <input
-                id='admin-create-password'
-                type='password'
-                name='password'
-                required
-                minLength={8}
-                className='vui-input w-full'
-                placeholder={t('adminPasswordMinLength')}
-              />
-            </div>
-
-            <div className='vui-field'>
-              <label htmlFor='admin-create-role' className='vui-label'>
-                {t('adminRole')}
-              </label>
-              <div className='vui-select-wrap'>
-                <select
-                  id='admin-create-role'
-                  name='role'
-                  className='vui-select'
-                  defaultValue='member'>
-                  <option value='member'>{t('adminMemberRole')}</option>
-                  <option value='editor'>{t('adminEditorRole')}</option>
-                  <option value='admin'>{t('adminAdminRole')}</option>
-                </select>
-              </div>
-            </div>
-
-            <div className='vui-field'>
-              <label htmlFor='admin-create-status' className='vui-label'>
-                {t('adminStatus')}
-              </label>
-              <div className='vui-select-wrap'>
-                <select
-                  id='admin-create-status'
-                  name='is_active'
-                  className='vui-select'
-                  defaultValue='true'>
-                  <option value='true'>{t('adminApproved')}</option>
-                  <option value='false'>{t('adminPending')}</option>
-                </select>
-              </div>
-            </div>
+            <Input
+              id='admin-create-email'
+              label={t('usernameOrEmail')}
+              hint={t('adminUsernameHint')}
+              error={nameError ?? undefined}
+              data-autofocus
+              type='text'
+              name='email'
+              required
+              autoComplete='off'
+              autoCapitalize='none'
+              spellCheck={false}
+              placeholder='bactu'
+            />
+            <Input
+              id='admin-create-password'
+              label={t('password')}
+              type='password'
+              name='password'
+              required
+              minLength={8}
+              placeholder={t('adminPasswordMinLength')}
+            />
+            <Select
+              id='admin-create-role'
+              label={t('adminRole')}
+              name='role'
+              defaultValue='member'>
+              <option value='member'>{t('adminMemberRole')}</option>
+              <option value='editor'>{t('adminEditorRole')}</option>
+              <option value='admin'>{t('adminAdminRole')}</option>
+            </Select>
+            <Select
+              id='admin-create-status'
+              label={t('adminStatus')}
+              name='is_active'
+              defaultValue='true'>
+              <option value='true'>{t('adminApproved')}</option>
+              <option value='false'>{t('adminPending')}</option>
+            </Select>
           </div>
 
           <div className='vui-dialog-actions'>
-            <button
-              type='button'
-              onClick={onClose}
-              className='vui-btn'
-              data-variant='secondary'>
+            <Button variant='secondary' onClick={onClose}>
               {t('adminCancel')}
-            </button>
-            <button
-              type='submit'
-              disabled={isCreating}
-              className='vui-btn'
-              data-variant='primary'>
+            </Button>
+            <Button type='submit' loading={isCreating}>
               {isCreating ? t('adminCreating') : t('adminCreateUser')}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

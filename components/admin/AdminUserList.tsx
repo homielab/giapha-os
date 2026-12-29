@@ -1,15 +1,14 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { EmptyState } from '@homielab/vui-react/empty-state'
 import { PlusIcon } from '@homielab/vui-react/icons'
 import { Table, TableEmpty } from '@homielab/vui-react/table'
-import { useEffect, useRef, useState } from 'react'
+import { toast, Toaster } from '@homielab/vui-react/toast'
+import { useState } from 'react'
 
 import config from '@/app/config'
 import AdminCreateUserModal from '@/components/admin/AdminCreateUserModal'
-import AdminNotificationToast, {
-  AdminNotification
-} from '@/components/admin/AdminNotificationToast'
 import AdminUserRow from '@/components/admin/AdminUserRow'
 import type { Accounts } from '@/connectors'
 import { AdminUserData, UserRole } from '@/core/types'
@@ -28,6 +27,13 @@ interface AdminUserListProps {
   currentUserId: string
 }
 
+function showNotification(
+  message: string,
+  type: 'success' | 'error' | 'info' = 'info'
+) {
+  toast({ title: message, tone: type === 'error' ? 'danger' : type })
+}
+
 export default function AdminUserList({
   accounts,
   initialUsers,
@@ -42,27 +48,6 @@ export default function AdminUserList({
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
   const [isCreating, setIsCreating] = useState(false)
   const [nameError, setNameError] = useState<string | null>(null)
-  const [notification, setNotification] = useState<AdminNotification | null>(
-    null
-  )
-
-  const notificationTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(
-    () => () => {
-      if (notificationTimer.current) clearTimeout(notificationTimer.current)
-    },
-    []
-  )
-
-  const showNotification = (
-    message: string,
-    type: 'success' | 'error' | 'info' = 'info'
-  ) => {
-    setNotification({ message, type })
-    if (notificationTimer.current) clearTimeout(notificationTimer.current)
-    notificationTimer.current = setTimeout(() => setNotification(null), 5000)
-  }
 
   const handleRoleChange = async (userId: string, newRole: UserRole) => {
     if (isDemo) {
@@ -193,19 +178,21 @@ export default function AdminUserList({
 
   return (
     <div className='relative space-y-6'>
-      <AdminNotificationToast notification={notification} />
+      {/* In the middle of the screen, one at a time */}
+      <Toaster
+        limit={1}
+        className='inset-x-0 top-1/2 bottom-auto mx-auto -translate-y-1/2'
+      />
 
       <div className='flex justify-end'>
-        <button
+        <Button
+          icon={<PlusIcon className='block size-4' />}
           onClick={() => {
             setNameError(null)
             setIsCreateModalOpen(true)
-          }}
-          className='vui-btn'
-          data-variant='primary'>
-          <PlusIcon className='size-4' aria-hidden='true' />
+          }}>
           {t('adminAddUser')}
-        </button>
+        </Button>
       </div>
 
       <Table label={t('manageUsers')} className='max-md:block'>
