@@ -1,6 +1,10 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { CircleArrowUpIcon } from '@homielab/vui-react/icons'
+import { Tag } from '@homielab/vui-react/tag'
 import Link from 'next/link'
 
 import type { MigrationStatus } from '@/app/actions/migrations'
@@ -20,7 +24,7 @@ export function StatusCard({
   children?: React.ReactNode
 }) {
   return (
-    <section className='vui-alert' data-tone={ok ? 'success' : 'accent'}>
+    <Alert tone={ok ? 'success' : 'accent'}>
       <div className='flex min-w-0 items-start gap-3'>
         {icon}
         <div className='min-w-0'>
@@ -31,44 +35,38 @@ export function StatusCard({
           {children}
         </div>
       </div>
-    </section>
+    </Alert>
   )
 }
 
 export function UnavailablePanel({ status }: { status: MigrationStatus }) {
   const { t } = useI18n()
   return (
-    <section className='vui-alert' data-tone='accent'>
-      <div>
-        <h2 className='text-base font-semibold text-ink'>
-          {t('migrationUnavailable')}
-        </h2>
-        <p className='mt-1 text-sm text-ink-muted'>
-          {status.error || t('migrationConfigureRetry')}
-        </p>
-        {!status.configured && (
-          <Link
-            href='/setup'
-            className='mt-3 inline-flex text-sm font-medium text-primary underline underline-offset-2'>
-            {t('databaseSetupGuide')}
-          </Link>
-        )}
-      </div>
-    </section>
+    <Alert tone='accent'>
+      <h2 className='text-base font-semibold text-ink'>
+        {t('migrationUnavailable')}
+      </h2>
+      <p className='mt-1 text-sm text-ink-muted'>
+        {status.error || t('migrationConfigureRetry')}
+      </p>
+      {!status.configured && (
+        <Link
+          href='/setup'
+          className='mt-3 inline-flex text-sm font-medium text-primary underline underline-offset-2'>
+          {t('databaseSetupGuide')}
+        </Link>
+      )}
+    </Alert>
   )
 }
 
 export function SystemUpdatedPanel() {
   const { t } = useI18n()
   return (
-    <section className='vui-alert' data-tone='success'>
-      <div>
-        <h2 className='text-base font-semibold text-ink'>
-          {t('systemUpdated')}
-        </h2>
-        <p className='mt-1 text-sm text-ink-muted'>{t('systemSynced')}</p>
-      </div>
-    </section>
+    <Alert tone='success'>
+      <h2 className='text-base font-semibold text-ink'>{t('systemUpdated')}</h2>
+      <p className='mt-1 text-sm text-ink-muted'>{t('systemSynced')}</p>
+    </Alert>
   )
 }
 
@@ -87,63 +85,57 @@ export function SourceStatusCard({
       ? t('sourceOutdated')
       : t('sourceUnknown')
   return (
-    <section className='vui-alert' data-tone={isCurrent ? 'success' : 'accent'}>
-      <div className='min-w-0'>
-        <p className='text-sm font-medium text-ink-muted'>
-          {t('sourceCodeLabel')}
-        </p>
-        <h3 className='mt-1 text-base font-semibold text-ink'>
-          {sourceStatusLabel}
-        </h3>
-        <p className='mt-2 text-sm text-ink-muted'>
-          {t('runningVersion')}{' '}
-          <span className='font-mono text-ink'>
-            {status.source.currentVersion || t('unknownVersion')}
-          </span>{' '}
-          · {t('latestVersion')}{' '}
-          <span className='font-mono text-ink'>
-            {status.source.latestVersion || t('unknownVersion')}
-          </span>
-        </p>
-        {status.source.error && (
-          <p className='mt-2 text-sm text-ink-muted'>{status.source.error}</p>
-        )}
-        {sourceNeedsUpdate && (
-          <a
-            href={status.source.readmeUrl}
-            target='_blank'
-            rel='noreferrer'
-            className='mt-3 inline-flex text-sm font-medium text-primary underline underline-offset-2'>
-            {t('sourceUpdateGuide')}
-          </a>
-        )}
-      </div>
-    </section>
+    <Alert tone={isCurrent ? 'success' : 'accent'} className='*:min-w-0'>
+      <p className='text-sm font-medium text-ink-muted'>
+        {t('sourceCodeLabel')}
+      </p>
+      <h3 className='mt-1 text-base font-semibold text-ink'>
+        {sourceStatusLabel}
+      </h3>
+      <p className='mt-2 text-sm text-ink-muted'>
+        {t('runningVersion')}{' '}
+        <span className='font-mono text-ink'>
+          {status.source.currentVersion || t('unknownVersion')}
+        </span>{' '}
+        · {t('latestVersion')}{' '}
+        <span className='font-mono text-ink'>
+          {status.source.latestVersion || t('unknownVersion')}
+        </span>
+      </p>
+      {status.source.error && (
+        <p className='mt-2 text-sm text-ink-muted'>{status.source.error}</p>
+      )}
+      {sourceNeedsUpdate && (
+        <a
+          href={status.source.readmeUrl}
+          target='_blank'
+          rel='noreferrer'
+          className='mt-3 inline-flex text-sm font-medium text-primary underline underline-offset-2'>
+          {t('sourceUpdateGuide')}
+        </a>
+      )}
+    </Alert>
   )
 }
 
 export function DatabaseStatusCard({ status }: { status: MigrationStatus }) {
   const { t } = useI18n()
   return (
-    <section
-      className='vui-alert'
-      data-tone={status.databaseReachable ? 'success' : 'accent'}>
-      <div className='min-w-0'>
-        <p className='text-sm font-medium text-ink-muted'>{t('database')}</p>
-        <h3 className='mt-1 text-base font-semibold text-ink'>
-          {status.databaseReachable
-            ? t('databaseConnected')
-            : t('databaseUnavailable')}
-        </h3>
-        <p className='mt-2 text-sm text-ink-muted'>
-          {status.databaseReachable
-            ? t('databaseCanUpdate')
-            : status.configured
-              ? t('databaseRetryConnection')
-              : t('databaseNeedsConfig')}
-        </p>
-      </div>
-    </section>
+    <Alert tone={status.databaseReachable ? 'success' : 'accent'}>
+      <p className='text-sm font-medium text-ink-muted'>{t('database')}</p>
+      <h3 className='mt-1 text-base font-semibold text-ink'>
+        {status.databaseReachable
+          ? t('databaseConnected')
+          : t('databaseUnavailable')}
+      </h3>
+      <p className='mt-2 text-sm text-ink-muted'>
+        {status.databaseReachable
+          ? t('databaseCanUpdate')
+          : status.configured
+            ? t('databaseRetryConnection')
+            : t('databaseNeedsConfig')}
+      </p>
+    </Alert>
   )
 }
 
@@ -162,7 +154,7 @@ export function PendingMigrationsPanel({
 }) {
   const { t } = useI18n()
   return (
-    <section className='vui-card p-5 sm:p-6'>
+    <Card role='none' className='*:block *:p-5 sm:*:p-6'>
       <div className='flex items-start gap-3'>
         <div className='rounded-lg bg-primary-soft p-2.5 text-primary'>
           <CircleArrowUpIcon className='block size-5' aria-hidden='true' />
@@ -185,32 +177,27 @@ export function PendingMigrationsPanel({
             <span className='min-w-0 truncate font-mono text-sm text-ink-muted'>
               {migration.file.split('/').pop()}
             </span>
-            <span className='vui-tag shrink-0' data-tone='accent'>
+            <Tag tone='accent' className='shrink-0'>
               {t('notRun')}
-            </span>
+            </Tag>
           </div>
         ))}
       </div>
 
       {sourceNeedsUpdate ? (
-        <p className='vui-alert mt-4 text-sm' data-tone='accent'>
+        <Alert tone='accent' className='mt-4 text-sm'>
           {t('updateSourceFirst')}
-        </p>
+        </Alert>
       ) : (
-        <button
-          type='button'
+        <Button
+          icon={<CircleArrowUpIcon className='block size-4' />}
           onClick={onRun}
-          disabled={isRunning || isRefreshing}
-          className='vui-btn mt-5'
-          data-variant='primary'>
-          {isRunning ? (
-            <span className='vui-spinner' data-size='sm' aria-hidden='true' />
-          ) : (
-            <CircleArrowUpIcon className='size-4' aria-hidden='true' />
-          )}
+          loading={isRunning}
+          disabled={isRefreshing}
+          className='mt-5'>
           {isRunning ? t('upgrading') : t('applyChanges')}
-        </button>
+        </Button>
       )}
-    </section>
+    </Card>
   )
 }

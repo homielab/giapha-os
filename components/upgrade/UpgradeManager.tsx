@@ -1,5 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { CircleArrowUpIcon, RefreshCwIcon } from '@homielab/vui-react/icons'
 import { useMemo, useState } from 'react'
 
@@ -77,7 +80,7 @@ export default function UpgradeManager({
 
   return (
     <div className='space-y-5'>
-      <section className='vui-card p-5 sm:p-6'>
+      <Card role='none' className='*:block *:p-5 sm:*:p-6'>
         <div className='flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'>
           <div className='flex items-start gap-3'>
             <div className='rounded-lg bg-primary-soft p-2.5 text-primary'>
@@ -92,21 +95,17 @@ export default function UpgradeManager({
               </p>
             </div>
           </div>
-          <button
-            type='button'
+          <Button
+            variant='secondary'
+            icon={<RefreshCwIcon className='block size-4' />}
             onClick={refreshStatus}
-            disabled={isRefreshing || isRunning}
-            className='vui-btn self-start'
-            data-variant='secondary'>
-            {isRefreshing ? (
-              <span className='vui-spinner' data-size='sm' aria-hidden='true' />
-            ) : (
-              <RefreshCwIcon className='size-4' aria-hidden='true' />
-            )}
+            loading={isRefreshing}
+            disabled={isRunning}
+            className='self-start'>
             {t('checkAgain')}
-          </button>
+          </Button>
         </div>
-      </section>
+      </Card>
 
       <div className='grid gap-4 md:grid-cols-2'>
         <SourceStatusCard
@@ -117,9 +116,9 @@ export default function UpgradeManager({
       </div>
 
       {message && (
-        <p className='vui-alert text-sm' data-tone='info'>
+        <Alert live className='text-sm'>
           {message}
-        </p>
+        </Alert>
       )}
 
       {!status.databaseReachable ? (
