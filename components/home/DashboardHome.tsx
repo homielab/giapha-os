@@ -1,20 +1,6 @@
 'use client'
 
 import {
-  ArrowUpCircle,
-  BarChart2,
-  BookOpen,
-  Database,
-  GitMerge,
-  Image as ImageIcon,
-  Landmark,
-  ListOrdered,
-  ScrollText,
-  Smartphone,
-  Users
-} from 'lucide-react'
-
-import {
   FeatureCard,
   TreeCard,
   type Feature
@@ -68,81 +54,83 @@ export default function DashboardHome() {
   })
 
   /* ── Feature lists ────────────────────────────────────────────── */
-  const familyFeatures: Feature[] = [
+  const allFamilyFeatures: Feature[] = [
     {
       title: t('familyIntroTitle'),
       description: t('familyIntroDescriptionShort'),
-      icon: ScrollText,
+      icon: 'scroll',
       href: '/dashboard/family'
     },
     {
       title: t('hallTitle'),
       description: t('hallDescriptionShort'),
-      icon: Landmark,
+      icon: 'hall',
       href: '/dashboard/hall'
     },
     {
       title: t('lineageBookTitle'),
       description: t('lineageBookDescriptionShort'),
-      icon: BookOpen,
+      icon: 'book',
       href: '/dashboard/lineage/book'
     },
     {
       title: t('kinship'),
       description: t('kinshipDescription'),
-      icon: GitMerge,
+      icon: 'kinship',
       href: '/dashboard/kinship'
     },
     {
       title: t('statsPageTitle'),
       description: t('statisticsDescription'),
-      icon: BarChart2,
+      icon: 'stats',
       href: '/dashboard/stats'
     },
     {
       title: t('galleryTitle'),
       description: t('galleryDescriptionShort'),
-      icon: ImageIcon,
+      icon: 'gallery',
       href: '/dashboard/gallery'
     },
     {
       title: t('useAppTitle'),
       description: t('useAppDescriptionShort'),
-      icon: Smartphone,
+      icon: 'app',
       href: USE_APP_HREF
     }
     // The app's page only says "coming soon" until the app can be downloaded
-  ].filter(
+  ]
+  const familyFeatures = allFamilyFeatures.filter(
     (feature) => feature.href !== USE_APP_HREF || (useAppPage && hasAppLinks())
   )
 
-  const adminFeatures = [
+  const allAdminFeatures: Feature[] = [
     {
       title: t('manageUsers'),
       description: t('manageUsersDescription'),
-      icon: Users,
+      icon: 'users',
       href: USERS_HREF
     },
     {
       title: t('lineageOrder'),
       description: t('lineageDescription'),
-      icon: ListOrdered,
+      icon: 'lineage',
       href: '/dashboard/lineage'
     },
     {
       title: t('backupRestore'),
       description: t('backupDescriptionShort'),
-      icon: Database,
+      icon: 'backup',
       href: '/dashboard/data'
     },
     {
       title: t('upgrade'),
       description: t('upgradeDescriptionShort'),
-      icon: ArrowUpCircle,
+      icon: 'upgrade',
       href: UPGRADE_HREF
     }
-  ].filter(
-    (feature: Feature) =>
+  ]
+  const adminFeatures = allAdminFeatures.filter(
+    (feature) =>
       (upgradePage || feature.href !== UPGRADE_HREF) &&
       (accounts || feature.href !== USERS_HREF)
   )

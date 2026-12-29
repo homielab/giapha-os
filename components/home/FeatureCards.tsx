@@ -1,11 +1,15 @@
-import { ArrowRight, Network, type LucideIcon } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
+
+import FeatureIcon, {
+  type FeatureIconName
+} from '@/components/home/FeatureIcon'
 
 export interface Feature {
   title: string
   description: string
-  icon: LucideIcon
+  icon: FeatureIconName
   href: string
 }
 
@@ -25,9 +29,10 @@ export function TreeCard({
       href='/dashboard/members'
       style={{ '--enter-order': 1 } as CSSProperties}
       className={`${CARD} col-span-full flex items-center gap-4 border-line-strong p-5 sm:gap-5 sm:p-6`}>
-      <span className='flex size-14 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary transition-transform duration-200 group-hover:scale-105 sm:size-16'>
-        <Network className='size-7 sm:size-8' aria-hidden='true' />
-      </span>
+      <FeatureIcon
+        name='tree'
+        className='size-18 transition-transform duration-200 group-hover:scale-105 sm:size-20'
+      />
       <span className='min-w-0 flex-1'>
         <span className='block font-display text-heading font-semibold text-ink transition-colors group-hover:text-primary'>
           {title}
@@ -42,8 +47,7 @@ export function TreeCard({
   )
 }
 
-// One colour (primary) for every feature: the title and the icon tell them
-// apart, not a colour each. On phones a card is its icon and title; the
+// Each feature has its own drawing from the home page's set. On phones a card is its icon and title; the
 // description shows from `sm` up.
 export function FeatureCard({
   feature,
@@ -56,15 +60,15 @@ export function FeatureCard({
   /** Place in the entrance sequence. */
   order: number
 }) {
-  const Icon = feature.icon
   return (
     <Link
       href={feature.href}
       style={{ '--enter-order': order } as CSSProperties}
       className={`${CARD} ${span} flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4`}>
-      <span className='flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary transition-transform duration-200 group-hover:scale-110'>
-        <Icon className='size-5' aria-hidden='true' />
-      </span>
+      <FeatureIcon
+        name={feature.icon}
+        className='size-12 transition-transform duration-200 group-hover:scale-110'
+      />
       <span className='max-w-full min-w-0'>
         <span className='block text-sm font-semibold wrap-break-word text-ink transition-colors group-hover:text-primary'>
           {feature.title}
