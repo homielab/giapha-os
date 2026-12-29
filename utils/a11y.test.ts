@@ -1,11 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import {
-  clickableProps,
-  disclosureButtonProps,
-  noticeAria,
-  noticeRole
-} from '@/utils/a11y'
+import { clickableProps, noticeAria, noticeRole } from '@/utils/a11y'
 
 describe('noticeRole', () => {
   test('errors are alerts', () => {
@@ -27,19 +22,6 @@ describe('noticeAria', () => {
     expect(noticeAria('success')).toEqual({
       role: 'status',
       'aria-live': 'polite'
-    })
-  })
-})
-
-describe('disclosureButtonProps', () => {
-  test('names the button, its panel and whether the panel is open', () => {
-    expect(disclosureButtonProps('Hiển thị', false, 'panel-1')).toEqual({
-      'aria-label': 'Hiển thị',
-      'aria-expanded': false,
-      'aria-controls': 'panel-1'
-    })
-    expect(disclosureButtonProps('Hiển thị', true, 'panel-1')).toMatchObject({
-      'aria-expanded': true
     })
   })
 })

@@ -2,10 +2,14 @@
 
 import { Button } from '@homielab/vui-react/button'
 import { CalendarPlusIcon, DownloadIcon } from '@homielab/vui-react/icons'
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger
+} from '@homielab/vui-react/popover'
 import { Select } from '@homielab/vui-react/select'
 import { useState, useSyncExternalStore } from 'react'
 
-import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { vnToday } from '@/utils/dateHelpers'
 import type { CustomEventRecord } from '@/utils/eventHelpers'
@@ -25,8 +29,6 @@ const noopSubscribe = () => () => {}
 interface CalendarExportMenuProps {
   persons: IcsOptions['persons']
   customEvents: CustomEventRecord[]
-  /** Starts with the panel shown. */
-  defaultOpen?: boolean
 }
 
 /**
@@ -35,19 +37,10 @@ interface CalendarExportMenuProps {
  */
 export default function CalendarExportMenu({
   persons,
-  customEvents,
-  defaultOpen = false
+  customEvents
 }: CalendarExportMenuProps) {
   const { t } = useI18n()
-  const {
-    isOpen,
-    close,
-    toggle,
-    containerRef,
-    buttonRef,
-    menuId,
-    buttonProps
-  } = usePopupMenu(defaultOpen)
+  const [isOpen, setIsOpen] = useState(false)
 
   const savedRemind = useSyncExternalStore(
     noopSubscribe,
@@ -69,53 +62,52 @@ export default function CalendarExportMenu({
       new Blob([ics], { type: 'text/calendar;charset=utf-8' }),
       `giapha-events-${vnToday().getFullYear()}-${icsLastYear()}.ics`
     ).catch((error) => console.error('Calendar file not saved:', error))
-    close()
-    buttonRef.current?.focus()
+    setIsOpen(false)
   }
 
   return (
-    <div ref={containerRef} className='relative flex-1 sm:flex-none'>
-      <Button
-        ref={buttonRef}
-        {...buttonProps}
-        variant='secondary'
-        icon={<CalendarPlusIcon className='block size-5' />}
-        onClick={toggle}
-        className='w-full whitespace-nowrap'>
-        {t('addToCalendar')}
-      </Button>
-      {isOpen && (
-        <div
-          id={menuId}
-          className='vui-menu absolute top-full right-0 z-50 mt-2 flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-3 p-4'>
-          <p className='text-small text-ink-muted'>{t('addToCalendarHint')}</p>
-          <Select
-            label={t('icsRemindLabel')}
-            value={remindDays}
-            onChange={(e) => {
-              const days = Number(e.target.value)
-              setRemindChoice(days)
-              writeIcsRemind(days)
-            }}
-            fieldClassName='[&>label]:font-normal'>
-            {ICS_REMIND_CHOICES.map((days) => (
-              <option key={days} value={days}>
-                {days === 0 ? t('icsRemindNone') : t('icsRemindDays', { days })}
-              </option>
-            ))}
-          </Select>
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <PopoverTrigger
+        render={
           <Button
             variant='secondary'
-            icon={<DownloadIcon className='block size-5' />}
-            onClick={handleDownload}
-            className='w-full'>
-            {t('downloadCalendarFile')}
+            icon={<CalendarPlusIcon className='block size-5' />}
+            className='flex-1 whitespace-nowrap sm:flex-none'>
+            {t('addToCalendar')}
           </Button>
-          <p className='text-small text-ink-muted'>
-            {t('addToCalendarUntil', { year: icsLastYear() })}
-          </p>
-        </div>
-      )}
-    </div>
+        }
+      />
+      <PopoverContent
+        align='end'
+        aria-label={t('addToCalendar')}
+        className='flex w-80 flex-col gap-3'>
+        <p className='text-small text-ink-muted'>{t('addToCalendarHint')}</p>
+        <Select
+          label={t('icsRemindLabel')}
+          value={remindDays}
+          onChange={(e) => {
+            const days = Number(e.target.value)
+            setRemindChoice(days)
+            writeIcsRemind(days)
+          }}
+          fieldClassName='[&>label]:font-normal'>
+          {ICS_REMIND_CHOICES.map((days) => (
+            <option key={days} value={days}>
+              {days === 0 ? t('icsRemindNone') : t('icsRemindDays', { days })}
+            </option>
+          ))}
+        </Select>
+        <Button
+          variant='secondary'
+          icon={<DownloadIcon className='block size-5' />}
+          onClick={handleDownload}
+          className='w-full'>
+          {t('downloadCalendarFile')}
+        </Button>
+        <p className='text-small text-ink-muted'>
+          {t('addToCalendarUntil', { year: icsLastYear() })}
+        </p>
+      </PopoverContent>
+    </Popover>
   )
 }

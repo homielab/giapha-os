@@ -1,6 +1,6 @@
 'use client'
 
-import { cx } from '@homielab/vui-react/vui'
+import { Toggle, ToggleGroup } from '@homielab/vui-react/toggle-group'
 import { useSyncExternalStore } from 'react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -29,7 +29,7 @@ const LETTER_SIZE: Record<TextSize, string> = {
  * Three buttons that pick the size of the text on every page (<html data-text-size>) and
  * remember it on this device. Pair with TEXT_SIZE_INIT_SCRIPT.
  */
-export default function TextSizeControl({ className }: { className?: string }) {
+export default function TextSizeControl() {
   const { t } = useI18n()
   const current = useSyncExternalStore(
     subscribeTextSize,
@@ -37,25 +37,25 @@ export default function TextSizeControl({ className }: { className?: string }) {
     (): TextSize => 'normal'
   )
   return (
-    <div
-      role='group'
+    <ToggleGroup
+      size='sm'
       aria-label={t('textSize')}
-      data-size='sm'
-      className={cx('vui-join vui-toggle-group shrink-0', className)}>
+      value={[current]}
+      // Pressing the size already chosen sends an empty list: it stays.
+      onValueChange={([size]) => size && writeTextSize(size as TextSize)}
+      className='shrink-0'>
       {TEXT_SIZES.map((size) => (
-        <button
+        <Toggle
           key={size}
-          type='button'
-          className='vui-toggle px-2.5'
-          aria-pressed={size === current}
+          value={size}
+          className='px-2.5'
           aria-label={t(LABEL_KEYS[size])}
-          title={t(LABEL_KEYS[size])}
-          onClick={() => writeTextSize(size)}>
+          title={t(LABEL_KEYS[size])}>
           <span aria-hidden='true' style={{ fontSize: LETTER_SIZE[size] }}>
             A
           </span>
-        </button>
+        </Toggle>
       ))}
-    </div>
+    </ToggleGroup>
   )
 }

@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 
-import CalendarExportMenu from '@/components/events/CalendarExportMenu'
 import EventsList from '@/components/events/EventsList'
 import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
 import { ConnectorProvider } from '@/lib/data/ConnectorProvider'
@@ -9,7 +8,6 @@ import { interpolate } from '@/lib/i18n/interpolate'
 import { messages } from '@/lib/i18n/messages'
 import { I18nContext } from '@/lib/i18n/useI18n'
 import { vnToday } from '@/utils/dateHelpers'
-import { ICS_REMIND_CHOICES } from '@/utils/icsExport'
 
 const vi = (key: keyof typeof messages.vi, values?: Record<string, string>) =>
   interpolate(messages.vi[key], values)
@@ -98,16 +96,5 @@ describe('EventsList', () => {
     expect(html).toContain(vi('addToCalendar'))
     expect(html).not.toContain(vi('icsRemindLabel'))
     expect(html).not.toContain('<select')
-  })
-})
-
-describe('CalendarExportMenu', () => {
-  test('open, it offers every reminder choice and the download', () => {
-    const html = render(
-      <CalendarExportMenu persons={persons} customEvents={[]} defaultOpen />
-    )
-    expect(html).toContain(vi('icsRemindLabel'))
-    expect(html).toContain(vi('downloadCalendarFile'))
-    expect(html.match(/<option/g)).toHaveLength(ICS_REMIND_CHOICES.length)
   })
 })

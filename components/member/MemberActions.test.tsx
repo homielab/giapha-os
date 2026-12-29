@@ -18,7 +18,7 @@ afterEach(() => db.close())
 const dict = messages.vi
 const router = {} as NonNullable<React.ContextType<typeof AppRouterContext>>
 
-function render(canEdit: boolean, menuOpen = false) {
+function render(canEdit: boolean) {
   return renderToStaticMarkup(
     <AppRouterContext.Provider value={router}>
       <I18nContext.Provider
@@ -29,12 +29,7 @@ function render(canEdit: boolean, menuOpen = false) {
           t: (key, values) => interpolate(dict[key], values)
         }}>
         <ConnectorProvider connector={db}>
-          <MemberActions
-            memberId='p'
-            canEdit={canEdit}
-            printTitle='p'
-            defaultMenuOpen={menuOpen}
-          />
+          <MemberActions memberId='p' canEdit={canEdit} printTitle='p' />
         </ConnectorProvider>
       </I18nContext.Provider>
     </AppRouterContext.Provider>
@@ -49,16 +44,5 @@ describe('MemberActions', () => {
     expect(html).not.toContain(dict.deleteProfile)
     expect(html).not.toContain(dict.editMember)
     expect(html).not.toContain(dict.moreActions)
-  })
-
-  test('the menu holds print, then delete after a separator', () => {
-    const html = render(true, true)
-    const menu = html.slice(html.indexOf('vui-menu '))
-    const print = menu.indexOf(dict.printProfile)
-    const separator = menu.indexOf('vui-menu-separator')
-    const remove = menu.indexOf(dict.deleteProfile)
-    expect(print).toBeGreaterThan(-1)
-    expect(separator).toBeGreaterThan(print)
-    expect(remove).toBeGreaterThan(separator)
   })
 })

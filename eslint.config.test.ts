@@ -65,3 +65,44 @@ describe('layer import rules', () => {
     expect(await restricted('connectors/cloud/layerRule.ts', supabase)).toBe(0)
   })
 })
+
+describe('hand-written component classes', () => {
+  const refused = async (filePath: string, attribute: string) => {
+    const code = `export const x = (on: boolean) => <div className=${attribute}>{String(on)}</div>\n`
+    const [result] = await eslint.lintText(code, { filePath })
+    return result.messages.filter((m) => m.ruleId === 'no-restricted-syntax')
+      .length
+  }
+  const anywhere = 'components/LayerRule.tsx'
+
+  test('a class that a component brings is refused', async () => {
+    for (const name of [
+      'vui-btn',
+      'vui-input',
+      'vui-select',
+      'vui-dialog',
+      'vui-menu',
+      'vui-menu-item',
+      'vui-alert',
+      'vui-card',
+      'vui-toggle'
+    ]) {
+      expect(await refused(anywhere, `'mt-2 ${name}'`)).toBe(1)
+      expect(await refused(anywhere, `{\`${name} \${on ? 'a' : 'b'}\`}`)).toBe(
+        1
+      )
+    }
+  })
+
+  test('other classes and selectors that style a component are fine', async () => {
+    for (const name of ['vui-table-muted', 'vui-label', '[&>.vui-card]:p-4'])
+      expect(await refused(anywhere, `'${name}'`)).toBe(0)
+  })
+
+  test('an exception covers its own classes only', async () => {
+    const file = 'components/home/FeatureCards.tsx'
+    expect(await refused(file, `'enter vui-card'`)).toBe(0)
+    expect(await refused(file, `'vui-card-body'`)).toBe(1)
+    expect(await refused(file, `'vui-card vui-btn'`)).toBe(1)
+  })
+})

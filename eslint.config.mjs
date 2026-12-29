@@ -38,6 +38,50 @@ const OUTSIDE_CORE = {
     'core/ is pure logic and imports only from core/ (docs/architecture.md).'
 }
 
+/**
+ * Refuses the class of a Vietnam UI component written by hand (`vui-btn`, `vui-menu-item`…):
+ * the components of `@homielab/vui-react` bring their own. A selector that styles
+ * a component from outside (`[&>.vui-card]:p-4`) is fine.
+ */
+const handWrittenClasses = (allowed = []) => {
+  const but = allowed.map((name) => `(?!${name}(?![\\w-]))`).join('')
+  const name = `(^|\\s)${but}vui-(btn|input|select|dialog|menu|alert|card|toggle)(?![a-z])`
+  const message =
+    'Use the component of @homielab/vui-react instead of its class (DESIGN.md, Components). No component fits: add the file to HAND_WRITTEN_CLASSES in eslint.config.mjs.'
+  return {
+    'no-restricted-syntax': [
+      'error',
+      { selector: `Literal[value=/${name}/]`, message },
+      { selector: `TemplateElement[value.raw=/${name}/]`, message }
+    ]
+  }
+}
+/** Where a class stays, because no component fits. */
+const HAND_WRITTEN_CLASSES = [
+  // A card that is a link or a <details>: `Card` is always an <article>
+  { file: 'components/home/FeatureCards.tsx', classes: ['vui-card'] },
+  { file: 'components/kinship/KinshipView.tsx', classes: ['vui-card'] },
+  { file: 'components/member/MemberFormGroup.tsx', classes: ['vui-card'] },
+  // The body is the <form> itself
+  {
+    file: 'components/admin/AdminCreateUserModal.tsx',
+    classes: ['vui-dialog-body']
+  },
+  // Person lists with a photo in each row: `Combobox` and `Command` have text rows
+  {
+    file: 'components/kinship/KinshipPersonSelector.tsx',
+    classes: ['vui-input', 'vui-menu', 'vui-menu-item']
+  },
+  {
+    file: 'components/member/PersonSelectorParts.tsx',
+    classes: ['vui-input', 'vui-menu', 'vui-menu-item']
+  },
+  {
+    file: 'components/member/MemberSearchDialog.tsx',
+    classes: ['vui-menu-item', 'vui-menu-label']
+  }
+]
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -62,6 +106,15 @@ const eslintConfig = defineConfig([
       ]
     }
   },
+  {
+    files: ['**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: handWrittenClasses()
+  },
+  ...HAND_WRITTEN_CLASSES.map(({ file, classes }) => ({
+    files: [file],
+    rules: handWrittenClasses(classes)
+  })),
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

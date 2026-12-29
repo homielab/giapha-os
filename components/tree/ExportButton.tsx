@@ -3,6 +3,12 @@
 import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger
+} from '@homielab/vui-react/dropdown-menu'
+import {
   DownloadIcon,
   FileImageIcon,
   FileTextIcon,
@@ -11,7 +17,6 @@ import {
 import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
-import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { exportElement, type ExportFormat } from '@/utils/exportFile'
 import {
@@ -68,15 +73,7 @@ export default function ExportButton({
   } | null>(null)
   const [pdfFormat, setPdfFormat] = useState<PdfPageFormat>(readSavedPdfFormat)
   const { t } = useI18n()
-  const {
-    isOpen: showMenu,
-    close: closeMenu,
-    toggle: toggleMenu,
-    containerRef,
-    buttonRef,
-    menuId,
-    buttonProps
-  } = usePopupMenu()
+  const [showMenu, setShowMenu] = useState(false)
   const errorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const runRef = useRef<AbortController | null>(null)
 
@@ -94,7 +91,6 @@ export default function ExportButton({
     try {
       setIsExporting(true)
       setProgress(null)
-      closeMenu()
       setError(null)
       if (errorTimeoutRef.current) clearTimeout(errorTimeoutRef.current)
       if (format !== 'png') {
@@ -151,27 +147,53 @@ export default function ExportButton({
   }
 
   return (
-    // On a phone the menu and the message hang from the whole toolbar: the
-    // button can sit too far left for them to fit beside it.
-    <div className='sm:relative' ref={containerRef}>
-      <Button
-        variant='secondary'
-        ref={buttonRef}
-        {...buttonProps}
-        onClick={toggleMenu}
-        loading={isExporting}
-        icon={<DownloadIcon className='block size-4 shrink-0' />}
-        className='aria-expanded:bg-primary-soft aria-expanded:text-primary'>
-        <span
-          className={`min-w-max ${progress ? '' : 'hidden sm:inline'}`}
-          aria-live='polite'>
-          {!isExporting
-            ? t('exportFile')
-            : progress
-              ? t('exportingPages', progress)
-              : t('exporting')}
-        </span>
-      </Button>
+    // On a phone the message hangs from the whole toolbar: the button can sit
+    // too far left for it to fit beside it.
+    <div className='sm:relative'>
+      <DropdownMenu
+        modal={false}
+        open={showMenu}
+        onOpenChange={(open) => setShowMenu(open && !isExporting)}>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant='secondary'
+              className='aria-expanded:bg-primary-soft aria-expanded:text-primary'
+              loading={isExporting}
+              icon={<DownloadIcon className='block size-4 shrink-0' />}>
+              <span
+                className={`min-w-max ${progress ? '' : 'hidden sm:inline'}`}
+                aria-live='polite'>
+                {!isExporting
+                  ? t('exportFile')
+                  : progress
+                    ? t('exportingPages', progress)
+                    : t('exporting')}
+              </span>
+            </Button>
+          }
+        />
+        <DropdownMenuContent align='end' sideOffset={8} className='w-64'>
+          <DropdownMenuItem
+            icon={<FileImageIcon className='block size-4' />}
+            onClick={() => handleExport('png')}>
+            {t('saveAsImage')}
+          </DropdownMenuItem>
+          {PDF_FORMATS.map((format) => (
+            <DropdownMenuItem
+              key={format}
+              icon={<FileTextIcon className='block size-4' />}
+              onClick={() => handleExport(format)}
+              className={pdfFormat === format ? 'text-primary' : undefined}>
+              {format === 'single'
+                ? t('saveAsPdf')
+                : format === 'a4'
+                  ? t('saveAsPdfA4')
+                  : t('saveAsPdfA3')}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
       {isExporting && (
         <Button
           variant='quiet'
@@ -180,40 +202,6 @@ export default function ExportButton({
           {t('cancel')}
         </Button>
       )}
-
-      <AnimatePresence>
-        {showMenu && !isExporting && (
-          <m.div
-            id={menuId}
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
-            className='vui-menu absolute top-full right-4 z-50 mt-2 w-64 sm:right-0'>
-            <button
-              type='button'
-              onClick={() => handleExport('png')}
-              className='vui-menu-item'>
-              <FileImageIcon className='size-4' aria-hidden='true' />
-              {t('saveAsImage')}
-            </button>
-            {PDF_FORMATS.map((format) => (
-              <button
-                type='button'
-                key={format}
-                onClick={() => handleExport(format)}
-                className={`vui-menu-item ${pdfFormat === format ? 'text-primary' : ''}`}>
-                <FileTextIcon className='size-4 shrink-0' aria-hidden='true' />
-                {format === 'single'
-                  ? t('saveAsPdf')
-                  : format === 'a4'
-                    ? t('saveAsPdfA4')
-                    : t('saveAsPdfA3')}
-              </button>
-            ))}
-          </m.div>
-        )}
-      </AnimatePresence>
 
       <AnimatePresence>
         {error && (

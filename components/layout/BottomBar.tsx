@@ -31,8 +31,10 @@ const NON_TEXT_INPUT_TYPES = new Set([
 function isTextField(el: unknown): boolean {
   if (!(el instanceof HTMLElement)) return false
   // A dialog covers the bar anyway, and the bar must stay focusable so the
-  // focus can go back to the item that opened the dialog.
-  if (el.closest('[role=dialog], [role=alertdialog]')) return false
+  // focus can go back to the item that opened the dialog. A popover is a dialog
+  // by role only: it leaves the bar in view.
+  if (el.closest('[role=dialog]:not(.vui-popover), [role=alertdialog]'))
+    return false
   if (el instanceof HTMLTextAreaElement || el.isContentEditable) return true
   if (el instanceof HTMLInputElement) {
     return !NON_TEXT_INPUT_TYPES.has((el.type || 'text').toLowerCase())

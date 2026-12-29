@@ -37,7 +37,7 @@ export default function PendingAccount({ siteName }: { siteName: string }) {
               {t('myTreesTitle')}
             </Link>
             <div>
-              <LogoutButton className='vui-btn' />
+              <LogoutButton />
             </div>
           </div>
         </Card>

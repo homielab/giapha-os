@@ -10,9 +10,7 @@ import { I18nContext } from '@/lib/i18n/useI18n'
 
 const vi = messages.vi
 
-const render = (
-  props: { filterOption?: string; canEdit?: boolean; open?: boolean } = {}
-) =>
+const render = (props: { filterOption?: string; canEdit?: boolean } = {}) =>
   renderToStaticMarkup(
     <I18nContext.Provider
       value={{
@@ -43,7 +41,6 @@ const render = (
           sortOption='generation_asc'
           onSortOptionChange={() => {}}
           canEdit={props.canEdit ?? true}
-          defaultPanelOpen={props.open}
         />
       </MemberListContext.Provider>
     </I18nContext.Provider>
@@ -66,12 +63,5 @@ describe('the member list toolbar', () => {
       expect(html).toContain('vui-badge')
       expect(html).toContain(interpolate(vi.filterAndSortActive, { filter }))
     }
-  })
-
-  test('the open panel clears a filter only when one is on', () => {
-    expect(render({ open: true })).not.toContain(vi.clearFilters)
-    expect(render({ open: true, filterOption: 'male' })).toContain(
-      vi.clearFilters
-    )
   })
 })

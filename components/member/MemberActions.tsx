@@ -3,6 +3,13 @@
 import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from '@homielab/vui-react/dropdown-menu'
+import {
   EllipsisIcon,
   PencilIcon,
   PrinterIcon,
@@ -11,11 +18,11 @@ import {
 } from '@homielab/vui-react/icons'
 import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Link from 'next/link'
+import { useState } from 'react'
 
 import PrintButton from '@/components/layout/PrintButton'
 import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
 import { useDeleteMember } from '@/hooks/useDeleteMember'
-import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { memberEditHref } from '@/utils/memberLinks'
 import { printWithTitle } from '@/utils/printWithTitle'
@@ -32,8 +39,6 @@ interface MemberActionsProps {
   printTitle: string
   /** Called once the member is gone, before the list opens. */
   onDeleted?: () => void
-  /** Starts with the phones' menu open. */
-  defaultMenuOpen?: boolean
 }
 
 /**
@@ -45,34 +50,17 @@ export default function MemberActions({
   memberId,
   canEdit,
   printTitle,
-  onDeleted,
-  defaultMenuOpen = false
+  onDeleted
 }: MemberActionsProps) {
   const { t } = useI18n()
   const { deleteMember, isDeleting, error, clearError } = useDeleteMember(
     memberId,
     onDeleted
   )
-  const {
-    isOpen,
-    close,
-    toggle,
-    containerRef,
-    buttonRef,
-    menuId,
-    buttonProps: menuButtonProps
-  } = usePopupMenu(defaultMenuOpen)
-
-  /** The chosen item goes away with the menu: focus returns to its button. */
-  const runFromMenu = (action: () => void) => {
-    close()
-    buttonRef.current?.focus()
-    action()
-  }
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    // The menu and the message hang from the whole row, so the message stays
-    // when the menu closes.
+    // The message hangs from the whole row, so it stays when the menu closes.
     <div className='relative flex w-full items-center gap-2.5 sm:w-auto sm:flex-wrap'>
       <ViewOnTreeLink
         personId={memberId}
@@ -101,44 +89,45 @@ export default function MemberActions({
             {isDeleting ? t('deletingProfile') : t('deleteProfile')}
           </Button>
 
-          <div className='sm:hidden' ref={containerRef}>
-            <Button
-              variant='secondary'
-              icon={<EllipsisIcon className='block size-5' />}
-              loading={isDeleting}
-              ref={buttonRef}
-              {...menuButtonProps}
-              onClick={toggle}
-              aria-label={t(isDeleting ? 'deletingProfile' : 'moreActions')}
-              title={t(isDeleting ? 'deletingProfile' : 'moreActions')}
+          <DropdownMenu
+            modal={false}
+            open={isMenuOpen}
+            onOpenChange={(open) => setIsMenuOpen(open && !isDeleting)}>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant='secondary'
+                  icon={<EllipsisIcon className='block size-5' />}
+                  loading={isDeleting}
+                  aria-label={t(isDeleting ? 'deletingProfile' : 'moreActions')}
+                  title={t(isDeleting ? 'deletingProfile' : 'moreActions')}
+                  className='sm:hidden'
+                />
+              }
             />
-            {isOpen && (
-              <div
-                id={menuId}
-                className='vui-menu absolute top-full right-0 z-50 mt-2 w-56'>
-                <button
-                  type='button'
-                  onClick={() => runFromMenu(() => printWithTitle(printTitle))}
-                  className='vui-menu-item'>
-                  <PrinterIcon className='size-4' aria-hidden='true' />
-                  {t('printProfile')}
-                </button>
-                <div className='vui-menu-separator' />
-                <button
-                  type='button'
-                  onClick={() => runFromMenu(() => void deleteMember())}
-                  className='vui-menu-item'
-                  data-tone='danger'>
-                  <Trash2Icon className='size-4' aria-hidden='true' />
-                  {t('deleteProfile')}
-                </button>
-              </div>
-            )}
-          </div>
+            {/* The print dialog opens before the menu is gone */}
+            <DropdownMenuContent
+              align='end'
+              sideOffset={8}
+              className='w-56 sm:hidden print:hidden'>
+              <DropdownMenuItem
+                icon={<PrinterIcon className='block size-4' />}
+                onClick={() => printWithTitle(printTitle)}>
+                {t('printProfile')}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                tone='danger'
+                icon={<Trash2Icon className='block size-4' />}
+                onClick={() => void deleteMember()}>
+                {t('deleteProfile')}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </>
       )}
 
-      {error && !isOpen && (
+      {error && !isMenuOpen && (
         <Alert
           tone='danger'
           live
