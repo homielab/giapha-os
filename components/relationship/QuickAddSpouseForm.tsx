@@ -33,9 +33,9 @@ export default function QuickAddSpouseForm({
   const { t } = useI18n()
   return (
     <div className='mt-4 rounded-lg border border-line bg-fill p-4 [--vui-focus-gap:var(--vui-color-bg-raised)] sm:p-5'>
-      <h4 className='mb-3 text-base font-semibold text-ink'>
+      <h3 className='mb-3 text-base font-semibold text-ink'>
         {t('addQuickSpouse')}
-      </h4>
+      </h3>
 
       <div className='space-y-3'>
         <div className='vui-field'>

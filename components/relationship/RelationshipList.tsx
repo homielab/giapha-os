@@ -50,9 +50,9 @@ export default function RelationshipList({
 
         return (
           <div key={group} className='border-b border-line pb-4 last:border-0'>
-            <h4 className='mb-3 flex items-center justify-between text-base font-semibold text-ink'>
+            <h3 className='mb-3 flex items-center justify-between text-base font-semibold text-ink'>
               {title}
-            </h4>
+            </h3>
             {items.length > 0 ? (
               <ul className='space-y-3'>
                 {items.map((rel) => (
