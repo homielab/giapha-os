@@ -7,20 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.16.0] - 2026-12-30
+
 ### Changed
 
-- New look from Vietnam UI 0.16: our own set of icons on every screen, text in the Vietnam UI Sans font with digits that line up, and even corners on fields and secondary buttons.
-- In the member, event, photo, ancestral hall, sign-in and user forms, a missing or wrong value is now explained under the field, in the language of the app, and required fields carry a star.
-- The merit book, incense and new user forms now ask before closing when you have typed something, like the other forms.
-- Menus and panels work better from the keyboard: arrow keys move through the export and member menus, and Esc closes the Show panel of the family tree.
-- Pages open faster on slow phones: windows, menus and forms load the first time you open them, and say so if the connection drops.
-- Updated Next.js to 16.5, framer-motion to 15 and the other libraries.
+- A fresh look on every screen, with new icons, an easier-to-read font and tidier forms. Same family, better dressed.
+- Forms now point out a missing or wrong value right under the field, and mark required fields with a star.
+- The merit book, incense and new user forms ask before closing when you have typed something.
+- Menus and panels work better with the keyboard.
+- Pages open faster on slow phones.
 
 ### Fixed
 
-- The X and Back buttons of the member window now ask before dropping what you typed, like Cancel does.
-- In the app, saving a member again right after a save that stopped halfway is no longer refused as changed by someone else.
-- When a new user cannot be created, the reason now shows inside the form, where you can read it, and an email already in use is pointed out under its field.
+- The X and Back buttons of the member window now ask before dropping what you typed.
+- In the app, saving a member again after an interrupted save is no longer refused.
+- When a new user can't be created, the form now shows why.
 
 ## [2.15.0] - 2026-12-29
 
