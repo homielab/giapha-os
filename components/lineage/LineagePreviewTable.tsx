@@ -1,8 +1,10 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { ChevronDownIcon, ChevronUpIcon } from '@homielab/vui-react/icons'
 import { Seal } from '@homielab/vui-react/seal'
 import { Table } from '@homielab/vui-react/table'
+import { Tag } from '@homielab/vui-react/tag'
 import { useState } from 'react'
 
 import type { ComputedUpdate } from '@/core/tree/lineageUpdates'
@@ -116,11 +118,9 @@ export default function LineagePreviewTable({
               </td>
               <td className='text-center'>
                 {u.changed ? (
-                  <span className='vui-tag' data-tone='primary'>
-                    {t('updated')}
-                  </span>
+                  <Tag tone='primary'>{t('updated')}</Tag>
                 ) : (
-                  <span className='vui-tag'>{t('unchanged')}</span>
+                  <Tag>{t('unchanged')}</Tag>
                 )}
               </td>
             </tr>
@@ -129,12 +129,11 @@ export default function LineagePreviewTable({
       </Table>
 
       {updates.length > 20 && (
-        <button
-          type='button'
+        <Button
+          variant='quiet'
+          size='sm'
           onClick={() => setShowAll(!showAll)}
-          className='vui-btn mx-auto mt-3 flex'
-          data-variant='quiet'
-          data-size='sm'>
+          className='mx-auto mt-3 flex'>
           {showAll ? (
             <>
               <ChevronUpIcon className='size-4' aria-hidden='true' />{' '}
@@ -146,7 +145,7 @@ export default function LineagePreviewTable({
               {t('showAllMembers', { count: updates.length })}
             </>
           )}
-        </button>
+        </Button>
       )}
     </div>
   )

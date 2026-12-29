@@ -1,5 +1,7 @@
 import { EmptyState } from '@homielab/vui-react/empty-state'
+import { Link as VuiLink } from '@homielab/vui-react/link'
 import { Seal } from '@homielab/vui-react/seal'
+import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 
 import PrintButton from '@/components/layout/PrintButton'
@@ -224,8 +226,7 @@ export default function LineageBookView({
                 actions={
                   <Link
                     href='/dashboard/members'
-                    className='vui-btn'
-                    data-variant='secondary'>
+                    {...buttonProps({ variant: 'secondary' })}>
                     {t('familyTree')}
                   </Link>
                 }
@@ -239,9 +240,11 @@ export default function LineageBookView({
 
           {isAdmin && (
             <p className='mx-auto mt-4 max-w-[42rem] text-sm print:hidden'>
-              <Link href='/dashboard/lineage' className='vui-link font-medium'>
+              <VuiLink
+                render={<Link href='/dashboard/lineage' />}
+                className='font-medium'>
                 {t('lineagePageTitle')}
-              </Link>
+              </VuiLink>
             </p>
           )}
         </div>

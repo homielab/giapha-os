@@ -1,5 +1,12 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger
+} from '@homielab/vui-react/collapsible'
+import { Link as VuiLink } from '@homielab/vui-react/link'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
@@ -51,23 +58,25 @@ const RULES = [
 function LineageRules() {
   const { t } = useI18n()
   return (
-    <details className='vui-collapsible mt-1 max-w-2xl'>
-      <summary className='vui-collapsible-trigger text-sm'>
+    <Collapsible className='mt-1 max-w-2xl'>
+      <CollapsibleTrigger className='text-sm'>
         {t('lineageDetails')}
-      </summary>
-      <div className='space-y-3 pb-2 text-sm text-ink-muted'>
-        {RULES.map((group) => (
-          <section key={group.title}>
-            <h2 className='font-semibold text-ink'>{t(group.title)}</h2>
-            <ul className='mt-1 list-disc space-y-1 pl-5'>
-              {group.rules.map((rule) => (
-                <li key={rule}>{t(rule)}</li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </details>
+      </CollapsibleTrigger>
+      <CollapsiblePanel hiddenUntilFound>
+        <div className='space-y-3 pb-2 text-sm text-ink-muted'>
+          {RULES.map((group) => (
+            <section key={group.title}>
+              <h2 className='font-semibold text-ink'>{t(group.title)}</h2>
+              <ul className='mt-1 list-disc space-y-1 pl-5'>
+                {group.rules.map((rule) => (
+                  <li key={rule}>{t(rule)}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </CollapsiblePanel>
+    </Collapsible>
   )
 }
 
@@ -94,21 +103,21 @@ function LineageTools() {
           </p>
           <LineageRules />
           <p className='mt-3 text-sm print:hidden'>
-            <Link
-              href='/dashboard/lineage/book'
-              className='vui-link font-medium'>
+            <VuiLink
+              render={<Link href='/dashboard/lineage/book' />}
+              className='font-medium'>
               {t('lineageBookOpen')} →
-            </Link>
+            </VuiLink>
           </p>
         </div>
 
         {/* Manager */}
-        <div className='vui-card p-5 sm:p-8'>
+        <Card role='none' className='*:block *:p-5 sm:*:p-8'>
           <LineageManager
             persons={data.persons}
             relationships={data.relationships}
           />
-        </div>
+        </Card>
       </div>
     </main>
   )

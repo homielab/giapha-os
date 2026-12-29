@@ -1,5 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Link as VuiLink } from '@homielab/vui-react/link'
 import Link from 'next/link'
 import { useState } from 'react'
 
@@ -20,34 +23,31 @@ export default function LineageOpenOrders({
   const shown = showAll ? people : people.slice(0, SHOWN)
 
   return (
-    <section className='vui-alert' data-tone='accent'>
-      <div className='vui-alert-text'>
-        <h3 className='text-base font-semibold text-ink'>
-          {t('lineageOpenOrdersTitle', { count: people.length })}
-        </h3>
-        <p className='mt-1 text-sm'>{t('lineageOpenOrdersHint')}</p>
-        <ul className='mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm'>
-          {shown.map((person) => (
-            <li key={person.id}>
-              <Link href={memberEditHref(person.id)} className='vui-link'>
-                {person.full_name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        {people.length > SHOWN && (
-          <button
-            type='button'
-            onClick={() => setShowAll(!showAll)}
-            className='vui-btn mt-3'
-            data-variant='quiet'
-            data-size='sm'>
-            {showAll
-              ? t('collapse')
-              : t('showAllMembers', { count: people.length })}
-          </button>
-        )}
-      </div>
-    </section>
+    <Alert tone='accent'>
+      <h3 className='text-base font-semibold text-ink'>
+        {t('lineageOpenOrdersTitle', { count: people.length })}
+      </h3>
+      <p className='mt-1 text-sm'>{t('lineageOpenOrdersHint')}</p>
+      <ul className='mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm'>
+        {shown.map((person) => (
+          <li key={person.id}>
+            <VuiLink render={<Link href={memberEditHref(person.id)} />}>
+              {person.full_name}
+            </VuiLink>
+          </li>
+        ))}
+      </ul>
+      {people.length > SHOWN && (
+        <Button
+          variant='quiet'
+          size='sm'
+          onClick={() => setShowAll(!showAll)}
+          className='mt-3'>
+          {showAll
+            ? t('collapse')
+            : t('showAllMembers', { count: people.length })}
+        </Button>
+      )}
+    </Alert>
   )
 }

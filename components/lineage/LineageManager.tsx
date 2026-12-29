@@ -1,5 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Checkbox } from '@homielab/vui-react/checkbox'
 import { RefreshCwIcon, SparklesIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import { useState } from 'react'
@@ -38,36 +41,24 @@ function LineageActionButtons({
   const { t } = useI18n()
   return (
     <div className='flex flex-col gap-3 sm:flex-row'>
-      <button
-        type='button'
+      <Button
+        variant='secondary'
         onClick={onCompute}
-        disabled={computing || applying}
-        className='vui-btn'
-        data-variant='secondary'>
-        {computing ? (
-          <span className='vui-spinner' data-size='sm' aria-hidden='true' />
-        ) : (
-          <SparklesIcon className='size-4' aria-hidden='true' />
-        )}
+        loading={computing}
+        disabled={applying}
+        icon={<SparklesIcon className='block size-4' />}>
         {computing ? t('lineagePreviewing') : t('lineagePreview')}
-      </button>
+      </Button>
 
       {hasChanges && (
-        <button
-          type='button'
+        <Button
           onClick={onApply}
-          disabled={applying}
-          className='vui-btn'
-          data-variant='primary'>
-          {applying ? (
-            <span className='vui-spinner' data-size='sm' aria-hidden='true' />
-          ) : (
-            <RefreshCwIcon className='size-4' aria-hidden='true' />
-          )}
+          loading={applying}
+          icon={<RefreshCwIcon className='block size-4' />}>
           {applying
             ? t('updating')
             : t('applyChangesCount', { count: changeCount })}
-        </button>
+        </Button>
       )}
     </div>
   )
@@ -145,23 +136,15 @@ export default function LineageManager({
 
   return (
     <div className='space-y-6'>
-      <label className='flex items-start gap-3'>
-        <input
-          type='checkbox'
-          className='vui-checkbox mt-0.5'
-          checked={renumber}
-          disabled={applying}
-          onChange={(e) => handleRenumber(e.target.checked)}
-        />
-        <span>
-          <span className='block text-sm font-medium text-ink'>
-            {t('lineageRenumber')}
-          </span>
-          <span className='block text-sm text-ink-muted'>
-            {t('lineageRenumberHint')}
-          </span>
-        </span>
-      </label>
+      <Checkbox
+        label={
+          <span className='text-sm font-medium'>{t('lineageRenumber')}</span>
+        }
+        hint={t('lineageRenumberHint')}
+        checked={renumber}
+        disabled={applying}
+        onChange={(e) => handleRenumber(e.target.checked)}
+      />
 
       <LineageActionButtons
         computing={computing}
@@ -211,11 +194,10 @@ function LineageStatusBanners({
           <m.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            role='alert'
-            className='vui-alert'
-            data-tone='danger'>
-            <p className='vui-alert-text text-sm'>{error}</p>
+            exit={{ opacity: 0 }}>
+            <Alert tone='danger' live className='text-sm'>
+              {error}
+            </Alert>
           </m.div>
         )}
       </AnimatePresence>
@@ -226,14 +208,10 @@ function LineageStatusBanners({
           <m.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            role='status'
-            aria-live='polite'
-            className='vui-alert'
-            data-tone='success'>
-            <p className='vui-alert-text text-sm'>
+            exit={{ opacity: 0 }}>
+            <Alert tone='success' live className='text-sm'>
               {t('lineageApplied', { count: changedCount })}
-            </p>
+            </Alert>
           </m.div>
         )}
       </AnimatePresence>
@@ -244,10 +222,10 @@ function LineageStatusBanners({
           <m.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className='vui-alert'
-            data-tone='accent'>
-            <p className='vui-alert-text text-sm'>{warning}</p>
+            exit={{ opacity: 0 }}>
+            <Alert tone='accent' className='text-sm'>
+              {warning}
+            </Alert>
           </m.div>
         )}
       </AnimatePresence>

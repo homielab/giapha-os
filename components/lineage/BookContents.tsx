@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { ListIcon } from '@homielab/vui-react/icons'
 import { useEffect, useRef, useState } from 'react'
 
@@ -71,13 +72,12 @@ export default function BookContents({ items }: { items: BookContentsItem[] }) {
       ref={containerRef}
       aria-label={t('lineageBookToc')}
       className='sticky top-16 z-20 -mx-4 border-b border-line bg-canvas px-4 py-2 sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:self-start lg:border-0 lg:bg-transparent lg:p-0 print:hidden'>
-      <button
+      <Button
+        variant='secondary'
         ref={buttonRef}
-        type='button'
         onClick={toggle}
         {...buttonProps}
-        className='vui-btn w-full justify-between lg:hidden'
-        data-variant='secondary'>
+        className='w-full justify-between lg:hidden'>
         <span className='flex shrink-0 items-center gap-2'>
           <ListIcon className='size-4' aria-hidden='true' />
           {t('lineageBookToc')}
@@ -85,7 +85,7 @@ export default function BookContents({ items }: { items: BookContentsItem[] }) {
         <span className='min-w-0 truncate font-normal text-ink-muted'>
           {items.find((item) => item.id === current)?.label}
         </span>
-      </button>
+      </Button>
       <p className='mb-2 hidden px-3 text-small font-semibold text-ink-muted lg:block'>
         {t('lineageBookToc')}
       </p>
