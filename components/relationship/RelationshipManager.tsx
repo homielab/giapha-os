@@ -1,7 +1,8 @@
 'use client'
 
+import { Check, Pencil } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useCallback, useContext, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 
 import { FamilySkeleton } from '@/components/member/detail/MemberDetailSkeleton'
 import {
@@ -27,6 +28,7 @@ import AddRelationshipSection from './AddRelationshipSection'
 import BulkAddChildrenSection from './BulkAddChildrenSection'
 import QuickAddSpouseSection from './QuickAddSpouseSection'
 import RelationshipAddButtons from './RelationshipAddButtons'
+import { relationshipControls } from './relationshipEditing'
 import RelationshipErrorBanner from './RelationshipErrorBanner'
 import RelationshipList from './RelationshipList'
 import { EnrichedRelationship, RelationshipStats } from './relationshipTypes'
@@ -79,6 +81,21 @@ export default function RelationshipManager({
   const [isAddingBulk, setIsAddingBulk] = useState(false)
   const [isAddingSpouse, setIsAddingSpouse] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
+  // The member whose add and delete controls are shown; another member starts closed
+  const [editingFor, setEditingFor] = useState<string | null>(null)
+  const editing = editingFor === personId
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const firstAddRef = useRef<HTMLButtonElement>(null)
+  // The list an add or a delete started from: the control that had the focus
+  // is gone, so the reloaded list hands it to the edit button, or to the
+  // first add button when no relative is left.
+  const focusAfterReload = useRef<EnrichedRelationship[] | null>(null)
+
+  const closeForms = () => {
+    setIsAdding(false)
+    setIsAddingBulk(false)
+    setIsAddingSpouse(false)
+  }
 
   // Only the latest fetch may update the list: when the person changes, a
   // slow response for the previous one is dropped.
@@ -121,8 +138,20 @@ export default function RelationshipManager({
     }
   }, [fetchGuard, fetchRelationships])
 
+  const formOpen = isAdding || isAddingBulk || isAddingSpouse
+  useEffect(() => {
+    const before = focusAfterReload.current
+    if (before === null || before === relationships) return
+    focusAfterReload.current = null
+    // A form still open (some children were not added) keeps the focus
+    if (formOpen) return
+    ;(toggleRef.current ?? firstAddRef.current)?.focus()
+  }, [relationships, formOpen])
+
   const handleSaved = (warning?: string) => {
+    setEditingFor(personId)
     setSaveWarning(warning ?? null)
+    focusAfterReload.current = relationships
     fetchRelationships()
   }
 
@@ -130,6 +159,7 @@ export default function RelationshipManager({
     if (!confirm(t('confirmDeleteRelationship'))) return
     try {
       await deleteRelationship(connector.gateway, relId)
+      focusAfterReload.current = relationships
       fetchRelationships()
     } catch (err: unknown) {
       const e = err as Error
@@ -172,11 +202,17 @@ export default function RelationshipManager({
       </div>
     )
 
+  const { toggle, controls } = relationshipControls(
+    canEdit,
+    editing,
+    relationships.length
+  )
+
   const relationshipList = (
     <RelationshipList
       relationships={relationships}
-      isAdmin={isAdmin}
-      canEdit={canEdit}
+      isAdmin={isAdmin && controls}
+      canEdit={controls}
       onPersonClick={handlePersonClick}
       onDelete={handleDelete}
     />
@@ -184,6 +220,28 @@ export default function RelationshipManager({
 
   return (
     <div className='space-y-6'>
+      {toggle && (
+        <div className='flex justify-end print:hidden'>
+          <button
+            ref={toggleRef}
+            type='button'
+            onClick={() => {
+              if (editing) closeForms()
+              setEditingFor(editing ? null : personId)
+            }}
+            className='vui-btn'
+            data-variant='secondary'
+            data-size='sm'>
+            {editing ? (
+              <Check className='size-4' aria-hidden='true' />
+            ) : (
+              <Pencil className='size-4' aria-hidden='true' />
+            )}
+            {editing ? t('doneEditingRelationships') : t('editRelationships')}
+          </button>
+        </div>
+      )}
+
       {inAvatarProvider ? (
         relationshipList
       ) : (
@@ -193,15 +251,16 @@ export default function RelationshipManager({
       )}
 
       {/* Add Buttons (Admin) */}
-      {canEdit && !isAdding && !isAddingBulk && !isAddingSpouse && (
+      {controls && !formOpen && (
         <RelationshipAddButtons
+          firstButtonRef={firstAddRef}
           onAddRelation={() => setIsAdding(true)}
           onAddBulk={() => setIsAddingBulk(true)}
           onAddSpouse={() => setIsAddingSpouse(true)}
         />
       )}
 
-      {canEdit &&
+      {controls &&
         saveWarning &&
         !isAdding &&
         !isAddingBulk &&
@@ -213,7 +272,7 @@ export default function RelationshipManager({
           />
         )}
 
-      {canEdit &&
+      {controls &&
         deleteError &&
         !isAdding &&
         !isAddingBulk &&
@@ -225,7 +284,7 @@ export default function RelationshipManager({
         )}
 
       {/* Add Form (Admin) */}
-      {canEdit && (
+      {controls && (
         <AddRelationshipSection
           person={person}
           open={isAdding}
@@ -235,7 +294,7 @@ export default function RelationshipManager({
       )}
 
       {/* Bulk Add Children Form (Admin) */}
-      {canEdit && (
+      {controls && (
         <BulkAddChildrenSection
           person={person}
           spouseOptions={relationships.filter((r) => r.direction === 'spouse')}
@@ -246,7 +305,7 @@ export default function RelationshipManager({
       )}
 
       {/* Quick Add Spouse Form (Admin) */}
-      {canEdit && (
+      {controls && (
         <QuickAddSpouseSection
           person={person}
           open={isAddingSpouse}

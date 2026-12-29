@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Statistics opens with four numbers (members, generations, living, average lifespan), then compares men and women, married or not, in-laws and first children in bars with the count and percent written out. The longest-lived and the oldest living member show their photo.
 - Lineage order: numbering a family again by birth date is now a choice of its own, off until you turn it on.
 - Lineage order says in one line what it does and has one "Preview changes" button; how it works is under "Details", in plain words.
+- A member's Family section is calmer: the add and delete buttons appear only after you press "Edit relationships", so nothing gets deleted by a stray tap.
 
 ### Fixed
 
