@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Menus and panels work better from the keyboard: arrow keys move through the export and member menus, and Esc closes the Show panel of the family tree.
 - Updated Next.js to 16.5, framer-motion to 15 and the other libraries.
 
+### Fixed
+
+- When a new user cannot be created, the reason now shows inside the form, where you can read it, and an email already in use is pointed out under its field.
+
 ## [2.15.0] - 2026-12-29
 
 ### Added

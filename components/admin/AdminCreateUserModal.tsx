@@ -1,5 +1,6 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
 import {
   Dialog,
@@ -19,6 +20,8 @@ interface AdminCreateUserModalProps {
   isCreating: boolean
   /** What is wrong with the username or e-mail typed, shown under its field. */
   nameError?: string | null
+  /** Why the account was not created, when it is not about the name. */
+  formError?: string | null
   onClose: () => void
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void
 }
@@ -26,6 +29,7 @@ interface AdminCreateUserModalProps {
 export default function AdminCreateUserModal({
   isCreating,
   nameError,
+  formError,
   onClose,
   onSubmit
 }: AdminCreateUserModalProps) {
@@ -88,6 +92,12 @@ export default function AdminCreateUserModal({
               <option value='false'>{t('adminPending')}</option>
             </Select>
           </div>
+
+          {formError && (
+            <Alert tone='danger' live className='mt-4 text-sm'>
+              {formError}
+            </Alert>
+          )}
 
           <DialogActions>
             <Button

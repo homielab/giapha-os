@@ -48,6 +48,7 @@ export default function AdminUserList({
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
   const [isCreating, setIsCreating] = useState(false)
   const [nameError, setNameError] = useState<string | null>(null)
+  const [formError, setFormError] = useState<string | null>(null)
 
   const handleRoleChange = async (userId: string, newRole: UserRole) => {
     if (isDemo) {
@@ -138,6 +139,7 @@ export default function AdminUserList({
     }
     setIsCreating(true)
     setNameError(null)
+    setFormError(null)
     const form = e.currentTarget
     const formData = new FormData(form)
     try {
@@ -152,11 +154,11 @@ export default function AdminUserList({
         const message = result.suggestion
           ? t(result.error, { suggestion: result.suggestion })
           : t(result.error)
-        // A name that cannot be used is said at its field, the rest above.
+        // A name that cannot be used is said at its field, the rest above the buttons.
         if (isAccountNameError(result.error)) {
           setNameError(message)
           form.querySelector<HTMLInputElement>('[name=email]')?.focus()
-        } else showNotification(message, 'error')
+        } else setFormError(message)
         return
       }
 
@@ -170,7 +172,7 @@ export default function AdminUserList({
       }
     } catch (error: unknown) {
       console.error(error)
-      showNotification(t('adminUnknownCreateError'), 'error')
+      setFormError(t('adminUnknownCreateError'))
     } finally {
       setIsCreating(false)
     }
@@ -189,6 +191,7 @@ export default function AdminUserList({
           icon={<PlusIcon className='block size-4' />}
           onClick={() => {
             setNameError(null)
+            setFormError(null)
             setIsCreateModalOpen(true)
           }}>
           {t('adminAddUser')}
@@ -231,6 +234,7 @@ export default function AdminUserList({
         <AdminCreateUserModal
           isCreating={isCreating}
           nameError={nameError}
+          formError={formError}
           onClose={() => setIsCreateModalOpen(false)}
           onSubmit={handleCreateUser}
         />

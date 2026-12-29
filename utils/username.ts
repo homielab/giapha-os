@@ -43,7 +43,8 @@ const NAME_ERRORS: readonly string[] = [
   'accountEmailInvalid',
   'usernameInvalid',
   'usernameInvalidTry',
-  'usernameTaken'
+  'usernameTaken',
+  'userAdminEmailTaken'
 ]
 
 /** True for a refusal that is about the username or e-mail typed. */

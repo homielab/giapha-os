@@ -69,6 +69,7 @@ describe('username accounts', () => {
       const result = newAccountName(typed)
       expect('error' in result && isAccountNameError(result.error)).toBe(true)
     }
+    expect(isAccountNameError('userAdminEmailTaken')).toBe(true)
     expect(isAccountNameError('emailPasswordRequired')).toBe(false)
   })
 
