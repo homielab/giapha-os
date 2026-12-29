@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - In the member, event, photo, ancestral hall, sign-in and user forms, a missing or wrong value is now explained under the field, in the language of the app, and required fields carry a star.
 - The merit book, incense and new user forms now ask before closing when you have typed something, like the other forms.
 - Menus and panels work better from the keyboard: arrow keys move through the export and member menus, and Esc closes the Show panel of the family tree.
+- Pages open faster on slow phones: windows, menus and forms load the first time you open them, and say so if the connection drops.
 - Updated Next.js to 16.5, framer-motion to 15 and the other libraries.
 
 ### Fixed

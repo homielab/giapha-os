@@ -11,7 +11,9 @@ import {
   currentBarHref
 } from '@/components/layout/bottomBarItems'
 import HeaderMenu from '@/components/layout/HeaderMenu'
+import { memberSearchDialog } from '@/components/lazyParts'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { preloadProps } from '@/lib/lazyPart'
 import { setMemberSearchOpen } from '@/utils/memberSearchOpen'
 import { watchTyping } from '@/utils/typingWatch'
 
@@ -97,6 +99,7 @@ export default function BottomBar() {
       <button
         type='button'
         aria-haspopup='dialog'
+        {...preloadProps(memberSearchDialog)}
         onClick={() => setMemberSearchOpen(true)}
         className={BAR_ITEM_CLASS}>
         <SearchIcon className='size-5 shrink-0' aria-hidden='true' />

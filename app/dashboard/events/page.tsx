@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 
 import EventsView from '@/components/events/EventsView'
 import T from '@/components/layout/T'
-import MemberDetailModal from '@/components/modal/MemberDetailModal'
+import LazyMemberDetailModal from '@/components/modal/LazyMemberDetailModal'
 import { MemberListProvider } from '@/context/MemberListContext'
 import { pageMetadata } from '@/lib/pageMetadata'
 
@@ -27,7 +27,7 @@ export default function EventsPage() {
         </div>
 
         {/* Modal for member details when clicking an event card */}
-        <MemberDetailModal />
+        <LazyMemberDetailModal />
       </MemberListProvider>
     </Suspense>
   )

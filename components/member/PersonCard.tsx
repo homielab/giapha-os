@@ -4,11 +4,13 @@ import { Tag } from '@homielab/vui-react/tag'
 import Image from 'next/image'
 import { memo } from 'react'
 
+import { memberDetailModal } from '@/components/lazyParts'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useMemberListView } from '@/context/useMemberListView'
 import { deathYearOf, lifeYearsLabel } from '@/core/members/memberSearch'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { preloadProps } from '@/lib/lazyPart'
 import { getAvatarBg } from '@/utils/styleHelpers'
 
 import DefaultAvatar from './DefaultAvatar'
@@ -102,6 +104,7 @@ function PersonCard({ person, showGeneration }: PersonCardProps) {
   return (
     <button
       type='button'
+      {...preloadProps(memberDetailModal)}
       onClick={() => setMemberModalId(person.id)}
       className='group flex h-full w-full cursor-pointer items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-fill focus-visible:-outline-offset-2 sm:px-4 sm:py-3'>
       <PersonAvatar person={person} />

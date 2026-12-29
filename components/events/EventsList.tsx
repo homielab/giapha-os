@@ -10,9 +10,11 @@ import EventCard from '@/components/events/EventCard'
 import EventFilters, {
   type EventFilter
 } from '@/components/events/EventFilters'
-import CustomEventModal from '@/components/modal/CustomEventModal'
+import LazyDialog from '@/components/layout/LazyDialog'
+import { customEventModal } from '@/components/lazyParts'
 import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { preloadProps } from '@/lib/lazyPart'
 import { canEditCustomEvent } from '@/utils/customEventMutations'
 import { vnToday } from '@/utils/dateHelpers'
 import { groupEventsByMonth, monthHeading } from '@/utils/eventGroups'
@@ -64,6 +66,8 @@ export default function EventsList({
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingCustomEvent, setEditingCustomEvent] =
     useState<CustomEventRecord | null>(null)
+
+  const closeModal = () => setIsModalOpen(false)
 
   const handleOpenEditModal = (event: FamilyEvent) => {
     const rawEvent = customEvents.find((ce) => ce.id === event.personId)
@@ -181,6 +185,7 @@ export default function EventsList({
           {canAdd && (
             <Button
               icon={<PlusIcon className='block size-5' />}
+              {...preloadProps(customEventModal)}
               onClick={handleOpenCreateModal}
               className='flex-1 whitespace-nowrap sm:flex-none'>
               {t('addEvent')}
@@ -254,10 +259,16 @@ export default function EventsList({
         </Button>
       )}
 
-      <CustomEventModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        eventToEdit={editingCustomEvent}
+      <LazyDialog
+        part={customEventModal}
+        props={{
+          isOpen: isModalOpen,
+          onClose: closeModal,
+          eventToEdit: editingCustomEvent
+        }}
+        open={isModalOpen}
+        onClose={closeModal}
+        label={t(editingCustomEvent ? 'editEvent' : 'addCustomEvent')}
       />
     </div>
   )

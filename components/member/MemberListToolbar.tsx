@@ -9,20 +9,19 @@ import {
   XIcon
 } from '@homielab/vui-react/icons'
 import { Input } from '@homielab/vui-react/input'
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger
-} from '@homielab/vui-react/popover'
+import { Spinner } from '@homielab/vui-react/spinner'
 import { cx } from '@homielab/vui-react/vui'
 import { useRef } from 'react'
 
+import LazyPopup from '@/components/layout/LazyPopup'
+import { memberDetailModal, memberListPanel } from '@/components/lazyParts'
 import MemberListSelects, {
   useFilterName,
   type MemberListSelectsProps
 } from '@/components/member/MemberListSelects'
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { preloadProps } from '@/lib/lazyPart'
 import { isImeComposing } from '@/utils/pickerNavigation'
 
 interface MemberListToolbarProps extends MemberListSelectsProps {
@@ -44,7 +43,6 @@ export default function MemberListToolbar({
   const { t } = useI18n()
   const { setShowCreateMember } = useMemberListView()
   const rowRef = useRef<HTMLDivElement>(null)
-  const panelButtonRef = useRef<HTMLButtonElement>(null)
   const filterName = useFilterName(selects.filterOption, selects.generations)
   const panelLabel = filterName
     ? t('filterAndSortActive', { filter: filterName })
@@ -89,54 +87,40 @@ export default function MemberListToolbar({
         <MemberListSelects {...selects} />
       </div>
 
-      <Popover>
-        {/* `data-icon`: square like an icon-only button, the badge is a child */}
-        <PopoverTrigger
-          ref={panelButtonRef}
-          render={
-            <Button
-              variant='secondary'
-              data-icon=''
-              className='relative xl:hidden'
-              aria-label={panelLabel}
-              title={panelLabel}>
+      <LazyPopup
+        part={memberListPanel}
+        props={{ ...selects, rowRef }}
+        popup='dialog'
+        label={t('filterAndSort')}
+        trigger={(loading) => (
+          // `data-icon`: square like an icon-only button, the badge is a child
+          <Button
+            variant='secondary'
+            data-icon=''
+            className='relative xl:hidden'
+            aria-label={panelLabel}
+            title={panelLabel}>
+            {loading ? (
+              <Spinner size='sm' />
+            ) : (
               <SlidersHorizontalIcon className='size-5' aria-hidden='true' />
-              {filterName && (
-                <Badge
-                  count={1}
-                  label={filterName}
-                  className='absolute -top-2 -right-2'
-                  aria-hidden='true'
-                />
-              )}
-            </Button>
-          }
-        />
-        {/* Hangs from the whole row, so it is as wide as the row on phones */}
-        <PopoverContent
-          anchor={rowRef}
-          align='end'
-          aria-label={t('filterAndSort')}
-          className='flex w-(--anchor-width) max-w-none flex-col gap-3 sm:w-80 xl:hidden'>
-          <MemberListSelects {...selects} />
-          {filterName && (
-            <Button
-              variant='quiet'
-              icon={<XIcon className='block size-4' />}
-              onClick={() => {
-                // This button goes away with the filter: keep the focus.
-                panelButtonRef.current?.focus()
-                selects.onFilterOptionChange('all')
-              }}>
-              {t('clearFilters')}
-            </Button>
-          )}
-        </PopoverContent>
-      </Popover>
+            )}
+            {filterName && (
+              <Badge
+                count={1}
+                label={filterName}
+                className='absolute -top-2 -right-2'
+                aria-hidden='true'
+              />
+            )}
+          </Button>
+        )}
+      />
 
       {canEdit && (
         <Button
           icon={<PlusIcon className='block size-5 sm:size-4' />}
+          {...preloadProps(memberDetailModal)}
           onClick={() => setShowCreateMember(true)}
           aria-label={t('addMember')}
           title={t('addMember')}

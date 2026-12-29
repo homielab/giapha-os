@@ -1351,6 +1351,10 @@ export const messages = {
     view: 'Xem',
     backToPrevious: 'Quay lại',
     loadingMember: 'Đang tải...',
+    partLoadFailed:
+      'Chưa tải được phần này. Hãy kiểm tra kết nối mạng rồi thử lại.',
+    partLoadFailedAgain:
+      'Vẫn chưa tải được phần này. Có thể trang vừa được cập nhật: hãy tải lại trang. Nội dung chưa lưu trên trang sẽ mất.',
     memberLoadError: 'Không thể tải thông tin thành viên.',
     privateLoadFailed:
       'Không đọc được thông tin riêng tư (điện thoại, nghề nghiệp, nơi ở). Các ô này bị khoá và sẽ được giữ nguyên khi lưu; đóng rồi mở lại để thử tải lại.',
@@ -2999,6 +3003,10 @@ export const messages = {
     view: 'View',
     backToPrevious: 'Back',
     loadingMember: 'Loading...',
+    partLoadFailed:
+      'This part could not load. Check your connection and try again.',
+    partLoadFailedAgain:
+      'This part still could not load. The page may have just been updated: reload it. Anything not saved on the page will be lost.',
     memberLoadError: 'Could not load member information.',
     privateLoadFailed:
       'The private details (phone, occupation, residence) could not be read. These fields are locked and stay as they are when you save; close and reopen to try again.',

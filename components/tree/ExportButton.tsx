@@ -2,21 +2,12 @@
 
 import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger
-} from '@homielab/vui-react/dropdown-menu'
-import {
-  DownloadIcon,
-  FileImageIcon,
-  FileTextIcon,
-  XIcon
-} from '@homielab/vui-react/icons'
+import { DownloadIcon, FileTextIcon, XIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
+import LazyPopup from '@/components/layout/LazyPopup'
+import { exportMenu } from '@/components/lazyParts'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { exportElement, type ExportFormat } from '@/utils/exportFile'
 import {
@@ -24,20 +15,18 @@ import {
   ExportChangedError,
   ExportTooLargeError
 } from '@/utils/exportScale'
-import { type PdfPageFormat } from '@/utils/pdfTiles'
+import { PDF_PAGE_FORMATS, type PdfPageFormat } from '@/utils/pdfTiles'
 
 const PDF_FORMAT_KEY = 'giapha-pdf-format'
 /** The paged format offered when one picture of the tree would be too large. */
 const PAGED_FALLBACK: PdfPageFormat = 'a3'
-
-const PDF_FORMATS: PdfPageFormat[] = ['single', 'a4', 'a3']
 
 // The menu is closed while hydrating, so reading storage here cannot mismatch.
 function readSavedPdfFormat(): PdfPageFormat {
   if (typeof window === 'undefined') return 'single'
   try {
     const saved = localStorage.getItem(PDF_FORMAT_KEY)
-    if (PDF_FORMATS.includes(saved as PdfPageFormat)) {
+    if (PDF_PAGE_FORMATS.includes(saved as PdfPageFormat)) {
       return saved as PdfPageFormat
     }
   } catch {
@@ -73,7 +62,6 @@ export default function ExportButton({
   } | null>(null)
   const [pdfFormat, setPdfFormat] = useState<PdfPageFormat>(readSavedPdfFormat)
   const { t } = useI18n()
-  const [showMenu, setShowMenu] = useState(false)
   const errorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const runRef = useRef<AbortController | null>(null)
 
@@ -150,50 +138,29 @@ export default function ExportButton({
     // On a phone the message hangs from the whole toolbar: the button can sit
     // too far left for it to fit beside it.
     <div className='sm:relative'>
-      <DropdownMenu
-        modal={false}
-        open={showMenu}
-        onOpenChange={(open) => setShowMenu(open && !isExporting)}>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              variant='secondary'
-              className='aria-expanded:bg-primary-soft aria-expanded:text-primary'
-              loading={isExporting}
-              icon={<DownloadIcon className='block size-4 shrink-0' />}>
-              <span
-                className={`min-w-max ${progress ? '' : 'hidden sm:inline'}`}
-                aria-live='polite'>
-                {!isExporting
-                  ? t('exportFile')
-                  : progress
-                    ? t('exportingPages', progress)
-                    : t('exporting')}
-              </span>
-            </Button>
-          }
-        />
-        <DropdownMenuContent align='end' sideOffset={8} className='w-64'>
-          <DropdownMenuItem
-            icon={<FileImageIcon className='block size-4' />}
-            onClick={() => handleExport('png')}>
-            {t('saveAsImage')}
-          </DropdownMenuItem>
-          {PDF_FORMATS.map((format) => (
-            <DropdownMenuItem
-              key={format}
-              icon={<FileTextIcon className='block size-4' />}
-              onClick={() => handleExport(format)}
-              className={pdfFormat === format ? 'text-primary' : undefined}>
-              {format === 'single'
-                ? t('saveAsPdf')
-                : format === 'a4'
-                  ? t('saveAsPdfA4')
-                  : t('saveAsPdfA3')}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <LazyPopup
+        part={exportMenu}
+        props={{ busy: isExporting, pdfFormat, onExport: handleExport }}
+        popup='menu'
+        label={t('exportFile')}
+        trigger={(loading) => (
+          <Button
+            variant='secondary'
+            className='aria-expanded:bg-primary-soft aria-expanded:text-primary'
+            loading={loading || isExporting}
+            icon={<DownloadIcon className='block size-4 shrink-0' />}>
+            <span
+              className={`min-w-max ${progress ? '' : 'hidden sm:inline'}`}
+              aria-live='polite'>
+              {!isExporting
+                ? t('exportFile')
+                : progress
+                  ? t('exportingPages', progress)
+                  : t('exporting')}
+            </span>
+          </Button>
+        )}
+      />
       {isExporting && (
         <Button
           variant='quiet'

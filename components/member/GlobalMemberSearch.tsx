@@ -5,13 +5,16 @@ import { SearchIcon } from '@homielab/vui-react/icons'
 import { Kbd } from '@homielab/vui-react/kbd'
 import { useEffect, useSyncExternalStore } from 'react'
 
-import MemberSearchDialog from '@/components/member/MemberSearchDialog'
+import LazyDialog from '@/components/layout/LazyDialog'
+import { memberSearchDialog } from '@/components/lazyParts'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { preloadProps } from '@/lib/lazyPart'
 import {
   setMemberSearchOpen,
   useMemberSearchOpen
 } from '@/utils/memberSearchOpen'
 
+const closeSearch = () => setMemberSearchOpen(false)
 const noSubscription = () => () => {}
 const readShortcut = () =>
   /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
@@ -46,6 +49,7 @@ export default function GlobalMemberSearch() {
         <Button
           variant='secondary'
           icon={<SearchIcon className='block size-4' />}
+          {...preloadProps(memberSearchDialog)}
           onClick={() => setMemberSearchOpen(true)}
           aria-label={t('globalSearchOpen')}
           aria-haspopup='dialog'
@@ -58,9 +62,12 @@ export default function GlobalMemberSearch() {
           {shortcut && <Kbd className='hidden lg:inline-block'>{shortcut}</Kbd>}
         </Button>
       </span>
-      <MemberSearchDialog
+      <LazyDialog
+        part={memberSearchDialog}
+        props={{ open, onClose: closeSearch }}
         open={open}
-        onClose={() => setMemberSearchOpen(false)}
+        onClose={closeSearch}
+        label={t('globalSearchTitle')}
       />
     </>
   )

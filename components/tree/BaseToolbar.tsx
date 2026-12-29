@@ -1,39 +1,18 @@
 'use client'
 
 import { Button } from '@homielab/vui-react/button'
-import { Checkbox } from '@homielab/vui-react/checkbox'
 import { FunnelIcon } from '@homielab/vui-react/icons'
-import { Input } from '@homielab/vui-react/input'
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger
-} from '@homielab/vui-react/popover'
 import { useEffect, useState } from 'react'
 
-import { useMemberListView } from '@/context/useMemberListView'
+import LazyPopup from '@/components/layout/LazyPopup'
+import { treeShowPanel } from '@/components/lazyParts'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 import ExportButton from './ExportButton'
 import ToolbarHost from './ToolbarHost'
+import type { TreeShowProps } from './TreeShowPanel'
 
-export interface BaseToolbarProps {
-  hideDaughtersInLaw: boolean
-  setHideDaughtersInLaw: (val: boolean) => void
-  hideSonsInLaw: boolean
-  setHideSonsInLaw: (val: boolean) => void
-  hideDaughters: boolean
-  setHideDaughters: (val: boolean) => void
-  hideSons: boolean
-  setHideSons: (val: boolean) => void
-  hideMales: boolean
-  setHideMales: (val: boolean) => void
-  hideFemales: boolean
-  setHideFemales: (val: boolean) => void
-  hideExpandButtons?: boolean
-  setHideExpandButtons?: (val: boolean) => void
-  autoCollapseLevel?: number
-  setAutoCollapseLevel?: (val: number) => void
+export interface BaseToolbarProps extends TreeShowProps {
   canEdit?: boolean
   /** Stay where it is rendered (full screen hides the page's toolbar row). */
   inPlace?: boolean
@@ -41,27 +20,11 @@ export interface BaseToolbarProps {
 }
 
 export default function BaseToolbar({
-  hideDaughtersInLaw,
-  setHideDaughtersInLaw,
-  hideSonsInLaw,
-  setHideSonsInLaw,
-  hideDaughters,
-  setHideDaughters,
-  hideSons,
-  setHideSons,
-  hideMales,
-  setHideMales,
-  hideFemales,
-  setHideFemales,
-  hideExpandButtons,
-  setHideExpandButtons,
-  autoCollapseLevel,
-  setAutoCollapseLevel,
   canEdit,
   inPlace = false,
-  children
+  children,
+  ...show
 }: BaseToolbarProps) {
-  const { showAvatar, setShowAvatar } = useMemberListView()
   const { t } = useI18n()
   const [mounted, setMounted] = useState(false)
 
@@ -79,98 +42,23 @@ export default function BaseToolbar({
       {children}
 
       {/* Filters */}
-      <Popover>
-        <PopoverTrigger
-          render={
-            <Button
-              variant='secondary'
-              className='aria-expanded:bg-primary-soft aria-expanded:text-primary'
-              icon={<FunnelIcon className='block size-4' />}
-              aria-label={t('show')}
-              title={t('show')}>
-              <span className='hidden sm:inline'>{t('show')}</span>
-            </Button>
-          }
-        />
-        <PopoverContent
-          align='end'
-          aria-label={t('show')}
-          className='flex w-56 flex-col gap-3'>
-          <div className='text-sm font-medium text-ink-muted'>
-            {t('display')}
-          </div>
-          <Checkbox
-            label={t('minimal')}
-            checked={!showAvatar}
-            onChange={(e) => setShowAvatar(!e.target.checked)}
-            fieldClassName='text-sm select-none'
-          />
-          {setHideExpandButtons && (
-            <Checkbox
-              label={t('hideExpandCollapse')}
-              checked={!!hideExpandButtons}
-              onChange={(e) => setHideExpandButtons(e.target.checked)}
-              fieldClassName='text-sm select-none'
-            />
-          )}
-          {setAutoCollapseLevel && (
-            <Input
-              label={t('generations')}
-              type='number'
-              min={0}
-              max={99}
-              value={autoCollapseLevel ?? 0}
-              onChange={(e) => {
-                const val = e.target.valueAsNumber
-                setAutoCollapseLevel(Number.isFinite(val) ? val : 0)
-              }}
-              className='w-16 text-center text-sm'
-              fieldClassName='flex-row items-center justify-between gap-2 select-none [&>label]:cursor-pointer [&>label]:text-sm [&>label]:font-normal'
-            />
-          )}
-
-          <div className='h-px w-full bg-line' aria-hidden='true'></div>
-          <div className='text-sm font-medium text-ink-muted'>
-            {t('filters')}
-          </div>
-          <Checkbox
-            label={t('hideDaughtersInLaw')}
-            checked={hideDaughtersInLaw}
-            onChange={(e) => setHideDaughtersInLaw(e.target.checked)}
-            fieldClassName='text-sm select-none'
-          />
-          <Checkbox
-            label={t('hideSonsInLaw')}
-            checked={hideSonsInLaw}
-            onChange={(e) => setHideSonsInLaw(e.target.checked)}
-            fieldClassName='text-sm select-none'
-          />
-          <Checkbox
-            label={t('hideDaughters')}
-            checked={hideDaughters}
-            onChange={(e) => setHideDaughters(e.target.checked)}
-            fieldClassName='text-sm select-none'
-          />
-          <Checkbox
-            label={t('hideSons')}
-            checked={hideSons}
-            onChange={(e) => setHideSons(e.target.checked)}
-            fieldClassName='text-sm select-none'
-          />
-          <Checkbox
-            label={t('hideMales')}
-            checked={hideMales}
-            onChange={(e) => setHideMales(e.target.checked)}
-            fieldClassName='text-sm select-none'
-          />
-          <Checkbox
-            label={t('hideFemales')}
-            checked={hideFemales}
-            onChange={(e) => setHideFemales(e.target.checked)}
-            fieldClassName='text-sm select-none'
-          />
-        </PopoverContent>
-      </Popover>
+      <LazyPopup
+        part={treeShowPanel}
+        props={show}
+        popup='dialog'
+        label={t('show')}
+        trigger={(loading) => (
+          <Button
+            variant='secondary'
+            loading={loading}
+            className='aria-expanded:bg-primary-soft aria-expanded:text-primary'
+            icon={<FunnelIcon className='block size-4' />}
+            aria-label={t('show')}
+            title={t('show')}>
+            <span className='hidden sm:inline'>{t('show')}</span>
+          </Button>
+        )}
+      />
 
       {/* Export Button */}
       {canEdit && <ExportButton />}

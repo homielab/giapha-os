@@ -13,7 +13,8 @@ export type PdfTilePlan = {
   tiles: PdfTile[]
 }
 
-export type PdfPageFormat = 'single' | 'a4' | 'a3'
+export const PDF_PAGE_FORMATS = ['single', 'a4', 'a3'] as const
+export type PdfPageFormat = (typeof PDF_PAGE_FORMATS)[number]
 
 // Landscape page sizes in points (1/72 inch).
 export const PDF_PAGE_SIZES_PT: Record<

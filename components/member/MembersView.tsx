@@ -6,7 +6,7 @@ import { useMemo } from 'react'
 import LoadingComponent from '@/components/layout/LoadingComponent'
 import MembersViews from '@/components/member/MembersViews'
 import ViewToggle from '@/components/member/ViewToggle'
-import MemberDetailModal from '@/components/modal/MemberDetailModal'
+import LazyMemberDetailModal from '@/components/modal/LazyMemberDetailModal'
 import { AvatarUrlProvider } from '@/context/AvatarUrlContext'
 import { MemberListProvider } from '@/context/MemberListContext'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
@@ -57,7 +57,7 @@ export default function MembersView() {
           canEdit={session.isEditor}
         />
 
-        <MemberDetailModal />
+        <LazyMemberDetailModal />
       </MemberListProvider>
     </AvatarUrlProvider>
   )

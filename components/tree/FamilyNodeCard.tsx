@@ -3,11 +3,13 @@
 import Image from 'next/image'
 import { memo } from 'react'
 
+import { memberDetailModal } from '@/components/lazyParts'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useMemberListView } from '@/context/useMemberListView'
 import { deathYearOf } from '@/core/members/memberSearch'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { preloadProps } from '@/lib/lazyPart'
 import { getAvatarBg } from '@/utils/styleHelpers'
 
 import DefaultAvatar from '../member/DefaultAvatar'
@@ -166,6 +168,7 @@ function FamilyNodeCard({
   return (
     <button
       type='button'
+      {...preloadProps(memberDetailModal)}
       onClick={() => setMemberModalId(person.id)}
       className='block w-fit rounded-lg'>
       {content}
