@@ -42,3 +42,12 @@ describe('MemberNameHeader birth order', () => {
     expect(html).not.toContain(dict.firstChild)
   })
 })
+
+describe('MemberNameHeader generation', () => {
+  test('the generation is written in words beside its number', () => {
+    const html = render({ generation: 3 })
+    expect(html).toContain(dict.memberGenerationWord)
+    expect(html).toMatch(/<span>3<\/span>/)
+    expect(render({})).not.toContain('vui-seal')
+  })
+})

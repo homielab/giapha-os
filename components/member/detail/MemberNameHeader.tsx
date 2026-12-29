@@ -59,11 +59,10 @@ export default function MemberNameHeader({
             </span>
           )}
           {person.generation != null && (
-            <Seal
-              size='sm'
-              label={t('generationLabel', { generation: person.generation })}>
-              {person.generation}
-            </Seal>
+            <span className='inline-flex items-center gap-1.5 font-sans text-sm font-medium whitespace-nowrap text-ink-muted'>
+              {t('memberGenerationWord')}
+              <Seal size='sm'>{person.generation}</Seal>
+            </span>
           )}
         </Heading>
         {person.other_names && (

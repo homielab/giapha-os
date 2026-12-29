@@ -9,7 +9,7 @@ export function MemberDetailSkeleton({ label }: { label: string }) {
     <div role='status' className='flex-1 overflow-hidden bg-canvas'>
       <span className='sr-only'>{label}</span>
       {/* Cover and avatar, as MemberDetailCover */}
-      <div className='relative h-28 bg-ink/5 sm:h-36' aria-hidden='true'>
+      <div className='relative h-16 bg-ink/5 sm:h-36' aria-hidden='true'>
         <Skeleton
           shape='circle'
           className='absolute -bottom-12 left-6 size-24 border-4 border-raised sm:-bottom-16 sm:left-8 sm:size-32 sm:border-[6px]'

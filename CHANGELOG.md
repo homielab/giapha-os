@@ -45,7 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Member list on phones: search, filter and add now share one row, and the four views show their names.
 - Backup & restore page: one short line per tool, one main button for the full backup with photos, and everything else a press away. Choosing a single branch now says clearly that it is not a full backup.
 - Login page: tidier, with one clear Log in button, no notice about sign-in methods your site doesn't use, error messages you can select and copy, and a clear message when a Google or Facebook sign-in or an emailed link did not go through.
-- A member's page on phones: the buttons fit on one row, with Print and Delete tucked into a "⋯" menu, away from a hurried thumb.
+- A member's page on phones: the buttons fit on one row, with Print and Delete tucked into a "⋯" menu, away from a hurried thumb. The cover is shorter, a living member's age sits with the birth date, and the generation reads “Generation 3”.
 - Statistics opens with four numbers (members, generations, living, average lifespan), then compares men and women, married or not, in-laws and first children in bars with the count and percent written out. The longest-lived and the oldest living member show their photo.
 - Lineage order: numbering a family again by birth date is now a choice of its own, off until you turn it on.
 - Lineage order says in one line what it does and has one "Preview changes" button; how it works is under "Details", in plain words.

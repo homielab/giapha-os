@@ -28,8 +28,25 @@ interface MemberInfoCardsProps {
   relStats: RelationshipStats | null
 }
 
-function BirthCard({ person }: { person: Person }) {
+function BirthCard({
+  person,
+  isDeceased
+}: {
+  person: Person
+  isDeceased: boolean
+}) {
   const { t } = useI18n()
+  const age = isDeceased
+    ? null
+    : calculateAge(
+        person.birth_year,
+        person.birth_month,
+        person.birth_day,
+        null,
+        null,
+        null,
+        false
+      )
   return (
     <m.div variants={itemVariants} className='vui-card p-4'>
       <div className='mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1'>
@@ -75,6 +92,11 @@ function BirthCard({ person }: { person: Person }) {
             person.birth_month,
             person.birth_day,
             t
+          )}{' '}
+          {age && (
+            <span className='font-medium whitespace-nowrap text-ink-muted'>
+              · {t('yearsOld', { count: age.age })}
+            </span>
           )}
         </p>
         {(person.birth_year || person.birth_month || person.birth_day) && (
@@ -226,9 +248,9 @@ export default function MemberInfoCards({
 }: MemberInfoCardsProps) {
   return (
     <div className='mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3'>
-      <BirthCard person={person} />
+      <BirthCard person={person} isDeceased={isDeceased} />
       {isDeceased && <DeathCard person={person} />}
-      <AgeCard person={person} isDeceased={isDeceased} />
+      {isDeceased && <AgeCard person={person} isDeceased={isDeceased} />}
       {/* Placeholder while the family loads; it goes away for a member
           without descendants. */}
       {!relStats && <DescendantsSkeleton />}

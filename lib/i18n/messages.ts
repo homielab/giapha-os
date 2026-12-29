@@ -1315,6 +1315,7 @@ export const messages = {
     choosePerson: 'Chọn người...',
     displayRoot: 'Gốc hiển thị',
     generationLabel: 'Đời thứ {generation}',
+    memberGenerationWord: 'Đời',
     noSearchResults: 'Không tìm thấy kết quả',
     tryOtherName: 'Thử tìm với tên khác',
     deleteProfileConfirm:
@@ -2916,6 +2917,7 @@ export const messages = {
     choosePerson: 'Choose a person...',
     displayRoot: 'Display root',
     generationLabel: 'Generation {generation}',
+    memberGenerationWord: 'Generation',
     noSearchResults: 'No results found',
     tryOtherName: 'Try another name',
     deleteProfileConfirm:

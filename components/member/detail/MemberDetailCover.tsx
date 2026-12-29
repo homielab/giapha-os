@@ -12,7 +12,7 @@ import { Person } from '@/core/types'
 export default function MemberDetailCover({ person }: { person: Person }) {
   const avatarUrl = useAvatarUrl()
   return (
-    <div className='relative h-28 shrink-0 bg-ink/5 sm:h-36'>
+    <div className='relative h-16 shrink-0 bg-ink/5 sm:h-36'>
       <m.div
         variants={itemVariants}
         className='absolute -bottom-12 left-6 z-10 sm:-bottom-16 sm:left-8'>
