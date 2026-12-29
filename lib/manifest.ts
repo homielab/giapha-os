@@ -8,9 +8,9 @@ export const MANIFEST_PATH = '/manifest.webmanifest'
 
 // Vietnam UI canvas (men ngọc light, sơn mài dark): the manifest needs hex,
 // it cannot read CSS variables.
-export const MANIFEST_THEME_COLOR = '#e4e9df'
-export const MANIFEST_THEME_COLOR_DARK = '#160d0a'
-export const MANIFEST_BACKGROUND_COLOR = '#e4e9df'
+export const MANIFEST_THEME_COLOR = '#ecefe8'
+export const MANIFEST_THEME_COLOR_DARK = '#0b0908'
+export const MANIFEST_BACKGROUND_COLOR = '#ecefe8'
 export const APPLE_TOUCH_ICON = '/apple-touch-icon.png'
 
 export const MANIFEST_ICONS: MetadataRoute.Manifest['icons'] = [

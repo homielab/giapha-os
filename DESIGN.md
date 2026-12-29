@@ -25,6 +25,8 @@ Three rules keep pages readable:
 - **Red means action or the current item.** `text-primary` and `bg-primary` are for the main button, the chosen tab or filter, and links inside text. Decorative icons and headings take `text-ink-muted` or `text-ink`.
 - **At most one fill inside a card.** A box inside a card that already sits on a fill, or a second box inside it, becomes a hairline (`border border-line`) or plain space.
 
+The surface colours come from Vietnam UI as they are (0.12.0: a card and its border are clearly apart from the page in both themes); never override a `--vui-color-*` token here. The few places that cannot read CSS variables repeat the light or dark values as hex and change with a vui upgrade: `lib/manifest.ts`, `utils/exportCapture.ts`, `app/global-error.tsx`, the approval page in `app/api/admin/approve/[token]/route.cloud.ts` and `public/og-image.png`. In the light theme `bg-fill` is close to the page colour, so a fill sits inside a card, not on the page.
+
 Fills inside a card (chips, grouped rows, read-only values, hover) use `bg-fill` (`hover:bg-ink/10` on a filled row). `bg-sunken` is for page-level areas only: inside a card it is a near-black hole on the dark theme. Sticky headers use opaque `bg-raised`. State is never colour alone: pair it with words or an icon. `gold` is ornament only (inlay rules), never text. In SVG drawn by code (d3) set colours with `.style('fill', 'var(--vui-color-…)')`: SVG attributes do not resolve `var()`.
 
 ## Typography

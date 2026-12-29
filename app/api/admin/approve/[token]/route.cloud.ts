@@ -76,9 +76,9 @@ function htmlResponse(content: string, status = 200, locale: Locale = 'vi') {
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>${escapeHtml(config.siteName)} - ${title}</title>
         </head>
-        <body style="margin:0;background:#e4e9df;font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.5;color:#1e211b">
+        <body style="margin:0;background:#ecefe8;font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.5;color:#1e211b">
           <main style="box-sizing:border-box;max-width:560px;margin:0 auto;padding:48px 20px">
-            <section style="background:#f4f6f0;border:1px solid #c5cebd;border-radius:16px;padding:32px">
+            <section style="background:#fdfdfc;border:1px solid #aab5a1;border-radius:16px;padding:32px">
               ${content}
             </section>
           </main>

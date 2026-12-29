@@ -23,8 +23,8 @@ import type { PdfTile } from '@/utils/pdfTiles'
 // jsPDF and canvas need literal colours: the light-theme ("Men ngọc") vui
 // token values from @homielab/vui/dist/tokens.css, used on paper whatever the
 // screen theme is, and as fallbacks when a variable can't be read.
-export const LIGHT_CANVAS = '#e4e9df' // --vui-color-bg-canvas (ngoc-100)
-export const LIGHT_RAISED = '#f4f6f0' // --vui-color-bg-raised (ngoc-50)
+export const LIGHT_CANVAS = '#ecefe8' // --vui-color-bg-canvas
+export const LIGHT_RAISED = '#fdfdfc' // --vui-color-bg-raised
 export const LIGHT_INK_MUTED = '#4b5346' // --vui-color-text-muted (ngoc-700)
 
 export interface Size {

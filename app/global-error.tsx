@@ -44,15 +44,15 @@ export default function GlobalError({
           fontFamily:
             "'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
           lineHeight: 1.5,
-          background: '#e4e9df',
+          background: '#ecefe8',
           color: '#1e211b'
         }}>
         <main
           style={{
             maxWidth: 420,
             textAlign: 'center',
-            background: '#f4f6f0',
-            border: '1px solid #c5cebd',
+            background: '#fdfdfc',
+            border: '1px solid #aab5a1',
             borderRadius: 16,
             padding: 32
           }}>
@@ -98,8 +98,8 @@ export default function GlobalError({
               style={{
                 padding: '10px 16px',
                 borderRadius: 8,
-                border: '1px solid #c5cebd',
-                background: '#f4f6f0',
+                border: '1px solid #aab5a1',
+                background: '#fdfdfc',
                 color: '#1e211b',
                 fontSize: 14,
                 fontWeight: 600,
