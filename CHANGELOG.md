@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Tree, mind map and bubble map export: the first PNG or PDF saved in Safari, on an iPhone or iPad, or in the Mac app no longer comes out without the profile photos.
 - Home page: each feature has its own larger two-colour picture (a tree of people, a hand scroll, the ancestral hall's roof, a thread-bound book…), so the cards are easy to tell apart at a glance.
+- The family book prints as a real book on A4: the cover alone on the first page, each part and generation on a new page, a wider inner margin for binding, and in Chrome and Edge the title at the top and the page number at the foot of every page. It ends with an index of names from A to Z with each person's number in the book.
 - The family book now looks and reads like a book: a title page, the family introduction as the preface, contents, a chapter for each generation, and every person told in sentences instead of labels and icons.
 - The home page puts the family tree first as one large card; the other features sit in a tidy grid below, two a row on phones, with plainer descriptions.
 - Forms of address: choose "I am" and "The other person" and the answer reads as one sentence right below; the device remembers who you are, and the guide and tables sit under "Learn more".

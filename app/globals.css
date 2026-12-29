@@ -128,6 +128,65 @@ select {
   }
 }
 
+/* The family book on paper (components/lineage/LineageBookView.tsx): the cover
+   alone on page 1, then pages with a wider inner margin for binding, the title
+   at the top and the page number at the foot. Margin boxes print in Chrome and
+   Edge from 131; Firefox and Safari leave them out and the book is still whole.
+   The title itself comes from a <style> in the view. */
+@page book {
+  margin: 20mm 18mm 22mm;
+
+  @top-center {
+    content: '';
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 9pt;
+    color: #555;
+  }
+
+  @bottom-center {
+    content: counter(page);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 10pt;
+    color: #000;
+  }
+}
+
+@page book:left {
+  margin-right: 25mm;
+}
+
+@page book:right {
+  margin-left: 25mm;
+}
+
+@page book-cover {
+  margin: 15mm;
+}
+
+@media print {
+  .lineage-book {
+    page: book;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .lineage-book .book-cover {
+    page: book-cover;
+  }
+
+  /* Paper has nothing to click: a name reads as text. */
+  .lineage-book a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* A name is never left alone at the foot of a page; a long entry may break. */
+  .lineage-book .book-entry h3 {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+}
+
 /* Respect users who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
   *,

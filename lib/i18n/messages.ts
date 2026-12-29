@@ -259,6 +259,9 @@ export const messages = {
     lineageBookCompiled: 'Soạn năm {year}',
     lineageBookPrintedOn: 'Ngày in: {date}',
     lineageBookToc: 'Mục lục',
+    lineageBookIndex: 'Bảng tra tên',
+    lineageBookIndexNote:
+      'Xếp theo tên gọi. Số bên cạnh là số mục của người đó trong sách.',
     lineageBookGeneration: 'Đời {n}',
     lineageBookGenerationWords:
       'Đời thứ nhất|Đời thứ hai|Đời thứ ba|Đời thứ tư|Đời thứ năm|Đời thứ sáu|Đời thứ bảy|Đời thứ tám|Đời thứ chín|Đời thứ mười',
@@ -1864,6 +1867,9 @@ export const messages = {
     lineageBookCompiled: 'Compiled in {year}',
     lineageBookPrintedOn: 'Printed on {date}',
     lineageBookToc: 'Contents',
+    lineageBookIndex: 'Index of names',
+    lineageBookIndexNote:
+      'By given name. The number beside a name is that person’s entry in this book.',
     lineageBookGeneration: 'Generation {n}',
     lineageBookGenerationWords:
       'First generation|Second generation|Third generation|Fourth generation|Fifth generation|Sixth generation|Seventh generation|Eighth generation|Ninth generation|Tenth generation',

@@ -71,8 +71,8 @@ export default function BookPerson({
   return (
     <article
       id={`person-${entry.person.id}`}
-      className={`book-entry mt-10 first:mt-0 print:break-inside-avoid ${TARGET}`}>
-      <h3 className='relative text-[1.375rem] leading-snug font-semibold text-ink'>
+      className={`book-entry mt-10 first:mt-0 ${TARGET}`}>
+      <h3 className='relative text-[1.375rem] leading-snug font-semibold text-ink print:text-[14pt]'>
         {/* In the margin where the sheet has one; above the name on phones and paper */}
         <span className='block text-base leading-normal font-normal whitespace-nowrap text-ink-muted tabular-nums sm:absolute sm:top-[0.3em] sm:right-full sm:mr-4 print:static! print:mr-0!'>
           {entry.number}

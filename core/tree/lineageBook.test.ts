@@ -4,6 +4,7 @@ import { solarToLunar } from '@/core/lunar/lunarCalendar'
 import { Person, Relationship } from '@/core/types'
 
 import { burialPlaceOf, deathLunarDate, mostCommonSurname } from './bookFacts'
+import { buildBookIndex } from './bookIndex'
 import {
   buildLineageBook,
   countMembers,
@@ -735,5 +736,47 @@ describe('a tree imported without in-law marks, after the lineage tool', () => {
     const book = buildLineageBook(saved, rels)
     expect(entriesOf(book).map((e) => e.person.id)).toEqual(['h', 'son'])
     expect(describedIn(book)).toEqual(['h', 'w', 'son', 'sonWife'])
+  })
+})
+
+describe('buildBookIndex', () => {
+  const book = buildLineageBook(
+    [
+      person({ id: 'a', full_name: 'Lê Văn Đức', generation: 1 }),
+      person({
+        id: 'w',
+        full_name: 'Trần Thị An',
+        gender: 'female',
+        is_in_law: true,
+        generation: 1
+      }),
+      person({ id: 'b', full_name: 'Lê Văn An', generation: 2 }),
+      person({ id: 'c', full_name: 'Lê Văn An', generation: 2 }),
+      person({ id: 'u', full_name: 'Lê Thị Ánh' })
+    ],
+    [
+      rel('marriage', 'a', 'w'),
+      rel('biological_child', 'a', 'b'),
+      rel('biological_child', 'a', 'c')
+    ]
+  )
+  const index = buildBookIndex(book)
+
+  test('lists every member once, spouses included', () => {
+    expect(index.map((item) => item.id).sort()).toEqual(
+      describedIn(book).sort()
+    )
+    expect(new Set(index.map((item) => item.id)).size).toBe(index.length)
+    expect(index.find((item) => item.id === 'w')?.number).toBe('1.1')
+  })
+
+  test('sorts by given name in Vietnamese order, same names by the book', () => {
+    expect(index.map((item) => `${item.name} ${item.number}`)).toEqual([
+      'Lê Văn An 2.1',
+      'Lê Văn An 2.2',
+      'Trần Thị An 1.1',
+      'Lê Thị Ánh ?.1',
+      'Lê Văn Đức 1.1'
+    ])
   })
 })
