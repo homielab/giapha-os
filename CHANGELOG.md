@@ -7,18 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.15.0] - 2026-12-29
+
+### Added
+
+- A guest account for relatives who only want to look: turn it on on the Users page, and they sign in as `khach`. Needs the migration `20261229120000_add_guest_account.sql`.
+- Relatives without an email can now have an account: an administrator creates it with a username, for the website and the app.
+- On phones, a bar at the bottom jumps to Home, the family tree, Events, Search and the menu in one tap.
+- Text is larger on every page, and a new Text size choice makes it larger still. Grandma's glasses can rest a little.
+- An eye button in password fields shows what you typed.
+
+### Changed
+
+- The family book now reads and prints like a real book: cover, contents, a chapter per generation, and an index of names.
+- The home page puts the family tree first, with new two-colour pictures for every feature and a smaller date card.
+- The family tree opens sized to your screen, with a button to fit it again and one for full screen.
+- Calmer colours and clearer cards in light and dark themes; names of deceased relatives are no longer faded.
+- The member list, member form and member pages are tidier and easier to use, especially on phones.
+- Events are listed month by month, with one "Add to calendar" button.
+- Forms of address read as one sentence: pick yourself and the other person, and you have your answer.
+- Statistics, Lineage order, Backup & restore and the login page are simpler and say things in plainer words.
+- Your site's front page shows just the family's name and Log in; details about the software moved to the About page.
+- The sample family now comes with its own story and a small photo gallery.
+
+### Fixed
+
+- Security improvements for accounts. Needs the migration `20261229180000_username_accounts_by_administrators.sql`.
+- Sign out, Users, Upgrade and "Use the app" are back in the menus.
+- Lineage order keeps the birth orders you typed and no longer mixes up who married into the family.
+- Several small fixes to the family tree, data import, forms and wording.
+
 ## [2.14.0] - 2026-12-29
 
 ### Added
 
 - Desktop app for Windows and Mac: your family tree and its photos live in a file on your own computer, with no account and no server. It reminds you to back up after a week of changes, and tells you when a new version is out so you can update it in one click.
-- On phones a bar at the bottom of the screen takes you to Home, the family tree, Events, Search and the rest of the menu in one tap.
-- A guest account for relatives who only want to look: the administrator turns it on with a password on the Users page and shares it; guests sign in as `khach`, see what members see and cannot change anything. Turning it off stops it at once.
-- Relatives without an email can have an account: the administrator creates it with a username (for example `bactu`) on the Users page, and they sign in with that username on the website and in the app. A mistyped email or username is pointed out right under the field.
-- Text is larger and easier to read on every page, and a new Text size choice in the menu and on the login page makes it larger still (Medium, Large, Extra large). The device remembers your choice.
-- An eye button in the password fields shows what you typed, so a mistyped password is easy to spot.
-- The sample family now has a story of its own and a gallery of eight photos with tagged members, so the demo shows what a finished site looks like.
-- Desktop app for Windows and Mac: your family tree and its photos live in a file on your own computer, with no account and no server. It reminds you to back up after a week of changes, and tells you when a new version is out so you can update it in one click. If you got it from the Microsoft Store, uninstalling it leaves your family trees on the computer.
 - Desktop app: a start screen explains the two ways to keep a family tree (on this device, or connected to your family's own website), compares them and states what the app does with your data. "My family trees" keeps several trees on one computer: add, switch, or delete one after a confirmation that offers a backup first. The promise is written in full in `PRIVACY.md`.
 - Desktop app: connect to your family's website. Type its address, check the family name the app shows, then sign in with your usual email and password; you get the same rights as on the web. The app says so when the website needs an upgrade first. Needs the migration `20261228160000_schema_version_for_the_app.sql`.
 
@@ -29,45 +52,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Tree, mind map and bubble map export: the first PNG or PDF saved in Safari, on an iPhone or iPad, or in the Mac app no longer comes out without the profile photos.
-- Home page: each feature has its own larger two-colour picture (a tree of people, a hand scroll, the ancestral hall's roof, a thread-bound book…), so the cards are easy to tell apart at a glance.
-- The family book prints as a real book on A4: the cover alone on the first page, each part and generation on a new page, a wider inner margin for binding, and in Chrome and Edge the title at the top and the page number at the foot of every page. It ends with an index of names from A to Z with each person's number in the book.
-- The family book now looks and reads like a book: a title page, the family introduction as the preface, contents, a chapter for each generation, and every person told in sentences instead of labels and icons.
-- The home page puts the family tree first as one large card that opens the tree itself; the other features sit in a tidy grid below, two a row on phones, with plainer descriptions.
-- Forms of address: choose "I am" and "The other person" and the answer reads as one sentence right below; the device remembers who you are, and the guide and tables sit under "Learn more".
-- Events are listed month by month, death anniversaries and family events stand out from birthdays, and "Add to calendar" is one button that opens the reminder choice.
-- The member form is much shorter: name, gender and birth date come first, rarely used fields open when you need them, and Save stays at the bottom of the screen.
-- The footer is one quiet line, and the tree, mind map and bubble views now use the whole window; the note about missing content sits on the family introduction and at the end of the family book.
-- On phones the header shows the family's short name beside the logo, so every page says whose family tree it is; in the app connected to your family's website, it is your family's name.
-- Cards, boxes and borders stand apart from the page in both themes: near-white cards on a paler page in the light theme, lighter cards on a near-black page in the dark theme (Vietnam UI 0.12.0). The share image uses the same colours.
-- Colours are calmer and easier to read: the names of deceased members are no longer faded on the tree and the mind map (their photo turns grey and the years show under the name), red is kept for buttons, links and the chosen item, and the member page and form have fewer grey boxes.
-- The front page of a family's site now shows only the family's name, a short sentence and the Log in button. What the software does and how to get the app is on the About page.
-- Data page: after a restore or an added file, "Export one branch only" lists the new people right away, and the button that drops the chosen branch is now called "Clear the branch".
-- After importing a GEDCOM file from another program, the message points to Lineage order, where generations and in-law marks are filled in with a preview first.
-- The demo site's front page shows the sample family's tree, says in plain words what the software does, and has one button to try the demo and one to install it for your family.
-- Family tree: it opens sized to your screen, with the names still readable. A new button fits it again, and another shows the tree full screen without losing your place.
-- Family book: husband and wife now share one entry with their children listed once, and every entry has a number like 2.1, so relatives are easy to find.
-- Home page: today's date is a small calendar leaf, and the card stays short when no events are coming up, so everything else is closer at hand.
-- Member list: easier to read, with couples on one card, small headings for each family, and many more people on one screen.
-- Member list on phones: search, filter and add now share one row, and the four views show their names.
-- Backup & restore page: one short line per tool, one main button for the full backup with photos, and everything else a press away. Choosing a single branch now says clearly that it is not a full backup.
-- Login page: tidier, with one clear Log in button, no notice about sign-in methods your site doesn't use, error messages you can select and copy, and a clear message when a Google or Facebook sign-in or an emailed link did not go through.
-- A member's page on phones: the buttons fit on one row, with Print and Delete tucked into a "⋯" menu, away from a hurried thumb. The cover is shorter, a living member's age sits with the birth date, and the generation reads “Generation 3”.
-- Statistics opens with four numbers (members, generations, living, average lifespan), then compares men and women, married or not, in-laws and first children in bars with the count and percent written out. The longest-lived and the oldest living member show their photo.
-- Lineage order: numbering a family again by birth date is now a choice of its own, off until you turn it on.
-- Lineage order says in one line what it does and has one "Preview changes" button; how it works is under "Details", in plain words.
-- A member's Family section is calmer: the add and delete buttons appear only after you press "Edit relationships", so nothing gets deleted by a stray tap.
-
-### Fixed
-
-- Security improvements for accounts. Needs the migration `20261229180000_username_accounts_by_administrators.sql`.
-- The menu shows your account and Sign out again, and administrators get back the links to Users, Upgrade and the "Use the app" page.
-- Lineage order: in a family tree imported from another app, the first couple is no longer left as two family-line members; the wife is marked as married in, so the family book shows them as one entry.
-- Lineage order: a first-generation husband you entered as married in, with his wife as the family line, stays that way when he has another wife.
-- Lineage order keeps the birth orders you entered by hand. It fills in only the missing ones, and lists the people it needs you to number.
-- Sample family: loading it again works after a sample photo's image was replaced, and the sample photo comes back.
-- Family tree on phones: the years under a husband and his wife no longer run into each other.
-- Members: the search box keeps its width when the text size is Large, and a tick box next to the Save bar of the member form takes your first click.
-- Clearer wording: forms of address between two people with no specific term, "Save 1 change" on the generation order page, and "Deceased" on the mind map when the year is not known.
 
 ## [2.13.0] - 2026-12-28
 
