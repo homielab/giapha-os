@@ -595,23 +595,32 @@ export const messages = {
       'Tài khoản của bạn đã được đăng ký thành công. Tuy nhiên, hệ thống yêu cầu Quản trị viên kích hoạt tài khoản của bạn trước khi bạn có thể xem các thông tin gia đình.',
     pendingNote:
       'Vui lòng liên hệ lại với người quản trị dòng họ để được cấp quyền sớm nhất.',
-    landingBadge: 'Nền tảng gia phả hiện đại & bảo mật',
     landingDescription:
       'Gìn giữ và lưu truyền những giá trị, cội nguồn và truyền thống tốt đẹp của dòng họ cho các thế hệ mai sau.',
-    landingCta: 'Đăng nhập để xem thông tin',
+    landingLead:
+      'Phần mềm mã nguồn mở để dòng họ tự giữ gia phả của mình: cây gia phả, ngày giỗ theo âm lịch, cách xưng hô và ảnh kỷ niệm.',
+    landingCta: 'Xem bản demo',
+    landingInstall: 'Cài cho dòng họ của bạn',
+    landingTreeAlt:
+      'Cây gia phả của dòng họ mẫu trong bản demo: bốn đời, mỗi người một thẻ có ảnh, tên và năm sinh, năm mất; vợ chồng chung một thẻ.',
+    landingWebText:
+      'Dòng họ tự cài một trang riêng, mỗi người một tài khoản, cùng xem và cùng cập nhật một gia phả. Trang bạn đang xem là bản web.',
+    landingAppText:
+      'Cho máy tính và điện thoại: gia phả nằm ngay trên máy của bạn, không cần tài khoản hay Internet.',
+    landingCompareLink: 'So sánh app và web',
     familySiteDescription:
       'Nơi lưu giữ gia phả, ngày giỗ và kỷ niệm của dòng họ.',
     enterFamilyTree: 'Vào gia phả',
     aboutSoftware: 'Về phần mềm',
-    featureMembers: 'Quản lý thành viên',
+    featureMembers: 'Mỗi người một trang',
     featureMembersDescription:
-      'Cập nhật thông tin chi tiết, tiểu sử và hình ảnh của từng thành viên trong dòng họ một cách nhanh chóng và bảo mật.',
-    featureTree: 'Sơ đồ sáng tạo',
+      'Tên, ngày sinh, ngày giỗ theo âm lịch, tiểu sử, ảnh và quan hệ với những người khác trong dòng họ.',
+    featureTree: 'Cây gia phả xem được, in được',
     featureTreeDescription:
-      'Xem trực quan sơ đồ phả hệ, thế hệ và mối quan hệ gia đình với giao diện cây hiện đại, dễ thao tác.',
-    featureSecurity: 'Bảo mật tối đa',
+      'Xem cả dòng họ theo từng đời, phóng to thu nhỏ, mở hay gập từng nhánh, rồi xuất ra ảnh hoặc PDF để in.',
+    featureSecurity: 'Dữ liệu do dòng họ giữ',
     featureSecurityDescription:
-      'Dữ liệu riêng tư như số điện thoại, quê quán được phân quyền chặt chẽ, bảo vệ an toàn trên hệ thống đám mây.',
+      'Mỗi dòng họ cài bản riêng trên máy chủ của mình. Phải đăng nhập mới xem được, tài khoản mới chờ quản trị viên duyệt, còn số điện thoại, nghề nghiệp và nơi ở chỉ quản trị viên thấy.',
     login: 'Đăng nhập',
     signUp: 'Đăng ký',
     loginDescription: 'Đăng nhập để truy cập gia phả.',
@@ -2194,23 +2203,32 @@ export const messages = {
       'Your account was registered successfully. However, an administrator must activate it before you can view family information.',
     pendingNote:
       'Please contact your family administrator to receive access as soon as possible.',
-    landingBadge: 'A modern and secure family tree platform',
     landingDescription:
       'Preserve and pass down your family values, roots, and traditions to future generations.',
-    landingCta: 'Log in to view information',
+    landingLead:
+      'Open-source software for a family to keep its own tree: the family tree, death anniversaries by the lunar calendar, forms of address and photos.',
+    landingCta: 'Try the demo',
+    landingInstall: 'Install it for your family',
+    landingTreeAlt:
+      'The family tree of the sample family in the demo: four generations, one card per person with a photo, the name and the years of birth and death; a couple shares one card.',
+    landingWebText:
+      'A family installs a site of its own, each person has an account, and everyone reads and updates the same tree. The page you are reading is the web version.',
+    landingAppText:
+      'For desktop and mobile: the tree is on your own device, with no account and no Internet.',
+    landingCompareLink: 'Compare the app and the web',
     familySiteDescription:
       'Where the family keeps its tree, its death anniversaries and its memories.',
     enterFamilyTree: 'Open the family tree',
     aboutSoftware: 'About the software',
-    featureMembers: 'Manage members',
+    featureMembers: 'A page for each person',
     featureMembersDescription:
-      'Quickly and securely update detailed information, biographies, and photos for every family member.',
-    featureTree: 'Creative visual maps',
+      'Name, birth date, death anniversary by the lunar calendar, life story, photo and how they are related to the others.',
+    featureTree: 'A tree to read and to print',
     featureTreeDescription:
-      'Explore family lines, generations, and relationships through a modern, easy-to-use tree interface.',
-    featureSecurity: 'Maximum security',
+      'See the whole family generation by generation, zoom in and out, open or fold a branch, then export a picture or a PDF to print.',
+    featureSecurity: 'The family keeps its data',
     featureSecurityDescription:
-      'Private data such as phone numbers and hometowns is strictly permissioned and safely protected in the cloud.',
+      'Each family installs its own copy on its own server. Nothing is shown without logging in, a new account waits for an administrator, and phone numbers, occupations and addresses are for administrators only.',
     login: 'Log in',
     signUp: 'Sign up',
     loginDescription: 'Log in to access the family tree.',

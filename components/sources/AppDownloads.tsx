@@ -7,14 +7,14 @@ import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 /** Product names: the same in every language. */
-const PLATFORM_NAMES: Record<AppPlatform, string> = {
+export const PLATFORM_NAMES: Record<AppPlatform, string> = {
   windows: 'Windows',
   mac: 'Mac',
   ios: 'iPhone, iPad',
   android: 'Android'
 }
 
-const STORE_LABELS: Record<AppStore, TranslationKey> = {
+export const STORE_LABELS: Record<AppStore, TranslationKey> = {
   microsoftStore: 'appFromMicrosoftStore',
   githubRelease: 'appFromGithub'
 }

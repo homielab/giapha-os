@@ -5,7 +5,6 @@ import LandingHero from '@/components/home/LandingHero'
 import Footer from '@/components/layout/Footer'
 import JsonLd from '@/components/layout/JsonLd'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
-import { Lotus } from '@/components/ui/lotus'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { getUser } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
@@ -67,26 +66,12 @@ export default async function HomePage() {
     )
   }
   return (
-    <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas'>
+    // `isolate`: the lotus sits at -z-10, behind every text and card of the page
+    <div className='relative isolate flex min-h-dvh flex-col overflow-x-clip bg-canvas'>
       <JsonLd
         data={websiteJsonLd({ description: t('landingDescription'), locale })}
       />
-      {/* The one bold element: a lotus bleeding off an edge, never under the
-          hero text or the top controls. Phones: 120vw, cut to a band between
-          the top bar and the heading. Wider screens: off the right edge. */}
-      <div
-        aria-hidden='true'
-        className='pointer-events-none absolute inset-x-0 top-20 h-48 overflow-hidden md:hidden'>
-        <Lotus
-          animate
-          className='absolute top-1/2 left-1/2 w-[120vw] max-w-none -translate-x-1/2 -translate-y-1/2'
-        />
-      </div>
-      <Lotus
-        animate
-        className='pointer-events-none absolute top-0 right-0 hidden w-[520px] max-w-none translate-x-[45%] -translate-y-[40%] md:block lg:w-[820px] lg:translate-x-[35%] lg:-translate-y-[10%]'
-      />
-      <div className='absolute top-6 right-6 z-20 flex items-center gap-2'>
+      <div className='mx-auto flex w-full max-w-6xl items-center justify-end gap-2 px-4 pt-4 sm:px-6 sm:pt-6'>
         <LanguageSwitcher />
         <ThemeToggle
           data-size={undefined}
@@ -95,11 +80,11 @@ export default async function HomePage() {
         />
       </div>
 
-      <main className='relative flex w-full flex-1 flex-col items-center justify-center px-4 pt-72 pb-20 md:py-32'>
+      <main className='flex w-full flex-1 flex-col items-center px-4 pt-6 pb-16 sm:px-6 lg:pt-16'>
         <LandingHero siteName={config.siteName} />
       </main>
 
-      <Footer className='relative z-10' />
+      <Footer />
     </div>
   )
 }
