@@ -19,6 +19,7 @@ import {
   setAccountActive,
   setAccountRole
 } from '@/services/accounts'
+import { isAccountNameError } from '@/utils/username'
 
 interface AdminUserListProps {
   accounts: Accounts
@@ -39,6 +40,7 @@ export default function AdminUserList({
   const [loadingId, setLoadingId] = useState<string | null>(null)
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
   const [isCreating, setIsCreating] = useState(false)
+  const [nameError, setNameError] = useState<string | null>(null)
   const [notification, setNotification] = useState<AdminNotification | null>(
     null
   )
@@ -149,7 +151,9 @@ export default function AdminUserList({
       return
     }
     setIsCreating(true)
-    const formData = new FormData(e.currentTarget)
+    setNameError(null)
+    const form = e.currentTarget
+    const formData = new FormData(form)
     try {
       const result = await createAccount(accounts, {
         email: formData.get('email')?.toString(),
@@ -159,12 +163,14 @@ export default function AdminUserList({
       })
 
       if (result.error) {
-        showNotification(
-          result.suggestion
-            ? t(result.error, { suggestion: result.suggestion })
-            : t(result.error),
-          'error'
-        )
+        const message = result.suggestion
+          ? t(result.error, { suggestion: result.suggestion })
+          : t(result.error)
+        // A name that cannot be used is said at its field, the rest above.
+        if (isAccountNameError(result.error)) {
+          setNameError(message)
+          form.querySelector<HTMLInputElement>('[name=email]')?.focus()
+        } else showNotification(message, 'error')
         return
       }
 
@@ -190,7 +196,10 @@ export default function AdminUserList({
 
       <div className='flex justify-end'>
         <button
-          onClick={() => setIsCreateModalOpen(true)}
+          onClick={() => {
+            setNameError(null)
+            setIsCreateModalOpen(true)
+          }}
           className='vui-btn'
           data-variant='primary'>
           <svg
@@ -245,6 +254,7 @@ export default function AdminUserList({
       {isCreateModalOpen && (
         <AdminCreateUserModal
           isCreating={isCreating}
+          nameError={nameError}
           onClose={() => setIsCreateModalOpen(false)}
           onSubmit={handleCreateUser}
         />

@@ -57,6 +57,8 @@ export const messages = {
     usernameInvalidTry:
       'Tên đăng nhập không có dấu và khoảng trắng. Hãy thử: {suggestion}',
     usernameTaken: 'Tên đăng nhập này đã có người dùng.',
+    accountEmailInvalid:
+      'Email chưa đúng (ví dụ đúng: lan@gmail.com). Nếu muốn đặt tên đăng nhập thì bỏ dấu @.',
     guestTitle: 'Tài khoản khách',
     guestIntro:
       'Một tài khoản dùng chung cho người thân chỉ cần xem, không phải tạo tài khoản cho từng người. Khách xem được tên, ngày tháng, ảnh, sự kiện và sổ công đức như một thành viên; không thêm, sửa hay xoá được gì, không thắp hương được, và không xem được thông tin riêng tư chỉ quản trị viên mới thấy.',
@@ -1685,6 +1687,8 @@ export const messages = {
     usernameInvalidTry:
       'A username has no accent marks or spaces. Try: {suggestion}',
     usernameTaken: 'This username is already taken.',
+    accountEmailInvalid:
+      'This is not a valid email (for example lan@gmail.com). For a username, leave out the @.',
     guestTitle: 'Guest account',
     guestIntro:
       'One shared account for relatives who only want to look, so you need not create an account for each of them. Guests see names, dates, photos, events and the merit book as a member does; they cannot add, change or delete anything, cannot offer incense, and never see the private details kept for administrators.',

@@ -8,12 +8,15 @@ import { useI18n } from '@/lib/i18n/useI18n'
 
 interface AdminCreateUserModalProps {
   isCreating: boolean
+  /** What is wrong with the username or e-mail typed, shown under its field. */
+  nameError?: string | null
   onClose: () => void
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void
 }
 
 export default function AdminCreateUserModal({
   isCreating,
+  nameError,
   onClose,
   onSubmit
 }: AdminCreateUserModalProps) {
@@ -43,7 +46,9 @@ export default function AdminCreateUserModal({
 
         <form onSubmit={onSubmit} className='vui-dialog-body'>
           <div className='space-y-4'>
-            <div className='vui-field'>
+            <div
+              className='vui-field'
+              data-invalid={nameError ? '' : undefined}>
               <label htmlFor='admin-create-email' className='vui-label'>
                 {t('usernameOrEmail')} <span className='vui-required'>*</span>
               </label>
@@ -56,12 +61,17 @@ export default function AdminCreateUserModal({
                 autoComplete='off'
                 autoCapitalize='none'
                 spellCheck={false}
+                aria-invalid={nameError ? true : undefined}
                 aria-describedby='admin-create-email-hint'
                 className='vui-input w-full'
                 placeholder='bactu'
               />
-              <p id='admin-create-email-hint' className='vui-hint'>
-                {t('adminUsernameHint')}
+              {/* An invalid field draws its hint as the error. */}
+              <p
+                id='admin-create-email-hint'
+                role={nameError ? 'alert' : undefined}
+                className='vui-hint'>
+                {nameError || t('adminUsernameHint')}
               </p>
             </div>
 

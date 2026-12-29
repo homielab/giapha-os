@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import {
   accountName,
+  isAccountNameError,
   isUsernameAccount,
   mailable,
   newAccountName,
@@ -37,6 +38,38 @@ describe('username accounts', () => {
       email: 'lan@example.com'
     })
     expect(newAccountName(at('bactu'))).toEqual({ email: at('bactu') })
+  })
+
+  test('an e-mail keeps its shape: one @, a name before it, a domain with a dot', () => {
+    for (const typed of [
+      '@',
+      'lan@',
+      '@gmail.com',
+      'bác tú@gmail.com',
+      'a@b',
+      'lan@@gmail.com',
+      'lan@gmail.',
+      'lan@.com',
+      'lan@gmail..com'
+    ]) {
+      expect(newAccountName(typed)).toEqual({ error: 'accountEmailInvalid' })
+    }
+    for (const typed of [
+      'lan@gmail.com',
+      'Lan@Gmail.com',
+      'a.b+c@mail.example.vn'
+    ]) {
+      expect(newAccountName(typed)).toEqual({ email: typed.toLowerCase() })
+    }
+    expect(newAccountName('lan')).toEqual({ email: at('lan') })
+  })
+
+  test('every refusal of a typed name is a name error', () => {
+    for (const typed of ['lan@', 'ab', 'bác Tú']) {
+      const result = newAccountName(typed)
+      expect('error' in result && isAccountNameError(result.error)).toBe(true)
+    }
+    expect(isAccountNameError('emailPasswordRequired')).toBe(false)
   })
 
   test('Vietnamese marks and spaces are refused with a suggestion', () => {

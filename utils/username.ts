@@ -9,6 +9,8 @@ export const USERNAME_DOMAIN = 'username.invalid'
 
 const SUFFIX = `@${USERNAME_DOMAIN}`
 const USERNAME = /^[a-z0-9._-]{3,30}$/
+// One "@", something before it, a domain with a dot after it, no spaces.
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/
 
 /** True for an account made from a username, which has no mailbox. */
 export function isUsernameAccount(email: string): boolean {
@@ -37,13 +39,26 @@ export function suggestUsername(typed: string): string {
   return USERNAME.test(plain) ? plain : ''
 }
 
+const NAME_ERRORS: readonly string[] = [
+  'accountEmailInvalid',
+  'usernameInvalid',
+  'usernameInvalidTry',
+  'usernameTaken'
+]
+
+/** True for a refusal that is about the username or e-mail typed. */
+export function isAccountNameError(error: string): boolean {
+  return NAME_ERRORS.includes(error)
+}
+
 export type NewAccountName =
   { email: string } | { error: TranslationKey; suggestion?: string }
 
 /**
  * The address of a new account from what the administrator typed. A username is
  * 3 to 30 of a-z, 0-9, dot, dash and underscore; capitals are lowered, anything
- * else is refused with the nearest allowed name.
+ * else is refused with the nearest allowed name. An e-mail must have the shape
+ * of one; whether its mailbox exists is not checked.
  */
 export function newAccountName(typed: string): NewAccountName {
   const name = typed.trim().toLowerCase()
@@ -52,7 +67,9 @@ export function newAccountName(typed: string): NewAccountName {
     : isUsernameAccount(name)
       ? accountName(name)
       : null
-  if (username === null) return { email: name }
+  if (username === null) {
+    return EMAIL.test(name) ? { email: name } : { error: 'accountEmailInvalid' }
+  }
   if (USERNAME.test(username)) return { email: username + SUFFIX }
   const suggestion = suggestUsername(username)
   return suggestion && suggestion !== username

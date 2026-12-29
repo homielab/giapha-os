@@ -77,6 +77,22 @@ describe('account changes', () => {
     ).toEqual({ error: 'usernameInvalidTry', suggestion: 'bactu' })
   })
 
+  test('a malformed e-mail is refused and no account is made', async () => {
+    const { accounts, calls } = stubAccounts()
+    for (const email of [
+      '@',
+      'lan@',
+      '@gmail.com',
+      'bác tú@gmail.com',
+      'a@b'
+    ]) {
+      expect(
+        await createAccount(accounts, { ...form, email, active: true })
+      ).toEqual({ error: 'accountEmailInvalid' })
+    }
+    expect(calls.create).not.toHaveBeenCalled()
+  })
+
   test('a taken username says so, a taken e-mail as before', async () => {
     const { accounts } = stubAccounts({ code: '23505', message: 'duplicate' })
     expect(

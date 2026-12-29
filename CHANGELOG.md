@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Desktop app for Windows and Mac: your family tree and its photos live in a file on your own computer, with no account and no server. It reminds you to back up after a week of changes, and tells you when a new version is out so you can update it in one click.
 - On phones a bar at the bottom of the screen takes you to Home, the family tree, Events, Search and the rest of the menu in one tap.
 - A guest account for relatives who only want to look: the administrator turns it on with a password on the Users page and shares it; guests sign in as `khach`, see what members see and cannot change anything. Turning it off stops it at once.
-- Relatives without an email can have an account: the administrator creates it with a username (for example `bactu`) on the Users page, and they sign in with that username on the website and in the app.
+- Relatives without an email can have an account: the administrator creates it with a username (for example `bactu`) on the Users page, and they sign in with that username on the website and in the app. A mistyped email or username is pointed out right under the field.
 - Text is larger and easier to read on every page, and a new Text size choice in the menu and on the login page makes it larger still (Medium, Large, Extra large). The device remembers your choice.
 - An eye button in the password fields shows what you typed, so a mistyped password is easy to spot.
 - The sample family now has a story of its own and a gallery of eight photos with tagged members, so the demo shows what a finished site looks like.
