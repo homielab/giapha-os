@@ -67,7 +67,7 @@ export default function MemberListSelects({
         />
         <select
           aria-label={t('filterLabel')}
-          className='vui-select w-full pl-9 lg:w-52'
+          className='vui-select w-full pl-9 xl:w-52'
           value={filterOption}
           onChange={(e) => onFilterOptionChange(e.target.value)}>
           {FILTERS.map(([value, label]) => (
@@ -94,7 +94,7 @@ export default function MemberListSelects({
         />
         <select
           aria-label={t('sortLabel')}
-          className='vui-select w-full pl-9 lg:w-68'
+          className='vui-select w-full pl-9 xl:w-68'
           value={sortOption}
           onChange={(e) => onSortOptionChange(e.target.value)}>
           {SORTS.map(([value, label]) => (

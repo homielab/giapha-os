@@ -9,6 +9,7 @@ import { useI18n } from '@/lib/i18n/useI18n'
 
 interface MemberPrivateFieldsProps {
   isDeceased: boolean
+  heading: 'h2' | 'h3'
   /** The stored details could not be read: show them as unavailable. */
   locked?: boolean
   /** Open when the form opens: the member has private details, or they are locked. */
@@ -23,6 +24,7 @@ interface MemberPrivateFieldsProps {
 
 export default function MemberPrivateFields({
   isDeceased,
+  heading,
   locked = false,
   defaultOpen,
   phoneNumber,
@@ -36,6 +38,7 @@ export default function MemberPrivateFields({
   return (
     <MemberFormGroup
       title={t('privateInfo')}
+      heading={heading}
       hint={t('memberGroupPrivateHint')}
       defaultOpen={defaultOpen}
       tag={

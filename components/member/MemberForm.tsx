@@ -30,6 +30,7 @@ import {
   shiftGenerationsError,
   submitMemberForm
 } from '@/utils/memberForm'
+import { markInvalid, MEMBER_ERROR_ID } from '@/utils/memberForm/markInvalid'
 import {
   getMemberFormInitialValues,
   hasGenerationChanged,
@@ -45,6 +46,8 @@ interface MemberFormProps {
    * saving leaves the stored details untouched.
    */
   privateLoaded?: boolean
+  /** Level of the group titles: `h3` where the form sits under an `h2` (the dialog). */
+  groupHeading?: 'h2' | 'h3'
   /** Called with the saved person's ID after a successful save. Overrides default router.push. */
   onSuccess?: (personId: string) => void
   /** Called when user clicks Cancel. Overrides default router.back(). */
@@ -56,6 +59,7 @@ export default function MemberForm({
   isEditing: isEditingProp = false,
   isAdmin = false,
   privateLoaded = true,
+  groupHeading = 'h2',
   onSuccess,
   onCancel
 }: MemberFormProps) {
@@ -127,11 +131,21 @@ export default function MemberForm({
   const [note, setNote] = useState(initialData?.note || '')
   const formRef = useRef<HTMLFormElement>(null)
 
+  // Undoes the mark on the field the last failed save was about.
+  const invalid = useRef<{ control: HTMLElement; undo: () => void } | null>(
+    null
+  )
+  const clearInvalid = () => {
+    invalid.current?.undo()
+    invalid.current = null
+  }
   // Opens the group a field sits in and brings the field to the reader. The
   // message itself is in the bar at the bottom, always on screen.
   const showField = (field: MemberErrorField) => {
     const control = formRef.current?.querySelector<HTMLElement>(`#${field}`)
     if (!control) return
+    clearInvalid()
+    invalid.current = { control, undo: markInvalid(control, MEMBER_ERROR_ID) }
     const group = control.closest('details')
     if (group) group.open = true
     control.focus({ preventScroll: true })
@@ -220,6 +234,7 @@ export default function MemberForm({
   const leave = () => (onCancel ? onCancel() : router.back())
 
   const submit = (confirmed: boolean) => {
+    clearInvalid()
     void submitMemberForm({
       confirmed,
       connector,
@@ -292,6 +307,17 @@ export default function MemberForm({
     <form
       ref={formRef}
       onSubmit={handleSubmit}
+      onInput={(e) => {
+        // A date is marked on its day; the month or year may be the fix.
+        const control = invalid.current?.control
+        const target = e.target as Node
+        if (
+          control &&
+          (control === target ||
+            control.closest('[role=group]')?.contains(target))
+        )
+          clearInvalid()
+      }}
       className='space-y-4 sm:space-y-6'>
       <m.div
         variants={formSectionVariants}
@@ -340,6 +366,7 @@ export default function MemberForm({
 
       <MemberFormGroup
         title={t('memberGroupPhoto')}
+        heading={groupHeading}
         hint={t('avatar')}
         defaultOpen={openAtStart.photo}>
         <MemberAvatarUrl avatar={initialData?.avatar_url}>
@@ -358,6 +385,7 @@ export default function MemberForm({
 
       <MemberFormGroup
         title={t('memberGroupFamily')}
+        heading={groupHeading}
         hint={t('memberGroupFamilyHint')}
         defaultOpen={openAtStart.family}>
         <MemberFamilyFields
@@ -375,6 +403,7 @@ export default function MemberForm({
 
       <MemberFormGroup
         title={t('memberGroupMore')}
+        heading={groupHeading}
         hint={t('memberGroupMoreHint')}
         defaultOpen={openAtStart.more}>
         <MemberMoreFields
@@ -389,6 +418,7 @@ export default function MemberForm({
       {isAdmin && (
         <MemberPrivateFields
           isDeceased={isDeceased}
+          heading={groupHeading}
           locked={!privateLoaded}
           defaultOpen={openAtStart.private}
           phoneNumber={phoneNumber}

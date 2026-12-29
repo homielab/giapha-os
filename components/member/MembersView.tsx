@@ -12,6 +12,7 @@ import { MemberListProvider } from '@/context/MemberListContext'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useData } from '@/lib/data/ConnectorProvider'
 import { familyTree } from '@/lib/data/resources'
+import { useI18n } from '@/lib/i18n/useI18n'
 import { pickDefaultRootId } from '@/utils/treeRoot'
 import { parseViewMode } from '@/utils/viewMode'
 
@@ -21,6 +22,7 @@ import { parseViewMode } from '@/utils/viewMode'
  */
 export default function MembersView() {
   const { session } = useAppConfig()
+  const { t } = useI18n()
   const searchParams = useSearchParams()
   const { data, error } = useData(familyTree)
 
@@ -46,6 +48,8 @@ export default function MembersView() {
         initialView={view === null ? undefined : parseViewMode(view)}
         initialRootId={initialRootId}
         initialShowAvatar={searchParams.get('avatar') !== 'hide'}>
+        {/* The page shows no title of its own: the views are the page. */}
+        <h1 className='sr-only'>{t('familyTree')}</h1>
         <ViewToggle />
         <MembersViews
           persons={data.persons}

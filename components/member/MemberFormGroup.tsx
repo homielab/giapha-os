@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 
 interface MemberFormGroupProps {
   title: string
+  /** One level below the title of the page or dialog the form is in. */
+  heading: 'h2' | 'h3'
   /** Names what the group holds; shown while it is closed. */
   hint: string
   tag?: ReactNode
@@ -18,6 +20,7 @@ interface MemberFormGroupProps {
 /** A group of rarely used fields of the member form, closed until needed. */
 export default function MemberFormGroup({
   title,
+  heading: Heading,
   hint,
   tag,
   defaultOpen,
@@ -27,8 +30,10 @@ export default function MemberFormGroup({
     <details className='group/fields vui-card' open={defaultOpen}>
       <summary className='flex cursor-pointer list-none items-center gap-3 rounded-lg px-5 py-4 sm:px-8 [&::-webkit-details-marker]:hidden'>
         <span className='min-w-0 flex-1'>
-          <span className='flex flex-wrap items-center gap-2 font-display text-lg font-semibold text-ink'>
-            {title}
+          <span className='flex flex-wrap items-center gap-2'>
+            <Heading className='font-display text-lg font-semibold text-ink'>
+              {title}
+            </Heading>
             {tag}
           </span>
           <span className='block truncate text-small text-ink-muted group-open/fields:hidden'>

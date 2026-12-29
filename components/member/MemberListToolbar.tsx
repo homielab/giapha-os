@@ -42,7 +42,7 @@ export default function MemberListToolbar({
   return (
     // The panel hangs from the whole row, so it is as wide as the row on phones.
     <div className='relative z-20 mb-4 flex items-center gap-2 sm:mb-6 sm:gap-3'>
-      <div className='group relative min-w-0 flex-1 lg:max-w-sm'>
+      <div className='group relative min-w-0 flex-1 xl:max-w-sm'>
         <Search
           className='pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-muted transition-colors group-focus-within:text-primary'
           aria-hidden='true'
@@ -73,11 +73,11 @@ export default function MemberListToolbar({
         )}
       </div>
 
-      <div className='hidden gap-3 lg:flex'>
+      <div className='hidden gap-3 xl:flex'>
         <MemberListSelects {...selects} />
       </div>
 
-      <div className='lg:hidden' ref={containerRef}>
+      <div className='xl:hidden' ref={containerRef}>
         <button
           type='button'
           ref={buttonRef}
@@ -126,7 +126,7 @@ export default function MemberListToolbar({
           onClick={() => setShowCreateMember(true)}
           aria-label={t('addMember')}
           title={t('addMember')}
-          className='vui-btn shrink-0 max-sm:aspect-square max-sm:px-0 lg:ml-auto'
+          className='vui-btn shrink-0 max-sm:aspect-square max-sm:px-0 xl:ml-auto'
           data-variant='primary'>
           <Plus
             className='size-5 sm:size-4'

@@ -4,6 +4,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
+import { MEMBER_ERROR_ID } from '@/utils/memberForm/markInvalid'
 
 interface MemberFormFooterProps {
   error: string | null
@@ -55,11 +56,21 @@ export default function MemberFormFooter({
     })
     observer.observe(bar)
     // Browsers apply that padding loosely when the field is already partly on
-    // screen, so make sure of it.
+    // screen, so make sure of it. Only for the keyboard: a press focuses the
+    // field before its click, and moving the page then sends the click elsewhere.
     const form = bar.closest('form')
+    let byKeyboard = false
+    const onKey = () => {
+      byKeyboard = true
+    }
+    const onPointer = () => {
+      byKeyboard = false
+    }
+    document.addEventListener('keydown', onKey, true)
+    document.addEventListener('pointerdown', onPointer, true)
     const clear = (e: FocusEvent) => {
       const field = e.target as HTMLElement
-      if (bar.contains(field)) return
+      if (!byKeyboard || bar.contains(field)) return
       const over =
         field.getBoundingClientRect().bottom -
         bar.getBoundingClientRect().top +
@@ -70,6 +81,8 @@ export default function MemberFormFooter({
     return () => {
       observer.disconnect()
       form?.removeEventListener('focusin', clear)
+      document.removeEventListener('keydown', onKey, true)
+      document.removeEventListener('pointerdown', onPointer, true)
       scroller.style.scrollPaddingBottom = before
     }
   }, [])
@@ -90,7 +103,9 @@ export default function MemberFormFooter({
             exit={{ opacity: 0, scale: 0.95 }}
             className='vui-alert shadow-md'
             data-tone='danger'>
-            <p className='vui-alert-text'>{error}</p>
+            <p id={MEMBER_ERROR_ID} className='vui-alert-text'>
+              {error}
+            </p>
             {onReload && (
               <div className='vui-alert-actions'>
                 <button

@@ -71,6 +71,7 @@ export function EditPanel({
       <MemberForm
         initialData={formInitialData}
         isEditing={true}
+        groupHeading='h3'
         isAdmin={isAdmin}
         privateLoaded={privateLoaded}
         onSuccess={onSuccess}
@@ -100,7 +101,12 @@ export function CreatePanel({
       <h2 className='mb-6 font-display text-title font-semibold text-ink'>
         {t('newMember')}
       </h2>
-      <MemberForm isAdmin={isAdmin} onSuccess={onSuccess} onCancel={onCancel} />
+      <MemberForm
+        isAdmin={isAdmin}
+        groupHeading='h3'
+        onSuccess={onSuccess}
+        onCancel={onCancel}
+      />
     </m.div>
   )
 }
