@@ -59,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The menu shows your account and Sign out again, and administrators get back the links to Users, Upgrade and the "Use the app" page.
 - Lineage order: in a family tree imported from another app, the first couple is no longer left as two family-line members; the wife is marked as married in, so the family book shows them as one entry.
 - Lineage order keeps the birth orders you entered by hand. It fills in only the missing ones, and lists the people it needs you to number.
+- Sample family: loading it again works after a sample photo's image was replaced, and the sample photo comes back.
 
 ## [2.13.0] - 2026-12-28
 

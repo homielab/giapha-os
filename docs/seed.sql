@@ -397,9 +397,13 @@ ON CONFLICT (id) DO UPDATE SET introduction = EXCLUDED.introduction;
 -- THƯ VIỆN ẢNH — cần migration 20261112120000_add_gallery_item_persons.sql
 -- Ảnh nằm sẵn trong app (public/samples/, nguồn và giấy phép ở CREDITS.md),
 -- không cần tải gì lên Storage. Chỉ thay ảnh mẫu, ảnh khác giữ nguyên.
+-- Ảnh mẫu được nhận ra theo cả id cố định (6000…): ảnh mẫu đã bị đổi file
+-- trong app vẫn được đặt lại, không làm lần chạy sau vấp trùng khoá.
 -- created_by để NULL như phần sự kiện mẫu.
 -- ============================================================
-DELETE FROM public.gallery_items WHERE image_url LIKE 'samples/%';
+DELETE FROM public.gallery_items
+ WHERE image_url LIKE 'samples/%'
+    OR id::text LIKE '60000000-0000-0000-0000-%';
 INSERT INTO public.gallery_items (id, title, description, image_url, event_date, hall_id, created_by) VALUES
 (
   '60000000-0000-0000-0000-000000000001',

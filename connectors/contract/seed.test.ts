@@ -84,4 +84,26 @@ describe('docs/seed.sql', () => {
     expect(rows).toHaveLength(1)
     expect(await counts()).toEqual(before)
   })
+
+  test('running it again brings back a sample photo whose image was replaced', async () => {
+    const before = await counts()
+    const { rows: changed } = await db.query<{
+      id: string
+      image_url: string
+    }>(`
+      UPDATE public.gallery_items new SET image_url = '1700-own.jpg'
+        FROM public.gallery_items old
+       WHERE new.id = old.id
+         AND new.id = (SELECT MIN(id::text)::uuid FROM public.gallery_items)
+      RETURNING new.id, old.image_url`)
+    expect(changed).toHaveLength(1)
+    await db.exec(seed)
+    const { rows } = await db.query<{ image_url: string }>(
+      'SELECT image_url FROM public.gallery_items WHERE id = $1',
+      [changed[0].id]
+    )
+    expect(rows.map((row) => row.image_url)).toEqual([changed[0].image_url])
+    await db.exec(seed)
+    expect(await counts()).toEqual(before)
+  })
 })
