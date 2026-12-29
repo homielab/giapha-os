@@ -10,20 +10,13 @@ export type EventFilter =
 interface EventFiltersProps {
   filter: EventFilter
   onFilter: (filter: EventFilter) => void
-  showDeceasedBirthdays: boolean
-  onShowDeceasedBirthdays: (show: boolean) => void
 }
 
 /**
- * The kinds of event and the switch for birthdays of the deceased, on one row
- * that scrolls sideways on a phone instead of wrapping.
+ * The kinds of event, on one row that scrolls sideways on a phone instead of
+ * wrapping.
  */
-export default function EventFilters({
-  filter,
-  onFilter,
-  showDeceasedBirthdays,
-  onShowDeceasedBirthdays
-}: EventFiltersProps) {
+export default function EventFilters({ filter, onFilter }: EventFiltersProps) {
   const { t } = useI18n()
   const tabs = [
     { key: 'all', label: t('eventAll') },
@@ -47,21 +40,6 @@ export default function EventFilters({
           {tab.label}
         </Toggle>
       ))}
-      {/* Past events have their own rule; the switch says nothing there. */}
-      {filter !== 'past' && (
-        <>
-          <span
-            aria-hidden='true'
-            className='h-5 w-px shrink-0 bg-line sm:hidden'
-          />
-          <Toggle
-            pressed={showDeceasedBirthdays}
-            onPressedChange={onShowDeceasedBirthdays}
-            className='shrink-0 whitespace-nowrap'>
-            {t('showDeceasedBirthdays')}
-          </Toggle>
-        </>
-      )}
     </div>
   )
 }

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The events page is easier to scan: each month sits in its own card, dates and names line up, and the repeated words are gone.
+
 ## [2.16.0] - 2026-12-30
 
 ### Changed

@@ -1,6 +1,8 @@
 'use client'
 
 import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
+import { Checkbox } from '@homielab/vui-react/checkbox'
 import { EmptyState } from '@homielab/vui-react/empty-state'
 import { PlusIcon } from '@homielab/vui-react/icons'
 import { useMemo, useState } from 'react'
@@ -153,22 +155,15 @@ export default function EventsList({
     (e) => e.daysUntil > 0 && e.daysUntil <= 7
   ).length
 
-  let position = 0
-
   return (
     <div className='space-y-4'>
       {/* Today, and what can be done */}
       <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
         <div className='min-w-0'>
-          <p className='text-sm text-ink'>
-            {todayDate.solar}
-            {todayDate.lunar && (
-              <span className='whitespace-nowrap text-ink-muted'>
-                {' '}
-                · {todayDate.lunar}
-              </span>
-            )}
-          </p>
+          <p className='text-sm text-ink'>{todayDate.solar}</p>
+          {todayDate.lunar && (
+            <p className='text-small text-ink-muted'>{todayDate.lunar}</p>
+          )}
           {(todayCount > 0 || soonCount > 0) && (
             <p className='text-small text-ink-muted'>
               {todayCount > 0 && (
@@ -181,7 +176,7 @@ export default function EventsList({
             </p>
           )}
         </div>
-        <div className='flex shrink-0 gap-2'>
+        <div className='flex flex-wrap gap-2 sm:shrink-0 sm:flex-nowrap'>
           {canAdd && (
             <Button
               icon={<PlusIcon className='block size-5' />}
@@ -202,16 +197,24 @@ export default function EventsList({
             setFilter(next)
             setShowCount(20)
           }}
-          showDeceasedBirthdays={showDeceasedBirthdays}
-          onShowDeceasedBirthdays={setShowDeceasedBirthdays}
         />
-        <p
-          role='status'
-          aria-live='polite'
-          className='mt-1 text-small text-ink-muted'>
-          {t('eventCount', { count: filtered.length })}
-          {filter === 'past' ? t('eventPastYear') : ''}
-        </p>
+        <div className='mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1'>
+          <p
+            role='status'
+            aria-live='polite'
+            className='text-small text-ink-muted'>
+            {t('eventCount', { count: filtered.length })}
+            {filter === 'past' ? t('eventPastYear') : ''}
+          </p>
+          {/* Only where birthdays are listed; past events have their own rule. */}
+          {(filter === 'all' || filter === 'birthday') && (
+            <Checkbox
+              label={t('showDeceasedBirthdays')}
+              checked={showDeceasedBirthdays}
+              onChange={(e) => setShowDeceasedBirthdays(e.target.checked)}
+            />
+          )}
+        </div>
       </div>
 
       {/* Event list, month by month */}
@@ -222,20 +225,19 @@ export default function EventsList({
           description={t('noEventsHint')}
         />
       ) : (
-        <div className='space-y-5'>
+        <div className='space-y-6'>
           {groupEventsByMonth(visible).map((group) => (
             <section key={group.key} aria-labelledby={`events-${group.key}`}>
               <h2
                 id={`events-${group.key}`}
-                className='mb-2 font-display text-sm font-semibold text-ink'>
+                className='mb-2 font-display text-lg font-semibold text-ink'>
                 {monthHeading(group.year, group.month, locale)}
               </h2>
-              <div className='space-y-1.5'>
+              <Card role='none' className='*:block *:p-1.5'>
                 {group.events.map((event) => (
                   <EventCard
                     key={`${event.personId}-${event.type}-${event.nextOccurrence.getTime()}`}
                     event={event}
-                    index={position++}
                     canEdit={
                       event.type !== 'custom_event' ||
                       canEditEvent(event.personId)
@@ -243,7 +245,7 @@ export default function EventsList({
                     onEditCustomEvent={handleOpenEditModal}
                   />
                 ))}
-              </div>
+              </Card>
             </section>
           ))}
         </div>

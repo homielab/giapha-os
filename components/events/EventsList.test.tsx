@@ -80,7 +80,7 @@ describe('EventsList', () => {
   test('lists birthdays and death anniversaries under month headings', () => {
     const html = render(<EventsList persons={persons} />)
     expect(html).toContain('<h2')
-    expect(html).toContain(vi('eventBirthdayTitle', { name: 'Vạn Thị Sinh' }))
+    expect(html).toContain('Vạn Thị Sinh')
     expect(html).toContain(vi('eventDeathTitle', { name: 'Vạn Văn Giỗ' }))
   })
 
