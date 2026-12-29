@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import {
   CalendarDaysIcon,
   ChevronLeftIcon,
@@ -169,26 +170,22 @@ export default function GalleryLightbox({
 
             {isAdmin && (
               <div className='flex gap-2'>
-                <button
-                  type='button'
+                <Button
+                  variant='secondary'
+                  size='sm'
                   onClick={() => {
                     onClose()
                     if (onEdit) onEdit(item)
-                  }}
-                  className='vui-btn'
-                  data-variant='secondary'
-                  data-size='sm'>
+                  }}>
                   {t('edit')}
-                </button>
-                <button
-                  type='button'
+                </Button>
+                <Button
+                  variant='danger'
+                  size='sm'
                   onClick={() => onDelete(item)}
-                  disabled={isDeleting}
-                  className='vui-btn'
-                  data-variant='danger'
-                  data-size='sm'>
+                  loading={isDeleting}>
                   {isDeleting ? t('deleting') : t('delete')}
-                </button>
+                </Button>
               </div>
             )}
           </div>

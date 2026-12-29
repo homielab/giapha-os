@@ -120,12 +120,10 @@ describe('GalleryLightbox navigation', () => {
 describe('GalleryViewSwitcher', () => {
   test('both buttons are named and report which view is on', () => {
     const html = render(<GalleryViewSwitcher value='grid' onChange={noop} />)
-    expect(html).toContain(
-      `aria-label="${messages.vi.gridView}" aria-pressed="true"`
-    )
-    expect(html).toContain(
-      `aria-label="${messages.vi.timelineView}" aria-pressed="false"`
-    )
+    const button = (label: string) =>
+      html.match(new RegExp(`<button[^>]*aria-label="${label}"[^>]*>`))?.[0]
+    expect(button(messages.vi.gridView)).toContain('aria-pressed="true"')
+    expect(button(messages.vi.timelineView)).toContain('aria-pressed="false"')
   })
 })
 

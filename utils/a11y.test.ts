@@ -4,8 +4,7 @@ import {
   clickableProps,
   disclosureButtonProps,
   noticeAria,
-  noticeRole,
-  toggleButtonProps
+  noticeRole
 } from '@/utils/a11y'
 
 describe('noticeRole', () => {
@@ -28,19 +27,6 @@ describe('noticeAria', () => {
     expect(noticeAria('success')).toEqual({
       role: 'status',
       'aria-live': 'polite'
-    })
-  })
-})
-
-describe('toggleButtonProps', () => {
-  test('names the button and reports whether it is selected', () => {
-    expect(toggleButtonProps('Danh sách', true)).toEqual({
-      'aria-label': 'Danh sách',
-      'aria-pressed': true
-    })
-    expect(toggleButtonProps('Cây', false)).toEqual({
-      'aria-label': 'Cây',
-      'aria-pressed': false
     })
   })
 })

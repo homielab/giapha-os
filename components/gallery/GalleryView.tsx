@@ -1,5 +1,6 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 
@@ -38,10 +39,12 @@ export default function GalleryView() {
   if (!gallery.data && gallery.error instanceof GallerySigningError)
     return (
       <main className={MAIN}>
-        <div role='alert' className='vui-alert' data-tone='danger'>
-          <h1 className='vui-alert-title'>{t('galleryLoadErrorTitle')}</h1>
-          <p className='vui-alert-text'>{t('galleryLoadErrorDescription')}</p>
-        </div>
+        <Alert tone='danger' live>
+          <h1 className='pt-0.5 text-sm leading-tight font-semibold'>
+            {t('galleryLoadErrorTitle')}
+          </h1>
+          <p className='mt-1'>{t('galleryLoadErrorDescription')}</p>
+        </Alert>
       </main>
     )
   if (!gallery.data || !pickers.data) {

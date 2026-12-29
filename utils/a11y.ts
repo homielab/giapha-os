@@ -14,14 +14,6 @@ export function noticeAria(type: NoticeType) {
   }
 }
 
-/**
- * Attributes for a button that switches an option on or off (a view or a
- * filter). The label keeps the button named when only its icon shows.
- */
-export function toggleButtonProps(label: string, pressed: boolean) {
-  return { 'aria-label': label, 'aria-pressed': pressed }
-}
-
 /** Attributes for a button that opens and closes the panel `controls`. */
 export function disclosureButtonProps(
   label: string,

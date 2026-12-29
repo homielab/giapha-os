@@ -1,5 +1,7 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { EmptyState } from '@homielab/vui-react/empty-state'
 import {
   ChevronLeftIcon,
@@ -7,6 +9,7 @@ import {
   PlusIcon,
   UsersIcon
 } from '@homielab/vui-react/icons'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -27,6 +30,8 @@ import UploadModal from '../modal/UploadModal'
 import GalleryGrid from './GalleryGrid'
 import { GalleryImageErrorContext } from './GalleryImage'
 import GalleryViewSwitcher from './GalleryViewSwitcher'
+
+const pageButton = buttonProps({ variant: 'secondary', iconOnly: true })
 
 export default function GalleryClient({
   items: pageItems,
@@ -145,25 +150,26 @@ export default function GalleryClient({
             <GalleryViewSwitcher value={viewMode} onChange={writeGalleryView} />
 
             {isAdmin && (
-              <button
-                type='button'
-                onClick={() => setIsModalOpen(true)}
-                className='vui-btn'
-                data-variant='primary'>
-                <PlusIcon className='size-4' aria-hidden='true' />
+              <Button
+                icon={<PlusIcon className='block size-4' />}
+                onClick={() => setIsModalOpen(true)}>
                 <span>{t('addImage')}</span>
-              </button>
+              </Button>
             )}
           </div>
         </div>
 
         {viewMode && memberId && items.length === 0 ? (
-          <div role='status' className='vui-card'>
-            <EmptyState
-              headingLevel={2}
-              title={t('galleryFilterEmpty', { name: member?.full_name ?? '' })}
-            />
-          </div>
+          <Card role='none' className='*:block *:p-0'>
+            <div role='status'>
+              <EmptyState
+                headingLevel={2}
+                title={t('galleryFilterEmpty', {
+                  name: member?.full_name ?? ''
+                })}
+              />
+            </div>
+          </Card>
         ) : viewMode ? (
           <GalleryGrid
             items={items}
@@ -186,20 +192,17 @@ export default function GalleryClient({
             {page > 1 ? (
               <Link
                 href={galleryHref({ page: page - 1, member: memberId })}
-                className='vui-btn'
-                data-variant='secondary'
-                data-icon
                 aria-label={t('previousPage')}
-                title={t('previousPage')}>
+                title={t('previousPage')}
+                {...pageButton}>
                 <ChevronLeftIcon className='size-4' aria-hidden='true' />
               </Link>
             ) : (
               <span
                 aria-hidden='true'
                 aria-disabled='true'
-                className='vui-btn pointer-events-none'
-                data-variant='secondary'
-                data-icon>
+                {...pageButton}
+                className={cx(pageButton.className, 'pointer-events-none')}>
                 <ChevronLeftIcon className='size-4' aria-hidden='true' />
               </span>
             )}
@@ -209,20 +212,17 @@ export default function GalleryClient({
             {page < pageCount ? (
               <Link
                 href={galleryHref({ page: page + 1, member: memberId })}
-                className='vui-btn'
-                data-variant='secondary'
-                data-icon
                 aria-label={t('nextPage')}
-                title={t('nextPage')}>
+                title={t('nextPage')}
+                {...pageButton}>
                 <ChevronRightIcon className='size-4' aria-hidden='true' />
               </Link>
             ) : (
               <span
                 aria-hidden='true'
                 aria-disabled='true'
-                className='vui-btn pointer-events-none'
-                data-variant='secondary'
-                data-icon>
+                {...pageButton}
+                className={cx(pageButton.className, 'pointer-events-none')}>
                 <ChevronRightIcon className='size-4' aria-hidden='true' />
               </span>
             )}

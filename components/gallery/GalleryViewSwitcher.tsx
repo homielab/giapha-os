@@ -1,9 +1,9 @@
 'use client'
 
 import { ClockIcon, LayoutGridIcon } from '@homielab/vui-react/icons'
+import { Toggle, ToggleGroup } from '@homielab/vui-react/toggle-group'
 
 import { useI18n } from '@/lib/i18n/useI18n'
-import { toggleButtonProps } from '@/utils/a11y'
 import type { GalleryView } from '@/utils/galleryView'
 
 export default function GalleryViewSwitcher({
@@ -20,19 +20,17 @@ export default function GalleryViewSwitcher({
     { view: 'grid' as const, label: t('gridView'), Icon: LayoutGridIcon }
   ]
   return (
-    <div className='vui-join vui-toggle-group'>
+    <ToggleGroup
+      aria-label={t('viewAs')}
+      value={value ? [value] : []}
+      // Pressing the view already shown sends an empty list: it stays.
+      onValueChange={([view]) => view && onChange(view as GalleryView)}>
       {options.map(({ view, label, Icon }) => (
-        <button
-          key={view}
-          type='button'
-          onClick={() => onChange(view)}
-          {...toggleButtonProps(label, value === view)}
-          className='vui-toggle'
-          title={label}>
+        <Toggle key={view} value={view} aria-label={label} title={label}>
           <Icon className='size-4' aria-hidden='true' />
           <span className='hidden sm:inline'>{label}</span>
-        </button>
+        </Toggle>
       ))}
-    </div>
+    </ToggleGroup>
   )
 }

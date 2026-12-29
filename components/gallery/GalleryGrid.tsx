@@ -1,7 +1,9 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { EmptyState } from '@homielab/vui-react/empty-state'
 import { CalendarDaysIcon, Maximize2Icon } from '@homielab/vui-react/icons'
+import { Tag } from '@homielab/vui-react/tag'
 import dayjs from 'dayjs'
 import { useMemo, useState } from 'react'
 
@@ -148,9 +150,9 @@ export default function GalleryGrid({
 
   if (!items || items.length === 0) {
     return (
-      <div className='vui-card'>
+      <Card role='none' className='*:block *:p-0'>
         <EmptyState title={t('noImages')} description={t('noImagesHint')} />
-      </div>
+      </Card>
     )
   }
 
@@ -229,9 +231,10 @@ export default function GalleryGrid({
               {/* Items under this year */}
               <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'>
                 {group.items.map((item) => (
-                  <div
+                  <Card
                     key={item.id}
-                    className='group vui-card relative flex cursor-pointer flex-col justify-between p-3 transition-colors duration-200 hover:border-primary/30'>
+                    role='none'
+                    className='group relative cursor-pointer transition-colors duration-200 *:block *:p-3 hover:border-primary/30'>
                     <div>
                       <div className='relative mb-3 aspect-16/10 overflow-hidden rounded-md bg-fill'>
                         <GalleryImage
@@ -251,15 +254,13 @@ export default function GalleryGrid({
                       </div>
 
                       {item.event_date && (
-                        <span
-                          className='vui-tag mb-2 gap-1.5'
-                          data-tone='primary'>
+                        <Tag tone='primary' className='mb-2 gap-1.5'>
                           <CalendarDaysIcon
                             className='size-3'
                             aria-hidden='true'
                           />
                           {dayjs(item.event_date).format('DD/MM/YYYY')}
-                        </span>
+                        </Tag>
                       )}
 
                       <h3 className='line-clamp-2 text-base leading-snug font-semibold text-ink transition-colors group-hover:text-primary'>
@@ -278,7 +279,7 @@ export default function GalleryGrid({
                       onClick={() => setSelectedItem(item)}
                       className='absolute inset-0 cursor-pointer rounded-lg ring-focus focus-visible:ring-2'
                     />
-                  </div>
+                  </Card>
                 ))}
               </div>
             </div>
