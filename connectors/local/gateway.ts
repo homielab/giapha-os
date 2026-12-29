@@ -19,6 +19,18 @@ type Rows = Record<string, unknown>[]
 
 const quote = (name: string) => `"${name.replace(/"/g, '""')}"`
 
+/**
+ * The new `updated_at` of a row that exists; its one parameter is the current time. When the
+ * row was already written in this millisecond (or the clock went back), it is a millisecond
+ * after the row's own value. So every write leaves a new, later value: someone else's change
+ * is always noticed, and the table's trigger, which moves an `updated_at` that stayed the
+ * same, never changes the row after RETURNING has read it.
+ */
+const touched = (name: string) => {
+  const own = quote(name)
+  return `${own} = max(?, strftime('%Y-%m-%dT%H:%M:%fZ', ${own}, '+0.001 seconds'))`
+}
+
 /** SQLite allows 32,766 parameters in one statement; stay well below. */
 const MAX_PARAMS = 20_000
 
@@ -191,17 +203,19 @@ export function createLocalGateway(driver: SqlDriver): Gateway {
     const now = new Date().toISOString()
 
     let conflict = ''
+    const conflictParams: SqlValue[] = []
     if (onConflict) {
       // Only the columns the caller gave are updated; a row that exists keeps its id and
       // its creation time. With nothing else to change, the no-op update still returns the row.
-      const changed = given.filter((name) => !onConflict.includes(name))
+      const changed = given.filter(
+        (name) => !onConflict.includes(name) && name !== table.touchOnUpdate
+      )
       const updates = (changed.length > 0 ? changed : [onConflict[0]]).map(
         (name) => `${quote(name)} = excluded.${quote(name)}`
       )
-      if (table.touchOnUpdate && !changed.includes(table.touchOnUpdate)) {
-        updates.push(
-          `${quote(table.touchOnUpdate)} = excluded.${quote(table.touchOnUpdate)}`
-        )
+      if (table.touchOnUpdate) {
+        updates.push(touched(table.touchOnUpdate))
+        conflictParams.push(now)
       }
       conflict = ` ON CONFLICT (${names(onConflict)}) DO UPDATE SET ${updates.join(', ')}`
     }
@@ -228,7 +242,7 @@ export function createLocalGateway(driver: SqlDriver): Gateway {
         ...(await run(
           table,
           `INSERT INTO ${quote(tableName)} (${names(columns)}) VALUES ${chunk.map(() => placeholders).join(', ')}${conflict}${tail}`,
-          params
+          [...params, ...conflictParams]
         ))
       )
     }
@@ -247,18 +261,24 @@ export function createLocalGateway(driver: SqlDriver): Gateway {
     const set = { ...changes }
     requireColumns(tableName, table, writtenColumns([set]))
     // Postgres does this in a trigger (handle_updated_at): the caller's value never wins.
-    if (table.touchOnUpdate) set[table.touchOnUpdate] = new Date().toISOString()
+    if (table.touchOnUpdate) delete set[table.touchOnUpdate]
     const columns = writtenColumns([set])
     const filters = normalizeWhere(tableName, table, where)
-    if (filters === NO_ROWS || columns.length === 0) return []
+    if (filters === NO_ROWS) return []
+    const assignments = columns.map((name) => `${quote(name)} = ?`)
+    const params = columns.map((name) =>
+      toSql(name, table.columns[name], set[name])
+    )
+    if (table.touchOnUpdate) {
+      assignments.push(touched(table.touchOnUpdate))
+      params.push(new Date().toISOString())
+    }
+    if (assignments.length === 0) return []
     const filter = whereSql(table, filters)
     return run(
       table,
-      `UPDATE ${quote(tableName)} SET ${columns.map((name) => `${quote(name)} = ?`).join(', ')}${filter.text}${tail}`,
-      [
-        ...columns.map((name) => toSql(name, table.columns[name], set[name])),
-        ...filter.params
-      ]
+      `UPDATE ${quote(tableName)} SET ${assignments.join(', ')}${filter.text}${tail}`,
+      [...params, ...filter.params]
     )
   }
 

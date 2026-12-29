@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  mock,
+  setSystemTime,
+  test
+} from 'bun:test'
 
 import {
   intercept,
@@ -57,12 +65,6 @@ const shift = mock(async (personId: string, delta: number) => {
 const persons = () => personsRepository(db.gateway)
 const read = async (id: string) => (await persons().get(id)) as Person
 
-/** Waits until the clock has moved, so the next write gets another `updated_at`. */
-async function nextMillisecond() {
-  const start = Date.now()
-  while (Date.now() === start) await Promise.resolve()
-}
-
 function editing(
   overrides: Partial<SaveMemberOptions> = {}
 ): SaveMemberOptions {
@@ -95,7 +97,6 @@ beforeEach(async () => {
   stored = await read(row!.id)
   shift.mockClear()
   shift.mockImplementation(async () => ({}))
-  await nextMillisecond()
 })
 afterEach(() => db.close())
 
@@ -124,7 +125,6 @@ describe('saveMember on an existing member', () => {
 
   test('saving again with the updated_at of the first save succeeds, with the stale one it conflicts', async () => {
     const first = await saveMember(db, editing())
-    await nextMillisecond()
     await expect(saveMember(db, editing())).rejects.toBeInstanceOf(
       PersonChangedError
     )
@@ -224,6 +224,51 @@ describe('saveMember private details', () => {
     expect((error as LaterStepError).savedUpdatedAt).toBe(
       (await read(stored.id)).updated_at
     )
+  })
+})
+
+describe('saveMember within one millisecond', () => {
+  beforeEach(() => {
+    setSystemTime(new Date(stored.updated_at))
+  })
+  afterEach(() => {
+    setSystemTime()
+  })
+
+  test('a photo, then a failed step: saving again is not refused, someone else’s change is', async () => {
+    const gateway = intercept(db.gateway, (op, table) =>
+      table === 'person_details_private' ? 'fail' : undefined
+    )
+    const error = await saveMember(
+      { ...db, gateway },
+      editing({
+        avatarFile: png(),
+        isAdmin: true,
+        privateFields: { ...emptyPrivate, phoneNumber: '0901' }
+      })
+    ).catch((e: unknown) => e)
+    expect(error).toBeInstanceOf(LaterStepError)
+    const { savedUpdatedAt } = error as LaterStepError
+    const row = await read(stored.id)
+    expect(row.avatar_url).toBeTruthy()
+    expect(savedUpdatedAt).toBe(row.updated_at)
+
+    const again = await saveMember(
+      db,
+      editing({
+        initialData: { ...row, updated_at: savedUpdatedAt! },
+        fields: { ...fields, note: 'second' }
+      })
+    )
+    expect((await read(stored.id)).note).toBe('second')
+
+    await persons().update(stored.id, { note: 'theirs' })
+    await expect(
+      saveMember(
+        db,
+        editing({ initialData: { ...row, updated_at: again.savedUpdatedAt! } })
+      )
+    ).rejects.toBeInstanceOf(PersonChangedError)
   })
 })
 
