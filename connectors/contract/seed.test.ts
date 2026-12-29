@@ -5,7 +5,7 @@ import path from 'node:path'
 import type { PGlite } from '@electric-sql/pglite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
-import { openPostgres } from '../testing/postgres'
+import { openPostgres, POSTGRES_TIMEOUT_MS } from '../testing/postgres'
 
 // docs/seed.sql, the sample family people load by hand and the demo site resets to.
 
@@ -39,7 +39,7 @@ beforeAll(async () => {
   db = await openPostgres()
   seed = await readFile(path.join(ROOT, 'docs', 'seed.sql'), 'utf8')
   await db.exec(seed)
-}, 30_000)
+}, POSTGRES_TIMEOUT_MS)
 afterAll(() => db.close())
 
 describe('docs/seed.sql', () => {

@@ -87,6 +87,12 @@ const SUPABASE_STUB = `
   $$;
 `
 
+/**
+ * The limit of every hook and test that opens or resets a PGlite database, given as their
+ * last argument: the whole schema can take longer than bun's 5 s on a busy machine.
+ */
+export const POSTGRES_TIMEOUT_MS = 60_000
+
 const DOCS = path.join(import.meta.dir, '..', '..', 'docs')
 
 /** The Postgres files in the order the setup and upgrade pages run them. */

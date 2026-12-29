@@ -1,7 +1,12 @@
 import type { PGlite } from '@electric-sql/pglite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
-import { createAccount, openPostgres, queryAs } from '../testing/postgres'
+import {
+  createAccount,
+  openPostgres,
+  POSTGRES_TIMEOUT_MS,
+  queryAs
+} from '../testing/postgres'
 
 // Username accounts (`<username>@username.invalid`) are made by an administrator only
 // (docs/migrations/20261229180000_username_accounts_by_administrators.sql). The sign-in
@@ -33,7 +38,7 @@ beforeAll(async () => {
   db = await openPostgres()
   admin = await createAccount(db, 'admin')
   member = await createAccount(db, 'member')
-})
+}, POSTGRES_TIMEOUT_MS)
 
 afterAll(() => db.close())
 

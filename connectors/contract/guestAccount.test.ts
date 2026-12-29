@@ -1,7 +1,12 @@
 import type { PGlite } from '@electric-sql/pglite'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
-import { createAccount, openPostgres, queryAs } from '../testing/postgres'
+import {
+  createAccount,
+  openPostgres,
+  POSTGRES_TIMEOUT_MS,
+  queryAs
+} from '../testing/postgres'
 
 // The guest account (docs/migrations/20261229120000_add_guest_account.sql) is shared by
 // several relatives, so what it may do is the database's rule, checked here on Postgres:
@@ -65,7 +70,7 @@ beforeAll(async () => {
   await db.query(
     `INSERT INTO public.persons (full_name, gender) VALUES ('Nguyễn Văn An', 'male')`
   )
-})
+}, POSTGRES_TIMEOUT_MS)
 
 afterAll(() => db.close())
 
@@ -254,28 +259,32 @@ describe('guest account', () => {
     expect(read.ok && read.rows.length).toBe(1)
   })
 
-  test('an account that already has the username is left alone', async () => {
-    const other = await openPostgres()
-    try {
-      const owner = await createAccount(other, 'admin')
-      await queryAs(
-        other,
-        owner,
-        `SELECT public.admin_create_user('khach@username.invalid', $1, 'member', true)`,
-        [PASSWORD]
-      )
-      const result = await queryAs(
-        other,
-        owner,
-        'SELECT public.set_guest_account(true, $1)',
-        [PASSWORD]
-      ).then(
-        () => 'ok',
-        (error: Error) => error.message
-      )
-      expect(result).toContain('The guest username is taken.')
-    } finally {
-      await other.close()
-    }
-  })
+  test(
+    'an account that already has the username is left alone',
+    async () => {
+      const other = await openPostgres()
+      try {
+        const owner = await createAccount(other, 'admin')
+        await queryAs(
+          other,
+          owner,
+          `SELECT public.admin_create_user('khach@username.invalid', $1, 'member', true)`,
+          [PASSWORD]
+        )
+        const result = await queryAs(
+          other,
+          owner,
+          'SELECT public.set_guest_account(true, $1)',
+          [PASSWORD]
+        ).then(
+          () => 'ok',
+          (error: Error) => error.message
+        )
+        expect(result).toContain('The guest username is taken.')
+      } finally {
+        await other.close()
+      }
+    },
+    POSTGRES_TIMEOUT_MS
+  )
 })

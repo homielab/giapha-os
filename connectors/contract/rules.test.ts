@@ -20,7 +20,12 @@ import {
   INCENSE_STILL_BURNING,
   MEMBER_HAS_RELATIONSHIPS
 } from '../rules'
-import { createAccount, openPostgres, queryAs } from '../testing/postgres'
+import {
+  createAccount,
+  openPostgres,
+  POSTGRES_TIMEOUT_MS,
+  queryAs
+} from '../testing/postgres'
 
 // The rules the database enforces itself exist twice: triggers on Postgres
 // (docs/migrations/20261224180000_enforce_rules_in_database.sql) and on SQLite
@@ -219,7 +224,7 @@ describe('database rules: Postgres and SQLite refuse the same writes', () => {
   let sides: { postgres: Side; sqlite: Side }
   beforeAll(async () => {
     sides = { postgres: await postgresSide(), sqlite: await sqliteSide() }
-  })
+  }, POSTGRES_TIMEOUT_MS)
   afterAll(async () => {
     await sides.postgres.close()
     await sides.sqlite.close()
@@ -436,178 +441,186 @@ describe('database rules on SQLite: the procedures run outside them', () => {
 })
 
 describe('deleting a hall on Postgres', () => {
-  test('only an administrator deletes it; its offerings and prayers go, its photos stay unmarked', async () => {
-    const db: PGlite = await openPostgres()
-    try {
-      const admin = await createAccount(db, 'admin')
-      const member = await createAccount(db, 'member')
-      await db.query(
-        `INSERT INTO public.ancestral_halls (id, name) VALUES ($1, 'Hall 1'), ($2, 'Hall 2')`,
-        [id(1), id(2)]
-      )
-      await db.query(
-        `INSERT INTO public.hall_incense_offerings (id, hall_id, user_id, offered_by)
-         VALUES ($1, $2, $5, 'Member'), ($3, $4, $5, 'Member')`,
-        [id(11), id(1), id(12), id(2), member]
-      )
-      await db.query(
-        `INSERT INTO public.hall_incense_prayers (offering_id, user_id, prayer)
-         VALUES ($1, $3, 'one'), ($2, $3, 'two')`,
-        [id(11), id(12), member]
-      )
-      await db.query(
-        `INSERT INTO public.gallery_items (id, title, image_url, hall_id) VALUES ($1, 'Gate', 'gate.jpg', $2)`,
-        [id(21), id(1)]
-      )
-      const remove = (userId: string) =>
-        queryAs<{ id: string }>(
-          db,
-          userId,
-          'DELETE FROM public.ancestral_halls WHERE id = $1 RETURNING id',
-          [id(1)]
+  test(
+    'only an administrator deletes it; its offerings and prayers go, its photos stay unmarked',
+    async () => {
+      const db: PGlite = await openPostgres()
+      try {
+        const admin = await createAccount(db, 'admin')
+        const member = await createAccount(db, 'member')
+        await db.query(
+          `INSERT INTO public.ancestral_halls (id, name) VALUES ($1, 'Hall 1'), ($2, 'Hall 2')`,
+          [id(1), id(2)]
         )
-      const left = async (table: string, column: string) =>
-        (
-          await db.query<Record<string, unknown>>(
-            `SELECT ${column} AS value FROM public.${table} ORDER BY 1`
+        await db.query(
+          `INSERT INTO public.hall_incense_offerings (id, hall_id, user_id, offered_by)
+         VALUES ($1, $2, $5, 'Member'), ($3, $4, $5, 'Member')`,
+          [id(11), id(1), id(12), id(2), member]
+        )
+        await db.query(
+          `INSERT INTO public.hall_incense_prayers (offering_id, user_id, prayer)
+         VALUES ($1, $3, 'one'), ($2, $3, 'two')`,
+          [id(11), id(12), member]
+        )
+        await db.query(
+          `INSERT INTO public.gallery_items (id, title, image_url, hall_id) VALUES ($1, 'Gate', 'gate.jpg', $2)`,
+          [id(21), id(1)]
+        )
+        const remove = (userId: string) =>
+          queryAs<{ id: string }>(
+            db,
+            userId,
+            'DELETE FROM public.ancestral_halls WHERE id = $1 RETURNING id',
+            [id(1)]
           )
-        ).rows.map((row) => row.value)
+        const left = async (table: string, column: string) =>
+          (
+            await db.query<Record<string, unknown>>(
+              `SELECT ${column} AS value FROM public.${table} ORDER BY 1`
+            )
+          ).rows.map((row) => row.value)
 
-      // Turned down without an error: no row is the member's to delete.
-      expect(await remove(member)).toEqual([])
-      expect(await left('ancestral_halls', 'id')).toEqual([id(1), id(2)])
-      expect(await left('hall_incense_prayers', 'prayer')).toEqual([
-        'one',
-        'two'
-      ])
+        // Turned down without an error: no row is the member's to delete.
+        expect(await remove(member)).toEqual([])
+        expect(await left('ancestral_halls', 'id')).toEqual([id(1), id(2)])
+        expect(await left('hall_incense_prayers', 'prayer')).toEqual([
+          'one',
+          'two'
+        ])
 
-      expect(await remove(admin)).toEqual([{ id: id(1) }])
-      expect(await left('ancestral_halls', 'id')).toEqual([id(2)])
-      expect(await left('hall_incense_offerings', 'hall_id')).toEqual([id(2)])
-      expect(await left('hall_incense_prayers', 'prayer')).toEqual(['two'])
-      expect(await left('gallery_items', 'hall_id')).toEqual([null])
-    } finally {
-      await db.close()
-    }
-  })
+        expect(await remove(admin)).toEqual([{ id: id(1) }])
+        expect(await left('ancestral_halls', 'id')).toEqual([id(2)])
+        expect(await left('hall_incense_offerings', 'hall_id')).toEqual([id(2)])
+        expect(await left('hall_incense_prayers', 'prayer')).toEqual(['two'])
+        expect(await left('gallery_items', 'hall_id')).toEqual([null])
+      } finally {
+        await db.close()
+      }
+    },
+    POSTGRES_TIMEOUT_MS
+  )
 })
 
 describe('the merit book on Postgres', () => {
-  test('members read the entries and never who gave an anonymous one; only an administrator writes', async () => {
-    const db: PGlite = await openPostgres()
-    try {
-      const admin = await createAccount(db, 'admin')
-      const member = await createAccount(db, 'member')
-      await db.query(
-        `INSERT INTO public.ancestral_halls (id, name) VALUES ($1, 'Hall 1')`,
-        [id(1)]
-      )
-      const outcome = async (
-        userId: string,
-        sql: string,
-        params: unknown[]
-      ): Promise<Outcome | number> => {
-        try {
-          return (await queryAs(db, userId, sql, params)).length
-        } catch (error) {
-          return outcomeOf(fromPostgres(error))
+  test(
+    'members read the entries and never who gave an anonymous one; only an administrator writes',
+    async () => {
+      const db: PGlite = await openPostgres()
+      try {
+        const admin = await createAccount(db, 'admin')
+        const member = await createAccount(db, 'member')
+        await db.query(
+          `INSERT INTO public.ancestral_halls (id, name) VALUES ($1, 'Hall 1')`,
+          [id(1)]
+        )
+        const outcome = async (
+          userId: string,
+          sql: string,
+          params: unknown[]
+        ): Promise<Outcome | number> => {
+          try {
+            return (await queryAs(db, userId, sql, params)).length
+          } catch (error) {
+            return outcomeOf(fromPostgres(error))
+          }
         }
-      }
-      const add = (userId: string, n: number, anonymous: boolean) =>
-        outcome(
-          userId,
-          `INSERT INTO public.hall_merit_entries
+        const add = (userId: string, n: number, anonymous: boolean) =>
+          outcome(
+            userId,
+            `INSERT INTO public.hall_merit_entries
              (id, hall_id, contributor_name, anonymous, amount, contributed_on)
            VALUES ($1, $2, $3, $4, 500000, '2026-02-17') RETURNING id`,
-          [id(n), id(1), anonymous ? '' : 'Named', anonymous]
-        )
-      const hide = (userId: string, n: number) =>
-        outcome(
-          userId,
-          `INSERT INTO public.hall_merit_private (entry_id, contributor_name)
+            [id(n), id(1), anonymous ? '' : 'Named', anonymous]
+          )
+        const hide = (userId: string, n: number) =>
+          outcome(
+            userId,
+            `INSERT INTO public.hall_merit_private (entry_id, contributor_name)
            VALUES ($1, 'Hidden') RETURNING entry_id`,
-          [id(n)]
-        )
+            [id(n)]
+          )
 
-      expect(await add(admin, 11, false)).toBe(1)
-      expect(await add(admin, 12, true)).toBe(1)
-      expect(await hide(admin, 12)).toBe(1)
+        expect(await add(admin, 11, false)).toBe(1)
+        expect(await add(admin, 12, true)).toBe(1)
+        expect(await hide(admin, 12)).toBe(1)
 
-      // The member reads the book, without the name kept apart.
-      const read = await queryAs<{ contributor_name: string }>(
-        db,
-        member,
-        'SELECT contributor_name FROM public.hall_merit_entries ORDER BY id',
-        []
-      )
-      expect(read.map((row) => row.contributor_name)).toEqual(['Named', ''])
-      const select = 'SELECT entry_id FROM public.hall_merit_private'
-      expect(await outcome(member, select, [])).toBe(0)
-      expect(await outcome(admin, select, [])).toBe(1)
-
-      // No write is the member's: an insert is refused, the others find no row.
-      expect(await add(member, 13, false)).not.toBe(1)
-      expect(await hide(member, 11)).not.toBe(1)
-      expect(
-        await outcome(
+        // The member reads the book, without the name kept apart.
+        const read = await queryAs<{ contributor_name: string }>(
+          db,
           member,
-          `UPDATE public.hall_merit_entries SET amount = 1 RETURNING id`,
+          'SELECT contributor_name FROM public.hall_merit_entries ORDER BY id',
           []
         )
-      ).toBe(0)
-      expect(
-        await outcome(
-          member,
-          'DELETE FROM public.hall_merit_entries RETURNING id',
-          []
-        )
-      ).toBe(0)
-      expect(
-        await outcome(
-          member,
-          'DELETE FROM public.hall_merit_private RETURNING entry_id',
-          []
-        )
-      ).toBe(0)
-      const stored = await db.query<{ amount: string | number }>(
-        'SELECT amount FROM public.hall_merit_entries ORDER BY id'
-      )
-      expect(stored.rows.map((row) => Number(row.amount))).toEqual([
-        500000, 500000
-      ])
+        expect(read.map((row) => row.contributor_name)).toEqual(['Named', ''])
+        const select = 'SELECT entry_id FROM public.hall_merit_private'
+        expect(await outcome(member, select, [])).toBe(0)
+        expect(await outcome(admin, select, [])).toBe(1)
 
-      // An anonymous entry cannot carry a name, whoever writes it.
-      expect(
-        await outcome(
-          admin,
-          `UPDATE public.hall_merit_entries SET contributor_name = 'Leaked'
+        // No write is the member's: an insert is refused, the others find no row.
+        expect(await add(member, 13, false)).not.toBe(1)
+        expect(await hide(member, 11)).not.toBe(1)
+        expect(
+          await outcome(
+            member,
+            `UPDATE public.hall_merit_entries SET amount = 1 RETURNING id`,
+            []
+          )
+        ).toBe(0)
+        expect(
+          await outcome(
+            member,
+            'DELETE FROM public.hall_merit_entries RETURNING id',
+            []
+          )
+        ).toBe(0)
+        expect(
+          await outcome(
+            member,
+            'DELETE FROM public.hall_merit_private RETURNING entry_id',
+            []
+          )
+        ).toBe(0)
+        const stored = await db.query<{ amount: string | number }>(
+          'SELECT amount FROM public.hall_merit_entries ORDER BY id'
+        )
+        expect(stored.rows.map((row) => Number(row.amount))).toEqual([
+          500000, 500000
+        ])
+
+        // An anonymous entry cannot carry a name, whoever writes it.
+        expect(
+          await outcome(
+            admin,
+            `UPDATE public.hall_merit_entries SET contributor_name = 'Leaked'
            WHERE id = $1 RETURNING id`,
-          [id(12)]
-        )
-      ).not.toBe(1)
+            [id(12)]
+          )
+        ).not.toBe(1)
 
-      expect(
-        await outcome(
-          admin,
-          `UPDATE public.hall_merit_entries SET amount = 2 WHERE id = $1 RETURNING id`,
-          [id(11)]
-        )
-      ).toBe(1)
-      // Deleting the entry takes the name kept apart with it; the hall takes its book.
-      expect(
-        await outcome(
-          admin,
-          'DELETE FROM public.hall_merit_entries WHERE id = $1 RETURNING id',
-          [id(12)]
-        )
-      ).toBe(1)
-      expect(await outcome(admin, select, [])).toBe(0)
-      await queryAs(db, admin, 'DELETE FROM public.ancestral_halls', [])
-      expect(
-        (await db.query('SELECT id FROM public.hall_merit_entries')).rows
-      ).toEqual([])
-    } finally {
-      await db.close()
-    }
-  })
+        expect(
+          await outcome(
+            admin,
+            `UPDATE public.hall_merit_entries SET amount = 2 WHERE id = $1 RETURNING id`,
+            [id(11)]
+          )
+        ).toBe(1)
+        // Deleting the entry takes the name kept apart with it; the hall takes its book.
+        expect(
+          await outcome(
+            admin,
+            'DELETE FROM public.hall_merit_entries WHERE id = $1 RETURNING id',
+            [id(12)]
+          )
+        ).toBe(1)
+        expect(await outcome(admin, select, [])).toBe(0)
+        await queryAs(db, admin, 'DELETE FROM public.ancestral_halls', [])
+        expect(
+          (await db.query('SELECT id FROM public.hall_merit_entries')).rows
+        ).toEqual([])
+      } finally {
+        await db.close()
+      }
+    },
+    POSTGRES_TIMEOUT_MS
+  )
 })

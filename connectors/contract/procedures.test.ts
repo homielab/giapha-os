@@ -17,7 +17,12 @@ import type { SqlDriver } from '../local/driver'
 import { createLocalGateway } from '../local/gateway'
 import { migrate } from '../local/migrate'
 import { createLocalProcedures } from '../local/procedures'
-import { createAccount, openPostgres, queryAs } from '../testing/postgres'
+import {
+  createAccount,
+  openPostgres,
+  POSTGRES_TIMEOUT_MS,
+  queryAs
+} from '../testing/postgres'
 import type {
   Gateway,
   Procedures,
@@ -364,7 +369,7 @@ beforeAll(async () => {
   pg = await openPostgres()
   admin = await createAccount(pg, 'admin')
   member = await createAccount(pg, 'member')
-})
+}, POSTGRES_TIMEOUT_MS)
 
 afterAll(async () => {
   await pg.close()
@@ -378,7 +383,7 @@ beforeEach(async () => {
   await pg.exec(
     `TRUNCATE public.persons, public.custom_events, public.gallery_items, public.ancestral_halls CASCADE`
   )
-})
+}, POSTGRES_TIMEOUT_MS)
 
 afterAll(() => driver?.close())
 

@@ -5,7 +5,11 @@ import { SCHEMA, type ColumnType, type Table } from '@/core'
 
 import { bunSqliteDriver } from '../local/bunSqliteDriver'
 import { migrate } from '../local/migrate'
-import { openPostgres, type PostgresSources } from '../testing/postgres'
+import {
+  openPostgres,
+  POSTGRES_TIMEOUT_MS,
+  type PostgresSources
+} from '../testing/postgres'
 import {
   describeSchema,
   schemaDifferences,
@@ -162,7 +166,7 @@ describe('schema parity', () => {
     } finally {
       await db.close()
     }
-  })
+  }, POSTGRES_TIMEOUT_MS)
 
   const schema: Record<string, Table> = SCHEMA
 
@@ -278,25 +282,31 @@ describe('a new install and an upgraded one have the same Postgres tables', () =
 
   beforeAll(async () => {
     ;[install, upgrade] = await Promise.all([newInstall(), upgraded()])
-  })
+  }, POSTGRES_TIMEOUT_MS)
 
   test('docs/schema.sql and docs/migrations agree', () => {
     expect(differences(install, upgrade)).toEqual([])
   })
 
-  test('the old install really lacks what the migrations bring', async () => {
-    const old = await shapeOf({ oldInstall: true, migrations: false })
-    expect(differences(install, old)).not.toEqual([])
-  })
+  test(
+    'the old install really lacks what the migrations bring',
+    async () => {
+      const old = await shapeOf({ oldInstall: true, migrations: false })
+      expect(differences(install, old)).not.toEqual([])
+    },
+    POSTGRES_TIMEOUT_MS
+  )
 
   test('references to accounts outside the public schema are compared', () => {
     expect(install.profiles.columns.id.references).toBe('auth.users cascade')
   })
 
   // Both cases edit the sources, never the database built from them.
-  test('a change made only in docs/schema.sql is named', async () => {
-    const edited = await newInstall(
-      `ALTER TABLE public.persons ADD COLUMN nickname text;
+  test(
+    'a change made only in docs/schema.sql is named',
+    async () => {
+      const edited = await newInstall(
+        `ALTER TABLE public.persons ADD COLUMN nickname text;
        CREATE TABLE public.heirlooms (
          id uuid PRIMARY KEY,
          owner uuid REFERENCES public.persons(id) ON DELETE SET NULL
@@ -307,31 +317,37 @@ describe('a new install and an upgraded one have the same Postgres tables', () =
          DROP CONSTRAINT gallery_items_hall_id_fkey,
          ADD FOREIGN KEY (hall_id) REFERENCES public.ancestral_halls(id) ON DELETE CASCADE;
        ALTER TABLE public.custom_events ALTER COLUMN name DROP NOT NULL;`
-    )
-    expect(differences(edited, upgrade)).toEqual([
-      `column custom_events.name: nullable is true in ${INSTALL} and false in ${UPGRADE}`,
-      `column gallery_items.hall_id: references is "ancestral_halls cascade" in ${INSTALL} and "ancestral_halls set null" in ${UPGRADE}`,
-      `column persons.nickname is in ${INSTALL} but not in ${UPGRADE}`,
-      `table gallery_item_persons: primary key is ["person_id"] in ${INSTALL} and ["gallery_item_id","person_id"] in ${UPGRADE}`,
-      `table heirlooms is in ${INSTALL} but not in ${UPGRADE}`
-    ])
-  })
+      )
+      expect(differences(edited, upgrade)).toEqual([
+        `column custom_events.name: nullable is true in ${INSTALL} and false in ${UPGRADE}`,
+        `column gallery_items.hall_id: references is "ancestral_halls cascade" in ${INSTALL} and "ancestral_halls set null" in ${UPGRADE}`,
+        `column persons.nickname is in ${INSTALL} but not in ${UPGRADE}`,
+        `table gallery_item_persons: primary key is ["person_id"] in ${INSTALL} and ["gallery_item_id","person_id"] in ${UPGRADE}`,
+        `table heirlooms is in ${INSTALL} but not in ${UPGRADE}`
+      ])
+    },
+    POSTGRES_TIMEOUT_MS
+  )
 
-  test('a change made only in docs/migrations is named', async () => {
-    const migrated = await upgraded(
-      `ALTER TABLE public.persons ADD COLUMN nickname text;
+  test(
+    'a change made only in docs/migrations is named',
+    async () => {
+      const migrated = await upgraded(
+        `ALTER TABLE public.persons ADD COLUMN nickname text;
        CREATE TABLE public.heirlooms (
          id uuid PRIMARY KEY,
          owner uuid REFERENCES public.persons(id) ON DELETE SET NULL
        );
        ALTER TABLE public.gallery_items DROP CONSTRAINT gallery_items_hall_id_fkey;
        ALTER TABLE public.profiles DROP CONSTRAINT profiles_id_fkey;`
-    )
-    expect(differences(install, migrated)).toEqual([
-      `column gallery_items.hall_id: references is "ancestral_halls set null" in ${INSTALL} and null in ${UPGRADE}`,
-      `column persons.nickname is in ${UPGRADE} but not in ${INSTALL}`,
-      `column profiles.id: references is "auth.users cascade" in ${INSTALL} and null in ${UPGRADE}`,
-      `table heirlooms is in ${UPGRADE} but not in ${INSTALL}`
-    ])
-  })
+      )
+      expect(differences(install, migrated)).toEqual([
+        `column gallery_items.hall_id: references is "ancestral_halls set null" in ${INSTALL} and null in ${UPGRADE}`,
+        `column persons.nickname is in ${UPGRADE} but not in ${INSTALL}`,
+        `column profiles.id: references is "auth.users cascade" in ${INSTALL} and null in ${UPGRADE}`,
+        `table heirlooms is in ${UPGRADE} but not in ${INSTALL}`
+      ])
+    },
+    POSTGRES_TIMEOUT_MS
+  )
 })
