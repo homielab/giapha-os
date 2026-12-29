@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+
 import KinshipFinder from '@/components/kinship/KinshipFinder'
 import KinshipGuideSections from '@/components/kinship/KinshipGuideSections'
 import KinshipTermsEditor from '@/components/kinship/KinshipTermsEditor'
@@ -46,13 +48,13 @@ export default function KinshipView() {
             (settings.status === 'ok' ? (
               <KinshipTermsEditor terms={settings.kinshipTerms} />
             ) : (
-              <p className='vui-alert text-sm' data-tone='accent'>
+              <Alert tone='accent' className='text-sm'>
                 {t(
                   settings.status === 'missing'
                     ? 'familySettingsUpgrade'
                     : 'familySettingsLoadFailed'
                 )}
-              </p>
+              </Alert>
             ))}
         </div>
       </details>

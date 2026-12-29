@@ -1,6 +1,9 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import { PlusIcon, Trash2Icon } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
 import { useState } from 'react'
 
 import {
@@ -102,10 +105,10 @@ export default function KinshipTermsEditor({
         </datalist>
         {rows.map((row) => (
           <div key={row.key} className='flex items-center gap-2'>
-            <input
-              className='vui-input min-w-0 flex-1'
+            <Input
+              fieldClassName='min-w-0 flex-1 [&>label]:sr-only'
               list='kinship-default-terms'
-              aria-label={t('kinshipTermsDefault')}
+              label={t('kinshipTermsDefault')}
               placeholder={t('kinshipTermsDefault')}
               maxLength={MAX_TERM_LENGTH}
               value={row.from}
@@ -115,56 +118,45 @@ export default function KinshipTermsEditor({
             <span aria-hidden='true' className='text-ink-muted'>
               →
             </span>
-            <input
-              className='vui-input min-w-0 flex-1'
-              aria-label={t('kinshipTermsCustom')}
+            <Input
+              fieldClassName='min-w-0 flex-1 [&>label]:sr-only'
+              label={t('kinshipTermsCustom')}
               placeholder={t('kinshipTermsCustom')}
               maxLength={MAX_TERM_LENGTH}
               value={row.to}
               disabled={isSaving}
               onChange={(e) => edit(row.key, { to: e.target.value })}
             />
-            <button
-              type='button'
-              className='vui-btn shrink-0'
-              data-variant='quiet'
-              data-icon
+            <Button
+              variant='quiet'
+              icon={<Trash2Icon className='block size-4' />}
+              className='shrink-0'
               aria-label={`${t('remove')} ${row.from}`.trim()}
               title={t('remove')}
               disabled={isSaving}
-              onClick={() => change(rows.filter((r) => r.key !== row.key))}>
-              <Trash2Icon className='size-4' aria-hidden='true' />
-            </button>
+              onClick={() => change(rows.filter((r) => r.key !== row.key))}
+            />
           </div>
         ))}
         {status && (
-          <p
-            role={status.tone === 'danger' ? 'alert' : 'status'}
-            className='vui-alert text-sm'
-            data-tone={status.tone}>
+          <Alert tone={status.tone} live className='text-sm'>
             {status.text}
-          </p>
+          </Alert>
         )}
         <div className='flex flex-wrap justify-between gap-2'>
-          <button
-            type='button'
-            className='vui-btn'
-            data-variant='secondary'
+          <Button
+            variant='secondary'
+            icon={<PlusIcon className='block size-4' />}
             disabled={isSaving || rows.length >= MAX_CUSTOM_TERMS}
             onClick={() => {
               change([...rows, { key: nextKey, from: '', to: '' }])
               setNextKey(nextKey + 1)
             }}>
-            <PlusIcon className='size-4' aria-hidden='true' />
             {t('kinshipTermsAdd')}
-          </button>
-          <button
-            type='submit'
-            className='vui-btn'
-            data-variant='primary'
-            disabled={isSaving}>
+          </Button>
+          <Button type='submit' loading={isSaving}>
             {isSaving ? t('saving') : t('save')}
-          </button>
+          </Button>
         </div>
       </form>
     </details>

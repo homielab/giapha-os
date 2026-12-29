@@ -1,5 +1,7 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { ArrowLeftRightIcon } from '@homielab/vui-react/icons'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
@@ -135,7 +137,7 @@ export default function KinshipFinder({
   }
 
   return (
-    <div className='vui-card space-y-4 p-4 sm:p-6'>
+    <Card role='none' className='*:block *:space-y-4 *:p-4 sm:*:p-6'>
       <div className='flex flex-col items-center gap-2 sm:flex-row sm:items-end sm:gap-4'>
         <KinshipPersonSelector
           label={t('memberA')}
@@ -144,19 +146,16 @@ export default function KinshipFinder({
           persons={persons}
           disabledId={personB?.id}
         />
-        <button
-          type='button'
+        <Button
+          variant='secondary'
+          icon={
+            <ArrowLeftRightIcon className='block size-4 rotate-90 sm:rotate-0' />
+          }
           onClick={swap}
           aria-label={t('swapMembers')}
           title={t('swapMembers')}
-          className='vui-btn shrink-0'
-          data-variant='secondary'
-          data-icon>
-          <ArrowLeftRightIcon
-            className='size-4 rotate-90 sm:rotate-0'
-            aria-hidden='true'
-          />
-        </button>
+          className='shrink-0'
+        />
         <KinshipPersonSelector
           label={t('memberB')}
           selected={personB}
@@ -174,6 +173,6 @@ export default function KinshipFinder({
           result={result}
         />
       </div>
-    </div>
+    </Card>
   )
 }

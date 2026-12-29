@@ -1,11 +1,14 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Card } from '@homielab/vui-react/card'
 import {
   ArrowLeftRightIcon,
   BookOpenIcon,
   InfoIcon
 } from '@homielab/vui-react/icons'
 import { Table } from '@homielab/vui-react/table'
+import { Toggle } from '@homielab/vui-react/toggle-group'
 import { AnimatePresence, m } from 'framer-motion'
 import { useState } from 'react'
 
@@ -50,48 +53,42 @@ export default function KinshipGuideSections() {
   return (
     <div className='space-y-4'>
       <div className='flex flex-wrap items-center gap-2'>
-        <button
-          type='button'
-          onClick={() => {
+        <Toggle
+          pressed={showGuide}
+          onPressedChange={() => {
             setShowGuide((v) => !v)
             if (!showGuide) {
               setShowReference(false)
               setShowRegional(false)
             }
-          }}
-          aria-pressed={showGuide}
-          className='vui-toggle'>
+          }}>
           <InfoIcon className='size-4' aria-hidden='true' />
           {t('usageGuide')}
-        </button>
-        <button
-          type='button'
-          onClick={() => {
+        </Toggle>
+        <Toggle
+          pressed={showReference}
+          onPressedChange={() => {
             setShowReference((v) => !v)
             if (!showReference) {
               setShowGuide(false)
               setShowRegional(false)
             }
-          }}
-          aria-pressed={showReference}
-          className='vui-toggle'>
+          }}>
           <BookOpenIcon className='size-4' aria-hidden='true' />
           {t('kinshipReference')}
-        </button>
-        <button
-          type='button'
-          onClick={() => {
+        </Toggle>
+        <Toggle
+          pressed={showRegional}
+          onPressedChange={() => {
             setShowRegional((v) => !v)
             if (!showRegional) {
               setShowGuide(false)
               setShowReference(false)
             }
-          }}
-          aria-pressed={showRegional}
-          className='vui-toggle'>
+          }}>
           <ArrowLeftRightIcon className='size-4' aria-hidden='true' />
           {t('regionalTerms')}
-        </button>
+        </Toggle>
       </div>
 
       <AnimatePresence mode='wait'>
@@ -105,9 +102,10 @@ export default function KinshipGuideSections() {
             className='overflow-hidden'>
             <div className='space-y-5 pb-2'>
               {/* How it works */}
-              <div className='vui-alert' data-tone='info'>
-                <p className='vui-alert-title text-sm'>{t('howItWorks')}</p>
-                <ol className='vui-alert-text space-y-2 text-sm'>
+              <Alert
+                tone='info'
+                title={<span className='text-sm'>{t('howItWorks')}</span>}>
+                <ol className='space-y-2 text-sm'>
                   <li className='flex gap-2'>
                     <span className='shrink-0 font-medium'>1.</span>
                     {t('guideStep1')}
@@ -129,14 +127,15 @@ export default function KinshipGuideSections() {
                     {t('guideStep5')}
                   </li>
                 </ol>
-              </div>
+              </Alert>
 
               {/* Data requirements */}
-              <div className='vui-alert' data-tone='accent'>
-                <p className='vui-alert-title text-sm'>
-                  {t('dataRequirements')}
-                </p>
-                <ul className='vui-alert-text space-y-1.5 text-sm'>
+              <Alert
+                tone='accent'
+                title={
+                  <span className='text-sm'>{t('dataRequirements')}</span>
+                }>
+                <ul className='space-y-1.5 text-sm'>
                   <li className='flex gap-2'>
                     <span
                       className='shrink-0 text-ink-muted'
@@ -162,7 +161,7 @@ export default function KinshipGuideSections() {
                     {t('dataRequirement3')}
                   </li>
                 </ul>
-              </div>
+              </Alert>
             </div>
           </m.div>
         )}
@@ -177,7 +176,7 @@ export default function KinshipGuideSections() {
             className='overflow-hidden'>
             <div className='space-y-5 pb-2'>
               {/* Reference table */}
-              <div className='vui-card overflow-hidden'>
+              <Card role='none' className='overflow-hidden *:block *:p-0'>
                 <div className='border-b border-line bg-fill px-5 py-3'>
                   <p className='text-sm font-medium text-ink-muted'>
                     {t('referenceTableTitle')}
@@ -200,7 +199,7 @@ export default function KinshipGuideSections() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </Card>
             </div>
           </m.div>
         )}
@@ -241,17 +240,18 @@ export default function KinshipGuideSections() {
               </Table>
 
               {/* Fun facts */}
-              <div className='vui-alert' data-tone='info'>
-                <p className='vui-alert-title text-sm'>
-                  {t('regionalFactsTitle')}
-                </p>
-                <div className='vui-alert-text mt-2 border-t border-line pt-3 text-sm'>
+              <Alert
+                tone='info'
+                title={
+                  <span className='text-sm'>{t('regionalFactsTitle')}</span>
+                }>
+                <div className='mt-2 border-t border-line pt-3 text-sm'>
                   <p className='font-medium'>{t('regionalFactsHeading')}</p>
                   <p className='mt-2 leading-relaxed'>
                     {t('regionalFactsDescription')}
                   </p>
                 </div>
-              </div>
+              </Alert>
             </div>
           </m.div>
         )}

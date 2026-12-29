@@ -1,6 +1,8 @@
 'use client'
 
 import { SearchIcon } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
+import { Tag } from '@homielab/vui-react/tag'
 import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
@@ -121,7 +123,7 @@ export default function KinshipPersonSelector({
                   className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted'
                   aria-hidden='true'
                 />
-                <input
+                <Input
                   ref={inputRef}
                   type='text'
                   role='combobox'
@@ -131,10 +133,11 @@ export default function KinshipPersonSelector({
                   aria-activedescendant={
                     filtered.length > 0 ? optionId(active) : undefined
                   }
-                  aria-label={t('searchName')}
+                  label={t('searchName')}
                   onKeyDown={onInputKeyDown}
                   placeholder={t('searchName')}
-                  className='vui-input w-full pl-9 text-sm'
+                  className='pl-9 text-sm'
+                  fieldClassName='[&>label]:sr-only'
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value)
@@ -173,9 +176,9 @@ export default function KinshipPersonSelector({
                     </span>
                   )}
                   {p.generation != null && (
-                    <span className='vui-tag shrink-0'>
+                    <Tag className='shrink-0'>
                       {t('generationLabel', { generation: p.generation })}
-                    </span>
+                    </Tag>
                   )}
                 </li>
               ))}

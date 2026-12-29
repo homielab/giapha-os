@@ -1,5 +1,6 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
 import { GitMergeIcon } from '@homielab/vui-react/icons'
 import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
@@ -133,8 +134,8 @@ export default function KinshipResult({
             {/* Who is older is unknown: say whose data would settle it */}
             {result.description.uncertain &&
               result.description.uncertainPeople && (
-                <p className='vui-alert text-sm' data-tone='accent'>
-                  <span className='vui-alert-text text-sm'>
+                <Alert tone='accent' className='text-sm'>
+                  <p className='text-sm'>
                     {t('kinshipUncertainHint')}{' '}
                     {result.description.uncertainPeople.map((person, i) => (
                       <span key={person.id}>
@@ -147,14 +148,14 @@ export default function KinshipResult({
                       </span>
                     ))}
                     .
-                  </span>
-                </p>
+                  </p>
+                </Alert>
               )}
 
             {/* Spouse of an ancestor, not linked as parent: where to fix it */}
             {result.description.kind === 'spouseOfAncestor' && (
-              <p className='vui-alert text-sm' data-tone='accent'>
-                <span className='vui-alert-text text-sm'>
+              <Alert tone='accent' className='text-sm'>
+                <p className='text-sm'>
                   {t('kinshipSpouseOfAncestorHint')}{' '}
                   <Link
                     href={memberHref(result.description.child.id)}
@@ -162,8 +163,8 @@ export default function KinshipResult({
                     {result.description.child.name}
                   </Link>
                   .
-                </span>
-              </p>
+                </p>
+              </Alert>
             )}
 
             {/* Gender 'other': why the term lists both forms */}
