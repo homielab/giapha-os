@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import {
   ArrowRightIcon,
   NetworkIcon,
@@ -7,7 +8,7 @@ import {
   UsersIcon
 } from '@homielab/vui-react/icons'
 import { Lotus } from '@homielab/vui-react/lotus'
-import { buttonProps } from '@homielab/vui-react/vui'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -26,6 +27,9 @@ const TREE = { width: 1312, height: 800 }
 const TREE_SIZES = '(min-width: 1024px) 640px, 100vw'
 
 const order = (n: number) => ({ '--enter-order': n }) as React.CSSProperties
+
+const ctaLink = buttonProps({ size: 'lg' })
+const installLink = buttonProps({ variant: 'secondary', size: 'lg' })
 
 interface LandingHeroProps {
   siteName: string
@@ -75,8 +79,8 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
             style={order(2)}>
             <Link
               href='/login'
-              {...buttonProps({ size: 'lg' })}
-              className='vui-btn whitespace-nowrap'>
+              {...ctaLink}
+              className={cx(ctaLink.className, 'whitespace-nowrap')}>
               {t('landingCta')}
               <ArrowRightIcon className='size-5' aria-hidden='true' />
             </Link>
@@ -84,8 +88,8 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
               href={INSTALL_GUIDE[locale]}
               target='_blank'
               rel='noreferrer'
-              {...buttonProps({ variant: 'secondary', size: 'lg' })}
-              className='vui-btn whitespace-nowrap'>
+              {...installLink}
+              className={cx(installLink.className, 'whitespace-nowrap')}>
               {t('landingInstall')}
             </a>
           </div>
@@ -98,7 +102,7 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
             animate
             className='pointer-events-none absolute top-1/2 right-0 -z-10 w-[70%] max-w-none translate-x-[45%] -translate-y-1/2 lg:w-[78%]'
           />
-          <div className='vui-card overflow-hidden'>
+          <Card role='none' className='overflow-hidden *:block *:p-0'>
             <Image
               src='/landing/tree-light.webp'
               alt={t('landingTreeAlt')}
@@ -114,20 +118,20 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
               sizes={TREE_SIZES}
               className='hidden h-auto w-full dark:block'
             />
-          </div>
+          </Card>
         </div>
       </section>
 
       <ul className='grid grid-cols-1 gap-4 md:grid-cols-3'>
         {features.map(({ icon: Icon, title, text }) => (
-          <li
-            key={title}
-            className='vui-card flex flex-col items-start gap-3 p-6'>
-            <Icon className='size-6 text-ink-muted' aria-hidden='true' />
-            <h2 className='font-display text-heading font-semibold text-ink'>
-              {title}
-            </h2>
-            <p className='text-sm leading-relaxed text-ink-muted'>{text}</p>
+          <li key={title}>
+            <Card role='none' className='h-full *:items-start *:gap-3 *:p-6'>
+              <Icon className='size-6 text-ink-muted' aria-hidden='true' />
+              <h2 className='font-display text-heading font-semibold text-ink'>
+                {title}
+              </h2>
+              <p className='text-sm leading-relaxed text-ink-muted'>{text}</p>
+            </Card>
           </li>
         ))}
       </ul>
@@ -137,13 +141,13 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
           {t('twoWaysTitle')}
         </h2>
         <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-          <div className='vui-card space-y-2 p-6'>
+          <Card role='none' className='*:p-6'>
             <h3 className='font-medium text-ink'>{t('compareWeb')}</h3>
             <p className='text-sm leading-relaxed text-ink-muted'>
               {t('landingWebText')}
             </p>
-          </div>
-          <div className='vui-card space-y-2 p-6'>
+          </Card>
+          <Card role='none' className='*:p-6'>
             <h3 className='font-medium text-ink'>{t('compareApp')}</h3>
             <p className='text-sm leading-relaxed text-ink-muted'>
               {t('landingAppText', { devices: t('appDevices') })}
@@ -171,7 +175,7 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
                 ))}
               </ul>
             )}
-          </div>
+          </Card>
         </div>
         <Link
           href='/about'

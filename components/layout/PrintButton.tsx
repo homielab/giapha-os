@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { PrinterIcon } from '@homielab/vui-react/icons'
 
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -16,13 +17,12 @@ export default function PrintButton({ title, label }: PrintButtonProps) {
   const { t } = useI18n()
 
   return (
-    <button
-      type='button'
+    <Button
+      variant='secondary'
       onClick={() => printWithTitle(title)}
-      className='vui-btn flex-1 sm:flex-none print:hidden'
-      data-variant='secondary'>
+      className='flex-1 sm:flex-none print:hidden'>
       <PrinterIcon className='size-4' aria-hidden='true' />
       {label ?? t('printProfile')}
-    </button>
+    </Button>
   )
 }

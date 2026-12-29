@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { HourglassIcon } from '@homielab/vui-react/icons'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -73,7 +74,7 @@ export default function LifespanCard({
     (person) => person !== null
   )
   return (
-    <div className='vui-card p-5 sm:p-8'>
+    <Card role='none' className='*:block *:p-5 sm:*:p-8'>
       <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
         <HourglassIcon className='size-4 text-ink-muted' aria-hidden='true' />
         {t('lifespanTitle')}
@@ -129,6 +130,6 @@ export default function LifespanCard({
       <p className='mt-4 text-sm text-ink-muted italic'>
         {t('lifespanCountedHint', { count: lifespan.counted })}
       </p>
-    </div>
+    </Card>
   )
 }

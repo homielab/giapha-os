@@ -1,12 +1,15 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import {
   ArrowLeftIcon,
   InfoIcon,
   MailIcon,
   ShieldAlertIcon
 } from '@homielab/vui-react/icons'
+import { Link as VuiLink } from '@homielab/vui-react/link'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import { m } from 'framer-motion'
 import Link from 'next/link'
 
@@ -16,6 +19,8 @@ import Footer from '@/components/layout/Footer'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import TwoWays from '@/components/sources/TwoWays'
 import { useI18n } from '@/lib/i18n/useI18n'
+
+const backLink = buttonProps({ variant: 'secondary' })
 
 interface AboutContentProps {
   siteName: string
@@ -42,8 +47,8 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
 
       <Link
         href='/dashboard'
-        className='vui-btn absolute top-6 left-6 z-20'
-        data-variant='secondary'>
+        {...backLink}
+        className={cx(backLink.className, 'absolute top-6 left-6 z-20')}>
         <ArrowLeftIcon className='size-4' aria-hidden='true' />
         {t('back')}
       </Link>
@@ -53,7 +58,7 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
           initial={{ opacity: 0, scale: 0.98, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           className='w-full max-w-3xl'>
-          <div className='vui-card mt-6 mb-8 p-8 sm:p-12'>
+          <Card role='none' className='mt-6 mb-8 *:block *:p-8 sm:*:p-12'>
             <div className='mb-6 flex items-center gap-3'>
               <div className='rounded-md bg-fill p-3 text-ink-muted'>
                 <InfoIcon className='block size-6' aria-hidden='true' />
@@ -94,14 +99,14 @@ export default function AboutContent({ siteName, inApp }: AboutContentProps) {
               <p className='mb-8 text-sm leading-relaxed text-ink-muted'>
                 {t('contactText')}
                 {` `}
-                <a
+                <VuiLink
                   href='mailto:giaphaos@homielab.com'
-                  className='vui-link font-medium'>
+                  className='font-medium'>
                   giaphaos@homielab.com
-                </a>
+                </VuiLink>
               </p>
             </div>
-          </div>
+          </Card>
           {!inApp && <AboutFeatures />}
           {!inApp && <TwoWays />}
         </m.div>

@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import {
   NetworkIcon,
   ShieldCheckIcon,
@@ -31,14 +32,14 @@ export default function AboutFeatures() {
   return (
     <ul className='mb-8 grid grid-cols-1 gap-4 md:grid-cols-3'>
       {features.map(({ icon: Icon, title, text }) => (
-        <li
-          key={title}
-          className='vui-card flex flex-col items-start gap-3 p-6'>
-          <Icon className='size-6 text-ink-muted' aria-hidden='true' />
-          <h2 className='font-display text-heading font-semibold text-ink'>
-            {title}
-          </h2>
-          <p className='text-sm leading-relaxed text-ink-muted'>{text}</p>
+        <li key={title}>
+          <Card role='none' className='h-full *:items-start *:gap-3 *:p-6'>
+            <Icon className='size-6 text-ink-muted' aria-hidden='true' />
+            <h2 className='font-display text-heading font-semibold text-ink'>
+              {title}
+            </h2>
+            <p className='text-sm leading-relaxed text-ink-muted'>{text}</p>
+          </Card>
         </li>
       ))}
     </ul>

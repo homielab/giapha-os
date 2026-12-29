@@ -1,5 +1,7 @@
 'use client'
 
+import { Stat, Stats } from '@homielab/vui-react/stat'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 import { percentOf, type FamilyStatsResult } from '@/utils/familyStats'
 
@@ -32,14 +34,15 @@ export default function StatKeyNumbers({
   ]
 
   return (
-    <dl className='vui-stats grid grid-cols-2 sm:grid-cols-4'>
+    <Stats className='grid grid-cols-2 sm:grid-cols-4'>
       {numbers.map(({ label, value, note }) => (
-        <div key={label} className='vui-stat'>
-          <dt className='vui-stat-label'>{label}</dt>
-          <dd className='vui-stat-value'>{value}</dd>
-          {note && <dd className='vui-stat-desc tabular-nums'>{note}</dd>}
-        </div>
+        <Stat
+          key={label}
+          label={label}
+          value={value}
+          description={note && <span className='tabular-nums'>{note}</span>}
+        />
       ))}
-    </dl>
+    </Stats>
   )
 }

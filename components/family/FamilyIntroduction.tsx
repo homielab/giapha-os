@@ -1,7 +1,11 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { EmptyState } from '@homielab/vui-react/empty-state'
 import { PencilIcon } from '@homielab/vui-react/icons'
+import { Textarea } from '@homielab/vui-react/textarea'
 import { useState } from 'react'
 
 import { useConnector } from '@/lib/data/ConnectorProvider'
@@ -57,18 +61,15 @@ export default function FamilyIntroduction({
   if (draft !== null)
     return (
       <form
-        className='vui-card space-y-4 p-4 sm:p-6'
         onSubmit={(e) => {
           e.preventDefault()
           void save()
         }}>
-        <div className='vui-field'>
-          <label htmlFor='family-introduction' className='vui-label'>
-            {t('familyIntroLabel')}
-          </label>
-          <textarea
+        <Card role='none' className='*:gap-4 *:p-4 sm:*:p-6'>
+          <Textarea
             id='family-introduction'
-            className='vui-input'
+            label={t('familyIntroLabel')}
+            hint={t('familyIntroHint')}
             rows={16}
             maxLength={MAX_INTRODUCTION}
             placeholder={t('familyIntroPlaceholder')}
@@ -76,64 +77,55 @@ export default function FamilyIntroduction({
             disabled={isSaving}
             onChange={(e) => setDraft(e.target.value)}
           />
-          <p className='vui-hint'>{t('familyIntroHint')}</p>
-        </div>
-        {error && (
-          <p role='alert' className='vui-alert text-sm' data-tone='danger'>
-            {error}
-          </p>
-        )}
-        <div className='flex justify-end gap-2'>
-          <button
-            type='button'
-            className='vui-btn'
-            data-variant='secondary'
-            disabled={isSaving}
-            onClick={() => {
-              setDraft(null)
-              setError(null)
-            }}>
-            {t('cancel')}
-          </button>
-          <button
-            type='submit'
-            className='vui-btn'
-            data-variant='primary'
-            disabled={isSaving}>
-            {isSaving ? t('saving') : t('save')}
-          </button>
-        </div>
+          {error && (
+            <Alert tone='danger' live className='text-sm'>
+              {error}
+            </Alert>
+          )}
+          <div className='flex justify-end gap-2'>
+            <Button
+              variant='secondary'
+              disabled={isSaving}
+              onClick={() => {
+                setDraft(null)
+                setError(null)
+              }}>
+              {t('cancel')}
+            </Button>
+            <Button type='submit' loading={isSaving}>
+              {isSaving ? t('saving') : t('save')}
+            </Button>
+          </div>
+        </Card>
       </form>
     )
 
   const editButton = isAdmin && status === 'ok' && (
-    <button
-      type='button'
-      className='vui-btn'
-      data-variant='secondary'
-      onClick={() => setDraft(introduction)}>
+    <Button variant='secondary' onClick={() => setDraft(introduction)}>
       <PencilIcon className='size-4' aria-hidden='true' />
       {introduction ? t('edit') : t('familyIntroWrite')}
-    </button>
+    </Button>
   )
 
   return (
     <div className='space-y-4'>
       {status === 'error' && (
-        <p role='alert' className='vui-alert text-sm' data-tone='danger'>
+        <Alert tone='danger' live className='text-sm'>
           {t('familySettingsLoadFailed')}
-        </p>
+        </Alert>
       )}
       {isAdmin && status === 'missing' && (
-        <p className='vui-alert text-sm' data-tone='accent'>
+        <Alert tone='accent' className='text-sm'>
           {t('familySettingsUpgrade')}
-        </p>
+        </Alert>
       )}
       {introduction ? (
         <>
-          <div className='vui-card p-5 text-base leading-relaxed break-words whitespace-pre-line text-ink sm:p-8'>
+          <Card
+            role='none'
+            className='text-base leading-relaxed break-words whitespace-pre-line text-ink *:block *:p-5 sm:*:p-8'>
             {introduction}
-          </div>
+          </Card>
           <p className='text-small text-ink-muted'>{t('footerDisclaimer')}</p>
           {editButton}
         </>

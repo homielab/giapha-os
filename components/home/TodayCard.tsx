@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import {
   ArrowRightIcon,
   CakeIcon,
@@ -7,6 +8,7 @@ import {
   LandmarkIcon,
   StarIcon
 } from '@homielab/vui-react/icons'
+import { Spinner } from '@homielab/vui-react/spinner'
 import Link from 'next/link'
 
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -55,7 +57,9 @@ export default function TodayCard({
   const lunar = getTodayLunar(t)
 
   return (
-    <section className='enter group vui-card relative mb-8 flex flex-col gap-4 p-4 transition-colors duration-300 focus-within:border-line-strong hover:border-line-strong sm:p-5 md:flex-row md:items-center md:gap-6'>
+    <Card
+      role='none'
+      className='enter group relative mb-8 transition-colors duration-300 *:gap-4 *:p-4 focus-within:border-line-strong hover:border-line-strong sm:*:p-5 md:*:flex-row md:*:items-center md:*:gap-6'>
       <div className='flex items-center gap-4 border-line md:w-[38%] md:shrink-0 md:border-r md:pr-6'>
         <CalendarLeaf />
         <div className='min-w-0 text-sm font-medium'>
@@ -75,11 +79,7 @@ export default function TodayCard({
           <p
             role='status'
             className='flex items-center gap-2 text-sm text-ink-muted'>
-            <span
-              className='vui-spinner text-primary'
-              data-size='sm'
-              aria-hidden='true'
-            />
+            <Spinner size='sm' aria-hidden='true' />
             {t('loadingFamilyTree')}
           </p>
         ) : events.length > 0 ? (
@@ -172,7 +172,7 @@ export default function TodayCard({
           </p>
         )}
       </div>
-    </section>
+    </Card>
   )
 }
 

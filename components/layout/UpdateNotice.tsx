@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import { useEffect, useState } from 'react'
 
 import { inShell, installNewVersion, newVersion } from '@/lib/app/shell'
@@ -46,16 +48,16 @@ export default function UpdateNotice() {
 
   return (
     <div className='bg-canvas py-3 print:hidden'>
-      <div
+      <Alert
         role='status'
-        className='vui-alert mx-auto w-[calc(100%-2rem)] max-w-5xl'
-        data-tone={state === 'failed' ? 'danger' : 'info'}>
+        tone={state === 'failed' ? 'danger' : 'info'}
+        className='mx-auto w-[calc(100%-2rem)] max-w-5xl'>
         <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
           <div>
             <p className='font-semibold text-ink'>
               {t('updateTitle', { version })}
             </p>
-            <p className='vui-alert-text text-sm'>
+            <p className='text-sm'>
               {state === 'failed' ? t('updateFailed') : t('updateText')}{' '}
               <a
                 href={releasePage(version)}
@@ -66,27 +68,19 @@ export default function UpdateNotice() {
           </div>
           <div className='flex shrink-0 gap-2'>
             {!installing && (
-              <button
-                type='button'
-                onClick={() => setVersion(null)}
-                className='vui-btn'
-                data-variant='ghost'
-                data-size='sm'>
+              <Button
+                variant='quiet'
+                size='sm'
+                onClick={() => setVersion(null)}>
                 {t('updateLater')}
-              </button>
+              </Button>
             )}
-            <button
-              type='button'
-              onClick={install}
-              disabled={installing}
-              className='vui-btn'
-              data-variant='primary'
-              data-size='sm'>
+            <Button size='sm' onClick={install} loading={installing}>
               {installing ? t('updateInstalling') : t('updateInstall')}
-            </button>
+            </Button>
           </div>
         </div>
-      </div>
+      </Alert>
     </div>
   )
 }

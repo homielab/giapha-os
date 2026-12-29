@@ -1,3 +1,4 @@
+import { Card } from '@homielab/vui-react/card'
 import { LockIcon } from '@homielab/vui-react/icons'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import Link from 'next/link'
@@ -60,7 +61,9 @@ export default async function DashboardLayout({
           </div>
         </header>
         <main className='flex flex-1 flex-col items-center justify-center p-4'>
-          <div className='vui-card w-full max-w-md p-8 text-center'>
+          <Card
+            role='none'
+            className='w-full max-w-md text-center *:block *:p-8'>
             <div className='mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent'>
               <LockIcon className='size-8' aria-hidden='true' />
             </div>
@@ -71,7 +74,7 @@ export default async function DashboardLayout({
             <p className='mt-4 text-sm text-ink-muted italic'>
               {t('pendingNote')}
             </p>
-          </div>
+          </Card>
         </main>
         <Footer className='mt-auto border-t border-line bg-raised' />
       </div>

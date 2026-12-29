@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { CrownIcon, MoonIcon, StarIcon } from '@homielab/vui-react/icons'
 import { m } from 'framer-motion'
 
@@ -65,26 +66,27 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
         <m.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.5 }}
-          className='vui-card p-8'>
-          <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-            <CrownIcon className='size-4 text-ink-muted' aria-hidden='true' />
-            {t('generationDistribution')}
-          </h2>
-          <div className='space-y-3'>
-            {stats.generationBreakdown.map(({ gen, count }, i) => (
-              <GenerationRow
-                key={gen}
-                gen={gen}
-                count={count}
-                max={stats.total}
-                delay={0.55 + i * 0.07}
-              />
-            ))}
-          </div>
-          <p className='mt-4 text-sm text-ink-muted italic'>
-            {t('generationAssignedHint')}
-          </p>
+          transition={{ duration: 0.4, delay: 0.5 }}>
+          <Card role='none' className='h-full *:block *:p-8'>
+            <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
+              <CrownIcon className='size-4 text-ink-muted' aria-hidden='true' />
+              {t('generationDistribution')}
+            </h2>
+            <div className='space-y-3'>
+              {stats.generationBreakdown.map(({ gen, count }, i) => (
+                <GenerationRow
+                  key={gen}
+                  gen={gen}
+                  count={count}
+                  max={stats.total}
+                  delay={0.55 + i * 0.07}
+                />
+              ))}
+            </div>
+            <p className='mt-4 text-sm text-ink-muted italic'>
+              {t('generationAssignedHint')}
+            </p>
+          </Card>
         </m.div>
       )}
 
@@ -97,43 +99,47 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
           <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.8 }}
-            className='vui-card p-8'>
-            <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-              <StarIcon className='size-4 text-ink-muted' aria-hidden='true' />
-              {t('zodiacSigns')}
-            </h2>
-            <div className='space-y-3'>
-              {stats.zodiacBreakdown.map(({ name, count }, i) => {
-                const pct = stats.total > 0 ? (count / stats.total) * 100 : 0
-                return (
-                  <div key={name} className='flex items-center gap-3'>
-                    <span className='w-24 shrink-0 text-sm font-medium text-ink-muted'>
-                      {t(name)}
-                    </span>
-                    <div className='h-2 flex-1 overflow-hidden rounded-full bg-fill'>
-                      <m.div
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        style={{ width: `${pct}%` }}
-                        transition={{
-                          duration: 0.6,
-                          delay: 0.85 + i * 0.07,
-                          ease: 'easeOut'
-                        }}
-                        className='h-full origin-left rounded-full bg-chart-6'
-                      />
+            transition={{ duration: 0.4, delay: 0.8 }}>
+            <Card role='none' className='h-full *:block *:p-8'>
+              <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
+                <StarIcon
+                  className='size-4 text-ink-muted'
+                  aria-hidden='true'
+                />
+                {t('zodiacSigns')}
+              </h2>
+              <div className='space-y-3'>
+                {stats.zodiacBreakdown.map(({ name, count }, i) => {
+                  const pct = stats.total > 0 ? (count / stats.total) * 100 : 0
+                  return (
+                    <div key={name} className='flex items-center gap-3'>
+                      <span className='w-24 shrink-0 text-sm font-medium text-ink-muted'>
+                        {t(name)}
+                      </span>
+                      <div className='h-2 flex-1 overflow-hidden rounded-full bg-fill'>
+                        <m.div
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          style={{ width: `${pct}%` }}
+                          transition={{
+                            duration: 0.6,
+                            delay: 0.85 + i * 0.07,
+                            ease: 'easeOut'
+                          }}
+                          className='h-full origin-left rounded-full bg-chart-6'
+                        />
+                      </div>
+                      <span className='w-8 shrink-0 text-right text-sm font-medium text-ink'>
+                        {count}
+                      </span>
                     </div>
-                    <span className='w-8 shrink-0 text-right text-sm font-medium text-ink'>
-                      {count}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-            <p className='mt-4 text-sm text-ink-muted italic'>
-              {t('zodiacSolarHint')}
-            </p>
+                  )
+                })}
+              </div>
+              <p className='mt-4 text-sm text-ink-muted italic'>
+                {t('zodiacSolarHint')}
+              </p>
+            </Card>
           </m.div>
         )}
 
@@ -142,43 +148,47 @@ export default function FamilyStats({ stats }: FamilyStatsProps) {
           <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.95 }}
-            className='vui-card p-8'>
-            <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
-              <MoonIcon className='size-4 text-ink-muted' aria-hidden='true' />
-              {t('chineseZodiac')}
-            </h2>
-            <div className='space-y-3'>
-              {stats.chineseZodiacBreakdown.map(({ name, count }, i) => {
-                const pct = stats.total > 0 ? (count / stats.total) * 100 : 0
-                return (
-                  <div key={name} className='flex items-center gap-3'>
-                    <span className='w-24 shrink-0 text-sm font-medium text-ink-muted'>
-                      {t(name)}
-                    </span>
-                    <div className='h-2 flex-1 overflow-hidden rounded-full bg-fill'>
-                      <m.div
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        style={{ width: `${pct}%` }}
-                        transition={{
-                          duration: 0.6,
-                          delay: 1 + i * 0.07,
-                          ease: 'easeOut'
-                        }}
-                        className='h-full origin-left rounded-full bg-chart-4'
-                      />
+            transition={{ duration: 0.4, delay: 0.95 }}>
+            <Card role='none' className='h-full *:block *:p-8'>
+              <h2 className='mb-5 flex items-center gap-2 text-base font-semibold text-ink'>
+                <MoonIcon
+                  className='size-4 text-ink-muted'
+                  aria-hidden='true'
+                />
+                {t('chineseZodiac')}
+              </h2>
+              <div className='space-y-3'>
+                {stats.chineseZodiacBreakdown.map(({ name, count }, i) => {
+                  const pct = stats.total > 0 ? (count / stats.total) * 100 : 0
+                  return (
+                    <div key={name} className='flex items-center gap-3'>
+                      <span className='w-24 shrink-0 text-sm font-medium text-ink-muted'>
+                        {t(name)}
+                      </span>
+                      <div className='h-2 flex-1 overflow-hidden rounded-full bg-fill'>
+                        <m.div
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          style={{ width: `${pct}%` }}
+                          transition={{
+                            duration: 0.6,
+                            delay: 1 + i * 0.07,
+                            ease: 'easeOut'
+                          }}
+                          className='h-full origin-left rounded-full bg-chart-4'
+                        />
+                      </div>
+                      <span className='w-8 shrink-0 text-right text-sm font-medium text-ink'>
+                        {count}
+                      </span>
                     </div>
-                    <span className='w-8 shrink-0 text-right text-sm font-medium text-ink'>
-                      {count}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-            <p className='mt-4 text-sm text-ink-muted italic'>
-              {t('chineseZodiacLunarHint')}
-            </p>
+                  )
+                })}
+              </div>
+              <p className='mt-4 text-sm text-ink-muted italic'>
+                {t('chineseZodiacLunarHint')}
+              </p>
+            </Card>
           </m.div>
         )}
       </div>

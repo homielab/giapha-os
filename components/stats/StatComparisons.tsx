@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import type { CSSProperties } from 'react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -91,7 +92,7 @@ export default function StatComparisons({
   }
 
   return (
-    <div className='vui-card space-y-6 p-5 sm:p-8'>
+    <Card role='none' className='*:gap-6 *:p-5 sm:*:p-8'>
       <h2 className='sr-only'>{t('statsComparisons')}</h2>
       <Comparison title={t('genderRatio')} parts={gender} total={stats.total} />
       <Comparison
@@ -129,6 +130,6 @@ export default function StatComparisons({
           }
         ]}
       />
-    </div>
+    </Card>
   )
 }

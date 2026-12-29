@@ -1,10 +1,12 @@
 import { ArrowRightIcon } from '@homielab/vui-react/icons'
 import { Lotus } from '@homielab/vui-react/lotus'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
-import { buttonProps } from '@homielab/vui-react/vui'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
+
+const actionLink = buttonProps({ size: 'lg' })
 
 export interface FamilyFrontProps {
   siteName: string
@@ -59,8 +61,8 @@ export default function FamilyFront({
         </p>
         <Link
           href={action.href}
-          {...buttonProps({ size: 'lg' })}
-          className='enter vui-btn mt-2'
+          {...actionLink}
+          className={cx('enter mt-2', actionLink.className)}
           style={{ '--enter-order': 2 } as React.CSSProperties}>
           {action.label}
           <ArrowRightIcon className='size-5' aria-hidden='true' />
