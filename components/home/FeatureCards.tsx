@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react'
 import FeatureIcon, {
   type FeatureIconName
 } from '@/components/home/FeatureIcon'
+import { TREE_VIEW_HREF } from '@/utils/viewMode'
 
 export interface Feature {
   title: string
@@ -26,7 +27,7 @@ export function TreeCard({
 }) {
   return (
     <Link
-      href='/dashboard/members'
+      href={TREE_VIEW_HREF}
       style={{ '--enter-order': 1 } as CSSProperties}
       className={`${CARD} col-span-full flex items-center gap-4 border-line-strong p-5 sm:gap-5 sm:p-6`}>
       <FeatureIcon

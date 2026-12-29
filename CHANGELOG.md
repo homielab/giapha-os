@@ -32,7 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Home page: each feature has its own larger two-colour picture (a tree of people, a hand scroll, the ancestral hall's roof, a thread-bound book…), so the cards are easy to tell apart at a glance.
 - The family book prints as a real book on A4: the cover alone on the first page, each part and generation on a new page, a wider inner margin for binding, and in Chrome and Edge the title at the top and the page number at the foot of every page. It ends with an index of names from A to Z with each person's number in the book.
 - The family book now looks and reads like a book: a title page, the family introduction as the preface, contents, a chapter for each generation, and every person told in sentences instead of labels and icons.
-- The home page puts the family tree first as one large card; the other features sit in a tidy grid below, two a row on phones, with plainer descriptions.
+- The home page puts the family tree first as one large card that opens the tree itself; the other features sit in a tidy grid below, two a row on phones, with plainer descriptions.
 - Forms of address: choose "I am" and "The other person" and the answer reads as one sentence right below; the device remembers who you are, and the guide and tables sit under "Learn more".
 - Events are listed month by month, death anniversaries and family events stand out from birthdays, and "Add to calendar" is one button that opens the reminder choice.
 - The member form is much shorter: name, gender and birth date come first, rarely used fields open when you need them, and Save stays at the bottom of the screen.

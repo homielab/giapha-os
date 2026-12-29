@@ -9,6 +9,9 @@ export function parseViewMode(value: string | null | undefined): ViewMode {
   return VIEW_MODES.find((mode) => mode === value) ?? DEFAULT_VIEW_MODE
 }
 
+/** Members page link that opens on the family tree instead of the list. */
+export const TREE_VIEW_HREF = '/dashboard/members?view=tree'
+
 /** Members page link that opens the family tree rooted at this person. */
 export function treeViewHref(personId: string): string {
   const params = new URLSearchParams({ view: 'tree', rootId: personId })

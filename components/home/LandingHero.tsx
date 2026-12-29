@@ -141,7 +141,7 @@ export default function LandingHero({ siteName }: LandingHeroProps) {
           <div className='vui-card space-y-2 p-6'>
             <h3 className='font-medium text-ink'>{t('compareApp')}</h3>
             <p className='text-sm leading-relaxed text-ink-muted'>
-              {t('landingAppText')}
+              {t('landingAppText', { devices: t('appDevices') })}
             </p>
             {downloads.length > 0 && (
               <ul className='space-y-1 pt-1 text-sm'>

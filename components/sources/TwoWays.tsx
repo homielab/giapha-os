@@ -17,7 +17,7 @@ export default function TwoWays() {
           {t('twoWaysTitle')}
         </h2>
         <p className='text-sm leading-relaxed text-ink-muted'>
-          {t('twoWaysText')}
+          {t('twoWaysText', { devices: t('appDevices') })}
         </p>
       </section>
       <AppDownloads />

@@ -73,8 +73,10 @@ export const appMessages = {
     aboutLocalData:
       'Gia phả tạo trên máy này (thành viên, ảnh và mọi dữ liệu khác) nằm trong một thư mục trên chính máy của bạn. Tác giả dự án không nhận và không xem được dữ liệu đó.',
     twoWaysTitle: 'Hai cách dùng: app và web',
+    // Where the app runs today: the one place to change when the phone app ships.
+    appDevices: 'Windows và Mac, bản cho điện thoại sắp ra mắt',
     twoWaysText:
-      'Bản web là gia phả dùng chung của cả dòng họ: dữ liệu nằm trên máy chủ do dòng họ tự cài đặt, mỗi người một tài khoản. App (cho máy tính và điện thoại) giữ gia phả ngay trên máy của bạn, không cần tài khoản hay Internet.',
+      'Bản web là gia phả dùng chung của cả dòng họ: dữ liệu nằm trên máy chủ do dòng họ tự cài đặt, mỗi người một tài khoản. App (cho {devices}) giữ gia phả ngay trên máy của bạn, không cần tài khoản hay Internet.',
     compareApp: 'App: gia phả trên máy của bạn',
     compareWeb: 'Web: gia phả của dòng họ',
     appGetTitle: 'Tải app',
@@ -83,7 +85,7 @@ export const appMessages = {
     useAppTitle: 'Dùng app',
     useAppDescriptionShort: 'Tải app và xem địa chỉ gia phả này',
     useAppText:
-      'Ngoài bản web này còn có app cho máy tính và điện thoại. App giữ được một gia phả riêng ngay trên máy của bạn, và kết nối được tới gia phả này của dòng họ: bạn đăng nhập bằng chính tài khoản đang dùng ở đây.',
+      'Ngoài bản web này còn có app cho {devices}. App giữ được một gia phả riêng ngay trên máy của bạn, và kết nối được tới gia phả này của dòng họ: bạn đăng nhập bằng chính tài khoản đang dùng ở đây.',
     appAddressTitle: 'Địa chỉ gia phả của dòng họ',
     appAddressText:
       'Khi kết nối tới gia phả của dòng họ, app hỏi địa chỉ này: gõ hoặc dán địa chỉ (app trên điện thoại sẽ quét được mã). Mã chỉ chứa địa chỉ trang web, không chứa tài khoản hay mật khẩu; ai kết nối cũng phải đăng nhập bằng tài khoản của mình.',
@@ -180,8 +182,9 @@ export const appMessages = {
     aboutLocalData:
       'A family tree created on this device (members, photos and everything else) lives in a folder on your own device. The author of the project never receives it and cannot read it.',
     twoWaysTitle: 'Two ways to use it: the app and the web',
+    appDevices: 'Windows and Mac, with phones to come',
     twoWaysText:
-      "The web version is a family's shared tree: the data is on a server the family set up itself, and each person has an account. The app (for desktop and mobile) keeps a family tree on your own device, with no account and no Internet.",
+      "The web version is a family's shared tree: the data is on a server the family set up itself, and each person has an account. The app (for {devices}) keeps a family tree on your own device, with no account and no Internet.",
     compareApp: 'App: a tree on your device',
     compareWeb: "Web: your family's shared tree",
     appGetTitle: 'Get the app',
@@ -190,7 +193,7 @@ export const appMessages = {
     useAppTitle: 'Use the app',
     useAppDescriptionShort: "Get the app and see this tree's address",
     useAppText:
-      'Besides this website there is an app for desktop and mobile. It can keep a family tree of your own on your device, and it can connect to this shared family tree: you sign in with the account you use here.',
+      'Besides this website there is an app for {devices}. It can keep a family tree of your own on your device, and it can connect to this shared family tree: you sign in with the account you use here.',
     appAddressTitle: "This family tree's address",
     appAddressText:
       "When it connects to your family's tree, the app asks for this address: type or paste it (the mobile app will scan the code). The code holds the website's address only, never an account or a password; everyone who connects still signs in with their own account.",

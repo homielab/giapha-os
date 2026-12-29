@@ -636,9 +636,9 @@ export const messages = {
     landingTreeAlt:
       'Cây gia phả của dòng họ mẫu trong bản demo: bốn đời, mỗi người một thẻ có ảnh, tên và năm sinh, năm mất; vợ chồng chung một thẻ.',
     landingWebText:
-      'Dòng họ tự cài một trang riêng, mỗi người một tài khoản, cùng xem và cùng cập nhật một gia phả. Trang bạn đang xem là bản web.',
+      'Dòng họ tự cài một trang riêng, mỗi người một tài khoản để cùng xem một gia phả chung; ai được sửa do quản trị viên quyết định. Trang bạn đang xem là bản web.',
     landingAppText:
-      'Cho máy tính và điện thoại: gia phả nằm ngay trên máy của bạn, không cần tài khoản hay Internet.',
+      'Cho {devices}. Gia phả nằm ngay trên máy của bạn, không cần tài khoản hay Internet.',
     landingCompareLink: 'So sánh app và web',
     familySiteDescription:
       'Nơi lưu giữ gia phả, ngày giỗ và kỷ niệm của dòng họ.',
@@ -2277,9 +2277,9 @@ export const messages = {
     landingTreeAlt:
       'The family tree of the sample family in the demo: four generations, one card per person with a photo, the name and the years of birth and death; a couple shares one card.',
     landingWebText:
-      'A family installs a site of its own, each person has an account, and everyone reads and updates the same tree. The page you are reading is the web version.',
+      'A family installs a site of its own where everyone shares one tree, each person with an account; an administrator decides who can edit. The page you are reading is the web version.',
     landingAppText:
-      'For desktop and mobile: the tree is on your own device, with no account and no Internet.',
+      'For {devices}. The tree is on your own device, with no account and no Internet.',
     landingCompareLink: 'Compare the app and the web',
     familySiteDescription:
       'Where the family keeps its tree, its death anniversaries and its memories.',

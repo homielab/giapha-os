@@ -28,7 +28,7 @@ export default function UseAppView() {
           {t('useAppTitle')}
         </h1>
         <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
-          {t('useAppText')}
+          {t('useAppText', { devices: t('appDevices') })}
         </p>
       </div>
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 
-import { parseViewMode, treeViewHref } from './viewMode'
+import { parseViewMode, TREE_VIEW_HREF, treeViewHref } from './viewMode'
 
 describe('parseViewMode', () => {
   it('keeps the four valid views', () => {
@@ -17,6 +17,12 @@ describe('parseViewMode', () => {
     expect(parseViewMode('TREE')).toBe('list')
     expect(parseViewMode('constructor')).toBe('list')
   })
+})
+
+it('the tree link opens the members page on the tree view', () => {
+  const url = new URL(TREE_VIEW_HREF, 'https://example.com')
+  expect(url.pathname).toBe('/dashboard/members')
+  expect(parseViewMode(url.searchParams.get('view'))).toBe('tree')
 })
 
 describe('treeViewHref', () => {
