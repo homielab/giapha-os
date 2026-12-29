@@ -1,5 +1,9 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Input } from '@homielab/vui-react/input'
+import { Textarea } from '@homielab/vui-react/textarea'
 import { useId, useState } from 'react'
 
 import { useModalA11y } from '@/hooks/useModalA11y'
@@ -32,8 +36,6 @@ export default function HallOfferDialog({
   const { gateway } = useConnector()
   const { session } = useAppConfig()
   const titleId = useId()
-  const nameId = useId()
-  const prayerId = useId()
   const [name, setName] = useState(defaultName)
   const [prayer, setPrayer] = useState('')
   const [isSaving, setIsSaving] = useState(false)
@@ -99,58 +101,40 @@ export default function HallOfferDialog({
         <h2 id={titleId} className='vui-dialog-title'>
           {t('hallOfferDialogTitle')}
         </h2>
-        <div className='vui-field'>
-          <label htmlFor={nameId} className='vui-label'>
-            {t('hallOfferName')}
-          </label>
-          <input
-            id={nameId}
-            className='vui-input'
-            data-autofocus
-            value={name}
-            maxLength={MAX_OFFERED_BY}
-            autoComplete='name'
-            disabled={isSaving}
-            onChange={(e) => setName(e.target.value)}
-          />
-          <p className='vui-hint'>{t('hallOfferNameHint')}</p>
-        </div>
-        <div className='vui-field'>
-          <label htmlFor={prayerId} className='vui-label'>
-            {t('hallOfferPrayer')}
-          </label>
-          <textarea
-            id={prayerId}
-            className='vui-input'
-            rows={4}
-            value={prayer}
-            maxLength={MAX_PRAYER}
-            disabled={isSaving}
-            onChange={(e) => setPrayer(e.target.value)}
-          />
-          <p className='vui-hint'>{t('hallOfferPrayerHint')}</p>
-        </div>
+        <Input
+          label={t('hallOfferName')}
+          hint={t('hallOfferNameHint')}
+          data-autofocus
+          value={name}
+          maxLength={MAX_OFFERED_BY}
+          autoComplete='name'
+          disabled={isSaving}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <Textarea
+          label={t('hallOfferPrayer')}
+          hint={t('hallOfferPrayerHint')}
+          rows={4}
+          value={prayer}
+          maxLength={MAX_PRAYER}
+          disabled={isSaving}
+          onChange={(e) => setPrayer(e.target.value)}
+        />
         {error && (
-          <p role='alert' className='vui-alert text-sm' data-tone='danger'>
+          <Alert tone='danger' live className='text-sm'>
             {error}
-          </p>
+          </Alert>
         )}
         <div className='vui-dialog-actions'>
-          <button
-            type='button'
-            className='vui-btn'
-            data-variant='secondary'
+          <Button
+            variant='secondary'
             disabled={isSaving}
             onClick={requestClose}>
             {t('cancel')}
-          </button>
-          <button
-            type='submit'
-            className='vui-btn'
-            data-variant='primary'
-            disabled={isSaving}>
+          </Button>
+          <Button type='submit' loading={isSaving}>
             {t('hallOffer')}
-          </button>
+          </Button>
         </div>
       </form>
     </dialog>

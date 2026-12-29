@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -7,6 +8,9 @@ import {
   Trash2Icon,
   UserXIcon
 } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
+import { Select } from '@homielab/vui-react/select'
+import { Textarea } from '@homielab/vui-react/textarea'
 import type { ReactNode } from 'react'
 
 import PersonSelector from '@/components/member/PersonSelector'
@@ -42,27 +46,25 @@ export function Field({
   required?: boolean
   lang?: string
 }) {
-  return (
-    <label className={`vui-field ${className ?? ''}`}>
-      <span className='vui-label'>{label}</span>
-      {area ? (
-        <textarea
-          className='vui-input'
-          rows={3}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          {...input}
-        />
-      ) : (
-        <input
-          className='vui-input'
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          {...input}
-        />
-      )}
-      {hint && <span className='vui-hint'>{hint}</span>}
-    </label>
+  return area ? (
+    <Textarea
+      label={label}
+      hint={hint}
+      fieldClassName={className}
+      rows={3}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      {...input}
+    />
+  ) : (
+    <Input
+      label={label}
+      hint={hint}
+      fieldClassName={className}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      {...input}
+    />
   )
 }
 
@@ -127,19 +129,16 @@ export function ListEditor<T>({
                 ]
               ] as const
             ).map(([key, Icon, disabled, onClick]) => (
-              <button
+              <Button
+                variant='quiet'
+                size='sm'
+                icon={<Icon className='block size-4' />}
                 key={key}
-                type='button'
-                className='vui-btn'
-                data-variant='quiet'
-                data-size='sm'
-                data-icon
                 disabled={disabled}
                 aria-label={t(key, { index: index + 1 })}
                 title={t(key, { index: index + 1 })}
-                onClick={onClick}>
-                <Icon className='size-4' aria-hidden='true' />
-              </button>
+                onClick={onClick}
+              />
             ))}
           </div>
         </div>
@@ -147,16 +146,14 @@ export function ListEditor<T>({
       {items.length < max && (
         <div className='flex flex-wrap gap-2'>
           {add.map(({ label, make }) => (
-            <button
+            <Button
+              variant='secondary'
+              size='sm'
+              icon={<PlusIcon className='block size-4' />}
               key={label}
-              type='button'
-              className='vui-btn'
-              data-variant='secondary'
-              data-size='sm'
               onClick={() => onChange([...items, make()])}>
-              <PlusIcon className='size-4' aria-hidden='true' />
               {label}
-            </button>
+            </Button>
           ))}
         </div>
       )}
@@ -420,22 +417,17 @@ export function CeremonyEditor({
             onChange={(name) => update({ name })}
           />
           <div className='grid grid-cols-[1fr_4.5rem_4.5rem] gap-2'>
-            <label className='vui-field'>
-              <span className='vui-label'>{t('hallCalendar')}</span>
-              <span className='vui-select-wrap'>
-                <select
-                  className='vui-select'
-                  value={item.calendar}
-                  onChange={(e) =>
-                    update({
-                      calendar: e.target.value === 'solar' ? 'solar' : 'lunar'
-                    })
-                  }>
-                  <option value='lunar'>{t('hallCalendarLunar')}</option>
-                  <option value='solar'>{t('hallCalendarSolar')}</option>
-                </select>
-              </span>
-            </label>
+            <Select
+              label={t('hallCalendar')}
+              value={item.calendar}
+              onChange={(e) =>
+                update({
+                  calendar: e.target.value === 'solar' ? 'solar' : 'lunar'
+                })
+              }>
+              <option value='lunar'>{t('hallCalendarLunar')}</option>
+              <option value='solar'>{t('hallCalendarSolar')}</option>
+            </Select>
             <Field
               label={t('hallDay')}
               value={String(item.day ?? '')}

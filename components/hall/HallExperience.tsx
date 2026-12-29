@@ -1,6 +1,9 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { FlameIcon } from '@homielab/vui-react/icons'
+import { Tag } from '@homielab/vui-react/tag'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
@@ -134,14 +137,12 @@ export default function HallExperience({
                 {t('hallYourIncense')}
               </p>
             ) : (
-              <button
-                type='button'
-                className='vui-btn hall-offer pointer-events-auto'
-                data-variant='primary'
+              <Button
+                icon={<FlameIcon className='block size-4' />}
+                className='hall-offer pointer-events-auto'
                 onClick={() => setIsOffering(true)}>
-                <FlameIcon className='size-4' aria-hidden='true' />
                 {t('hallOffer')}
-              </button>
+              </Button>
             ))}
         </div>
       </div>
@@ -157,56 +158,58 @@ export default function HallExperience({
         </p>
       )}
 
-      <div
-        className='vui-card mt-3 min-h-20 px-5 py-4 text-sm'
-        aria-live='polite'>
-        {selected === 'board' && board ? (
-          <Inscription heading={t('hallBoard')} inscription={board} lines={1} />
-        ) : selected === 'couplet' && couplet ? (
-          <Inscription
-            heading={t('hallCouplet')}
-            inscription={couplet}
-            lines={2}
-          />
-        ) : selected === 'bowl' ? (
-          <>
-            <h3 className='text-base font-semibold text-ink'>
-              {t('hallHotBowl')}
-            </h3>
-            <p className='text-ink-muted'>
-              {incenseEnabled ? t('hallBowlText') : t('hallBowlOff')}
-            </p>
-          </>
-        ) : tablet ? (
-          <>
-            <h3 className='flex flex-wrap items-center gap-2 text-base font-semibold text-ink'>
-              {tablet.name}
-              {tablet.anniversary && (
-                <span className='vui-tag' data-tone='highlight'>
-                  {tablet.anniversary}
-                </span>
+      <Card role='none' className='mt-3 min-h-20 text-sm *:block *:px-5 *:py-4'>
+        <div aria-live='polite'>
+          {selected === 'board' && board ? (
+            <Inscription
+              heading={t('hallBoard')}
+              inscription={board}
+              lines={1}
+            />
+          ) : selected === 'couplet' && couplet ? (
+            <Inscription
+              heading={t('hallCouplet')}
+              inscription={couplet}
+              lines={2}
+            />
+          ) : selected === 'bowl' ? (
+            <>
+              <h3 className='text-base font-semibold text-ink'>
+                {t('hallHotBowl')}
+              </h3>
+              <p className='text-ink-muted'>
+                {incenseEnabled ? t('hallBowlText') : t('hallBowlOff')}
+              </p>
+            </>
+          ) : tablet ? (
+            <>
+              <h3 className='flex flex-wrap items-center gap-2 text-base font-semibold text-ink'>
+                {tablet.name}
+                {tablet.anniversary && (
+                  <Tag tone='highlight'>{tablet.anniversary}</Tag>
+                )}
+              </h3>
+              <p className='text-ink-muted'>
+                {[tablet.title, tablet.details].filter(Boolean).join(' · ')}
+              </p>
+              {tablet.personId && (
+                <Link
+                  href={memberHref(tablet.personId)}
+                  className='mt-1 inline-block font-medium text-primary underline underline-offset-2'>
+                  {t('hallViewProfile')}
+                </Link>
               )}
-            </h3>
-            <p className='text-ink-muted'>
-              {[tablet.title, tablet.details].filter(Boolean).join(' · ')}
-            </p>
-            {tablet.personId && (
-              <Link
-                href={memberHref(tablet.personId)}
-                className='mt-1 inline-block font-medium text-primary underline underline-offset-2'>
-                {t('hallViewProfile')}
-              </Link>
-            )}
-          </>
-        ) : (
-          <>
-            <h3 className='text-base font-semibold text-ink'>
-              {t('hallSceneHintTitle')}
-            </h3>
-            <p className='text-ink-muted'>{t('hallSceneHintText')}</p>
-          </>
-        )}
-      </div>
+            </>
+          ) : (
+            <>
+              <h3 className='text-base font-semibold text-ink'>
+                {t('hallSceneHintTitle')}
+              </h3>
+              <p className='text-ink-muted'>{t('hallSceneHintText')}</p>
+            </>
+          )}
+        </div>
+      </Card>
 
       {isOffering && (
         <HallOfferDialog
@@ -239,9 +242,7 @@ function Inscription({
     <>
       <h3 className='flex flex-wrap items-center gap-2 text-base font-semibold text-ink'>
         {heading}
-        {inscription.place && (
-          <span className='vui-tag'>{inscription.place}</span>
-        )}
+        {inscription.place && <Tag>{inscription.place}</Tag>}
       </h3>
       {hasHan && (
         <p className='hall-han text-lg text-ink' lang='zh-Hant'>

@@ -1,5 +1,6 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
@@ -35,9 +36,9 @@ export default function HallEditView() {
     return (
       <main className={MAIN}>
         <h1 className={TITLE}>{t('accessDenied')}</h1>
-        <p role='alert' className='vui-alert mt-4 text-sm' data-tone='danger'>
+        <Alert tone='danger' live className='mt-4 text-sm'>
           {t('dataAccessDenied')}
-        </p>
+        </Alert>
       </main>
     )
   // Keyed: another hall opens the form afresh.
@@ -70,10 +71,10 @@ function HallEdit({ id, isNew }: { id: string | null; isNew: boolean }) {
     return (
       <main className={MAIN}>
         <h1 className={TITLE}>{t('hallEditTitle')}</h1>
-        <p
+        <Alert
           role='alert'
-          className='vui-alert mt-4 text-sm'
-          data-tone={loaded.status === 'error' ? 'danger' : 'accent'}>
+          tone={loaded.status === 'error' ? 'danger' : 'accent'}
+          className='mt-4 text-sm'>
           {t(
             loaded.status === 'missing'
               ? 'hallUpgrade'
@@ -81,7 +82,7 @@ function HallEdit({ id, isNew }: { id: string | null; isNew: boolean }) {
                 ? 'hallGone'
                 : 'hallLoadFailed'
           )}
-        </p>
+        </Alert>
       </main>
     )
 

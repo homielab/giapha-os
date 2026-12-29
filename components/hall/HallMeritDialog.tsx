@@ -1,5 +1,9 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Checkbox } from '@homielab/vui-react/checkbox'
+import { Input } from '@homielab/vui-react/input'
 import { useId, useState } from 'react'
 
 import { Field, PersonPick } from '@/components/hall/HallEditLists'
@@ -125,22 +129,16 @@ export default function HallMeritDialog({
             />
           </MemberAvatarUrls>
         )}
-        <label className='flex cursor-pointer items-start gap-3'>
-          <input
-            type='checkbox'
-            className='vui-checkbox mt-0.5'
-            checked={anonymous}
-            onChange={(e) => setAnonymous(e.target.checked)}
-          />
-          <span>
-            <span className='block text-sm font-medium text-ink'>
+        <Checkbox
+          label={
+            <span className='text-sm font-medium'>
               {t('hallMeritAnonymousToggle')}
             </span>
-            <span className='block text-sm text-ink-muted'>
-              {t('hallMeritAnonymousHint')}
-            </span>
-          </span>
-        </label>
+          }
+          hint={t('hallMeritAnonymousHint')}
+          checked={anonymous}
+          onChange={(e) => setAnonymous(e.target.checked)}
+        />
         <div className='grid gap-3 sm:grid-cols-2'>
           <Field
             label={t('hallMeritAmount')}
@@ -150,16 +148,13 @@ export default function HallMeritDialog({
             hint={t('hallMeritAmountHint')}
             onChange={setAmount}
           />
-          <label className='vui-field'>
-            <span className='vui-label'>{t('hallMeritDay')}</span>
-            <input
-              type='date'
-              className='vui-input'
-              value={day}
-              required
-              onChange={(e) => setDay(e.target.value)}
-            />
-          </label>
+          <Input
+            label={t('hallMeritDay')}
+            type='date'
+            value={day}
+            required
+            onChange={(e) => setDay(e.target.value)}
+          />
         </div>
         <Field
           label={t('hallMeritPurpose')}
@@ -176,26 +171,20 @@ export default function HallMeritDialog({
           onChange={setNote}
         />
         {error && (
-          <p role='alert' className='vui-alert text-sm' data-tone='danger'>
+          <Alert tone='danger' live className='text-sm'>
             {error}
-          </p>
+          </Alert>
         )}
         <div className='vui-dialog-actions'>
-          <button
-            type='button'
-            className='vui-btn'
-            data-variant='secondary'
+          <Button
+            variant='secondary'
             disabled={isSaving}
             onClick={requestClose}>
             {t('cancel')}
-          </button>
-          <button
-            type='submit'
-            className='vui-btn'
-            data-variant='primary'
-            disabled={isSaving}>
+          </Button>
+          <Button type='submit' loading={isSaving}>
             {isSaving ? t('saving') : t('save')}
-          </button>
+          </Button>
         </div>
       </form>
     </dialog>

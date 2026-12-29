@@ -1,6 +1,10 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { ArrowDownIcon, ArrowUpIcon, PlusIcon } from '@homielab/vui-react/icons'
+import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -63,7 +67,7 @@ export default function HallManage({
   }
 
   return (
-    <section className='vui-card mt-4 p-4 sm:p-6'>
+    <Card role='none' className='mt-4 *:block *:p-4 sm:*:p-6'>
       <h2 className='font-display text-xl font-semibold text-ink'>
         {t('hallManageHeading')}
       </h2>
@@ -102,19 +106,17 @@ export default function HallManage({
                   ]
                 ] as const
               ).map(([key, Icon, atEnd, to]) => (
-                <button
+                <Button
+                  variant='quiet'
+                  size='sm'
+                  icon={<Icon className='block size-4' />}
                   key={key}
-                  type='button'
-                  className='vui-btn shrink-0'
-                  data-variant='quiet'
-                  data-size='sm'
-                  data-icon
+                  className='shrink-0'
                   disabled={atEnd || isBusy}
                   aria-label={t(key, { name: hall.name })}
                   title={t(key, { name: hall.name })}
-                  onClick={() => void move(index, to)}>
-                  <Icon className='size-4' aria-hidden='true' />
-                </button>
+                  onClick={() => void move(index, to)}
+                />
               ))}
             </li>
           ))}
@@ -122,29 +124,26 @@ export default function HallManage({
       )}
 
       {error && (
-        <p role='alert' className='vui-alert mt-4 text-sm' data-tone='danger'>
+        <Alert tone='danger' live className='mt-4 text-sm'>
           {error}
-        </p>
+        </Alert>
       )}
 
       <div className='mt-4 flex flex-wrap justify-between gap-2'>
         <Link
           href={hallEditHref('new')}
-          className='vui-btn'
-          data-variant='secondary'>
+          {...buttonProps({ variant: 'secondary' })}>
           <PlusIcon className='size-4' aria-hidden='true' />
           {t('hallAddAnother')}
         </Link>
-        <button
-          type='button'
-          className='vui-btn'
-          data-variant='danger'
+        <Button
+          variant='danger'
           disabled={isBusy}
           onClick={() => void remove()}>
           {t('hallDelete')}
-        </button>
+        </Button>
       </div>
       <p className='mt-2 text-sm text-ink-muted'>{t('hallDeleteHint')}</p>
-    </section>
+    </Card>
   )
 }

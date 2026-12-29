@@ -1,4 +1,8 @@
+import { Card } from '@homielab/vui-react/card'
+import { List, ListItem } from '@homielab/vui-react/list'
 import { Seal } from '@homielab/vui-react/seal'
+import { Tag } from '@homielab/vui-react/tag'
+import { Timeline, TimelineItem } from '@homielab/vui-react/timeline'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
@@ -80,7 +84,7 @@ export function HallAbout({ hall, head, keeper, next, t }: AboutProps) {
   return (
     <div className='grid items-start gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]'>
       <div className='space-y-4'>
-        <section className='vui-card p-5'>
+        <Card role='none' className='*:block *:p-5'>
           <Heading>{t('hallAboutHeading')}</Heading>
           {hall.introduction ? (
             <p className='text-base leading-relaxed break-words whitespace-pre-line text-ink'>
@@ -89,51 +93,51 @@ export function HallAbout({ hall, head, keeper, next, t }: AboutProps) {
           ) : (
             <Empty>{t('hallNoIntroduction')}</Empty>
           )}
-        </section>
+        </Card>
         {hall.milestones.length > 0 && (
-          <section className='vui-card p-5'>
+          <Card role='none' className='*:block *:p-5'>
             <Heading>{t('hallMilestonesHeading')}</Heading>
-            <ol
-              className='vui-timeline'
-              aria-label={t('hallMilestonesHeading')}>
+            <Timeline aria-label={t('hallMilestonesHeading')}>
               {hall.milestones.map((milestone, i) => (
-                <li key={i} className='vui-timeline-item' data-status='done'>
-                  <span className='vui-timeline-marker' aria-hidden='true' />
-                  <div className='vui-timeline-content'>
-                    {milestone.year && (
-                      <time className='vui-timeline-time'>
-                        {milestone.year}
-                      </time>
-                    )}
-                    <p className='vui-timeline-title'>{milestone.title}</p>
-                    {milestone.text && (
-                      <p className='vui-timeline-text whitespace-pre-line'>
+                <TimelineItem
+                  key={i}
+                  status='done'
+                  // Milestones are all in the past: nothing to say about each
+                  statusText=''
+                  time={milestone.year || undefined}
+                  dateTime={
+                    milestone.year
+                      ? String(milestone.year).padStart(4, '0')
+                      : undefined
+                  }
+                  title={milestone.title}
+                  description={
+                    milestone.text ? (
+                      <span className='whitespace-pre-line'>
                         {milestone.text}
-                      </p>
-                    )}
-                  </div>
-                </li>
+                      </span>
+                    ) : undefined
+                  }
+                />
               ))}
-            </ol>
-          </section>
+            </Timeline>
+          </Card>
         )}
       </div>
       <div className='space-y-4'>
         {next && (
-          <section className='vui-card p-5'>
+          <Card role='none' className='*:block *:p-5'>
             <Heading>{t('hallNextCeremony')}</Heading>
             <p className='text-base font-semibold text-ink'>{next.name}</p>
             <p className='text-sm text-ink-muted'>
               {next.dateLabel} · {next.lunarLabel}
             </p>
             <p className='mt-2'>
-              <span className='vui-tag' data-tone='highlight'>
-                {daysLabel(next.daysUntil, t)}
-              </span>
+              <Tag tone='highlight'>{daysLabel(next.daysUntil, t)}</Tag>
             </p>
-          </section>
+          </Card>
         )}
-        <section className='vui-card p-5'>
+        <Card role='none' className='*:block *:p-5'>
           <Heading>{t('hallInfoHeading')}</Heading>
           <dl className='grid gap-2.5 text-sm'>
             {facts.map(
@@ -150,7 +154,7 @@ export function HallAbout({ hall, head, keeper, next, t }: AboutProps) {
                 )
             )}
           </dl>
-        </section>
+        </Card>
       </div>
     </div>
   )
@@ -177,49 +181,34 @@ export function HallWorshippedList({
   return (
     <>
       <p className='mb-3 text-sm text-ink-muted'>{t('hallWorshippedIntro')}</p>
-      <ul className='vui-list' aria-label={t('hallTabWorshipped')}>
-        {rows.map((row, i) => {
-          const body = (
-            <>
-              <span className='vui-list-start'>
-                <Seal size='sm' decorative>
-                  {row.generation ?? '–'}
-                </Seal>
-              </span>
-              <span className='vui-list-body'>
-                <span className='vui-list-title'>{row.name}</span>
-                <span className='vui-list-subtitle'>
-                  {[
-                    row.title,
-                    row.details,
-                    row.personId ? '' : t('hallNoProfile')
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </span>
-              </span>
-              {row.anniversary && (
-                <span className='vui-list-end'>
-                  <span className='vui-tag' data-tone='highlight'>
-                    {row.anniversary}
-                  </span>
-                </span>
-              )}
-            </>
-          )
-          return row.personId ? (
-            <li key={i}>
-              <Link href={memberHref(row.personId)} className='vui-list-item'>
-                {body}
-              </Link>
-            </li>
-          ) : (
-            <li key={i} className='vui-list-item'>
-              {body}
-            </li>
-          )
-        })}
-      </ul>
+      <List aria-label={t('hallTabWorshipped')}>
+        {rows.map((row, i) => (
+          <ListItem
+            key={i}
+            render={
+              row.personId ? (
+                <Link href={memberHref(row.personId)} />
+              ) : undefined
+            }
+            start={
+              <Seal size='sm' decorative>
+                {row.generation ?? '–'}
+              </Seal>
+            }
+            title={row.name}
+            subtitle={[
+              row.title,
+              row.details,
+              row.personId ? '' : t('hallNoProfile')
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+            end={
+              row.anniversary && <Tag tone='highlight'>{row.anniversary}</Tag>
+            }
+          />
+        ))}
+      </List>
       {rows.length > MAX_TABLETS && (
         <p className='mt-3 text-sm text-ink-muted'>
           {t('hallWorshippedMore', { count: MAX_TABLETS })}
@@ -242,32 +231,34 @@ export function HallInscriptionList({
   return (
     <ul className='grid gap-4 sm:grid-cols-2'>
       {inscriptions.map((item, i) => (
-        <li key={i} className='vui-card p-5'>
-          <h2 className='mb-2 flex flex-wrap items-center gap-2 text-base font-semibold text-ink'>
-            {t(item.kind === 'couplet' ? 'hallCouplet' : 'hallBoard')}
-            {item.place && <span className='vui-tag'>{item.place}</span>}
-          </h2>
-          {item.han.some(Boolean) && (
-            <p className='hall-han mb-1 text-2xl text-primary' lang='zh-Hant'>
-              {item.han.map((line, k) => (
+        <li key={i}>
+          <Card role='none' className='h-full *:block *:p-5'>
+            <h2 className='mb-2 flex flex-wrap items-center gap-2 text-base font-semibold text-ink'>
+              {t(item.kind === 'couplet' ? 'hallCouplet' : 'hallBoard')}
+              {item.place && <Tag>{item.place}</Tag>}
+            </h2>
+            {item.han.some(Boolean) && (
+              <p className='hall-han mb-1 text-2xl text-primary' lang='zh-Hant'>
+                {item.han.map((line, k) => (
+                  <span key={k} className='block'>
+                    {line}
+                  </span>
+                ))}
+              </p>
+            )}
+            <p className='font-display text-lg font-semibold text-ink'>
+              {item.reading.map((line, k) => (
                 <span key={k} className='block'>
                   {line}
                 </span>
               ))}
             </p>
-          )}
-          <p className='font-display text-lg font-semibold text-ink'>
-            {item.reading.map((line, k) => (
-              <span key={k} className='block'>
-                {line}
-              </span>
-            ))}
-          </p>
-          {item.meaning && (
-            <p className='mt-1 text-sm whitespace-pre-line text-ink-muted'>
-              {item.meaning}
-            </p>
-          )}
+            {item.meaning && (
+              <p className='mt-1 text-sm whitespace-pre-line text-ink-muted'>
+                {item.meaning}
+              </p>
+            )}
+          </Card>
         </li>
       ))}
     </ul>
@@ -295,49 +286,51 @@ export function HallCeremonyList({
   return (
     <>
       <p className='mb-3 text-sm text-ink-muted'>{t('hallCeremoniesIntro')}</p>
-      <ul className='vui-card divide-y divide-line'>
-        {rows.map(({ ceremony, next, day, monthLabel }) => {
-          const soon = next !== null && next.daysUntil <= 30
-          return (
-            <li key={ceremony.id} className='flex items-start gap-4 p-4'>
-              <div
-                aria-hidden='true'
-                className={`w-16 shrink-0 rounded-md px-1 py-1.5 text-center ${soon ? 'bg-highlight-soft text-highlight' : 'bg-fill text-ink'}`}>
-                <span className='block font-display text-2xl leading-tight font-semibold'>
-                  {day ?? '–'}
-                </span>
-                <span className='block text-xs font-medium'>{monthLabel}</span>
-              </div>
-              <div className='min-w-0 flex-1'>
-                <h2 className='flex flex-wrap items-center gap-2 text-base font-semibold text-ink'>
-                  {ceremony.name}
-                  {next && (
-                    <span
-                      className='vui-tag'
-                      data-tone={soon ? 'highlight' : undefined}>
-                      {daysLabel(next.daysUntil, t)}
-                    </span>
-                  )}
-                </h2>
-                <p className='text-sm text-ink-muted'>
-                  {t(
-                    ceremony.calendar === 'lunar'
-                      ? 'hallEveryYearLunar'
-                      : 'hallEveryYearSolar',
-                    { day: ceremony.day, month: ceremony.month }
-                  )}
-                  {next && ` · ${next.dateLabel}`}
-                </p>
-                {ceremony.note && (
-                  <p className='mt-1.5 text-sm whitespace-pre-line text-ink'>
-                    {ceremony.note}
+      <Card role='none' className='*:block *:p-0'>
+        <ul className='divide-y divide-line'>
+          {rows.map(({ ceremony, next, day, monthLabel }) => {
+            const soon = next !== null && next.daysUntil <= 30
+            return (
+              <li key={ceremony.id} className='flex items-start gap-4 p-4'>
+                <div
+                  aria-hidden='true'
+                  className={`w-16 shrink-0 rounded-md px-1 py-1.5 text-center ${soon ? 'bg-highlight-soft text-highlight' : 'bg-fill text-ink'}`}>
+                  <span className='block font-display text-2xl leading-tight font-semibold'>
+                    {day ?? '–'}
+                  </span>
+                  <span className='block text-xs font-medium'>
+                    {monthLabel}
+                  </span>
+                </div>
+                <div className='min-w-0 flex-1'>
+                  <h2 className='flex flex-wrap items-center gap-2 text-base font-semibold text-ink'>
+                    {ceremony.name}
+                    {next && (
+                      <Tag tone={soon ? 'highlight' : 'neutral'}>
+                        {daysLabel(next.daysUntil, t)}
+                      </Tag>
+                    )}
+                  </h2>
+                  <p className='text-sm text-ink-muted'>
+                    {t(
+                      ceremony.calendar === 'lunar'
+                        ? 'hallEveryYearLunar'
+                        : 'hallEveryYearSolar',
+                      { day: ceremony.day, month: ceremony.month }
+                    )}
+                    {next && ` · ${next.dateLabel}`}
                   </p>
-                )}
-              </div>
-            </li>
-          )
-        })}
-      </ul>
+                  {ceremony.note && (
+                    <p className='mt-1.5 text-sm whitespace-pre-line text-ink'>
+                      {ceremony.note}
+                    </p>
+                  )}
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </Card>
     </>
   )
 }
@@ -360,33 +353,35 @@ export function HallOfferingBook({
   return (
     <>
       <p className='mb-3 text-sm text-ink-muted'>{t('hallOfferingsIntro')}</p>
-      <ul className='vui-card divide-y divide-line'>
-        {days.map((day) => (
-          <li key={day.day} className='p-4'>
-            <h2 className='flex flex-wrap items-center gap-2 text-sm font-semibold text-ink'>
-              {day.dateLabel}
-              {day.occasions.map((occasion) => (
-                <span key={occasion} className='vui-tag' data-tone='highlight'>
-                  {occasion}
-                </span>
-              ))}
-            </h2>
-            <p className='mt-1 text-sm break-words text-ink'>
-              {day.names.join(', ')}
-            </p>
-            {day.prayers.map((prayer, i) => (
-              <p
-                key={i}
-                className='mt-2 rounded-md bg-fill px-3 py-2 text-sm whitespace-pre-line text-ink'>
-                <span className='block text-xs font-medium text-ink-muted'>
-                  {t('hallMyPrayer')}
-                </span>
-                {prayer}
+      <Card role='none' className='*:block *:p-0'>
+        <ul className='divide-y divide-line'>
+          {days.map((day) => (
+            <li key={day.day} className='p-4'>
+              <h2 className='flex flex-wrap items-center gap-2 text-sm font-semibold text-ink'>
+                {day.dateLabel}
+                {day.occasions.map((occasion) => (
+                  <Tag key={occasion} tone='highlight'>
+                    {occasion}
+                  </Tag>
+                ))}
+              </h2>
+              <p className='mt-1 text-sm break-words text-ink'>
+                {day.names.join(', ')}
               </p>
-            ))}
-          </li>
-        ))}
-      </ul>
+              {day.prayers.map((prayer, i) => (
+                <p
+                  key={i}
+                  className='mt-2 rounded-md bg-fill px-3 py-2 text-sm whitespace-pre-line text-ink'>
+                  <span className='block text-xs font-medium text-ink-muted'>
+                    {t('hallMyPrayer')}
+                  </span>
+                  {prayer}
+                </p>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </Card>
     </>
   )
 }

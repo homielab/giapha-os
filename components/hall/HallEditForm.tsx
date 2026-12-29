@@ -1,5 +1,12 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
+import { Checkbox } from '@homielab/vui-react/checkbox'
+import { Fieldset } from '@homielab/vui-react/fieldset'
+import { Select } from '@homielab/vui-react/select'
+import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, type ReactNode } from 'react'
@@ -36,11 +43,11 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section className='vui-card p-4 sm:p-6'>
+    <Card role='none' className='*:block *:p-4 sm:*:p-6'>
       <h2 className='font-display text-xl font-semibold text-ink'>{title}</h2>
       {hint && <p className='mt-1 text-sm text-ink-muted'>{hint}</p>}
       <div className='mt-4'>{children}</div>
-    </section>
+    </Card>
   )
 }
 
@@ -125,21 +132,16 @@ export default function HallEditForm({
             lang='zh-Hant'
             onChange={(hanName) => set({ hanName })}
           />
-          <label className='vui-field'>
-            <span className='vui-label'>{t('hallFieldKind')}</span>
-            <span className='vui-select-wrap'>
-              <select
-                className='vui-select'
-                value={hall.kind}
-                onChange={(e) => set({ kind: e.target.value as HallKind })}>
-                {HALL_KINDS.map((kind) => (
-                  <option key={kind} value={kind}>
-                    {t(`hallKind_${kind}`)}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </label>
+          <Select
+            label={t('hallFieldKind')}
+            value={hall.kind}
+            onChange={(e) => set({ kind: e.target.value as HallKind })}>
+            {HALL_KINDS.map((kind) => (
+              <option key={kind} value={kind}>
+                {t(`hallKind_${kind}`)}
+              </option>
+            ))}
+          </Select>
           <Field
             label={t('hallFieldBuiltYear')}
             value={hall.builtYear === null ? '' : String(hall.builtYear)}
@@ -177,8 +179,7 @@ export default function HallEditForm({
             onChange={(architecture) => set({ architecture })}
           />
 
-          <fieldset className='space-y-2 sm:col-span-2'>
-            <legend className='vui-label'>{t('hallHead')}</legend>
+          <Fieldset legend={t('hallHead')} className='gap-2 sm:col-span-2'>
             <div className='grid gap-3 sm:grid-cols-2'>
               <PersonPick
                 persons={persons}
@@ -197,9 +198,8 @@ export default function HallEditForm({
                 onChange={(headName) => set({ headName })}
               />
             </div>
-          </fieldset>
-          <fieldset className='space-y-2 sm:col-span-2'>
-            <legend className='vui-label'>{t('hallKeeper')}</legend>
+          </Fieldset>
+          <Fieldset legend={t('hallKeeper')} className='gap-2 sm:col-span-2'>
             <div className='grid gap-3 sm:grid-cols-2'>
               <PersonPick
                 persons={persons}
@@ -225,7 +225,7 @@ export default function HallEditForm({
                 onChange={(keeperContact) => set({ keeperContact })}
               />
             </div>
-          </fieldset>
+          </Fieldset>
 
           <Field
             className='sm:col-span-2'
@@ -235,67 +235,49 @@ export default function HallEditForm({
             maxLength={HALL_LIMITS.introduction}
             onChange={(introduction) => set({ introduction })}
           />
-          <label className='flex items-start gap-2.5 sm:col-span-2'>
-            <input
-              type='checkbox'
-              className='vui-checkbox mt-0.5'
-              checked={hall.incenseEnabled}
-              onChange={(e) => set({ incenseEnabled: e.target.checked })}
-            />
-            <span>
-              <span className='block text-sm font-medium text-ink'>
+          <Checkbox
+            label={
+              <span className='text-sm font-medium'>
                 {t('hallIncenseToggle')}
               </span>
-              <span className='block text-sm text-ink-muted'>
-                {t('hallIncenseToggleHint')}
-              </span>
-            </span>
-          </label>
+            }
+            hint={t('hallIncenseToggleHint')}
+            checked={hall.incenseEnabled}
+            onChange={(e) => set({ incenseEnabled: e.target.checked })}
+            fieldClassName='sm:col-span-2'
+          />
         </div>
       </Section>
 
       <Section title={t('hallSectionMerit')}>
-        <label className='flex cursor-pointer items-start gap-3'>
-          <input
-            type='checkbox'
-            className='vui-checkbox mt-0.5'
-            checked={hall.meritEnabled}
-            onChange={(e) => set({ meritEnabled: e.target.checked })}
-          />
-          <span>
-            <span className='block text-sm font-medium text-ink'>
-              {t('hallMeritToggle')}
-            </span>
-            <span className='block text-sm text-ink-muted'>
-              {t('hallMeritToggleHint')}
-            </span>
-          </span>
-        </label>
+        <Checkbox
+          label={
+            <span className='text-sm font-medium'>{t('hallMeritToggle')}</span>
+          }
+          hint={t('hallMeritToggleHint')}
+          checked={hall.meritEnabled}
+          onChange={(e) => set({ meritEnabled: e.target.checked })}
+        />
         <p className='mt-4 text-sm text-ink-muted'>
           {t('hallMeritAccountHint')}
         </p>
         <div className='mt-3 grid gap-3 sm:grid-cols-2'>
-          <label className='vui-field'>
-            <span className='vui-label'>{t('hallMeritBank')}</span>
-            <span className='vui-select-wrap'>
-              <select
-                className='vui-select'
-                value={bankChoice}
-                onChange={(e) => {
-                  const choice = e.target.value
-                  setOtherBank(choice === OTHER_BANK)
-                  setAccount({ bin: choice === OTHER_BANK ? '' : choice })
-                }}>
-                <option value=''>{t('hallMeritBankNone')}</option>
-                {BANKS.map((bank) => (
-                  <option key={bank.bin} value={bank.bin}>
-                    {bank.name}
-                  </option>
-                ))}
-                <option value={OTHER_BANK}>{t('hallMeritBankOther')}</option>
-              </select>
-            </span>
-          </label>
+          <Select
+            label={t('hallMeritBank')}
+            value={bankChoice}
+            onChange={(e) => {
+              const choice = e.target.value
+              setOtherBank(choice === OTHER_BANK)
+              setAccount({ bin: choice === OTHER_BANK ? '' : choice })
+            }}>
+            <option value=''>{t('hallMeritBankNone')}</option>
+            {BANKS.map((bank) => (
+              <option key={bank.bin} value={bank.bin}>
+                {bank.name}
+              </option>
+            ))}
+            <option value={OTHER_BANK}>{t('hallMeritBankOther')}</option>
+          </Select>
           {bankChoice === OTHER_BANK && (
             <Field
               label={t('hallMeritBankCode')}
@@ -361,24 +343,19 @@ export default function HallEditForm({
       </Section>
 
       {error && (
-        <p role='alert' className='vui-alert text-sm' data-tone='danger'>
+        <Alert tone='danger' live className='text-sm'>
           {error}
-        </p>
+        </Alert>
       )}
       <div className='flex justify-end gap-2'>
         <Link
           href={hallHref(initial.id)}
-          className='vui-btn'
-          data-variant='secondary'>
+          {...buttonProps({ variant: 'secondary' })}>
           {t('cancel')}
         </Link>
-        <button
-          type='submit'
-          className='vui-btn'
-          data-variant='primary'
-          disabled={isSaving}>
+        <Button type='submit' loading={isSaving}>
           {isSaving ? t('saving') : t('save')}
-        </button>
+        </Button>
       </div>
     </form>
   )

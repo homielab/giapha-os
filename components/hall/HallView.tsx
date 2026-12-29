@@ -1,7 +1,9 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
 import { EmptyState } from '@homielab/vui-react/empty-state'
 import { NavigationIcon, PencilIcon } from '@homielab/vui-react/icons'
+import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
@@ -85,13 +87,13 @@ export default function HallView() {
           {t('hallTitle')}
         </h1>
         {status === 'error' ? (
-          <p role='alert' className='vui-alert mt-4 text-sm' data-tone='danger'>
+          <Alert tone='danger' live className='mt-4 text-sm'>
             {t('hallLoadFailed')}
-          </p>
+          </Alert>
         ) : status === 'missing' ? (
-          <p className='vui-alert mt-4 text-sm' data-tone='accent'>
+          <Alert tone='accent' className='mt-4 text-sm'>
             {isAdmin ? t('hallUpgrade') : t('hallEmptyText')}
-          </p>
+          </Alert>
         ) : (
           <EmptyState
             headingLevel={2}
@@ -99,10 +101,7 @@ export default function HallView() {
             description={t('hallEmptyText')}
             actions={
               isAdmin ? (
-                <Link
-                  href={hallEditHref()}
-                  className='vui-btn'
-                  data-variant='primary'>
+                <Link href={hallEditHref()} {...buttonProps()}>
                   {t('hallCreate')}
                 </Link>
               ) : undefined
@@ -232,9 +231,10 @@ export default function HallView() {
                 <Link
                   href={hallHref(other.id, gio)}
                   aria-current={other.id === hall.id ? 'page' : undefined}
-                  className='vui-btn'
-                  data-size='sm'
-                  data-variant={other.id === hall.id ? 'primary' : 'secondary'}>
+                  {...buttonProps({
+                    variant: other.id === hall.id ? 'primary' : 'secondary',
+                    size: 'sm'
+                  })}>
                   {other.name}
                 </Link>
               </li>
@@ -271,8 +271,7 @@ export default function HallView() {
               href={directions}
               target='_blank'
               rel='noreferrer'
-              className='vui-btn'
-              data-variant='secondary'>
+              {...buttonProps({ variant: 'secondary' })}>
               <NavigationIcon className='size-4' aria-hidden='true' />
               {t('hallDirections')}
             </a>
@@ -280,8 +279,7 @@ export default function HallView() {
           {isAdmin && (
             <Link
               href={hallEditHref(hall.id)}
-              className='vui-btn'
-              data-variant='secondary'>
+              {...buttonProps({ variant: 'secondary' })}>
               <PencilIcon className='size-4' aria-hidden='true' />
               {t('hallEdit')}
             </Link>

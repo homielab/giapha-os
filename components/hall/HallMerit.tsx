@@ -1,5 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import {
   CheckIcon,
   CopyIcon,
@@ -7,6 +10,7 @@ import {
   PlusIcon,
   Trash2Icon
 } from '@homielab/vui-react/icons'
+import { Tag } from '@homielab/vui-react/tag'
 import { useMemo, useState } from 'react'
 
 import HallMeritDialog from '@/components/hall/HallMeritDialog'
@@ -44,22 +48,23 @@ function CopyRow({ label, value }: { label: string; value: string }) {
           {value}
         </dd>
       </div>
-      <button
-        type='button'
-        className='vui-btn shrink-0'
-        data-variant='secondary'
-        data-size='sm'
+      <Button
+        variant='secondary'
+        size='sm'
+        icon={
+          copied ? (
+            <CheckIcon className='block size-4' />
+          ) : (
+            <CopyIcon className='block size-4' />
+          )
+        }
+        className='shrink-0'
         aria-label={t('hallMeritCopy', { what: label })}
         onClick={() => void copy()}>
-        {copied ? (
-          <CheckIcon className='size-4' aria-hidden='true' />
-        ) : (
-          <CopyIcon className='size-4' aria-hidden='true' />
-        )}
         <span aria-live='polite' className={copied ? '' : 'sr-only'}>
           {copied ? t('hallMeritCopied') : ''}
         </span>
-      </button>
+      </Button>
     </div>
   )
 }
@@ -72,7 +77,7 @@ function MeritAccountCard({ account }: { account: MeritAccount }) {
   const bank = bankName(account.bin)
   const note = transferNote(account.note)
   return (
-    <section className='vui-card mb-5 p-4 sm:p-6'>
+    <Card role='none' className='mb-5 *:block *:p-4 sm:*:p-6'>
       <h2 className='font-display text-xl font-semibold text-ink'>
         {t('hallMeritSend')}
       </h2>
@@ -101,7 +106,7 @@ function MeritAccountCard({ account }: { account: MeritAccount }) {
           <p className='mt-3 text-sm text-ink-muted'>{t('hallMeritQrHint')}</p>
         </div>
       </div>
-    </section>
+    </Card>
   )
 }
 
@@ -163,25 +168,22 @@ export default function HallMerit({
           {t('hallMeritIntro')}
         </p>
         {isAdmin && !unreadable && (
-          <button
-            type='button'
-            className='vui-btn'
-            data-variant='primary'
+          <Button
+            icon={<PlusIcon className='block size-4' />}
             onClick={() => setEditing('new')}>
-            <PlusIcon className='size-4' aria-hidden='true' />
             {t('hallMeritAdd')}
-          </button>
+          </Button>
         )}
       </div>
       {error && (
-        <p role='alert' className='vui-alert mb-3 text-sm' data-tone='danger'>
+        <Alert tone='danger' live className='mb-3 text-sm'>
           {error}
-        </p>
+        </Alert>
       )}
       {unreadable ? (
-        <p role='alert' className='vui-alert text-sm' data-tone='danger'>
+        <Alert tone='danger' live className='text-sm'>
           {t('hallMeritUnreadable')}
-        </p>
+        </Alert>
       ) : years.length === 0 ? (
         <p className='text-sm text-ink-muted'>{t('hallMeritEmpty')}</p>
       ) : (
@@ -194,79 +196,77 @@ export default function HallMerit({
                   {t('hallMeritYearTotal', { total: money.format(year.total) })}
                 </span>
               </h2>
-              <ul className='vui-card mt-2 divide-y divide-line'>
-                {year.entries.map((entry) => (
-                  <li
-                    key={entry.id}
-                    className='flex flex-wrap items-start gap-x-4 gap-y-2 p-4'>
-                    <div className='min-w-0 flex-1 basis-56'>
-                      <p className='flex flex-wrap items-center gap-2 text-sm font-medium break-words text-ink'>
-                        {entry.name ? (
-                          <PersonName
-                            id={
-                              entry.personId && linkable.has(entry.personId)
-                                ? entry.personId
-                                : null
-                            }
-                            name={entry.name}
-                          />
-                        ) : (
-                          t('hallMeritAnonymous')
-                        )}
-                        {entry.anonymous && entry.name && (
-                          <span className='vui-tag'>
-                            {t('hallMeritAnonymous')}
-                          </span>
-                        )}
-                      </p>
-                      <p className='mt-0.5 text-sm text-ink-muted'>
-                        {[
-                          dayFormat.format(new Date(`${entry.day}T00:00:00Z`)),
-                          entry.purpose
-                        ]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </p>
-                      {entry.note && (
-                        <p className='mt-1 text-sm break-words whitespace-pre-line text-ink'>
-                          {entry.note}
+              <Card role='none' className='mt-2 *:block *:p-0'>
+                <ul className='divide-y divide-line'>
+                  {year.entries.map((entry) => (
+                    <li
+                      key={entry.id}
+                      className='flex flex-wrap items-start gap-x-4 gap-y-2 p-4'>
+                      <div className='min-w-0 flex-1 basis-56'>
+                        <p className='flex flex-wrap items-center gap-2 text-sm font-medium break-words text-ink'>
+                          {entry.name ? (
+                            <PersonName
+                              id={
+                                entry.personId && linkable.has(entry.personId)
+                                  ? entry.personId
+                                  : null
+                              }
+                              name={entry.name}
+                            />
+                          ) : (
+                            t('hallMeritAnonymous')
+                          )}
+                          {entry.anonymous && entry.name && (
+                            <Tag>{t('hallMeritAnonymous')}</Tag>
+                          )}
                         </p>
-                      )}
-                    </div>
-                    <p className='text-sm font-semibold text-ink tabular-nums'>
-                      {entry.amount > 0
-                        ? money.format(entry.amount)
-                        : t('hallMeritInKind')}
-                    </p>
-                    {isAdmin && (
-                      <div className='flex gap-2'>
-                        <button
-                          type='button'
-                          className='vui-btn'
-                          data-variant='secondary'
-                          data-size='sm'
-                          aria-label={t('hallMeritEditEntry', {
-                            name: shownName(entry)
-                          })}
-                          onClick={() => setEditing(entry)}>
-                          <PencilIcon className='size-4' aria-hidden='true' />
-                        </button>
-                        <button
-                          type='button'
-                          className='vui-btn'
-                          data-variant='secondary'
-                          data-size='sm'
-                          aria-label={t('hallMeritDeleteEntry', {
-                            name: shownName(entry)
-                          })}
-                          onClick={() => void remove(entry)}>
-                          <Trash2Icon className='size-4' aria-hidden='true' />
-                        </button>
+                        <p className='mt-0.5 text-sm text-ink-muted'>
+                          {[
+                            dayFormat.format(
+                              new Date(`${entry.day}T00:00:00Z`)
+                            ),
+                            entry.purpose
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </p>
+                        {entry.note && (
+                          <p className='mt-1 text-sm break-words whitespace-pre-line text-ink'>
+                            {entry.note}
+                          </p>
+                        )}
                       </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
+                      <p className='text-sm font-semibold text-ink tabular-nums'>
+                        {entry.amount > 0
+                          ? money.format(entry.amount)
+                          : t('hallMeritInKind')}
+                      </p>
+                      {isAdmin && (
+                        <div className='flex gap-2'>
+                          <Button
+                            variant='secondary'
+                            size='sm'
+                            icon={<PencilIcon className='block size-4' />}
+                            aria-label={t('hallMeritEditEntry', {
+                              name: shownName(entry)
+                            })}
+                            onClick={() => setEditing(entry)}
+                          />
+                          <Button
+                            variant='secondary'
+                            size='sm'
+                            icon={<Trash2Icon className='block size-4' />}
+                            aria-label={t('hallMeritDeleteEntry', {
+                              name: shownName(entry)
+                            })}
+                            onClick={() => void remove(entry)}
+                          />
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
             </section>
           ))}
         </div>
