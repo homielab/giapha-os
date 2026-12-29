@@ -2,6 +2,7 @@
 
 import { AnimatePresence, m } from 'framer-motion'
 import { Download, Upload } from 'lucide-react'
+import Link from 'next/link'
 import { useRef, useState } from 'react'
 
 import { displayDay } from '@/components/data/BackupNotice'
@@ -18,6 +19,7 @@ import {
 import { CsvParseError, CsvZipInvalidError } from '@/core/backup/csvErrors'
 import { ZipFormatError } from '@/core/backup/zipArchive'
 import type { GedcomImportStats } from '@/core/gedcom'
+import { needsLineageOrder } from '@/core/gedcom/lineageHint'
 import { useAllPersons } from '@/hooks/useAllPersons'
 import { noteBackup, useBackupLog } from '@/lib/app/backupLog'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
@@ -103,6 +105,8 @@ export default function DataImportExport() {
     message: string | undefined
     /** Set after adding a file to the tree: offer the duplicate scan. */
     appended?: boolean
+    /** Set after a GEDCOM without generations or in-law marks: point to the tool for them. */
+    lineageHint?: boolean
   } | null>(null)
   // Replace the whole tree (restore) or add the file to it; chosen per file.
   const [importMode, setImportMode] = useState<ImportMode>('replace')
@@ -122,7 +126,11 @@ export default function DataImportExport() {
   const [surnameFirst, setSurnameFirst] = useState(true)
   const [exportError, setExportError] = useState<string | null>(null)
 
-  const { persons, error: personsError } = useAllPersons()
+  const {
+    persons,
+    error: personsError,
+    reload: reloadPersons
+  } = useAllPersons()
   const [exportRootId, setExportRootId] = useState<string | null>(null)
 
   const handleExport = async (
@@ -365,6 +373,11 @@ export default function DataImportExport() {
       }
 
       memberSearchCache.clear()
+      // The tree is written: the branch picker lists the new people, whatever happens to
+      // the photos. A replace gave everyone away, so no branch is chosen any more; an
+      // add keeps every id.
+      reloadPersons()
+      if (!append) setExportRootId(null)
 
       // The tree is in place: now the photos, one request each. A photo that fails is
       // listed and never undoes the restore.
@@ -404,6 +417,9 @@ export default function DataImportExport() {
           )
         }
       }
+      // A file from another program: nothing is worked out here, only where to do it.
+      const lineageHint =
+        parsedBackup.gedcom !== undefined && needsLineageOrder(payload)
       const counts = {
         persons: result.imported?.persons || 0,
         relationships: result.imported?.relationships || 0
@@ -417,9 +433,11 @@ export default function DataImportExport() {
           ]
             .filter(Boolean)
             .join(' '),
-          ...photoLines
+          ...photoLines,
+          ...(lineageHint ? [t('importLineageHint')] : [])
         ].join('\n'),
-        appended: append
+        appended: append,
+        lineageHint
       })
       resetFile()
     } catch (error: unknown) {
@@ -545,15 +563,28 @@ export default function DataImportExport() {
       <ImportStatusMessage
         status={importStatus}
         action={
-          importStatus?.appended ? (
-            <button
-              type='button'
-              onClick={() => requestDuplicateScan()}
-              className='vui-btn'
-              data-variant='secondary'
-              data-size='sm'>
-              {t('scanDuplicatesNow')}
-            </button>
+          importStatus?.appended || importStatus?.lineageHint ? (
+            <>
+              {importStatus.lineageHint && (
+                <Link
+                  href='/dashboard/lineage'
+                  className='vui-btn'
+                  data-variant='secondary'
+                  data-size='sm'>
+                  {t('lineageOrder')}
+                </Link>
+              )}
+              {importStatus.appended && (
+                <button
+                  type='button'
+                  onClick={() => requestDuplicateScan()}
+                  className='vui-btn'
+                  data-variant='secondary'
+                  data-size='sm'>
+                  {t('scanDuplicatesNow')}
+                </button>
+              )}
+            </>
           ) : null
         }
       />

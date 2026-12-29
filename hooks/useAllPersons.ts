@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 import type { Gateway } from '@/connectors'
 import { Person } from '@/core/types'
@@ -23,6 +23,8 @@ export async function loadAllPersons(gateway: Gateway) {
 /**
  * Every person for export pickers. When loading fails, `persons` stays empty
  * and `error` is set, so a partial list is never offered as the whole family.
+ * `reload()` reads the list again, for when the tree was replaced or added to; a load
+ * still running from before is dropped, so it cannot overwrite the newer list.
  */
 export function useAllPersons() {
   const { gateway } = useConnector()
@@ -31,6 +33,8 @@ export function useAllPersons() {
     error: string | null
     loading: boolean
   }>({ persons: [], error: null, loading: true })
+  const [round, setRound] = useState(0)
+  const reload = useCallback(() => setRound((n) => n + 1), [])
 
   useEffect(() => {
     let cancelled = false
@@ -47,7 +51,7 @@ export function useAllPersons() {
     return () => {
       cancelled = true
     }
-  }, [gateway])
+  }, [gateway, round])
 
-  return state
+  return { ...state, reload }
 }

@@ -1,5 +1,7 @@
 'use client'
 
+import { useRef } from 'react'
+
 import PersonSelector from '@/components/member/PersonSelector'
 import type { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -37,6 +39,16 @@ export default function ExportActions({
 }: ExportActionsProps) {
   const { t } = useI18n()
   const root = rootId ? persons.find((person) => person.id === rootId) : null
+  const optionsRef = useRef<HTMLDetailsElement>(null)
+  const pickerRef = useRef<HTMLDivElement>(null)
+  // The button goes away with the branch: focus moves to the picker it came from.
+  const clearBranch = () => {
+    onRootChange(null)
+    if (optionsRef.current) optionsRef.current.open = true
+    pickerRef.current
+      ?.querySelector<HTMLElement>('button, input, select')
+      ?.focus()
+  }
   return (
     <>
       <button
@@ -58,17 +70,17 @@ export default function ExportActions({
             </p>
             <button
               type='button'
-              onClick={() => onRootChange(null)}
+              onClick={clearBranch}
               className='vui-btn'
               data-variant='secondary'
               data-size='sm'>
-              {t('exportWholeTree')}
+              {t('exportClearBranch')}
             </button>
           </div>
         </div>
       )}
 
-      <details className='vui-collapsible mt-1'>
+      <details ref={optionsRef} className='vui-collapsible mt-1'>
         <summary className='vui-collapsible-trigger text-sm'>
           {t('exportOptions')}
         </summary>
@@ -80,15 +92,17 @@ export default function ExportActions({
               </p>
             </div>
           ) : (
-            <PersonSelector
-              persons={persons}
-              selectedId={rootId}
-              onSelect={onRootChange}
-              label={t('exportBranch')}
-              className='w-full'
-              showAllOption={true}
-              allOptionLabel={t('allData')}
-            />
+            <div ref={pickerRef}>
+              <PersonSelector
+                persons={persons}
+                selectedId={rootId}
+                onSelect={onRootChange}
+                label={t('exportBranch')}
+                className='w-full'
+                showAllOption={true}
+                allOptionLabel={t('allData')}
+              />
+            </div>
           )}
           <div className='grid grid-cols-1 gap-3 sm:grid-cols-3'>
             {OTHER_FORMATS.map(([format, label]) => (

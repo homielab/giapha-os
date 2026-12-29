@@ -936,7 +936,9 @@ export const messages = {
     exportBranchChosen:
       'Chỉ xuất nhánh của {name}, không phải toàn bộ gia phả.',
     exportBranchZip: 'Tải nhánh này kèm ảnh (Zip)',
-    exportWholeTree: 'Xuất toàn bộ',
+    exportClearBranch: 'Bỏ chọn nhánh',
+    importLineageHint:
+      'File này chưa có đời và dâu/rể. Mở Thứ tự gia phả để điền tự động, xem trước rồi mới lưu.',
     restoreDetailFiles: 'Nhận file .zip kèm ảnh, .json, .ged hoặc .zip CSV.',
     restoreDetailModes:
       'Sau khi chọn file, bạn chọn thay toàn bộ cây hoặc thêm nhánh trong file vào cây hiện tại.',
@@ -2542,7 +2544,9 @@ export const messages = {
     exportBranchChosen:
       'Only the branch of {name} is exported, not the whole tree.',
     exportBranchZip: 'Download this branch with photos (Zip)',
-    exportWholeTree: 'Export everything',
+    exportClearBranch: 'Clear the branch',
+    importLineageHint:
+      'This file has no generations or in-law marks. Open Lineage order to fill them in automatically; you see a preview before anything is saved.',
     restoreDetailFiles:
       'Accepts a .zip with photos, .json, .ged or a CSV .zip.',
     restoreDetailModes:
