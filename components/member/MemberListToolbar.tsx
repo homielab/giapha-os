@@ -1,11 +1,15 @@
 'use client'
 
+import { Badge } from '@homielab/vui-react/badge'
+import { Button } from '@homielab/vui-react/button'
 import {
   PlusIcon,
   SearchIcon,
   SlidersHorizontalIcon,
   XIcon
 } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
+import { cx } from '@homielab/vui-react/vui'
 
 import MemberListSelects, {
   useFilterName,
@@ -52,11 +56,15 @@ export default function MemberListToolbar({
           className='pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-muted transition-colors group-focus-within:text-primary'
           aria-hidden='true'
         />
-        <input
+        <Input
           type='search'
+          label={t('searchMembers')}
           placeholder={t('searchMembers')}
-          aria-label={t('searchMembers')}
-          className={`vui-input w-full pl-10 text-ellipsis [&::-webkit-search-cancel-button]:appearance-none ${searchTerm ? 'pr-10' : 'pr-3'}`}
+          fieldClassName='[&>label]:sr-only'
+          className={cx(
+            'w-full pl-10 text-ellipsis [&::-webkit-search-cancel-button]:appearance-none',
+            searchTerm ? 'pr-10' : 'pr-3'
+          )}
           value={searchTerm}
           onChange={(e) => onSearchTermChange(e.target.value)}
           onKeyDown={(e) => {
@@ -64,17 +72,15 @@ export default function MemberListToolbar({
           }}
         />
         {searchTerm && (
-          <button
-            type='button'
+          <Button
+            variant='quiet'
+            size='sm'
+            icon={<XIcon className='block size-4' />}
             onClick={() => onSearchTermChange('')}
-            className='vui-btn absolute top-1/2 right-1.5 -translate-y-1/2'
-            data-variant='quiet'
-            data-size='sm'
-            data-icon
+            className='absolute top-1/2 right-1.5 -translate-y-1/2'
             aria-label={t('clearSearch')}
-            title={t('clearSearch')}>
-            <XIcon className='size-4' aria-hidden='true' />
-          </button>
+            title={t('clearSearch')}
+          />
         )}
       </div>
 
@@ -83,59 +89,56 @@ export default function MemberListToolbar({
       </div>
 
       <div className='xl:hidden' ref={containerRef}>
-        <button
-          type='button'
+        {/* `data-icon`: square like an icon-only button, the badge is a child */}
+        <Button
+          variant='secondary'
+          data-icon=''
           ref={buttonRef}
           {...buttonProps}
           onClick={toggle}
           aria-label={panelLabel}
           title={panelLabel}
-          className='vui-btn relative'
-          data-variant='secondary'
-          data-icon>
+          className='relative'>
           <SlidersHorizontalIcon className='size-5' aria-hidden='true' />
           {filterName && (
-            <span
-              className='vui-badge absolute -top-2 -right-2'
-              aria-hidden='true'>
-              1
-            </span>
+            <Badge
+              count={1}
+              label={filterName}
+              className='absolute -top-2 -right-2'
+              aria-hidden='true'
+            />
           )}
-        </button>
+        </Button>
         {isOpen && (
           <div
             id={menuId}
             className='vui-card absolute top-full right-0 mt-2 flex w-full flex-col gap-3 p-4 shadow-lg sm:w-80'>
             <MemberListSelects {...selects} />
             {filterName && (
-              <button
-                type='button'
+              <Button
+                variant='quiet'
+                icon={<XIcon className='block size-4' />}
                 onClick={() => {
                   // This button goes away with the filter: keep the focus.
                   buttonRef.current?.focus()
                   selects.onFilterOptionChange('all')
-                }}
-                className='vui-btn'
-                data-variant='quiet'>
-                <XIcon className='size-4' aria-hidden='true' />
+                }}>
                 {t('clearFilters')}
-              </button>
+              </Button>
             )}
           </div>
         )}
       </div>
 
       {canEdit && (
-        <button
-          type='button'
+        <Button
+          icon={<PlusIcon className='block size-5 sm:size-4' />}
           onClick={() => setShowCreateMember(true)}
           aria-label={t('addMember')}
           title={t('addMember')}
-          className='vui-btn shrink-0 max-sm:aspect-square max-sm:px-0 xl:ml-auto'
-          data-variant='primary'>
-          <PlusIcon className='size-5 sm:size-4' aria-hidden='true' />
+          className='shrink-0 max-sm:aspect-square max-sm:px-0 xl:ml-auto'>
           <span className='hidden sm:inline'>{t('addMember')}</span>
-        </button>
+        </Button>
       )}
     </div>
   )

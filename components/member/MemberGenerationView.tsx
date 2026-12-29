@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { Seal } from '@homielab/vui-react/seal'
 
 import PersonCard from '@/components/member/PersonCard'
@@ -120,17 +121,17 @@ function PersonGroupCard({ group }: { group: Person[] }) {
         ? 'md:col-span-2'
         : 'md:col-span-2 lg:col-span-3'
   return (
-    <div className={`vui-card overflow-hidden ${span}`}>
-      <div className='flex h-full flex-col gap-px bg-line md:flex-row md:flex-wrap'>
-        {group.map((person) => (
-          <div
-            key={person.id}
-            className='min-w-0 bg-raised md:flex-1 md:basis-56'>
-            <PersonCard person={person} />
-          </div>
-        ))}
-      </div>
-    </div>
+    <Card
+      role='none'
+      className={`overflow-hidden *:h-full *:gap-px *:bg-line *:p-0 md:*:flex-row md:*:flex-wrap ${span}`}>
+      {group.map((person) => (
+        <div
+          key={person.id}
+          className='min-w-0 bg-raised md:flex-1 md:basis-56'>
+          <PersonCard person={person} />
+        </div>
+      ))}
+    </Card>
   )
 }
 

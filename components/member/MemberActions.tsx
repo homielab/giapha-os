@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import {
   EllipsisIcon,
   PencilIcon,
@@ -7,6 +9,7 @@ import {
   Trash2Icon,
   XIcon
 } from '@homielab/vui-react/icons'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 
 import PrintButton from '@/components/layout/PrintButton'
@@ -14,9 +17,14 @@ import ViewOnTreeLink from '@/components/tree/ViewOnTreeLink'
 import { useDeleteMember } from '@/hooks/useDeleteMember'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { noticeAria } from '@/utils/a11y'
 import { memberEditHref } from '@/utils/memberLinks'
 import { printWithTitle } from '@/utils/printWithTitle'
+
+const linkButton = buttonProps({ variant: 'secondary' })
+const linkClass = cx(
+  linkButton.className,
+  'flex-1 whitespace-nowrap sm:flex-none'
+)
 
 interface MemberActionsProps {
   memberId: string
@@ -52,7 +60,7 @@ export default function MemberActions({
     containerRef,
     buttonRef,
     menuId,
-    buttonProps
+    buttonProps: menuButtonProps
   } = usePopupMenu(defaultMenuOpen)
 
   /** The chosen item goes away with the menu: focus returns to its button. */
@@ -68,7 +76,7 @@ export default function MemberActions({
     <div className='relative flex w-full items-center gap-2.5 sm:w-auto sm:flex-wrap'>
       <ViewOnTreeLink
         personId={memberId}
-        className='vui-btn flex-1 whitespace-nowrap sm:flex-none'
+        className={linkClass}
         data-variant='secondary'
       />
       {!canEdit && <PrintButton title={printTitle} />}
@@ -79,43 +87,31 @@ export default function MemberActions({
           </div>
           <Link
             href={memberEditHref(memberId)}
-            className='vui-btn flex-1 whitespace-nowrap sm:flex-none'
-            data-variant='secondary'>
+            {...linkButton}
+            className={linkClass}>
             <PencilIcon className='size-4 sm:hidden' aria-hidden='true' />
             <span className='sm:hidden'>{t('edit')}</span>
             <span className='hidden sm:inline'>{t('editMember')}</span>
           </Link>
-          <button
-            type='button'
+          <Button
+            variant='danger'
+            loading={isDeleting}
             onClick={deleteMember}
-            disabled={isDeleting}
-            className='vui-btn hidden whitespace-nowrap sm:inline-flex'
-            data-variant='danger'>
+            className='hidden whitespace-nowrap sm:inline-flex'>
             {isDeleting ? t('deletingProfile') : t('deleteProfile')}
-          </button>
+          </Button>
 
           <div className='sm:hidden' ref={containerRef}>
-            <button
-              type='button'
+            <Button
+              variant='secondary'
+              icon={<EllipsisIcon className='block size-5' />}
+              loading={isDeleting}
               ref={buttonRef}
-              {...buttonProps}
+              {...menuButtonProps}
               onClick={toggle}
-              disabled={isDeleting}
               aria-label={t(isDeleting ? 'deletingProfile' : 'moreActions')}
               title={t(isDeleting ? 'deletingProfile' : 'moreActions')}
-              className='vui-btn'
-              data-variant='secondary'
-              data-icon>
-              {isDeleting ? (
-                <span
-                  className='vui-spinner'
-                  data-size='sm'
-                  aria-hidden='true'
-                />
-              ) : (
-                <EllipsisIcon className='size-5' aria-hidden='true' />
-              )}
-            </button>
+            />
             {isOpen && (
               <div
                 id={menuId}
@@ -143,25 +139,23 @@ export default function MemberActions({
       )}
 
       {error && !isOpen && (
-        <div
-          {...noticeAria('error')}
-          className='vui-alert animate-in fade-in slide-in-from-top-2 absolute top-full right-0 z-40 mt-2 w-72 duration-200'
-          data-tone='danger'>
+        <Alert
+          tone='danger'
+          live
+          className='animate-in fade-in slide-in-from-top-2 absolute top-full right-0 z-40 mt-2 w-72 duration-200'>
           <div className='flex items-start justify-between gap-2'>
-            <p className='vui-alert-text'>{error}</p>
-            <button
-              type='button'
+            <p>{error}</p>
+            <Button
+              variant='quiet'
+              size='sm'
+              icon={<XIcon className='block size-4' />}
               onClick={clearError}
               aria-label={t('clearError')}
               title={t('clearError')}
-              className='vui-btn shrink-0'
-              data-variant='quiet'
-              data-size='sm'
-              data-icon>
-              <XIcon className='size-4' aria-hidden='true' />
-            </button>
+              className='shrink-0'
+            />
           </div>
-        </div>
+        </Alert>
       )}
     </div>
   )

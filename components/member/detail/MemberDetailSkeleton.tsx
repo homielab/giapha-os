@@ -1,6 +1,7 @@
 // Placeholders with the size and place of the real member view, so nothing
 // moves when the data arrives.
 
+import { Card } from '@homielab/vui-react/card'
 import { Skeleton } from '@homielab/vui-react/skeleton'
 
 /** The whole member view while the member loads (dialog). */
@@ -28,11 +29,11 @@ export function MemberDetailSkeleton({ label }: { label: string }) {
         <div className='mt-8 grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-3'>
           <div className='space-y-4 lg:col-span-2'>
             <Skeleton className='h-6 w-32' />
-            <div className='vui-card p-4 sm:p-6'>
+            <Card className='*:block *:p-4 sm:*:p-6'>
               <FamilySkeleton />
-            </div>
+            </Card>
           </div>
-          <div className='vui-card h-40' />
+          <Card className='h-40' />
         </div>
       </div>
     </div>
@@ -41,19 +42,19 @@ export function MemberDetailSkeleton({ label }: { label: string }) {
 
 function CardSkeleton() {
   return (
-    <div className='vui-card p-4'>
+    <Card className='*:block *:p-4'>
       <Skeleton className='h-4 w-20' />
       <Skeleton className='mt-3 h-4 w-28' />
       <Skeleton className='mt-3 h-6 w-36' />
-    </div>
+    </Card>
   )
 }
 
 /** The descendants card while the family counts load. */
 export function DescendantsSkeleton() {
   return (
-    <div
-      className='vui-card p-4 sm:col-span-2 md:col-span-3'
+    <Card
+      className='*:block *:p-4 sm:col-span-2 md:col-span-3'
       aria-hidden='true'>
       <Skeleton className='mb-3 h-5 w-24' />
       <div className='grid grid-cols-1 gap-3 sm:grid-cols-3'>
@@ -61,7 +62,7 @@ export function DescendantsSkeleton() {
           <Skeleton key={i} className='h-20' />
         ))}
       </div>
-    </div>
+    </Card>
   )
 }
 

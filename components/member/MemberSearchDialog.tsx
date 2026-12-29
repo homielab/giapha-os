@@ -1,10 +1,13 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import {
   CornerDownLeftIcon,
   SearchIcon,
   XIcon
 } from '@homielab/vui-react/icons'
+import { Kbd } from '@homielab/vui-react/kbd'
+import { Link } from '@homielab/vui-react/link'
 import { Skeleton } from '@homielab/vui-react/skeleton'
 import { m } from 'framer-motion'
 import { useRouter } from 'next/navigation'
@@ -224,12 +227,11 @@ export default function MemberSearchDialog({
             onKeyDown={onInputKeyDown}
             className='vui-command-input'
           />
-          <button
-            type='button'
-            className='vui-btn -mr-2 text-ink-muted'
-            data-variant='quiet'
-            data-size='sm'
-            data-icon
+          <Button
+            variant='quiet'
+            size='sm'
+            className='-mr-2 text-ink-muted'
+            icon={<XIcon className='block size-4' />}
             aria-label={query ? t('clearSearch') : t('close')}
             title={query ? t('clearSearch') : t('close')}
             onClick={(e) => {
@@ -237,9 +239,8 @@ export default function MemberSearchDialog({
               setQuery('')
               setActive(0)
               e.currentTarget.parentElement?.querySelector('input')?.focus()
-            }}>
-            <XIcon className='size-4' aria-hidden='true' />
-          </button>
+            }}
+          />
         </div>
 
         <div
@@ -331,15 +332,14 @@ export default function MemberSearchDialog({
         {loadError && (
           <p role='alert' className='px-4 py-3 text-sm text-danger'>
             {t('globalSearchLoadError', { error: loadError })}{' '}
-            <button
-              type='button'
-              className='vui-link'
+            <Link
+              render={<button type='button' />}
               onClick={() => {
                 setLoadError(null)
                 setReloadKey((k) => k + 1)
               }}>
               {t('tryAgain')}
-            </button>
+            </Link>
           </p>
         )}
 
@@ -356,14 +356,14 @@ export default function MemberSearchDialog({
             aria-hidden='true'
             className='ml-auto hidden items-center gap-4 sm:flex'>
             <span>
-              <kbd className='vui-kbd'>↑</kbd>
-              <kbd className='vui-kbd'>↓</kbd> {t('searchHintMove')}
+              <Kbd>↑</Kbd>
+              <Kbd>↓</Kbd> {t('searchHintMove')}
             </span>
             <span>
-              <kbd className='vui-kbd'>Enter</kbd> {t('searchHintOpen')}
+              <Kbd>Enter</Kbd> {t('searchHintOpen')}
             </span>
             <span>
-              <kbd className='vui-kbd'>Esc</kbd> {t('close')}
+              <Kbd>Esc</Kbd> {t('close')}
             </span>
           </span>
         </div>

@@ -1,12 +1,10 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { BabyIcon, UserPlusIcon, UsersIcon } from '@homielab/vui-react/icons'
-import { m } from 'framer-motion'
+import { Tag } from '@homielab/vui-react/tag'
 
-import {
-  itemVariants,
-  RelationshipStats
-} from '@/components/member/detail/memberDetailShared'
+import type { RelationshipStats } from '@/components/member/detail/memberDetailShared'
 import { FemaleIcon, MaleIcon } from '@/components/member/GenderIcons'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -17,9 +15,7 @@ export default function MemberDescendantsCard({
 }) {
   const { t } = useI18n()
   return (
-    <m.div
-      variants={itemVariants}
-      className='vui-card p-4 sm:col-span-2 md:col-span-3'>
+    <Card role='none' className='*:block *:p-4 sm:col-span-2 md:col-span-3'>
       <div className='mb-3 flex items-center gap-2'>
         <span className='size-2 rounded-full bg-info' aria-hidden='true'></span>
         <h3 className='text-base font-semibold text-ink-muted'>
@@ -46,16 +42,16 @@ export default function MemberDescendantsCard({
 
             <div className='mt-auto flex flex-wrap gap-1.5 border-t border-line pt-1'>
               {relStats.maleBiologicalChildren > 0 && (
-                <span className='vui-tag gap-1' data-tone='info'>
+                <Tag className='gap-1' tone='info'>
                   <MaleIcon className='size-3 shrink-0' label={t('male')} />{' '}
                   {relStats.maleBiologicalChildren}
-                </span>
+                </Tag>
               )}
               {relStats.femaleBiologicalChildren > 0 && (
-                <span className='vui-tag gap-1' data-tone='highlight'>
+                <Tag className='gap-1' tone='highlight'>
                   <FemaleIcon className='size-3 shrink-0' label={t('female')} />{' '}
                   {relStats.femaleBiologicalChildren}
-                </span>
+                </Tag>
               )}
             </div>
           </div>
@@ -136,6 +132,6 @@ export default function MemberDescendantsCard({
           </div>
         )}
       </div>
-    </m.div>
+    </Card>
   )
 }

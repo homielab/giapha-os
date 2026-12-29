@@ -1,5 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Checkbox } from '@homielab/vui-react/checkbox'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 import type { MergeWarning } from '@/utils/mergePersons'
 
@@ -21,22 +24,18 @@ export default function MergeWarnings({
   const { t } = useI18n()
   if (warnings.length === 0) return null
   return (
-    <div role='alert' className='vui-alert mt-4' data-tone='danger'>
-      <p className='vui-alert-title'>{t('mergeWarningsTitle')}</p>
-      <ul className='vui-alert-text list-disc pl-5'>
+    <Alert tone='danger' live title={t('mergeWarningsTitle')} className='mt-4'>
+      <ul className='list-disc pl-5'>
         {warnings.map((warning) => (
           <li key={warning}>{t(`mergeWarning_${warning}`)}</li>
         ))}
       </ul>
-      <label className='vui-check mt-1 font-medium'>
-        <input
-          type='checkbox'
-          className='vui-checkbox'
-          checked={acknowledged}
-          onChange={(e) => onAcknowledgedChange(e.target.checked)}
-        />
-        {t('mergeWarningsAcknowledge')}
-      </label>
-    </div>
+      <Checkbox
+        label={t('mergeWarningsAcknowledge')}
+        checked={acknowledged}
+        onChange={(e) => onAcknowledgedChange(e.target.checked)}
+        fieldClassName='mt-2 font-medium'
+      />
+    </Alert>
   )
 }

@@ -1,7 +1,8 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { ArrowLeftIcon } from '@homielab/vui-react/icons'
-import { buttonProps } from '@homielab/vui-react/vui'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 import { notFound, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
@@ -16,6 +17,8 @@ import { useData } from '@/lib/data/ConnectorProvider'
 import { memberDetail } from '@/lib/data/resources'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { memberPrintTitle } from '@/utils/memberPrint'
+
+const backButton = buttonProps({ variant: 'quiet', iconOnly: true })
 
 /** A member's page, for the id in the address (`?id=`). */
 export default function MemberDetailView() {
@@ -58,8 +61,8 @@ function MemberDetail({ id }: { id: string }) {
         <div className='flex items-center gap-3'>
           <Link
             href='/dashboard/members'
-            {...buttonProps({ variant: 'quiet', iconOnly: true })}
-            className='vui-btn -ml-2'
+            {...backButton}
+            className={cx(backButton.className, '-ml-2')}
             title={t('backToMembers')}
             aria-label={t('backToMembers')}>
             <ArrowLeftIcon className='size-5' aria-hidden='true' />
@@ -78,7 +81,9 @@ function MemberDetail({ id }: { id: string }) {
       </div>
 
       <main className='mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8 print:max-w-none print:p-0'>
-        <div className='vui-card overflow-hidden print:rounded-none print:border-0'>
+        <Card
+          role='none'
+          className='overflow-hidden *:block *:p-0 print:rounded-none print:border-0'>
           <MemberDetailContent
             person={person}
             privateData={privateData}
@@ -86,7 +91,7 @@ function MemberDetail({ id }: { id: string }) {
             canEdit={canEdit}
             nameHeading='h1'
           />
-        </div>
+        </Card>
         <MemberPhotoStrip
           personId={id}
           items={photos.items}

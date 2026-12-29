@@ -1,5 +1,6 @@
 'use client'
 
+import { Tag } from '@homielab/vui-react/tag'
 import Image from 'next/image'
 import { memo } from 'react'
 
@@ -85,12 +86,10 @@ export function PersonDetails({
         {place && ` · ${place}`}
       </span>
       {showGeneration && person.generation != null && (
-        <span className='vui-tag'>
-          {t('generationLabel', { generation: person.generation })}
-        </span>
+        <Tag>{t('generationLabel', { generation: person.generation })}</Tag>
       )}
       {person.is_deceased && deathYearOf(person) === null && (
-        <span className='vui-tag'>{t('deceased')}</span>
+        <Tag>{t('deceased')}</Tag>
       )}
     </span>
   )

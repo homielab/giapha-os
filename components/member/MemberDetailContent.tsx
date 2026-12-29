@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { UsersIcon } from '@homielab/vui-react/icons'
 import { m } from 'framer-motion'
 import { useCallback, useState } from 'react'
@@ -93,14 +94,14 @@ export default function MemberDetailContent({
                 />
                 {t('family')}
               </h2>
-              <div className='vui-card p-4 sm:p-6'>
+              <Card role='none' className='*:block *:p-4 sm:*:p-6'>
                 <RelationshipManager
                   person={person}
                   isAdmin={isAdmin}
                   canEdit={canEdit}
                   onStatsLoaded={handleStatsLoaded}
                 />
-              </div>
+              </Card>
             </m.section>
           </div>
 

@@ -1,6 +1,7 @@
 'use client'
 
 import { Seal } from '@homielab/vui-react/seal'
+import { Tag } from '@homielab/vui-react/tag'
 import { m } from 'framer-motion'
 
 import { itemVariants } from '@/components/member/detail/memberDetailShared'
@@ -30,33 +31,31 @@ export default function MemberNameHeader({
         <Heading className='flex flex-wrap items-center gap-2 font-display text-2xl font-semibold text-ink sm:gap-3 sm:text-3xl'>
           {fullName}
           {isDeceased && (
-            <span className='vui-tag font-sans whitespace-nowrap'>
-              {t('deceased')}
-            </span>
+            <Tag className='font-sans whitespace-nowrap'>{t('deceased')}</Tag>
           )}
           {person.is_in_law && (
-            <span
-              className='vui-tag font-sans whitespace-nowrap'
-              data-tone={
+            <Tag
+              className='font-sans whitespace-nowrap'
+              tone={
                 person.gender === 'female'
                   ? 'highlight'
                   : person.gender === 'male'
                     ? 'info'
-                    : undefined
+                    : 'neutral'
               }>
               {person.gender === 'female'
                 ? t('daughterInLaw')
                 : person.gender === 'male'
                   ? t('sonInLaw')
                   : t('inLawOther')}
-            </span>
+            </Tag>
           )}
           {person.birth_order != null && !person.is_in_law && (
-            <span className='vui-tag font-sans whitespace-nowrap'>
+            <Tag className='font-sans whitespace-nowrap'>
               {person.birth_order === 1
                 ? t('firstChild')
                 : t('nthChild', { count: person.birth_order })}
-            </span>
+            </Tag>
           )}
           {person.generation != null && (
             <span className='inline-flex items-center gap-1.5 font-sans text-sm font-medium whitespace-nowrap text-ink-muted'>

@@ -1,5 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Input } from '@homielab/vui-react/input'
 import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 import { useId, useState } from 'react'
@@ -165,14 +168,12 @@ export default function MergePersonsModal({
           </h2>
           <p className='mt-1 text-sm text-ink-muted'>{t('mergeDescription')}</p>
 
-          <div className='vui-alert mt-4' data-tone='accent'>
-            <p className='vui-alert-text'>
-              {t('mergeBackupFirst')}{' '}
-              <Link href='/dashboard/data' className='font-medium underline'>
-                {t('mergeBackupLink')}
-              </Link>
-            </p>
-          </div>
+          <Alert tone='accent' className='mt-4'>
+            {t('mergeBackupFirst')}{' '}
+            <Link href='/dashboard/data' className='font-medium underline'>
+              {t('mergeBackupLink')}
+            </Link>
+          </Alert>
 
           <div className='mt-4 space-y-2'>
             <p className='text-sm font-semibold text-ink'>
@@ -225,16 +226,15 @@ export default function MergePersonsModal({
           {keepId !== dropId && keepId !== '' && dropId !== '' && (
             <>
               {!preview && !previewError && (
-                <button
-                  type='button'
+                <Button
+                  variant='secondary'
+                  loading={isLoadingPreview}
                   onClick={loadPreview}
-                  disabled={isLoadingPreview}
-                  className='vui-btn mt-4'
-                  data-variant='secondary'>
+                  className='mt-4'>
                   {isLoadingPreview
                     ? t('mergePreviewLoading')
                     : t('mergePreviewButton')}
-                </button>
+                </Button>
               )}
 
               {previewError && (
@@ -353,19 +353,13 @@ export default function MergePersonsModal({
                 />
               )}
 
-              <div className='mt-4 space-y-2'>
-                <label className='vui-field'>
-                  <span className='vui-label'>
-                    {t('mergeConfirmLabel', { name: drop?.full_name ?? '' })}
-                  </span>
-                  <input
-                    value={confirmText}
-                    onChange={(e) => setConfirmText(e.target.value)}
-                    disabled={!preview || needsAcknowledge}
-                    className='vui-input w-full'
-                  />
-                </label>
-              </div>
+              <Input
+                label={t('mergeConfirmLabel', { name: drop?.full_name ?? '' })}
+                value={confirmText}
+                onChange={(e) => setConfirmText(e.target.value)}
+                disabled={!preview || needsAcknowledge}
+                fieldClassName='mt-4'
+              />
 
               {error && (
                 <div className='mt-3'>
@@ -376,23 +370,21 @@ export default function MergePersonsModal({
               )}
 
               <div className='vui-dialog-actions'>
-                <button
-                  type='button'
+                <Button
+                  variant='secondary'
                   onClick={onCancel}
                   disabled={isMerging}
-                  className='vui-btn'
-                  data-variant='secondary'
                   data-autofocus>
                   {t('cancel')}
-                </button>
-                <button
-                  type='button'
+                </Button>
+                <Button
+                  variant='danger'
+                  loading={isMerging}
                   onClick={submit}
-                  disabled={!canMerge || isMerging}
-                  className='vui-btn shrink-0'
-                  data-variant='danger'>
+                  disabled={!canMerge}
+                  className='shrink-0'>
                   {isMerging ? t('mergeMerging') : t('mergeConfirmButton')}
-                </button>
+                </Button>
               </div>
             </>
           )}

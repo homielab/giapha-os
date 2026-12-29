@@ -1,6 +1,7 @@
 'use client'
 
 import { ArrowUpDownIcon, FunnelIcon } from '@homielab/vui-react/icons'
+import { Select } from '@homielab/vui-react/select'
 
 import { generationFilterOption } from '@/core/members/memberFilters'
 import type { TranslationKey } from '@/lib/i18n/messages'
@@ -60,14 +61,15 @@ export default function MemberListSelects({
   const { t } = useI18n()
   return (
     <>
-      <div className='vui-select-wrap'>
+      <div className='relative'>
         <FunnelIcon
           className='pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-ink-muted'
           aria-hidden='true'
         />
-        <select
-          aria-label={t('filterLabel')}
-          className='vui-select w-full pl-9 xl:w-52'
+        <Select
+          label={t('filterLabel')}
+          fieldClassName='[&>label]:sr-only'
+          className='w-full pl-9 xl:w-52'
           value={filterOption}
           onChange={(e) => onFilterOptionChange(e.target.value)}>
           {FILTERS.map(([value, label]) => (
@@ -84,17 +86,18 @@ export default function MemberListSelects({
               ))}
             </optgroup>
           )}
-        </select>
+        </Select>
       </div>
 
-      <div className='vui-select-wrap'>
+      <div className='relative'>
         <ArrowUpDownIcon
           className='pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-ink-muted'
           aria-hidden='true'
         />
-        <select
-          aria-label={t('sortLabel')}
-          className='vui-select w-full pl-9 xl:w-68'
+        <Select
+          label={t('sortLabel')}
+          fieldClassName='[&>label]:sr-only'
+          className='w-full pl-9 xl:w-68'
           value={sortOption}
           onChange={(e) => onSortOptionChange(e.target.value)}>
           {SORTS.map(([value, label]) => (
@@ -102,7 +105,7 @@ export default function MemberListSelects({
               {t(label)}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
     </>
   )

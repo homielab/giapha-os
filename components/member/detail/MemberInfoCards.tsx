@@ -1,13 +1,11 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { LeafIcon, MapPinIcon } from '@homielab/vui-react/icons'
-import { m } from 'framer-motion'
+import { Tag } from '@homielab/vui-react/tag'
 
 import MemberDescendantsCard from '@/components/member/detail/MemberDescendantsCard'
-import {
-  itemVariants,
-  RelationshipStats
-} from '@/components/member/detail/memberDetailShared'
+import type { RelationshipStats } from '@/components/member/detail/memberDetailShared'
 import { DescendantsSkeleton } from '@/components/member/detail/MemberDetailSkeleton'
 import { isStoredLunarLeap } from '@/core/tree/bookFacts'
 import { Person } from '@/core/types'
@@ -48,7 +46,7 @@ function BirthCard({
         false
       )
   return (
-    <m.div variants={itemVariants} className='vui-card p-4'>
+    <Card role='none' className='*:block *:p-4'>
       <div className='mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1'>
         <div className='flex items-center gap-2'>
           <span
@@ -65,7 +63,7 @@ function BirthCard({
               person.birth_month,
               person.birth_day
             ) && (
-              <span className='vui-tag whitespace-nowrap' data-tone='accent'>
+              <Tag className='whitespace-nowrap' tone='accent'>
                 {t('zodiacAge')}{' '}
                 {t(
                   getZodiacAnimal(
@@ -74,14 +72,14 @@ function BirthCard({
                     person.birth_day
                   )!
                 )}
-              </span>
+              </Tag>
             )}
           {person.birth_day &&
             person.birth_month &&
             getZodiacSign(person.birth_day, person.birth_month) && (
-              <span className='vui-tag whitespace-nowrap'>
+              <Tag className='whitespace-nowrap'>
                 {t(getZodiacSign(person.birth_day, person.birth_month)!)}
-              </span>
+              </Tag>
             )}
         </div>
       </div>
@@ -101,9 +99,7 @@ function BirthCard({
         </p>
         {(person.birth_year || person.birth_month || person.birth_day) && (
           <p className='flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
-            <span className='vui-tag shrink-0 whitespace-nowrap'>
-              {t('lunar')}
-            </span>
+            <Tag className='shrink-0 whitespace-nowrap'>{t('lunar')}</Tag>
             {getLunarDateString(
               person.birth_year,
               person.birth_month,
@@ -113,7 +109,7 @@ function BirthCard({
           </p>
         )}
       </div>
-    </m.div>
+    </Card>
   )
 }
 
@@ -121,7 +117,7 @@ function DeathCard({ person }: { person: Person }) {
   const { t } = useI18n()
   const burialPlace = person.burial_place?.trim()
   return (
-    <m.div variants={itemVariants} className='vui-card p-4'>
+    <Card role='none' className='*:block *:p-4'>
       <div className='mb-2 flex items-center gap-2'>
         <span
           className='size-2 rounded-full bg-line-strong'
@@ -151,9 +147,7 @@ function DeathCard({ person }: { person: Person }) {
           person.death_lunar_month ||
           person.death_lunar_day) && (
           <p className='flex items-center gap-1.5 text-sm font-medium text-ink-muted'>
-            <span className='vui-tag shrink-0 whitespace-nowrap'>
-              {t('lunar')}
-            </span>
+            <Tag className='shrink-0 whitespace-nowrap'>{t('lunar')}</Tag>
             {person.death_lunar_day ||
             person.death_lunar_month ||
             person.death_lunar_year
@@ -187,7 +181,7 @@ function DeathCard({ person }: { person: Person }) {
           </p>
         )}
       </div>
-    </m.div>
+    </Card>
   )
 }
 
@@ -216,9 +210,7 @@ function AgeCard({
   )
   if (!ageData) return null
   return (
-    <m.div
-      variants={itemVariants}
-      className='vui-card flex flex-col justify-center p-4'>
+    <Card role='none' className='flex flex-col justify-center *:block *:p-4'>
       <div className='mb-1.5 flex items-center gap-2'>
         <LeafIcon className='size-4 text-ink-muted' aria-hidden='true' />
         <p className='text-sm font-medium text-ink-muted'>
@@ -237,7 +229,7 @@ function AgeCard({
           </span>
         </p>
       </div>
-    </m.div>
+    </Card>
   )
 }
 

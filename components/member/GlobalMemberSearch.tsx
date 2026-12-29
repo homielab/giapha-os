@@ -1,6 +1,8 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { SearchIcon } from '@homielab/vui-react/icons'
+import { Kbd } from '@homielab/vui-react/kbd'
 import { AnimatePresence } from 'framer-motion'
 import { useEffect, useSyncExternalStore } from 'react'
 
@@ -42,23 +44,20 @@ export default function GlobalMemberSearch() {
   return (
     <>
       <span className='hidden sm:contents'>
-        <button
-          type='button'
+        <Button
+          variant='secondary'
+          icon={<SearchIcon className='block size-4' />}
           onClick={() => setMemberSearchOpen(true)}
           aria-label={t('globalSearchOpen')}
           aria-haspopup='dialog'
           aria-keyshortcuts='Control+K Meta+K'
           title={t('globalSearchOpen')}
-          className='vui-btn px-3 lg:w-64 lg:justify-start lg:font-normal lg:text-ink-muted'
-          data-variant='secondary'>
-          <SearchIcon className='size-4 shrink-0' aria-hidden='true' />
+          className='px-3 lg:w-64 lg:justify-start lg:font-normal lg:text-ink-muted'>
           <span className='hidden flex-1 text-left lg:inline'>
             {t('globalSearchTitle')}
           </span>
-          {shortcut && (
-            <kbd className='vui-kbd hidden lg:inline-block'>{shortcut}</kbd>
-          )}
-        </button>
+          {shortcut && <Kbd className='hidden lg:inline-block'>{shortcut}</Kbd>}
+        </Button>
       </span>
       <AnimatePresence>
         {open && (

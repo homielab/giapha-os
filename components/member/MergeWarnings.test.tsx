@@ -38,8 +38,8 @@ describe('MergeWarnings', () => {
     expect(html).toContain(messages.vi.mergeWarning_sameGenderParents)
     expect(html).toContain(messages.vi.mergeWarning_loop)
     expect(html).not.toContain(messages.vi.mergeWarning_tooManyParents)
-    expect(html).toMatch(/<input type="checkbox"[^>]*\/>/)
-    expect(html).not.toMatch(/<input type="checkbox"[^>]*checked/)
+    expect(html).toMatch(/<input[^>]*type="checkbox"[^>]*\/>/)
+    expect(html).not.toMatch(/<input[^>]*type="checkbox"[^>]*checked/)
   })
 
   test('shows the box ticked once acknowledged', () => {
@@ -52,7 +52,7 @@ describe('MergeWarnings', () => {
       'en'
     )
     expect(html).toContain(messages.en.mergeWarning_tooManyParents)
-    expect(html).toMatch(/<input type="checkbox"[^>]*checked/)
+    expect(html).toMatch(/<input[^>]*type="checkbox"[^>]*checked/)
   })
 
   test('renders nothing without warnings', () => {

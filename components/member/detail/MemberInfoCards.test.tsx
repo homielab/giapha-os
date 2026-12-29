@@ -58,7 +58,7 @@ function render(extra: Partial<Person>, isDeceased = false) {
 }
 
 function cardCount(html: string) {
-  return html.split('vui-card').length - 1
+  return html.split('<article').length - 1
 }
 
 describe('MemberInfoCards', () => {

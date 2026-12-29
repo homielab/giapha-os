@@ -1,5 +1,7 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { ChevronDownIcon, InfoIcon } from '@homielab/vui-react/icons'
 import { m } from 'framer-motion'
 import { useState } from 'react'
@@ -18,7 +20,7 @@ export default function MemberNotesSection({ note }: { note: string }) {
         <InfoIcon className='size-5 text-ink-muted' aria-hidden='true' />
         {t('notes')}
       </h2>
-      <div className='vui-card p-5 sm:p-6'>
+      <Card role='none' className='*:block *:p-5 sm:*:p-6'>
         {note ? (
           <div className='flex flex-col'>
             <div
@@ -32,13 +34,12 @@ export default function MemberNotesSection({ note }: { note: string }) {
             </div>
 
             {isNoteLong && (
-              <button
-                type='button'
+              <Button
+                variant='quiet'
+                size='sm'
                 aria-expanded={isNoteExpanded}
                 onClick={() => setIsNoteExpanded(!isNoteExpanded)}
-                className='vui-btn mt-4 w-fit print:hidden'
-                data-variant='quiet'
-                data-size='sm'>
+                className='mt-4 w-fit print:hidden'>
                 <span>{isNoteExpanded ? t('collapse') : t('showMore')}</span>
                 <m.div
                   animate={{ rotate: isNoteExpanded ? 180 : 0 }}
@@ -48,13 +49,13 @@ export default function MemberNotesSection({ note }: { note: string }) {
                     aria-hidden='true'
                   />
                 </m.div>
-              </button>
+              </Button>
             )}
           </div>
         ) : (
           <p className='text-sm text-ink-muted'>{t('noNotes')}</p>
         )}
-      </div>
+      </Card>
     </m.section>
   )
 }

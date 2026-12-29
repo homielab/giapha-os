@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import {
   BriefcaseIcon,
   LockIcon,
@@ -25,7 +26,7 @@ export default function MemberPrivateInfo({
   return (
     <m.div variants={itemVariants}>
       {isAdmin ? (
-        <div className='vui-card p-5 sm:p-6'>
+        <Card role='none' className='*:block *:p-5 sm:*:p-6'>
           <h3 className='mb-4 flex items-center gap-2 border-b border-line pb-3 text-base font-semibold text-ink'>
             <LockIcon className='size-4 text-ink-muted' aria-hidden='true' />
             {t('contactInfo')}
@@ -71,7 +72,7 @@ export default function MemberPrivateInfo({
               </dd>
             </div>
           </dl>
-        </div>
+        </Card>
       ) : (
         <div className='flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-ink/5 p-5 text-center'>
           <LockIcon className='size-4 text-ink-muted' aria-hidden='true' />

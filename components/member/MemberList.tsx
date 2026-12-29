@@ -1,5 +1,7 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { PlusIcon } from '@homielab/vui-react/icons'
 import { useDeferredValue, useMemo, useState } from 'react'
 
@@ -183,9 +185,11 @@ export default function MemberList({
                 <div
                   key={person.id}
                   className='-m-1 p-1 [contain-intrinsic-size:auto_72px] [content-visibility:auto]'>
-                  <div className='vui-card h-full overflow-hidden'>
+                  <Card
+                    role='none'
+                    className='h-full overflow-hidden *:h-full *:p-0'>
                     <PersonCard person={person} showGeneration />
-                  </div>
+                  </Card>
                 </div>
               ))}
             </div>
@@ -199,26 +203,22 @@ export default function MemberList({
             </p>
             {initialPersons.length > 0 &&
               (searchTerm || filterOption !== 'all') && (
-                <button
-                  type='button'
+                <Button
+                  variant='secondary'
                   onClick={() => {
                     setSearchTerm('')
                     setFilterOption('all')
-                  }}
-                  className='vui-btn'
-                  data-variant='secondary'>
+                  }}>
                   {t('clearFilters')}
-                </button>
+                </Button>
               )}
             {initialPersons.length === 0 && canEdit && (
-              <button
-                type='button'
-                onClick={() => setShowCreateMember(true)}
-                className='vui-btn'
-                data-variant='secondary'>
-                <PlusIcon className='size-4' aria-hidden='true' />
+              <Button
+                variant='secondary'
+                icon={<PlusIcon className='block size-4' />}
+                onClick={() => setShowCreateMember(true)}>
                 {t('addMember')}
-              </button>
+              </Button>
             )}
           </div>
         )}
@@ -231,18 +231,16 @@ export default function MemberList({
                 total: sortedPersons.length
               })}
             </p>
-            <button
-              type='button'
+            <Button
+              variant='secondary'
               onClick={() =>
                 setBatch({
                   key: batchKey,
                   visible: nextVisibleCount(visibleCount, sortedPersons.length)
                 })
-              }
-              className='vui-btn'
-              data-variant='secondary'>
+              }>
               {t('showMoreMembers', { count: nextCount })}
-            </button>
+            </Button>
           </div>
         )}
       </div>
