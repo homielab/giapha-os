@@ -31,6 +31,7 @@ export function Field({
   onChange,
   hint,
   area,
+  rows = 3,
   className,
   ...input
 }: {
@@ -39,6 +40,8 @@ export function Field({
   onChange: (value: string) => void
   hint?: string
   area?: boolean
+  /** Lines the textarea shows. */
+  rows?: number
   className?: string
   maxLength?: number
   placeholder?: string
@@ -51,7 +54,7 @@ export function Field({
       label={label}
       hint={hint}
       fieldClassName={className}
-      rows={3}
+      rows={rows}
       value={value}
       onChange={(e) => onChange(e.target.value)}
       {...input}

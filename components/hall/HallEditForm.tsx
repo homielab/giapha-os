@@ -51,6 +51,54 @@ function Section({
   )
 }
 
+/**
+ * A person with a duty in the hall: a member of the tree, or a name typed by hand. The name
+ * box shows only when it says something the chosen member does not.
+ */
+function PersonInCharge({
+  legend,
+  persons,
+  personId,
+  name,
+  onChange
+}: {
+  legend: string
+  persons: Person[]
+  personId: string | null
+  name: string
+  onChange: (personId: string | null, name: string) => void
+}) {
+  const { t } = useI18n()
+  const isMemberName = (id: string | null, text: string) =>
+    persons.some((person) => person.id === id && person.full_name === text)
+  // Decided when a member is chosen, not on each key: the box never leaves under the cursor.
+  const [showName, setShowName] = useState(() => !isMemberName(personId, name))
+  return (
+    <Fieldset legend={legend} className='min-w-0 gap-3'>
+      <PersonPick
+        persons={persons}
+        selectedId={personId}
+        onSelect={(person) => {
+          setShowName(person === null)
+          // Without a member the box opens empty, not with the last one's name.
+          onChange(
+            person?.id ?? null,
+            person?.full_name ?? (isMemberName(personId, name) ? '' : name)
+          )
+        }}
+      />
+      {showName && (
+        <Field
+          label={t('hallPersonName')}
+          value={name}
+          maxLength={HALL_LIMITS.name}
+          onChange={(text) => onChange(personId, text)}
+        />
+      )}
+    </Fieldset>
+  )
+}
+
 /** The whole hall in one form, saved at once. Admins only (the data source refuses others). */
 export default function HallEditForm({
   initial,
@@ -102,14 +150,15 @@ export default function HallEditForm({
   }
 
   return (
+    // The scroll margins keep a focused field clear of the Save bar.
     <form
-      className='space-y-4'
+      className='space-y-4 [&_input]:scroll-mb-28 [&_select]:scroll-mb-28 [&_textarea]:scroll-mb-28'
       onSubmit={(e) => {
         e.preventDefault()
         void save()
       }}>
       <Section title={t('hallInfoHeading')}>
-        <div className='grid gap-3 sm:grid-cols-2'>
+        <div className='grid gap-4 sm:grid-cols-2'>
           <Field
             className='sm:col-span-2'
             label={t('hallName')}
@@ -152,21 +201,6 @@ export default function HallEditForm({
             }
           />
           <Field
-            className='sm:col-span-2'
-            label={t('hallFieldAddress')}
-            value={hall.address}
-            maxLength={HALL_LIMITS.address}
-            onChange={(address) => set({ address })}
-          />
-          <Field
-            className='sm:col-span-2'
-            label={t('hallMapUrl')}
-            value={hall.mapUrl}
-            maxLength={HALL_LIMITS.mapUrl}
-            hint={t('hallMapUrlHint')}
-            onChange={(mapUrl) => set({ mapUrl })}
-          />
-          <Field
             label={t('hallFieldFacing')}
             value={hall.facing}
             maxLength={HALL_LIMITS.short}
@@ -179,74 +213,78 @@ export default function HallEditForm({
             onChange={(architecture) => set({ architecture })}
           />
 
-          <Fieldset legend={t('hallHead')} className='gap-2 sm:col-span-2'>
-            <div className='grid gap-3 sm:grid-cols-2'>
-              <PersonPick
-                persons={persons}
-                selectedId={hall.headPersonId}
-                onSelect={(person) =>
-                  set({
-                    headPersonId: person?.id ?? null,
-                    headName: person?.full_name ?? hall.headName
-                  })
-                }
-              />
-              <Field
-                label={t('hallPersonName')}
-                value={hall.headName}
-                maxLength={HALL_LIMITS.name}
-                onChange={(headName) => set({ headName })}
-              />
-            </div>
-          </Fieldset>
-          <Fieldset legend={t('hallKeeper')} className='gap-2 sm:col-span-2'>
-            <div className='grid gap-3 sm:grid-cols-2'>
-              <PersonPick
-                persons={persons}
-                selectedId={hall.keeperPersonId}
-                onSelect={(person) =>
-                  set({
-                    keeperPersonId: person?.id ?? null,
-                    keeperName: person?.full_name ?? hall.keeperName
-                  })
-                }
-              />
-              <Field
-                label={t('hallPersonName')}
-                value={hall.keeperName}
-                maxLength={HALL_LIMITS.name}
-                onChange={(keeperName) => set({ keeperName })}
-              />
-              <Field
-                className='sm:col-span-2'
-                label={t('hallKeeperContact')}
-                value={hall.keeperContact}
-                maxLength={HALL_LIMITS.name}
-                onChange={(keeperContact) => set({ keeperContact })}
-              />
-            </div>
-          </Fieldset>
-
           <Field
             className='sm:col-span-2'
             label={t('hallIntroductionLabel')}
             value={hall.introduction}
             area
+            rows={8}
             maxLength={HALL_LIMITS.introduction}
             onChange={(introduction) => set({ introduction })}
           />
-          <Checkbox
-            label={
-              <span className='text-sm font-medium'>
-                {t('hallIncenseToggle')}
-              </span>
-            }
-            hint={t('hallIncenseToggleHint')}
-            checked={hall.incenseEnabled}
-            onChange={(e) => set({ incenseEnabled: e.target.checked })}
-            fieldClassName='sm:col-span-2'
+        </div>
+      </Section>
+
+      <Section title={t('hallLocationHeading')}>
+        <div className='grid gap-4'>
+          <Field
+            label={t('hallFieldAddress')}
+            value={hall.address}
+            maxLength={HALL_LIMITS.address}
+            onChange={(address) => set({ address })}
+          />
+          <Field
+            label={t('hallMapUrl')}
+            value={hall.mapUrl}
+            maxLength={HALL_LIMITS.mapUrl}
+            hint={t('hallMapUrlHint')}
+            onChange={(mapUrl) => set({ mapUrl })}
           />
         </div>
+      </Section>
+
+      <Section title={t('hallPeopleHeading')}>
+        <div className='grid items-start gap-x-4 gap-y-6 sm:grid-cols-2'>
+          <PersonInCharge
+            legend={t('hallHead')}
+            persons={persons}
+            personId={hall.headPersonId}
+            name={hall.headName}
+            onChange={(headPersonId, headName) =>
+              set({ headPersonId, headName })
+            }
+          />
+          <PersonInCharge
+            legend={t('hallKeeper')}
+            persons={persons}
+            personId={hall.keeperPersonId}
+            name={hall.keeperName}
+            onChange={(keeperPersonId, keeperName) =>
+              set({ keeperPersonId, keeperName })
+            }
+          />
+          <Field
+            className='sm:col-span-2'
+            label={t('hallKeeperContact')}
+            value={hall.keeperContact}
+            maxLength={HALL_LIMITS.name}
+            placeholder={t('hallKeeperContactPlaceholder')}
+            onChange={(keeperContact) => set({ keeperContact })}
+          />
+        </div>
+      </Section>
+
+      <Section title={t('hallOfferingHeading')}>
+        <Checkbox
+          label={
+            <span className='text-sm font-medium'>
+              {t('hallIncenseToggle')}
+            </span>
+          }
+          hint={t('hallIncenseToggleHint')}
+          checked={hall.incenseEnabled}
+          onChange={(e) => set({ incenseEnabled: e.target.checked })}
+        />
       </Section>
 
       <Section title={t('hallSectionMerit')}>
@@ -261,7 +299,7 @@ export default function HallEditForm({
         <p className='mt-4 text-sm text-ink-muted'>
           {t('hallMeritAccountHint')}
         </p>
-        <div className='mt-3 grid gap-3 sm:grid-cols-2'>
+        <div className='mt-3 grid gap-4 sm:grid-cols-2'>
           <Select
             label={t('hallMeritBank')}
             value={bankChoice}
@@ -347,7 +385,9 @@ export default function HallEditForm({
           {error}
         </Alert>
       )}
-      <div className='flex justify-end gap-2'>
+      <Card
+        role='none'
+        className='sticky bottom-[calc(var(--bottom-bar,0px)+max(0.75rem,env(safe-area-inset-bottom)))] z-10 *:flex-row *:justify-end *:gap-2 *:p-3'>
         <Link
           href={hallHref(initial.id)}
           {...buttonProps({ variant: 'secondary' })}>
@@ -356,7 +396,7 @@ export default function HallEditForm({
         <Button type='submit' loading={isSaving}>
           {isSaving ? t('saving') : t('save')}
         </Button>
-      </div>
+      </Card>
     </form>
   )
 }

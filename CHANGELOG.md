@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The events page is easier to scan: each month sits in its own card, dates and names line up, and the repeated words are gone.
+- The ancestral hall form is sorted into short groups, asks for a name only when the person is not in the tree, and keeps Save in reach.
+
+### Fixed
+
+- Restoring a full backup (Zip) now brings your own photos back on the web version too.
+- Picking a person in the ancestral hall and merit book forms no longer saves the form right away.
 
 ## [2.16.0] - 2026-12-30
 
