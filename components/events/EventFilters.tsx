@@ -1,7 +1,8 @@
 'use client'
 
+import { Toggle } from '@homielab/vui-react/toggle-group'
+
 import { useI18n } from '@/lib/i18n/useI18n'
-import { toggleButtonProps } from '@/utils/a11y'
 
 export type EventFilter =
   'all' | 'birthday' | 'death_anniversary' | 'custom_event' | 'past'
@@ -38,14 +39,13 @@ export default function EventFilters({
       aria-label={t('eventFilters')}
       className='-mx-4 flex [scrollbar-width:none] items-center gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden'>
       {tabs.map((tab) => (
-        <button
+        <Toggle
           key={tab.key}
-          type='button'
-          {...toggleButtonProps(tab.label, filter === tab.key)}
-          onClick={() => onFilter(tab.key)}
-          className='vui-toggle shrink-0 whitespace-nowrap'>
+          pressed={filter === tab.key}
+          onPressedChange={() => onFilter(tab.key)}
+          className='shrink-0 whitespace-nowrap'>
           {tab.label}
-        </button>
+        </Toggle>
       ))}
       {/* Past events have their own rule; the switch says nothing there. */}
       {filter !== 'past' && (
@@ -54,16 +54,12 @@ export default function EventFilters({
             aria-hidden='true'
             className='h-5 w-px shrink-0 bg-line sm:hidden'
           />
-          <button
-            type='button'
-            {...toggleButtonProps(
-              t('showDeceasedBirthdays'),
-              showDeceasedBirthdays
-            )}
-            onClick={() => onShowDeceasedBirthdays(!showDeceasedBirthdays)}
-            className='vui-toggle shrink-0 whitespace-nowrap'>
+          <Toggle
+            pressed={showDeceasedBirthdays}
+            onPressedChange={onShowDeceasedBirthdays}
+            className='shrink-0 whitespace-nowrap'>
             {t('showDeceasedBirthdays')}
-          </button>
+          </Toggle>
         </>
       )}
     </div>

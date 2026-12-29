@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { EmptyState } from '@homielab/vui-react/empty-state'
 import { PlusIcon } from '@homielab/vui-react/icons'
 import { useMemo, useState } from 'react'
@@ -178,14 +179,12 @@ export default function EventsList({
         </div>
         <div className='flex shrink-0 gap-2'>
           {canAdd && (
-            <button
-              type='button'
+            <Button
+              icon={<PlusIcon className='block size-5' />}
               onClick={handleOpenCreateModal}
-              className='vui-btn flex-1 whitespace-nowrap sm:flex-none'
-              data-variant='primary'>
-              <PlusIcon className='size-5' aria-hidden='true' />
-              <span>{t('addEvent')}</span>
-            </button>
+              className='flex-1 whitespace-nowrap sm:flex-none'>
+              {t('addEvent')}
+            </Button>
           )}
           <CalendarExportMenu persons={persons} customEvents={customEvents} />
         </div>
@@ -247,13 +246,12 @@ export default function EventsList({
 
       {/* Load more */}
       {filtered.length > showCount && (
-        <button
-          type='button'
+        <Button
+          variant='secondary'
           onClick={() => setShowCount((n) => n + 20)}
-          className='vui-btn w-full'
-          data-variant='secondary'>
+          className='w-full'>
           {t('loadMoreEvents', { count: filtered.length - showCount })}
-        </button>
+        </Button>
       )}
 
       <CustomEventModal

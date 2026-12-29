@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import {
   AlignLeftIcon,
   CakeIcon,
@@ -8,6 +9,8 @@ import {
   MapPinIcon,
   StarIcon
 } from '@homielab/vui-react/icons'
+import { Tag } from '@homielab/vui-react/tag'
+import { cx } from '@homielab/vui-react/vui'
 import { m } from 'framer-motion'
 
 import { useMemberListView } from '@/context/useMemberListView'
@@ -92,11 +95,9 @@ function BirthdayRow({ event, index, onOpen }: EventLookProps) {
         {yearsInfo && <span className='text-ink-muted'> · {yearsInfo}</span>}
       </p>
       {isToday ? (
-        <span
-          className='vui-tag shrink-0 whitespace-nowrap'
-          data-tone='primary'>
+        <Tag tone='primary' className='shrink-0 whitespace-nowrap'>
           {daysUntilLabel(0, t)}
-        </span>
+        </Tag>
       ) : (
         <span
           className={`shrink-0 text-small whitespace-nowrap text-ink-muted ${isNear ? '' : 'max-sm:hidden'}`}>
@@ -123,65 +124,72 @@ function OccasionCard({ event, index, onOpen }: EventLookProps) {
     <m.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: index * 0.04 }}
-      {...clickableProps(onOpen)}
-      className={`group flex w-full ${onOpen ? 'cursor-pointer active:scale-[0.98]' : ''} vui-card items-start gap-3 border p-3.5 text-left transition sm:gap-4 sm:p-4 ${CARD_TONE_CLASSES[tone]}`}>
-      <div
-        className={`flex size-10 shrink-0 items-center justify-center rounded-md sm:size-11 ${ICON_TONE_CLASSES[tone]}`}>
-        <Icon className='size-4.5 sm:size-5' aria-hidden='true' />
-      </div>
+      transition={{ duration: 0.35, delay: index * 0.04 }}>
+      <Card
+        role='none'
+        {...clickableProps(onOpen)}
+        className={cx(
+          'group text-left transition *:flex-row *:items-start *:gap-3 *:p-3.5 sm:*:gap-4 sm:*:p-4',
+          onOpen && 'cursor-pointer active:scale-[0.98]',
+          CARD_TONE_CLASSES[tone]
+        )}>
+        <div
+          className={`flex size-10 shrink-0 items-center justify-center rounded-md sm:size-11 ${ICON_TONE_CLASSES[tone]}`}>
+          <Icon className='size-4.5 sm:size-5' aria-hidden='true' />
+        </div>
 
-      <div className='min-w-0 flex-1'>
-        {/* Top row: name + badge */}
-        <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
-          <p
-            className={`truncate text-sm font-semibold transition-colors ${
-              isPast
-                ? 'text-ink-muted'
-                : `text-ink ${onOpen ? 'group-hover:text-primary' : ''}`
-            }`}>
-            {eventTitle(event, t)}
-          </p>
-          <span
-            className='vui-tag shrink-0 gap-1 whitespace-nowrap'
-            data-tone={isToday ? 'primary' : isSoon ? 'accent' : undefined}>
-            {isToday ? (
-              <span className='relative flex size-1.5'>
-                <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75' />
-                <span className='relative inline-flex size-1.5 rounded-full bg-primary' />
+        <div className='min-w-0 flex-1'>
+          {/* Top row: name + badge */}
+          <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
+            <p
+              className={`truncate text-sm font-semibold transition-colors ${
+                isPast
+                  ? 'text-ink-muted'
+                  : `text-ink ${onOpen ? 'group-hover:text-primary' : ''}`
+              }`}>
+              {eventTitle(event, t)}
+            </p>
+            <Tag
+              tone={isToday ? 'primary' : isSoon ? 'accent' : 'neutral'}
+              className='shrink-0 gap-1 whitespace-nowrap'>
+              {isToday ? (
+                <span className='relative flex size-1.5'>
+                  <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75' />
+                  <span className='relative inline-flex size-1.5 rounded-full bg-primary' />
+                </span>
+              ) : (
+                <ClockIcon className='size-2.5' aria-hidden='true' />
+              )}
+              {daysUntilLabel(event.daysUntil, t)}
+            </Tag>
+          </div>
+
+          <div className='mt-1 flex flex-col gap-0.5'>
+            <p className='text-sm leading-snug text-ink-muted'>
+              <span className='font-medium'>
+                {formatEventDateLabel(event, t)}
               </span>
-            ) : (
-              <ClockIcon className='size-2.5' aria-hidden='true' />
+              {yearsInfo && <span> · {yearsInfo}</span>}
+            </p>
+
+            {event.location && (
+              <p className='flex items-center gap-1.5 text-sm leading-snug text-ink-muted'>
+                <MapPinIcon className='size-3.5 shrink-0' aria-hidden='true' />
+                <span className='truncate'>{event.location}</span>
+              </p>
             )}
-            {daysUntilLabel(event.daysUntil, t)}
-          </span>
+            {event.content && (
+              <p className='mt-0.5 flex items-start gap-1.5 text-sm leading-snug text-ink-muted'>
+                <AlignLeftIcon
+                  className='mt-0.5 size-3.5 shrink-0'
+                  aria-hidden='true'
+                />
+                <span className='line-clamp-2'>{event.content}</span>
+              </p>
+            )}
+          </div>
         </div>
-
-        <div className='mt-1 flex flex-col gap-0.5'>
-          <p className='text-sm leading-snug text-ink-muted'>
-            <span className='font-medium'>
-              {formatEventDateLabel(event, t)}
-            </span>
-            {yearsInfo && <span> · {yearsInfo}</span>}
-          </p>
-
-          {event.location && (
-            <p className='flex items-center gap-1.5 text-sm leading-snug text-ink-muted'>
-              <MapPinIcon className='size-3.5 shrink-0' aria-hidden='true' />
-              <span className='truncate'>{event.location}</span>
-            </p>
-          )}
-          {event.content && (
-            <p className='mt-0.5 flex items-start gap-1.5 text-sm leading-snug text-ink-muted'>
-              <AlignLeftIcon
-                className='mt-0.5 size-3.5 shrink-0'
-                aria-hidden='true'
-              />
-              <span className='line-clamp-2'>{event.content}</span>
-            </p>
-          )}
-        </div>
-      </div>
+      </Card>
     </m.div>
   )
 }

@@ -1,6 +1,8 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { CalendarPlusIcon, DownloadIcon } from '@homielab/vui-react/icons'
+import { Select } from '@homielab/vui-react/select'
 import { useState, useSyncExternalStore } from 'react'
 
 import { usePopupMenu } from '@/hooks/usePopupMenu'
@@ -73,50 +75,42 @@ export default function CalendarExportMenu({
 
   return (
     <div ref={containerRef} className='relative flex-1 sm:flex-none'>
-      <button
-        type='button'
+      <Button
         ref={buttonRef}
         {...buttonProps}
+        variant='secondary'
+        icon={<CalendarPlusIcon className='block size-5' />}
         onClick={toggle}
-        className='vui-btn w-full whitespace-nowrap'
-        data-variant='secondary'>
-        <CalendarPlusIcon className='size-5' aria-hidden='true' />
-        <span>{t('addToCalendar')}</span>
-      </button>
+        className='w-full whitespace-nowrap'>
+        {t('addToCalendar')}
+      </Button>
       {isOpen && (
         <div
           id={menuId}
           className='vui-menu absolute top-full right-0 z-50 mt-2 flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-3 p-4'>
           <p className='text-small text-ink-muted'>{t('addToCalendarHint')}</p>
-          <label className='flex flex-col gap-1 text-sm text-ink'>
-            <span>{t('icsRemindLabel')}</span>
-            <span className='vui-select-wrap'>
-              <select
-                value={remindDays}
-                onChange={(e) => {
-                  const days = Number(e.target.value)
-                  setRemindChoice(days)
-                  writeIcsRemind(days)
-                }}
-                className='vui-select w-full text-sm'>
-                {ICS_REMIND_CHOICES.map((days) => (
-                  <option key={days} value={days}>
-                    {days === 0
-                      ? t('icsRemindNone')
-                      : t('icsRemindDays', { days })}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </label>
-          <button
-            type='button'
+          <Select
+            label={t('icsRemindLabel')}
+            value={remindDays}
+            onChange={(e) => {
+              const days = Number(e.target.value)
+              setRemindChoice(days)
+              writeIcsRemind(days)
+            }}
+            fieldClassName='[&>label]:font-normal'>
+            {ICS_REMIND_CHOICES.map((days) => (
+              <option key={days} value={days}>
+                {days === 0 ? t('icsRemindNone') : t('icsRemindDays', { days })}
+              </option>
+            ))}
+          </Select>
+          <Button
+            variant='secondary'
+            icon={<DownloadIcon className='block size-5' />}
             onClick={handleDownload}
-            className='vui-btn w-full'
-            data-variant='secondary'>
-            <DownloadIcon className='size-5' aria-hidden='true' />
-            <span>{t('downloadCalendarFile')}</span>
-          </button>
+            className='w-full'>
+            {t('downloadCalendarFile')}
+          </Button>
           <p className='text-small text-ink-muted'>
             {t('addToCalendarUntil', { year: icsLastYear() })}
           </p>
