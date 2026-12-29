@@ -209,29 +209,61 @@ describe('computeInLaws', () => {
     })
   })
 
-  test('no founding couple is left with two in-laws, and a second run agrees', () => {
+  test('a husband entered as married in beside a family-line wife is kept, other wives too', () => {
+    const rs = [rel('marriage', 'h', 'w1'), rel('marriage', 'h', 'w2')]
+    const wives = (w1: boolean, w2: boolean) =>
+      flags(
+        computeInLaws(
+          [
+            person('h', 'male', { is_in_law: true }),
+            person('w1', 'female', { is_in_law: w1 }),
+            person('w2', 'female', { is_in_law: w2 })
+          ],
+          rs
+        )
+      )
+    expect(wives(false, true)).toEqual({ h: true, w1: false, w2: true })
+    expect(wives(true, false)).toEqual({ h: true, w1: true, w2: false })
+    expect(wives(false, false)).toEqual({ h: true, w1: false, w2: false })
+    expect(wives(true, true)).toEqual({ h: false, w1: true, w2: true })
+  })
+
+  // Two in-laws may be married to each other only when one of them has another
+  // spouse of the family line: a man who married in and has a second wife.
+  test('no founding couple is left with two in-laws and no family line, and a second run agrees', () => {
     const rs = [
       rel('marriage', 'h', 'w1'),
       rel('marriage', 'h', 'w2'),
+      rel('marriage', 'h', 'w3'),
       rel('marriage', 'h2', 'w2')
     ]
-    const marks = [false, true]
-    for (const h of marks)
-      for (const w1 of marks)
-        for (const w2 of marks)
-          for (const h2 of marks) {
-            const ps = [
-              person('h', 'male', { is_in_law: h }),
-              person('w1', 'female', { is_in_law: w1 }),
-              person('w2', 'female', { is_in_law: w2 }),
-              person('h2', 'male', { is_in_law: h2 })
-            ]
-            const first = computeInLaws(ps, rs)
-            for (const r of rs)
-              expect(first.get(r.person_a) && first.get(r.person_b)).toBe(false)
-            const saved = ps.map((p) => ({ ...p, is_in_law: first.get(p.id)! }))
-            expect(flags(computeInLaws(saved, rs))).toEqual(flags(first))
-          }
+    const ids = ['h', 'w1', 'w2', 'w3', 'h2']
+    for (let marks = 0; marks < 1 << ids.length; marks++) {
+      const ps = ids.map((id, i) =>
+        person(id, id.startsWith('h') ? 'male' : 'female', {
+          is_in_law: Boolean(marks & (1 << i))
+        })
+      )
+      const first = computeInLaws(ps, rs)
+      const hasLineSpouse = (id: string) =>
+        rs.some(
+          (r) =>
+            (r.person_a === id && !first.get(r.person_b)) ||
+            (r.person_b === id && !first.get(r.person_a))
+        )
+      for (const r of rs)
+        expect([
+          marks,
+          r.person_a,
+          r.person_b,
+          first.get(r.person_a) &&
+            first.get(r.person_b) &&
+            !hasLineSpouse(r.person_a) &&
+            !hasLineSpouse(r.person_b)
+        ]).toEqual([marks, r.person_a, r.person_b, false])
+      const saved = ps.map((p) => ({ ...p, is_in_law: first.get(p.id)! }))
+      expect(flags(computeInLaws(saved, rs))).toEqual(flags(first))
+    }
   })
 
   test('founders of the same gender, or of gender "other", stay as stored', () => {

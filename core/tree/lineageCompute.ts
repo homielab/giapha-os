@@ -155,11 +155,12 @@ export function computeInLaws(
           s?.gender === gender && isRoot(s.id) && !marriedIntoAFamily(s.id)
       )
   /**
-   * A founding husband is the family line, unless he alone is marked as married in.
-   * Looks at all his wives at once, so a second run decides the same.
+   * A founding husband is the family line, unless he is marked as married in and a
+   * wife of his is not: that was entered on purpose and is kept. Looks at all his
+   * wives at once, so a second run decides the same.
    */
   const husbandIsLine = (man: Person) =>
-    !man.is_in_law || founderSpouses(man, 'female').some((w) => w.is_in_law)
+    !man.is_in_law || founderSpouses(man, 'female').every((w) => w.is_in_law)
 
   const inLawMap = new Map<string, boolean>()
 
@@ -186,8 +187,8 @@ export function computeInLaws(
     if (wives.length > 0) {
       inLawMap.set(p.id, !husbandIsLine(p))
     } else if (husbands.length > 0) {
-      // The wife married in, unless a husband is the one marked.
-      inLawMap.set(p.id, husbands.every(husbandIsLine))
+      // The wife married in; beside a husband kept as married in, she stays as stored.
+      inLawMap.set(p.id, husbands.every(husbandIsLine) || p.is_in_law)
     } else {
       // Same gender, "other", or a spouse who married into another family: as stored.
       const isLine =
