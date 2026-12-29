@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The X and Back buttons of the member window now ask before dropping what you typed, like Cancel does.
 - When a new user cannot be created, the reason now shows inside the form, where you can read it, and an email already in use is pointed out under its field.
 
 ## [2.15.0] - 2026-12-29

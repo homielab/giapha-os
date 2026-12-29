@@ -3,7 +3,14 @@
 import { Card } from '@homielab/vui-react/card'
 import { m } from 'framer-motion'
 import { useRouter } from 'next/navigation'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  Ref,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState
+} from 'react'
 
 import DiscardChangesDialog from '@/components/member/DiscardChangesDialog'
 import MemberAvatarField from '@/components/member/MemberAvatarField'
@@ -38,6 +45,9 @@ import {
   toNumberOrEmpty
 } from '@/utils/memberFormInit'
 
+/** Leaves the form through `then`, after asking when there are unsaved changes. */
+export type RequestLeave = (then: () => void) => void
+
 interface MemberFormProps {
   initialData?: Person
   isEditing?: boolean
@@ -53,6 +63,8 @@ interface MemberFormProps {
   onSuccess?: (personId: string) => void
   /** Called when user clicks Cancel. Overrides default router.back(). */
   onCancel?: () => void
+  /** Gets the way to leave the form from outside it (the dialog's header), asking like Cancel does. */
+  leaveRef?: Ref<RequestLeave>
 }
 
 export default function MemberForm({
@@ -62,7 +74,8 @@ export default function MemberForm({
   privateLoaded = true,
   groupHeading = 'h2',
   onSuccess,
-  onCancel
+  onCancel,
+  leaveRef
 }: MemberFormProps) {
   const router = useRouter()
   const connector = useConnector()
@@ -214,7 +227,9 @@ export default function MemberForm({
   )
   // Set once a save finished, so leaving afterwards is not questioned.
   const [saved, setSaved] = useState(false)
-  const [askDiscard, setAskDiscard] = useState(false)
+  const [pendingLeave, setPendingLeave] = useState<{
+    then: () => void
+  } | null>(null)
   const guardLeave = dirty && !saved
 
   // Ask the browser to confirm reload / tab close while there are changes.
@@ -233,6 +248,11 @@ export default function MemberForm({
     finishMemberSave({ router, onSuccess }, personId)
   }
   const leave = () => (onCancel ? onCancel() : router.back())
+  const requestLeave: RequestLeave = (then) => {
+    if (guardLeave) setPendingLeave({ then })
+    else then()
+  }
+  useImperativeHandle(leaveRef, () => requestLeave)
 
   const submit = (confirmed: boolean) => {
     clearInvalid()
@@ -442,15 +462,15 @@ export default function MemberForm({
         loading={loading}
         processingAvatar={processingAvatar}
         isEditing={isEditing}
-        onCancel={() => (guardLeave ? setAskDiscard(true) : leave())}
+        onCancel={() => requestLeave(leave)}
       />
-      {askDiscard && (
+      {pendingLeave && (
         <DiscardChangesDialog
-          onKeepEditing={() => setAskDiscard(false)}
+          onKeepEditing={() => setPendingLeave(null)}
           onDiscard={() => {
-            setAskDiscard(false)
+            setPendingLeave(null)
             setSaved(true)
-            leave()
+            pendingLeave.then()
           }}
         />
       )}

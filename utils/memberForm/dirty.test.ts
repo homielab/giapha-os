@@ -13,6 +13,9 @@ const blank = (): MemberFormValues => {
 describe('isFormDirty', () => {
   test('untouched form is clean', () => {
     expect(isFormDirty(blank(), blank())).toBe(false)
+    // MemberForm passes getMemberFormInitialValues() directly as initial,
+    // which also carries non-field flags like updateDescendantGenerations.
+    expect(isFormDirty(getMemberFormInitialValues(), blank())).toBe(false)
   })
 
   test('whitespace-only differences are clean', () => {

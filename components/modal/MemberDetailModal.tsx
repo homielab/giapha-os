@@ -12,13 +12,16 @@ import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 import {
   ReactNode,
+  Ref,
   useCallback,
   useEffect,
   useEffectEvent,
+  useRef,
   useState
 } from 'react'
 
 import { useUser } from '@/components/layout/UserProvider'
+import type { RequestLeave } from '@/components/member/MemberForm'
 import {
   CreatePanel,
   DetailPanel,
@@ -124,7 +127,8 @@ function ModalBody({
   onClose,
   onEditSuccess,
   onCreateSuccess,
-  onEditCancel
+  onEditCancel,
+  leaveRef
 }: {
   loading: boolean
   error: string | null
@@ -140,6 +144,7 @@ function ModalBody({
   onEditSuccess: (personId: string) => void
   onCreateSuccess: (personId: string) => void
   onEditCancel: () => void
+  leaveRef: Ref<RequestLeave>
 }) {
   // Each mode is a plain branch; early returns keep the decision flat.
   let panel: ReactNode = null
@@ -155,6 +160,7 @@ function ModalBody({
         privateLoaded={privateLoaded}
         onSuccess={onEditSuccess}
         onCancel={onEditCancel}
+        leaveRef={leaveRef}
       />
     )
   } else if (showCreateMember) {
@@ -163,6 +169,7 @@ function ModalBody({
         isAdmin={isAdmin}
         onSuccess={onCreateSuccess}
         onCancel={onClose}
+        leaveRef={leaveRef}
       />
     )
   } else if (person) {
@@ -191,6 +198,7 @@ export default function MemberDetailModal() {
   const { isAdmin, isEditor: canEdit } = useUser()
   const connector = useConnector()
   const [isEditing, setIsEditing] = useState(false)
+  const leaveFormRef = useRef<RequestLeave>(null)
 
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -217,6 +225,12 @@ export default function MemberDetailModal() {
     setShowCreateMember(false)
     setIsEditing(false)
   }, [setMemberModalId, setShowCreateMember])
+
+  /** X and Back: through the form while one is open, so it can ask first. */
+  const leaveForm = (then: () => void) => {
+    if (leaveFormRef.current) leaveFormRef.current(then)
+    else then()
+  }
 
   // Esc and a press outside close the detail view, not a form being edited
   const onOpenChange = useDialogClose(isOpen, () => {
@@ -347,9 +361,9 @@ export default function MemberDetailModal() {
           isEditing={isEditing}
           canEdit={canEdit}
           person={shownPerson}
-          onBack={() => setIsEditing(false)}
+          onBack={() => leaveForm(() => setIsEditing(false))}
           onStartEdit={() => setIsEditing(true)}
-          onClose={closeModal}
+          onClose={() => leaveForm(closeModal)}
         />
 
         <ModalBody
@@ -367,6 +381,7 @@ export default function MemberDetailModal() {
           onEditSuccess={handleEditSuccess}
           onCreateSuccess={handleCreateSuccess}
           onEditCancel={() => setIsEditing(false)}
+          leaveRef={leaveFormRef}
         />
       </DialogContent>
     </Dialog>

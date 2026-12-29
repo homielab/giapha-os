@@ -3,10 +3,11 @@
 import { Alert } from '@homielab/vui-react/alert'
 import { Button } from '@homielab/vui-react/button'
 import { m } from 'framer-motion'
+import { Ref } from 'react'
 
 import { MemberDetailSkeleton } from '@/components/member/detail/MemberDetailSkeleton'
 import MemberDetailContent from '@/components/member/MemberDetailContent'
-import MemberForm from '@/components/member/MemberForm'
+import MemberForm, { RequestLeave } from '@/components/member/MemberForm'
 import { Person } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
 
@@ -47,13 +48,15 @@ export function EditPanel({
   isAdmin,
   privateLoaded = true,
   onSuccess,
-  onCancel
+  onCancel,
+  leaveRef
 }: {
   formInitialData: Person
   isAdmin: boolean
   privateLoaded?: boolean
   onSuccess: (personId: string) => void
   onCancel: () => void
+  leaveRef: Ref<RequestLeave>
 }) {
   const { t } = useI18n()
   return (
@@ -74,6 +77,7 @@ export function EditPanel({
         privateLoaded={privateLoaded}
         onSuccess={onSuccess}
         onCancel={onCancel}
+        leaveRef={leaveRef}
       />
     </m.div>
   )
@@ -82,11 +86,13 @@ export function EditPanel({
 export function CreatePanel({
   isAdmin,
   onSuccess,
-  onCancel
+  onCancel,
+  leaveRef
 }: {
   isAdmin: boolean
   onSuccess: (personId: string) => void
   onCancel: () => void
+  leaveRef: Ref<RequestLeave>
 }) {
   const { t } = useI18n()
   return (
@@ -104,6 +110,7 @@ export function CreatePanel({
         groupHeading='h3'
         onSuccess={onSuccess}
         onCancel={onCancel}
+        leaveRef={leaveRef}
       />
     </m.div>
   )
