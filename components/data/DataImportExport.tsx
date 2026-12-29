@@ -374,9 +374,9 @@ export default function DataImportExport() {
 
       memberSearchCache.clear()
       // The tree is written: the branch picker lists the new people, whatever happens to
-      // the photos. A replace gave everyone away, so no branch is chosen any more; an
-      // add keeps every id.
-      reloadPersons()
+      // the photos. A replace gave everyone away, so no branch is chosen any more and
+      // nobody can be picked until the new people are read; an add keeps every id.
+      reloadPersons(!append)
       if (!append) setExportRootId(null)
 
       // The tree is in place: now the photos, one request each. A photo that fails is

@@ -25,7 +25,7 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { buttonProps } from '@/components/ui/vui'
 import { browserAccounts } from '@/connectors/cloud/browserConnector'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { authErrorKey, loginNoticeKey } from '@/utils/authErrors'
+import { arrivalNoticeKey, authErrorKey } from '@/utils/authErrors'
 import { oauthRedirectTo, safeNextPath } from '@/utils/safeNextPath'
 
 export default function LoginPage() {
@@ -47,14 +47,13 @@ export default function LoginPage() {
   // Why a sign-in that left this page came back without a session (?error=),
   // shown until the next attempt. Read like `isDemo`, so the first render
   // matches the server's.
-  const arrivalNoticeKey = useSyncExternalStore(
+  const [attempted, setAttempted] = useState(false)
+  const noticeKey = useSyncExternalStore(
     () => () => {},
-    () => loginNoticeKey(window.location.search),
+    () => arrivalNoticeKey(window.location.search, attempted),
     () => null
   )
-  const [attempted, setAttempted] = useState(false)
-  const arrivalNotice =
-    arrivalNoticeKey && !attempted ? t(arrivalNoticeKey) : null
+  const arrivalNotice = noticeKey ? t(noticeKey) : null
 
   const router = useRouter()
   const accounts = useMemo(() => browserAccounts(), [])

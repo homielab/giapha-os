@@ -4,10 +4,19 @@ import { createCloudGateway } from '@/connectors/cloud'
 import { PARALLEL_PAGES } from '@/connectors/cloud/fetchAll'
 import { fakeSupabase } from '@/connectors/cloud/testing/fakeSupabase'
 
-import { loadAllPersons } from './useAllPersons'
+import { forgetPersons, loadAllPersons } from './useAllPersons'
 
 const rows = (n: number) =>
   Array.from({ length: n }, (_, i) => ({ id: String(i), full_name: `P${i}` }))
+
+test('a replaced tree leaves nobody to pick until the new list is read', () => {
+  const persons = rows(3) as Parameters<typeof forgetPersons>[0]['persons']
+  expect(forgetPersons({ persons, error: null, loading: false })).toEqual({
+    persons: [],
+    error: null,
+    loading: true
+  })
+})
 
 describe('loadAllPersons', () => {
   test('pages past 1000 rows', async () => {

@@ -34,6 +34,17 @@ export function loginNoticeKey(search: string): TranslationKey | null {
 }
 
 /**
+ * The same message for the login page, shown only until the person tries
+ * again (a sign-in, a sign-up, or the switch between the two).
+ */
+export function arrivalNoticeKey(
+  search: string,
+  attempted: boolean
+): TranslationKey | null {
+  return attempted ? null : loginNoticeKey(search)
+}
+
+/**
  * Message key for a Supabase sign-in or sign-up error. Unknown errors get a
  * generic message so users never see the server's raw English text.
  */

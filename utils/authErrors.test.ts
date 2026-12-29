@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { translate } from '@/lib/i18n/messages'
 
-import { authErrorKey, loginNoticeKey } from './authErrors'
+import { arrivalNoticeKey, authErrorKey, loginNoticeKey } from './authErrors'
 
 describe('authErrorKey', () => {
   test('maps Supabase error codes', () => {
@@ -61,6 +61,13 @@ describe('loginNoticeKey', () => {
     expect(loginNoticeKey('?error=access_denied')).toBeNull()
     expect(loginNoticeKey('?error=<b>Call us</b>')).toBeNull()
     expect(loginNoticeKey('?error_description=auth_callback_failed')).toBeNull()
+  })
+
+  test('the message goes away with a new attempt', () => {
+    const search = '?error=auth_callback_failed'
+    expect(arrivalNoticeKey(search, false)).toBe(loginNoticeKey(search))
+    expect(arrivalNoticeKey(search, true)).toBeNull()
+    expect(arrivalNoticeKey('', false)).toBeNull()
   })
 
   test('the message exists in both languages', () => {

@@ -41,13 +41,16 @@ export default function ExportActions({
   const root = rootId ? persons.find((person) => person.id === rootId) : null
   const optionsRef = useRef<HTMLDetailsElement>(null)
   const pickerRef = useRef<HTMLDivElement>(null)
-  // The button goes away with the branch: focus moves to the picker it came from.
+  const errorRef = useRef<HTMLDivElement>(null)
+  // The button goes away with the branch: focus moves to the picker it came from,
+  // or to the message that stands in its place when the people could not be read.
   const clearBranch = () => {
     onRootChange(null)
     if (optionsRef.current) optionsRef.current.open = true
-    pickerRef.current
-      ?.querySelector<HTMLElement>('button, input, select')
-      ?.focus()
+    const picker = pickerRef.current?.querySelector<HTMLElement>(
+      'button, input, select'
+    )
+    ;(picker ?? errorRef.current)?.focus()
   }
   return (
     <>
@@ -86,7 +89,12 @@ export default function ExportActions({
         </summary>
         <div className='space-y-3 pt-1 pb-2'>
           {personsError ? (
-            <div role='alert' className='vui-alert' data-tone='danger'>
+            <div
+              ref={errorRef}
+              tabIndex={-1}
+              role='alert'
+              className='vui-alert'
+              data-tone='danger'>
               <p className='vui-alert-text text-sm'>
                 {t('exportPersonsLoadError', { error: personsError })}
               </p>
