@@ -1,6 +1,7 @@
 'use client'
 
-import { buttonProps } from '@/components/ui/vui'
+import { buttonProps } from '@homielab/vui-react/vui'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function SsoButtons({

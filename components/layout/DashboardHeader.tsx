@@ -1,12 +1,12 @@
 'use client'
 
+import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import Image from 'next/image'
 import Link from 'next/link'
 
 import HeaderMenu from '@/components/layout/HeaderMenu'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import GlobalMemberSearch from '@/components/member/GlobalMemberSearch'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useI18n } from '@/lib/i18n/useI18n'
 

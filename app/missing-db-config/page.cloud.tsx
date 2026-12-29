@@ -1,5 +1,7 @@
 'use client'
 
+import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
+import { buttonProps } from '@homielab/vui-react/vui'
 import { m } from 'framer-motion'
 import Link from 'next/link'
 
@@ -11,8 +13,6 @@ import {
   SettingsIcon,
   TerminalIcon
 } from '@/components/ui/icons'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { buttonProps } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function MissingDBConfigPage() {

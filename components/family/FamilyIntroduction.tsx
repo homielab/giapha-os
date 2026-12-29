@@ -1,8 +1,8 @@
 'use client'
 
+import { EmptyState } from '@homielab/vui-react/empty-state'
 import { useState } from 'react'
 
-import { EmptyState } from '@/components/ui/EmptyState'
 import { PencilIcon } from '@/components/ui/icons'
 import { useConnector } from '@/lib/data/ConnectorProvider'
 import { useI18n } from '@/lib/i18n/useI18n'

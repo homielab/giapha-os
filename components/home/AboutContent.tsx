@@ -1,5 +1,6 @@
 'use client'
 
+import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import { m } from 'framer-motion'
 import Link from 'next/link'
 
@@ -14,7 +15,6 @@ import {
   MailIcon,
   ShieldAlertIcon
 } from '@/components/ui/icons'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface AboutContentProps {

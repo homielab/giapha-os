@@ -1,5 +1,6 @@
 'use client'
 
+import { Table } from '@homielab/vui-react/table'
 import Link from 'next/link'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
@@ -7,7 +8,6 @@ import { DataRow } from '@/components/data/DataTool'
 import ImportStatusMessage from '@/components/data/ImportStatusMessage'
 import MergePersonsModal from '@/components/member/MergePersonsModal'
 import { CopyCheckIcon } from '@/components/ui/icons'
-import { Table } from '@/components/ui/table'
 import type { MergeSummary } from '@/connectors'
 import { deathYearOf } from '@/core/members/memberSearch'
 import { useConnector } from '@/lib/data/ConnectorProvider'

@@ -1,8 +1,8 @@
 'use client'
 
+import { EmptyState } from '@homielab/vui-react/empty-state'
 import { useMemo, useState } from 'react'
 
-import { EmptyState } from '@/components/ui/EmptyState'
 import { useMemberListView } from '@/context/useMemberListView'
 import { buildAdjacencyLists } from '@/core/tree/treeHelpers'
 import { Person, Relationship } from '@/core/types'

@@ -1,10 +1,10 @@
+import { Lotus } from '@homielab/vui-react/lotus'
+import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
+import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import { ArrowRightIcon } from '@/components/ui/icons'
-import { Lotus } from '@/components/ui/lotus'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { buttonProps } from '@/components/ui/vui'
 
 export interface FamilyFrontProps {
   siteName: string

@@ -1,5 +1,7 @@
 'use client'
 
+import { Lotus } from '@homielab/vui-react/lotus'
+import { buttonProps } from '@homielab/vui-react/vui'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -10,8 +12,6 @@ import {
   ShieldCheckIcon,
   UsersIcon
 } from '@/components/ui/icons'
-import { Lotus } from '@/components/ui/lotus'
-import { buttonProps } from '@/components/ui/vui'
 import { appDownloads } from '@/lib/appLinks'
 import { useI18n } from '@/lib/i18n/useI18n'
 

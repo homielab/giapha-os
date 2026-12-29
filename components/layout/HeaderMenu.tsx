@@ -1,5 +1,6 @@
 'use client'
 
+import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 
@@ -14,7 +15,6 @@ import {
   MenuIcon
 } from '@/components/ui/icons'
 import TextSizeControl from '@/components/ui/TextSizeControl'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { usePopupMenu } from '@/hooks/usePopupMenu'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
 import { useI18n } from '@/lib/i18n/useI18n'

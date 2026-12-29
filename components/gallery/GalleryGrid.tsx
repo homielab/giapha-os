@@ -1,5 +1,6 @@
 'use client'
 
+import { EmptyState } from '@homielab/vui-react/empty-state'
 import dayjs from 'dayjs'
 import { useMemo, useState } from 'react'
 
@@ -9,7 +10,6 @@ import {
 } from '@/components/gallery/galleryCardReveal'
 import GalleryImage from '@/components/gallery/GalleryImage'
 import GalleryLightbox from '@/components/gallery/GalleryLightbox'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { CalendarDaysIcon, Maximize2Icon } from '@/components/ui/icons'
 import { GalleryItemNotDeletedError } from '@/core/gallery/gallery'
 import { GalleryItem, Person } from '@/core/types'

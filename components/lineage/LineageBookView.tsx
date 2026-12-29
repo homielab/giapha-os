@@ -1,8 +1,8 @@
+import { EmptyState } from '@homielab/vui-react/empty-state'
+import { Seal } from '@homielab/vui-react/seal'
 import Link from 'next/link'
 
 import PrintButton from '@/components/layout/PrintButton'
-import { EmptyState } from '@/components/ui/EmptyState'
-import { Seal } from '@/components/ui/seal'
 import { buildBookIndex } from '@/core/tree/bookIndex'
 import {
   countMembers,

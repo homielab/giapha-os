@@ -1,3 +1,4 @@
+import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import { headers } from 'next/headers'
 
 import FamilyFront from '@/components/home/FamilyFront'
@@ -5,7 +6,6 @@ import LandingHero from '@/components/home/LandingHero'
 import Footer from '@/components/layout/Footer'
 import JsonLd from '@/components/layout/JsonLd'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { getUser } from '@/connectors/cloud/serverSession'
 import { getServerTranslations } from '@/lib/i18n/server'
 import { websiteJsonLd } from '@/lib/jsonLd'

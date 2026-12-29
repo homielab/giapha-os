@@ -108,7 +108,7 @@ Tài khoản đăng ký sau người đầu tiên là **Member** và phải ch�
 
 ## Giao diện
 
-Giao diện dùng [Vietnam UI](https://vui.homielab.com) (`@homielab/vui`), bộ thiết kế lấy cảm hứng từ men ngọc, sơn mài và hoa sen. Quy tắc khi sửa giao diện: [DESIGN.md](DESIGN.md).
+Giao diện dùng [Vietnam UI](https://vui.homielab.com) (`@homielab/vui`, `@homielab/vui-react`), bộ thiết kế lấy cảm hứng từ men ngọc, sơn mài và hoa sen. Quy tắc khi sửa giao diện: [DESIGN.md](DESIGN.md).
 
 ## Đóng góp
 

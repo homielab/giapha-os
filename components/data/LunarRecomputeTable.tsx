@@ -1,6 +1,7 @@
 'use client'
 
-import { Table } from '@/components/ui/table'
+import { Table } from '@homielab/vui-react/table'
+
 import type { DateParts, LunarRecomputeRow } from '@/core/lunar/lunarRecompute'
 import { useI18n } from '@/lib/i18n/useI18n'
 

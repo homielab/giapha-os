@@ -1,5 +1,6 @@
 'use client'
 
+import { Skeleton } from '@homielab/vui-react/skeleton'
 import { m } from 'framer-motion'
 import { useRouter } from 'next/navigation'
 import { Fragment, useEffect, useId, useMemo, useState } from 'react'
@@ -12,7 +13,6 @@ import {
 import { useUser } from '@/components/layout/UserProvider'
 import DefaultAvatar from '@/components/member/DefaultAvatar'
 import { CornerDownLeftIcon, SearchIcon, XIcon } from '@/components/ui/icons'
-import { Skeleton } from '@/components/ui/skeleton'
 import { highlightMatch } from '@/core/members/highlightMatch'
 import {
   formatLifeYears,

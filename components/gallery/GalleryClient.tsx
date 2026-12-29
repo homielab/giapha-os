@@ -1,10 +1,10 @@
 'use client'
 
+import { EmptyState } from '@homielab/vui-react/empty-state'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { EmptyState } from '@/components/ui/EmptyState'
 import {
   ChevronLeftIcon,
   ChevronRightIcon,

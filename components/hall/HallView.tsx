@@ -1,5 +1,6 @@
 'use client'
 
+import { EmptyState } from '@homielab/vui-react/empty-state'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
@@ -20,7 +21,6 @@ import {
 } from '@/components/hall/HallSections'
 import HallTabs from '@/components/hall/HallTabs'
 import LoadingComponent from '@/components/layout/LoadingComponent'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { NavigationIcon, PencilIcon } from '@/components/ui/icons'
 import { isUuid } from '@/core/uuid'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'

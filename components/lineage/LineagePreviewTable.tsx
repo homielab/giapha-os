@@ -1,10 +1,10 @@
 'use client'
 
+import { Seal } from '@homielab/vui-react/seal'
+import { Table } from '@homielab/vui-react/table'
 import { useState } from 'react'
 
 import { ChevronDownIcon, ChevronUpIcon } from '@/components/ui/icons'
-import { Seal } from '@/components/ui/seal'
-import { Table } from '@/components/ui/table'
 import type { ComputedUpdate } from '@/core/tree/lineageUpdates'
 import { useI18n } from '@/lib/i18n/useI18n'
 

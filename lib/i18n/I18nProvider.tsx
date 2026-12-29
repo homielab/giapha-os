@@ -1,5 +1,6 @@
 'use client'
 
+import { VuiProvider } from '@homielab/vui-react/locale'
 import { ReactNode, useMemo, useState } from 'react'
 
 import { translateWith } from './interpolate'
@@ -37,5 +38,10 @@ export function I18nProvider({
     [locale, messages]
   )
 
-  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+  return (
+    <I18nContext.Provider value={value}>
+      {/* The words the Vietnam UI components write by themselves */}
+      <VuiProvider locale={locale}>{children}</VuiProvider>
+    </I18nContext.Provider>
+  )
 }

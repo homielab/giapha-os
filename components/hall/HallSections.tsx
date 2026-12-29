@@ -1,7 +1,7 @@
+import { Seal } from '@homielab/vui-react/seal'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
-import { Seal } from '@/components/ui/seal'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
 import type { OfferingDay } from '@/utils/hall/incense'
 import { MAX_TABLETS } from '@/utils/hall/scene'

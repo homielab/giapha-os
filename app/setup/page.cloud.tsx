@@ -1,11 +1,11 @@
 import { promises as fs } from 'fs'
 import path from 'path'
 
+import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 
 import Footer from '@/components/layout/Footer'
 import { ArrowLeftIcon, DatabaseIcon, PlayIcon } from '@/components/ui/icons'
-import { buttonProps } from '@/components/ui/vui'
 import { databaseUrl } from '@/connectors/cloud/env'
 import { getServerTranslations } from '@/lib/i18n/server'
 

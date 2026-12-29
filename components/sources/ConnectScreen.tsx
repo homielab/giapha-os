@@ -1,5 +1,7 @@
 'use client'
 
+import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
+import { buttonProps } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 import {
   useCallback,
@@ -12,8 +14,6 @@ import {
 import { AuthField } from '@/components/auth/AuthFormParts'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import { ArrowLeftIcon, CloudIcon, GlobeIcon } from '@/components/ui/icons'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { buttonProps } from '@/components/ui/vui'
 import { schemaStatus, type SchemaStatus } from '@/core/schemaVersion'
 import { cloudSourceFor, findCloudSource } from '@/lib/app/cloudSources'
 import {

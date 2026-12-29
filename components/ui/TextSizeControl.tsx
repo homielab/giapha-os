@@ -1,8 +1,8 @@
 'use client'
 
+import { cx } from '@homielab/vui-react/vui'
 import { useSyncExternalStore } from 'react'
 
-import { cx } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 import {
   readTextSize,

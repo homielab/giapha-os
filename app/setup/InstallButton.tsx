@@ -1,11 +1,11 @@
 'use client'
 
+import { buttonProps } from '@homielab/vui-react/vui'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import { installDatabase } from '@/app/actions/migrations'
 import { DatabaseIcon } from '@/components/ui/icons'
-import { buttonProps } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export default function InstallButton() {

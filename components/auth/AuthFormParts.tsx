@@ -1,5 +1,6 @@
 'use client'
 
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import { AnimatePresence, m } from 'framer-motion'
 import { ReactNode, useState } from 'react'
 
@@ -9,7 +10,6 @@ import {
   MailIcon,
   UserPlusIcon
 } from '@/components/ui/icons'
-import { buttonProps, cx } from '@/components/ui/vui'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 /** A labelled field; a password field gets a button that shows what was typed. */

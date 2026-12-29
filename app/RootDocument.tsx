@@ -1,8 +1,8 @@
+import { THEME_INIT_SCRIPT } from '@homielab/vui-react/vui'
 import { Alegreya } from 'next/font/google'
 import localFont from 'next/font/local'
 
 import MotionProvider from '@/components/layout/MotionProvider'
-import { THEME_INIT_SCRIPT } from '@/components/ui/vui'
 import type { Locale } from '@/lib/i18n/locales'
 import { TEXT_SIZE_INIT_SCRIPT } from '@/utils/textSize'
 

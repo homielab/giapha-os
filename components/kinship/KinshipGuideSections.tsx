@@ -1,5 +1,6 @@
 'use client'
 
+import { Table } from '@homielab/vui-react/table'
 import { AnimatePresence, m } from 'framer-motion'
 import { useState } from 'react'
 
@@ -8,7 +9,6 @@ import {
   BookOpenIcon,
   InfoIcon
 } from '@/components/ui/icons'
-import { Table } from '@/components/ui/table'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
 

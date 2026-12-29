@@ -1,6 +1,5 @@
+import { cx } from '@homielab/vui-react/vui'
 import type { ComponentProps, ComponentType } from 'react'
-
-import { cx } from '@/components/ui/vui'
 
 export interface IconProps extends Omit<ComponentProps<'svg'>, 'children'> {
   /** Width and height in pixels or a CSS length, when no `size-*` class sets them. */

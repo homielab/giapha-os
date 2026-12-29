@@ -1,7 +1,7 @@
 // Placeholders with the size and place of the real member view, so nothing
 // moves when the data arrives.
 
-import { Skeleton } from '@/components/ui/skeleton'
+import { Skeleton } from '@homielab/vui-react/skeleton'
 
 /** The whole member view while the member loads (dialog). */
 export function MemberDetailSkeleton({ label }: { label: string }) {

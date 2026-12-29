@@ -1,5 +1,6 @@
 'use client'
 
+import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -13,7 +14,6 @@ import {
   Trash2Icon,
   UnplugIcon
 } from '@/components/ui/icons'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { listCloudSources, type CloudSource } from '@/lib/app/cloudSources'
 import {
   chooseTree,

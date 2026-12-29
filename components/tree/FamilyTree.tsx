@@ -1,5 +1,6 @@
 'use client'
 
+import { EmptyState } from '@homielab/vui-react/empty-state'
 import {
   useCallback,
   useEffect,
@@ -15,7 +16,6 @@ import FamilyTreeNodeRenderer, {
   TreeRenderContext
 } from '@/components/tree/FamilyTreeNodeRenderer'
 import TreeLinesStyle from '@/components/tree/TreeLinesStyle'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { useMemberListView } from '@/context/useMemberListView'
 import {
   buildAdjacencyLists,

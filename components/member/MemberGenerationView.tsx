@@ -1,7 +1,8 @@
 'use client'
 
+import { Seal } from '@homielab/vui-react/seal'
+
 import PersonCard from '@/components/member/PersonCard'
-import { Seal } from '@/components/ui/seal'
 import {
   FamilySortedPerson,
   groupIntoCoupleGroups
