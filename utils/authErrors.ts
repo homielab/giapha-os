@@ -22,6 +22,18 @@ const BY_MESSAGE: [RegExp, TranslationKey][] = [
 ]
 
 /**
+ * What to tell someone the sign-in sent back to the login page, from the page's
+ * query string: a Google or Facebook sign-in that was cancelled or failed, or a
+ * confirmation link already used or expired. Only the known code gets a message,
+ * and never the text of the address itself.
+ */
+export function loginNoticeKey(search: string): TranslationKey | null {
+  return new URLSearchParams(search).get('error') === 'auth_callback_failed'
+    ? 'authCallbackFailed'
+    : null
+}
+
+/**
  * Message key for a Supabase sign-in or sign-up error. Unknown errors get a
  * generic message so users never see the server's raw English text.
  */

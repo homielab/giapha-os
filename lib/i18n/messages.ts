@@ -643,6 +643,8 @@ export const messages = {
       'Đăng ký thành công! Vui lòng chờ admin kích hoạt tài khoản để xem nội dung.',
     passwordMismatch: 'Mật khẩu xác nhận không khớp.',
     authInvalidCredentials: 'Tên đăng nhập, email hoặc mật khẩu không đúng.',
+    authCallbackFailed:
+      'Đăng nhập chưa hoàn tất, hoặc liên kết đã dùng hay hết hạn. Vui lòng thử đăng nhập lại.',
     authEmailNotConfirmed:
       'Email chưa được xác nhận. Vui lòng mở thư xác nhận trong hộp thư của bạn.',
     authUserExists: 'Email này đã được đăng ký. Vui lòng đăng nhập.',
@@ -2237,6 +2239,8 @@ export const messages = {
       'Registration successful! Please wait for an administrator to activate your account.',
     passwordMismatch: 'The confirmation password does not match.',
     authInvalidCredentials: 'The username, email or password is incorrect.',
+    authCallbackFailed:
+      'Sign-in was not completed, or the link was already used or has expired. Please try signing in again.',
     authEmailNotConfirmed:
       'Your email is not confirmed yet. Please open the confirmation email in your inbox.',
     authUserExists: 'This email is already registered. Please sign in.',

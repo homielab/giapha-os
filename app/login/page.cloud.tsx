@@ -25,7 +25,7 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { buttonProps } from '@/components/ui/vui'
 import { browserAccounts } from '@/connectors/cloud/browserConnector'
 import { useI18n } from '@/lib/i18n/useI18n'
-import { authErrorKey } from '@/utils/authErrors'
+import { authErrorKey, loginNoticeKey } from '@/utils/authErrors'
 import { oauthRedirectTo, safeNextPath } from '@/utils/safeNextPath'
 
 export default function LoginPage() {
@@ -44,6 +44,17 @@ export default function LoginPage() {
   const password = passwordInput ?? (isDemo ? 'giaphaos' : '')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Why a sign-in that left this page came back without a session (?error=),
+  // shown until the next attempt. Read like `isDemo`, so the first render
+  // matches the server's.
+  const arrivalNoticeKey = useSyncExternalStore(
+    () => () => {},
+    () => loginNoticeKey(window.location.search),
+    () => null
+  )
+  const [attempted, setAttempted] = useState(false)
+  const arrivalNotice =
+    arrivalNoticeKey && !attempted ? t(arrivalNoticeKey) : null
 
   const router = useRouter()
   const accounts = useMemo(() => browserAccounts(), [])
@@ -56,6 +67,7 @@ export default function LoginPage() {
   const ssoDisabled = process.env.NEXT_PUBLIC_DISABLE_SSO !== 'false'
 
   const handleOAuthLogin = async (provider: 'google' | 'facebook') => {
+    setAttempted(true)
     if (isDemo) {
       setError(t('demoOAuthNotice'))
       return
@@ -102,6 +114,7 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setAttempted(true)
     setLoading(true)
     setError(null)
     setSuccessMessage(null)
@@ -269,7 +282,10 @@ export default function LoginPage() {
               </AnimatePresence>
             </div>
 
-            <AuthAlerts error={error} successMessage={successMessage} />
+            <AuthAlerts
+              error={error ?? arrivalNotice}
+              successMessage={successMessage}
+            />
 
             <SsoNotice show={ssoError} />
 
@@ -284,6 +300,7 @@ export default function LoginPage() {
                 isLogin={isLogin}
                 isDemo={isDemo}
                 onToggle={(notice) => {
+                  setAttempted(true)
                   setIsLogin(!isLogin)
                   setError(notice)
                   setSuccessMessage(null)

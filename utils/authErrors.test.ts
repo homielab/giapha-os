@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { translate } from '@/lib/i18n/messages'
 
-import { authErrorKey } from './authErrors'
+import { authErrorKey, loginNoticeKey } from './authErrors'
 
 describe('authErrorKey', () => {
   test('maps Supabase error codes', () => {
@@ -42,5 +42,30 @@ describe('authErrorKey', () => {
     const key = authErrorKey({ code: 'invalid_credentials' })
     expect(translate('vi', key)).toContain('mật khẩu')
     expect(translate('en', key)).toContain('password')
+  })
+})
+
+describe('loginNoticeKey', () => {
+  test('a sign-in that came back unfinished gets a message', () => {
+    expect(loginNoticeKey('?error=auth_callback_failed')).toBe(
+      'authCallbackFailed'
+    )
+    expect(
+      loginNoticeKey('?next=%2Fdashboard&error=auth_callback_failed')
+    ).toBe('authCallbackFailed')
+  })
+
+  test('nothing else does, whatever the address says', () => {
+    expect(loginNoticeKey('')).toBeNull()
+    expect(loginNoticeKey('?next=/dashboard/members')).toBeNull()
+    expect(loginNoticeKey('?error=access_denied')).toBeNull()
+    expect(loginNoticeKey('?error=<b>Call us</b>')).toBeNull()
+    expect(loginNoticeKey('?error_description=auth_callback_failed')).toBeNull()
+  })
+
+  test('the message exists in both languages', () => {
+    expect(translate('vi', 'authCallbackFailed')).not.toBe(
+      translate('en', 'authCallbackFailed')
+    )
   })
 })
