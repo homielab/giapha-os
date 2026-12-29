@@ -61,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lineage order: a first-generation husband you entered as married in, with his wife as the family line, stays that way when he has another wife.
 - Lineage order keeps the birth orders you entered by hand. It fills in only the missing ones, and lists the people it needs you to number.
 - Sample family: loading it again works after a sample photo's image was replaced, and the sample photo comes back.
+- Family tree on phones: the years under a husband and his wife no longer run into each other.
 
 ## [2.13.0] - 2026-12-28
 

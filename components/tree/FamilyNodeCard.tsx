@@ -90,23 +90,24 @@ function PersonName({
 /**
  * The line under a deceased person's name, so it shows without colour: the
  * years when the year of death is known, else the word. Stacked when the
- * names are stacked (no avatars).
+ * names are stacked (no avatars). Beside an avatar the two years share a line
+ * only where the card is wide enough; on a narrow card (phones) the year of
+ * death moves to a second line instead of running over the next card.
  */
 function LifeYears({ person, stacked }: { person: Person; stacked: boolean }) {
   const { t } = useI18n()
   const death = deathYearOf(person)
   const birth = person.birth_year || '...'
+  const part = `whitespace-nowrap ${stacked ? 'block' : 'inline-block'}`
   return (
-    <span className='text-center text-small leading-tight whitespace-nowrap text-ink-muted'>
+    <span className='max-w-full text-center text-small leading-tight text-ink-muted'>
       {death === null ? (
         t('deceased')
-      ) : stacked ? (
-        <>
-          <span className='block'>{birth}</span>
-          <span className='block'>→ {death}</span>
-        </>
       ) : (
-        `${birth} → ${death}`
+        <>
+          <span className={part}>{birth}</span>{' '}
+          <span className={part}>→ {death}</span>
+        </>
       )}
     </span>
   )
