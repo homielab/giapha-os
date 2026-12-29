@@ -1,6 +1,8 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { DownloadIcon } from '@homielab/vui-react/icons'
+import { Tag } from '@homielab/vui-react/tag'
 
 import { appDownloads, type AppPlatform, type AppStore } from '@/lib/appLinks'
 import type { TranslationKey } from '@/lib/i18n/messages'
@@ -26,7 +28,7 @@ export const STORE_LABELS: Record<AppStore, TranslationKey> = {
 export default function AppDownloads() {
   const { t } = useI18n()
   return (
-    <section className='vui-card space-y-3 p-5 sm:p-6'>
+    <Card role='none' className='*:gap-3 *:p-5 sm:*:p-6'>
       <h2 className='flex items-center gap-2 font-display text-lg font-semibold text-ink'>
         <DownloadIcon className='size-5 text-primary' aria-hidden='true' />
         {t('appGetTitle')}
@@ -53,13 +55,11 @@ export default function AppDownloads() {
                 ))}
               </span>
             ) : (
-              <span className='vui-tag' data-tone='info'>
-                {t('comingSoon')}
-              </span>
+              <Tag tone='info'>{t('comingSoon')}</Tag>
             )}
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   )
 }

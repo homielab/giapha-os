@@ -1,16 +1,21 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import {
   CloudIcon,
   HardDriveIcon,
   Trash2Icon,
   UnplugIcon
 } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useId, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
 
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 import LoadingComponent from '@/components/layout/LoadingComponent'
@@ -31,6 +36,8 @@ import RemoveTreeDialog from './RemoveTreeDialog'
 import SourceComparison from './SourceComparison'
 import SourceRow from './SourceRow'
 
+const connectLink = buttonProps({ variant: 'secondary' })
+
 /**
  * The app's start screen. On the first run it asks where the family tree will live; after
  * that it is "My family trees": the trees of this device and the family sites the app is
@@ -39,7 +46,6 @@ import SourceRow from './SourceRow'
 export default function StartScreen({ siteName }: { siteName: string }) {
   const { t } = useI18n()
   const router = useRouter()
-  const nameId = useId()
   const [loaded, setLoaded] = useState<{
     trees: Tree[]
     folder: string | null
@@ -129,17 +135,16 @@ export default function StartScreen({ siteName }: { siteName: string }) {
 
       <main className='mx-auto w-full max-w-4xl flex-1 space-y-10 px-4 py-8 sm:px-6 sm:py-12'>
         {loadFailed ? (
-          <div className='vui-alert' data-tone='danger' role='alert'>
-            <p>{t('treesLoadFailed')}</p>
-            <button
-              type='button'
-              onClick={() => void load()}
-              className='vui-btn mt-3'
-              data-variant='secondary'
-              data-size='sm'>
-              {t('tryAgain')}
-            </button>
-          </div>
+          <Alert
+            tone='danger'
+            live
+            actions={
+              <Button variant='secondary' size='sm' onClick={() => void load()}>
+                {t('tryAgain')}
+              </Button>
+            }>
+            {t('treesLoadFailed')}
+          </Alert>
         ) : !loaded ? (
           <LoadingComponent />
         ) : (
@@ -173,9 +178,7 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                       current={tree.id === loaded.current}
                       onOpen={() => open(tree)}
                       removeLabel={t('treeRemoveNamed', { name: nameOf(tree) })}
-                      removeIcon={
-                        <Trash2Icon className='size-4' aria-hidden='true' />
-                      }
+                      removeIcon={<Trash2Icon className='block size-4' />}
                       onRemove={() => setRemoving(tree)}
                     />
                   ))}
@@ -188,9 +191,7 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                       current={site.id === loaded.current}
                       onOpen={() => open(site)}
                       removeLabel={t('sourceForgetNamed', { name: site.name })}
-                      removeIcon={
-                        <UnplugIcon className='size-4' aria-hidden='true' />
-                      }
+                      removeIcon={<UnplugIcon className='block size-4' />}
                       onRemove={() => setForgetting(site)}
                     />
                   ))}
@@ -210,26 +211,22 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                 </h2>
               )}
               <div className='grid gap-4 md:grid-cols-2'>
-                <form onSubmit={create} className='vui-card space-y-4 p-5'>
-                  <div>
-                    <h3 className='flex items-center gap-2 text-base font-semibold text-ink'>
-                      <HardDriveIcon
-                        className='size-5 text-primary'
-                        aria-hidden='true'
-                      />
-                      {t('sourceLocalTitle')}
-                    </h3>
-                    <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
-                      {t('sourceLocalText')}
-                    </p>
-                  </div>
-                  <div className='vui-field'>
-                    <label htmlFor={nameId} className='vui-label'>
-                      {t('treeNameLabel')}
-                    </label>
-                    <input
-                      id={nameId}
-                      className='vui-input'
+                <Card role='none' className='*:block *:p-5'>
+                  <form onSubmit={create} className='space-y-4'>
+                    <div>
+                      <h3 className='flex items-center gap-2 text-base font-semibold text-ink'>
+                        <HardDriveIcon
+                          className='size-5 text-primary'
+                          aria-hidden='true'
+                        />
+                        {t('sourceLocalTitle')}
+                      </h3>
+                      <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
+                        {t('sourceLocalText')}
+                      </p>
+                    </div>
+                    <Input
+                      label={t('treeNameLabel')}
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                       maxLength={MAX_TREE_NAME}
@@ -237,22 +234,24 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                       autoComplete='off'
                       required
                     />
-                  </div>
-                  {createFailed && (
-                    <p className='vui-alert' data-tone='danger' role='alert'>
-                      {t('treeCreateFailed')}
-                    </p>
-                  )}
-                  <button
-                    type='submit'
-                    disabled={creating || !name.trim()}
-                    className='vui-btn'
-                    data-variant={firstRun ? 'primary' : 'secondary'}>
-                    {creating ? t('processing') : t('treeCreate')}
-                  </button>
-                </form>
+                    {createFailed && (
+                      <Alert tone='danger' live>
+                        {t('treeCreateFailed')}
+                      </Alert>
+                    )}
+                    <Button
+                      type='submit'
+                      variant={firstRun ? 'primary' : 'secondary'}
+                      loading={creating}
+                      disabled={!name.trim()}>
+                      {creating ? t('processing') : t('treeCreate')}
+                    </Button>
+                  </form>
+                </Card>
 
-                <div className='vui-card flex flex-col items-start gap-4 p-5'>
+                <Card
+                  role='none'
+                  className='*:h-full *:items-start *:gap-4 *:p-5'>
                   <div>
                     <h3 className='flex items-center gap-2 text-base font-semibold text-ink'>
                       <CloudIcon
@@ -267,11 +266,11 @@ export default function StartScreen({ siteName }: { siteName: string }) {
                   </div>
                   <Link
                     href='/connect'
-                    className='vui-btn mt-auto'
-                    data-variant='secondary'>
+                    {...connectLink}
+                    className={cx(connectLink.className, 'mt-auto')}>
                     {t('sourceConnect')}
                   </Link>
-                </div>
+                </Card>
               </div>
             </section>
 

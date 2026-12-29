@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import { UnplugIcon } from '@homielab/vui-react/icons'
 import { useId, useState } from 'react'
 
@@ -61,29 +63,25 @@ export default function ForgetSourceDialog({
         </p>
         <p className='mt-2 text-sm break-all text-ink-muted'>{source.site}</p>
         {failed && (
-          <p className='vui-alert mt-3' data-tone='danger' role='alert'>
+          <Alert tone='danger' live className='mt-3'>
             {t('sourceForgetFailed')}
-          </p>
+          </Alert>
         )}
         <div className='vui-dialog-actions'>
-          <button
-            type='button'
+          <Button
+            variant='quiet'
             onClick={close}
             disabled={busy}
-            data-autofocus
-            className='vui-btn'
-            data-variant='quiet'>
+            data-autofocus>
             {t('cancel')}
-          </button>
-          <button
-            type='button'
+          </Button>
+          <Button
+            variant='danger'
+            icon={<UnplugIcon className='block size-4' />}
             onClick={forget}
-            disabled={busy}
-            className='vui-btn'
-            data-variant='danger'>
-            <UnplugIcon className='size-4' aria-hidden='true' />
+            loading={busy}>
             {busy ? t('processing') : t('sourceForgetConfirm')}
-          </button>
+          </Button>
         </div>
       </div>
     </dialog>

@@ -1,5 +1,8 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
+import { Tag } from '@homielab/vui-react/tag'
 import type { ReactNode } from 'react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -28,39 +31,34 @@ export default function SourceRow({
 }) {
   const { t } = useI18n()
   return (
-    <li className='vui-card flex flex-wrap items-center gap-3 p-4'>
-      <span className='shrink-0 text-ink-muted' aria-hidden='true'>
-        {icon}
-      </span>
-      <div className='min-w-0 flex-1'>
-        <p className='font-medium break-words text-ink'>{name}</p>
-        <p className='mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-muted'>
-          <span className='break-all'>{where}</span>
-          {current && (
-            <span className='vui-tag' data-tone='success'>
-              {t('treeCurrent')}
-            </span>
-          )}
-        </p>
-      </div>
-      <button
-        type='button'
-        onClick={onOpen}
-        aria-label={t('treeOpenNamed', { name })}
-        className='vui-btn'
-        data-variant={current ? 'primary' : 'secondary'}>
-        {t('treeOpen')}
-      </button>
-      <button
-        type='button'
-        onClick={onRemove}
-        title={removeLabel}
-        aria-label={removeLabel}
-        className='vui-btn'
-        data-variant='quiet'
-        data-icon>
-        {removeIcon}
-      </button>
+    <li>
+      <Card
+        role='none'
+        className='*:flex-row *:flex-wrap *:items-center *:gap-3 *:p-4'>
+        <span className='shrink-0 text-ink-muted' aria-hidden='true'>
+          {icon}
+        </span>
+        <div className='min-w-0 flex-1'>
+          <p className='font-medium break-words text-ink'>{name}</p>
+          <p className='mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-muted'>
+            <span className='break-all'>{where}</span>
+            {current && <Tag tone='success'>{t('treeCurrent')}</Tag>}
+          </p>
+        </div>
+        <Button
+          variant={current ? 'primary' : 'secondary'}
+          onClick={onOpen}
+          aria-label={t('treeOpenNamed', { name })}>
+          {t('treeOpen')}
+        </Button>
+        <Button
+          variant='quiet'
+          icon={removeIcon}
+          onClick={onRemove}
+          title={removeLabel}
+          aria-label={removeLabel}
+        />
+      </Card>
     </li>
   )
 }

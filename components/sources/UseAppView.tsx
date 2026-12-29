@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import { useSyncExternalStore } from 'react'
 
 import AppDownloads from '@/components/sources/AppDownloads'
@@ -34,7 +35,7 @@ export default function UseAppView() {
 
       <AppDownloads />
 
-      <section className='vui-card space-y-3 p-5 sm:p-6'>
+      <Card role='none' className='*:gap-3 *:p-5 sm:*:p-6'>
         <h2 className='font-display text-lg font-semibold text-ink'>
           {t('appAddressTitle')}
         </h2>
@@ -49,7 +50,7 @@ export default function UseAppView() {
             </p>
           </div>
         )}
-      </section>
+      </Card>
     </main>
   )
 }

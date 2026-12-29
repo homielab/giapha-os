@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import {
   DownloadIcon,
   Trash2Icon,
@@ -12,7 +14,6 @@ import { openSource } from '@/lib/app/source'
 import { removeTree, type Tree } from '@/lib/app/trees'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { buildBackupArchive, exportBackup } from '@/services/backup'
-import { noticeRole } from '@/utils/a11y'
 import { formatIsoDay } from '@/utils/dateHelpers'
 import { saveFile } from '@/utils/saveFile'
 
@@ -107,54 +108,38 @@ export default function RemoveTreeDialog({
             <p className='mt-2 text-sm leading-relaxed text-ink-muted'>
               {t('treeRemoveText')}
             </p>
-            <button
-              type='button'
+            <Button
+              variant='secondary'
+              icon={<DownloadIcon className='block size-4' />}
               onClick={backUp}
-              disabled={busy !== null}
-              className='vui-btn mt-4'
-              data-variant='secondary'>
-              {busy === 'backup' ? (
-                <span
-                  className='vui-spinner'
-                  data-size='sm'
-                  aria-hidden='true'
-                />
-              ) : (
-                <DownloadIcon className='size-4' aria-hidden='true' />
-              )}
+              loading={busy === 'backup'}
+              disabled={busy === 'remove'}
+              className='mt-4'>
               {busy === 'backup' ? t('processing') : t('treeRemoveBackup')}
-            </button>
+            </Button>
             {notice && (
-              <p
-                className='vui-alert mt-3'
-                data-tone={notice.tone}
-                role={noticeRole(
-                  notice.tone === 'danger' ? 'error' : 'success'
-                )}>
+              <Alert tone={notice.tone} live className='mt-3'>
                 {notice.text}
-              </p>
+              </Alert>
             )}
           </div>
         </div>
         <div className='vui-dialog-actions'>
-          <button
-            type='button'
+          <Button
+            variant='quiet'
             onClick={close}
             disabled={busy !== null}
-            data-autofocus
-            className='vui-btn'
-            data-variant='quiet'>
+            data-autofocus>
             {t('cancel')}
-          </button>
-          <button
-            type='button'
+          </Button>
+          <Button
+            variant='danger'
+            icon={<Trash2Icon className='block size-4' />}
             onClick={remove}
-            disabled={busy !== null}
-            className='vui-btn'
-            data-variant='danger'>
-            <Trash2Icon className='size-4' aria-hidden='true' />
+            loading={busy === 'remove'}
+            disabled={busy === 'backup'}>
             {busy === 'remove' ? t('processing') : t('treeRemoveConfirm')}
-          </button>
+          </Button>
         </div>
       </div>
     </dialog>

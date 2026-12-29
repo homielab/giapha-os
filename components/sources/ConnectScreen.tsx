@@ -1,8 +1,11 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Card } from '@homielab/vui-react/card'
 import { ArrowLeftIcon, CloudIcon, GlobeIcon } from '@homielab/vui-react/icons'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
-import { buttonProps } from '@homielab/vui-react/vui'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 import {
   useCallback,
@@ -26,6 +29,8 @@ import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
 
 import ConnectLogin from './ConnectLogin'
+
+const backLink = buttonProps({ variant: 'quiet' })
 
 const subscribe = () => () => {}
 
@@ -108,8 +113,8 @@ export default function ConnectScreen() {
       <header className='flex w-full items-center justify-between gap-3 px-4 pt-6 sm:px-6'>
         <Link
           href='/trees'
-          {...buttonProps({ variant: 'quiet' })}
-          className='vui-btn shrink-0'>
+          {...backLink}
+          className={cx(backLink.className, 'shrink-0')}>
           <ArrowLeftIcon className='size-4' aria-hidden='true' />
           {t('myTreesTitle')}
         </Link>
@@ -124,7 +129,7 @@ export default function ConnectScreen() {
       </header>
 
       <main className='flex w-full flex-1 items-center justify-center px-4 py-10'>
-        <div className='vui-card w-full max-w-md space-y-6 p-6 sm:p-8'>
+        <Card role='none' className='w-full max-w-md *:gap-6 *:p-6 sm:*:p-8'>
           {!found ? (
             <form className='space-y-5' onSubmit={submit}>
               <div>
@@ -151,18 +156,18 @@ export default function ConnectScreen() {
                 onChange={setTyped}
               />
               {failure && (
-                <p className='vui-alert' data-tone='danger' role='alert'>
+                <Alert tone='danger' live>
                   {t(failure)}
-                </p>
+                </Alert>
               )}
-              <button
+              <Button
                 type='submit'
-                disabled={checking || !address.trim()}
-                aria-busy={checking || undefined}
-                {...buttonProps({ size: 'lg' })}
-                className='vui-btn w-full'>
+                size='lg'
+                loading={checking}
+                disabled={!address.trim()}
+                className='w-full'>
                 {checking ? t('connectChecking') : t('connectContinue')}
-              </button>
+              </Button>
             </form>
           ) : (
             <>
@@ -187,15 +192,15 @@ export default function ConnectScreen() {
               </div>
 
               {found.status === 'too_old' ? (
-                <p className='vui-alert' data-tone='danger' role='alert'>
+                <Alert tone='danger' live>
                   {t('connectTooOld')}
-                </p>
+                </Alert>
               ) : (
                 <>
                   {found.status === 'newer' && (
-                    <p className='vui-alert' data-tone='warning' role='status'>
+                    <Alert tone='accent' live>
                       {t('connectNewer')}
-                    </p>
+                    </Alert>
                   )}
                   <p className='text-sm leading-relaxed text-ink-muted'>
                     {t('connectCheckHint')}
@@ -206,29 +211,25 @@ export default function ConnectScreen() {
 
               <div className='flex flex-wrap gap-2'>
                 {found.status === 'too_old' && (
-                  <button
-                    type='button'
-                    disabled={checking}
-                    onClick={() => void check(found.info.site)}
-                    className='vui-btn'
-                    data-variant='secondary'>
+                  <Button
+                    variant='secondary'
+                    loading={checking}
+                    onClick={() => void check(found.info.site)}>
                     {checking ? t('connectChecking') : t('tryAgain')}
-                  </button>
+                  </Button>
                 )}
-                <button
-                  type='button'
+                <Button
+                  variant='quiet'
                   onClick={() => {
                     setFound(null)
                     setTyped(found.info.site)
-                  }}
-                  className='vui-btn'
-                  data-variant='quiet'>
+                  }}>
                   {t('connectChangeAddress')}
-                </button>
+                </Button>
               </div>
             </>
           )}
-        </div>
+        </Card>
       </main>
     </div>
   )

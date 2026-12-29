@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Card } from '@homielab/vui-react/card'
 import { ShieldCheckIcon } from '@homielab/vui-react/icons'
 import { Table } from '@homielab/vui-react/table'
 
@@ -74,12 +76,10 @@ export default function SourceComparison({
             ))}
           </tbody>
         </Table>
-        <p className='vui-alert' data-tone='info'>
-          {t('sourceNoSync')}
-        </p>
+        <Alert>{t('sourceNoSync')}</Alert>
       </section>
 
-      <section className='vui-card space-y-3 p-5 sm:p-6'>
+      <Card role='none' className='*:gap-3 *:p-5 sm:*:p-6'>
         <h2 className='flex items-center gap-2 font-display text-lg font-semibold text-ink'>
           <ShieldCheckIcon className='size-5 text-success' aria-hidden='true' />
           {t('promiseTitle')}
@@ -93,10 +93,10 @@ export default function SourceComparison({
           href={PRIVACY_URL}
           target='_blank'
           rel='noreferrer'
-          className='inline-block text-sm font-medium text-primary hover:underline'>
+          className='self-start text-sm font-medium text-primary hover:underline'>
           {t('promiseLink')}
         </a>
-      </section>
+      </Card>
     </>
   )
 }
