@@ -86,6 +86,12 @@ describe('EventsList', () => {
     expect(html).toContain(vi('eventDeathTitle', { name: 'Vạn Văn Giỗ' }))
   })
 
+  test('the shared read-only account is not offered to add an event', () => {
+    const html = render(<EventsList persons={persons} canAdd={false} />)
+    expect(html).not.toContain(vi('addEvent'))
+    expect(html).toContain(vi('addToCalendar'))
+  })
+
   test('the top keeps two buttons; the reminder choice waits in the menu', () => {
     const html = render(<EventsList persons={persons} />)
     expect(html).toContain(vi('addEvent'))

@@ -41,6 +41,8 @@ interface EventsListProps {
   customEvents?: CustomEventRecord[]
   currentUserId?: string | null
   isAdmin?: boolean
+  /** False for the shared read-only account: no "add event" button. */
+  canAdd?: boolean
 }
 
 const EMPTY_CUSTOM_EVENTS: CustomEventRecord[] = []
@@ -49,7 +51,8 @@ export default function EventsList({
   persons,
   customEvents = EMPTY_CUSTOM_EVENTS,
   currentUserId = null,
-  isAdmin = false
+  isAdmin = false,
+  canAdd = true
 }: EventsListProps) {
   const { t, locale } = useI18n()
   const [filter, setFilter] = useState<EventFilter>('all')
@@ -174,14 +177,16 @@ export default function EventsList({
           )}
         </div>
         <div className='flex shrink-0 gap-2'>
-          <button
-            type='button'
-            onClick={handleOpenCreateModal}
-            className='vui-btn flex-1 whitespace-nowrap sm:flex-none'
-            data-variant='primary'>
-            <Plus className='size-5' aria-hidden='true' />
-            <span>{t('addEvent')}</span>
-          </button>
+          {canAdd && (
+            <button
+              type='button'
+              onClick={handleOpenCreateModal}
+              className='vui-btn flex-1 whitespace-nowrap sm:flex-none'
+              data-variant='primary'>
+              <Plus className='size-5' aria-hidden='true' />
+              <span>{t('addEvent')}</span>
+            </button>
+          )}
           <CalendarExportMenu persons={persons} customEvents={customEvents} />
         </div>
       </div>

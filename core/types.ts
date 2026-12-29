@@ -6,6 +6,8 @@ export interface Profile {
   id: string
   role: UserRole
   is_active: boolean
+  /** The shared read-only account; absent in a database from before it. */
+  is_guest?: boolean
   created_at: string
   updated_at: string
 }

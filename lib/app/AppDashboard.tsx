@@ -77,7 +77,8 @@ export default function AppDashboard({
         userId: user.id,
         isAdmin,
         isEditor:
-          isAdmin || (profile?.is_active === true && profile.role === 'editor')
+          isAdmin || (profile?.is_active === true && profile.role === 'editor'),
+        isGuest: profile?.is_guest === true
       }
     }
   }, [open, siteName, shortName, locale])

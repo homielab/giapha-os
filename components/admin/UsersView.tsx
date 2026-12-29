@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 
 import AdminUserList from '@/components/admin/AdminUserList'
+import GuestAccountCard from '@/components/admin/GuestAccountCard'
 import type { Accounts } from '@/connectors'
 import type { AdminUserData } from '@/core/types'
 import { useAppConfig } from '@/lib/data/AppConfigProvider'
@@ -87,10 +88,13 @@ function Users({
     )
 
   return (
-    <AdminUserList
-      accounts={accounts}
-      initialUsers={loaded.users}
-      currentUserId={currentUserId}
-    />
+    <div className='space-y-10'>
+      <AdminUserList
+        accounts={accounts}
+        initialUsers={loaded.users}
+        currentUserId={currentUserId}
+      />
+      <GuestAccountCard accounts={accounts} />
+    </div>
   )
 }

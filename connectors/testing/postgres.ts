@@ -37,6 +37,11 @@ const SUPABASE_STUB = `
     recovery_token text,
     email_change text,
     email_change_token_new text,
+    email_change_token_current text,
+    reauthentication_token text,
+    phone text,
+    phone_change text,
+    phone_change_token text,
     created_at timestamptz DEFAULT now(),
     updated_at timestamptz DEFAULT now()
   );
@@ -49,6 +54,10 @@ const SUPABASE_STUB = `
     last_sign_in_at timestamptz,
     created_at timestamptz DEFAULT now(),
     updated_at timestamptz DEFAULT now()
+  );
+  CREATE TABLE auth.sessions (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id uuid REFERENCES auth.users(id) ON DELETE CASCADE
   );
   CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
     SELECT COALESCE(

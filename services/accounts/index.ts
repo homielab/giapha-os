@@ -9,6 +9,9 @@ import {
 } from '@/utils/userAdminErrors'
 import { isUsernameAccount, newAccountName } from '@/utils/username'
 
+/** The sign-in name of the shared read-only account, fixed by the database. */
+export const GUEST_USERNAME = 'khach'
+
 /** The same minimum as `admin_create_user` in docs/schema.sql and the form. */
 export const MIN_PASSWORD_LENGTH = 8
 
@@ -73,6 +76,23 @@ export function removeAccount(
   userId: string
 ): Promise<AccountChangeResult> {
   return change(accounts, 'delete', (source) => source.remove(userId))
+}
+
+/**
+ * Turns the shared read-only account on (with the password relatives will type, set anew
+ * each time) or off.
+ */
+export function setGuestAccount(
+  accounts: Accounts | null,
+  enabled: boolean,
+  password?: string | null
+): Promise<AccountChangeResult> {
+  if (enabled && (password ?? '').length < MIN_PASSWORD_LENGTH) {
+    return Promise.resolve({ error: 'userAdminPasswordTooShort' })
+  }
+  return change(accounts, 'guest', (source) =>
+    source.setGuest(enabled, enabled ? (password ?? undefined) : undefined)
+  )
 }
 
 /** Checks the form before the data source is asked; it checks again itself. */

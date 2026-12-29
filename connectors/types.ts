@@ -381,6 +381,14 @@ export interface Accounts {
   /** An inactive account signs in but sees nothing. */
   setActive(userId: string, active: boolean): Promise<void>
   remove(userId: string): Promise<void>
+
+  /**
+   * The one shared account that only reads: whether it can sign in now. `null` when the
+   * data source has no such account yet (a database that was not upgraded).
+   */
+  guest(): Promise<{ enabled: boolean } | null>
+  /** On: `password` is set each time (the first time creates the account). Off: locked. */
+  setGuest(enabled: boolean, password?: string): Promise<void>
 }
 
 /** Everything one data source offers. */

@@ -196,3 +196,33 @@ describe('cloud session', () => {
     expect(calls[0].filters).toEqual([['eq', 'id', 'u1']])
   })
 })
+
+describe('cloud accounts: the guest account', () => {
+  test('reads whether it is on', async () => {
+    const { accounts, calls } = setup({}, () => ({ data: { enabled: true } }))
+    expect(await accounts.guest()).toEqual({ enabled: true })
+    expect(calls[0].table).toBe('rpc:get_guest_account')
+  })
+
+  test('a database from before it has none, another failure is a failure', async () => {
+    const old = setup({}, () => ({
+      error: { code: 'PGRST202', message: 'Could not find the function' }
+    }))
+    expect(await old.accounts.guest()).toBeNull()
+
+    const denied = setup({}, () => ({
+      error: { code: 'P0001', message: 'Access denied.' }
+    }))
+    expect(denied.accounts.guest()).rejects.toBeInstanceOf(ConnectorError)
+  })
+
+  test('on sends the password, off never does', async () => {
+    const { accounts, calls } = setup()
+    await accounts.setGuest(true, 'long-enough')
+    await accounts.setGuest(false, 'long-enough')
+    expect(calls.map((call) => [call.table, call.payload])).toEqual([
+      ['rpc:set_guest_account', { p_enabled: true, p_password: 'long-enough' }],
+      ['rpc:set_guest_account', { p_enabled: false, p_password: null }]
+    ])
+  })
+})

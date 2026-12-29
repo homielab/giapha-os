@@ -50,6 +50,11 @@ export interface AppConfig {
     isAdmin: boolean
     /** Editors and admins change the family tree. */
     isEditor: boolean
+    /**
+     * The shared account that only reads: nothing to add is offered, not even what members
+     * may (events, incense). The data source refuses it anyway.
+     */
+    isGuest?: boolean
   }
 }
 

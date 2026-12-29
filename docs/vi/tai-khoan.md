@@ -14,6 +14,17 @@ Quản trị viên có thể tạo tài khoản bằng **tên đăng nhập** th
 - Không có thư nào gửi tới tài khoản bằng tên đăng nhập. Supabase lưu nó dưới dạng `<tên đăng nhập>@username.invalid`, một địa chỉ không thể nhận thư; website chỉ hiện tên đăng nhập.
 - Quản trị viên đăng nhập bằng tên đăng nhập sẽ không nhận được thư duyệt tài khoản: hãy đặt `ADMIN_NOTIFICATION_EMAIL`, hoặc giữ một quản trị viên có email thật.
 
+## Tài khoản khách
+
+Khi nhiều người thân chỉ cần xem, bạn không phải tạo tài khoản cho từng người: ở cuối trang **Người dùng** có thẻ **Tài khoản khách**. Nhập một mật khẩu (ít nhất 8 ký tự) rồi bấm **Bật tài khoản khách**; người thân đăng nhập bằng tên `khach` và mật khẩu đó, trên web và trong ứng dụng.
+
+- Khách xem được những gì một thành viên xem được: tên, ngày tháng, ảnh, sự kiện, nhà thờ họ và sổ công đức. Khách không thêm, sửa hay xoá được gì (kể cả sự kiện và thắp hương), và không xem được thông tin riêng tư chỉ quản trị viên mới thấy.
+- Bạn tự gửi tên đăng nhập và mật khẩu cho người thân. Ai có mật khẩu cũng xem được gia phả, nên đừng đăng ở nơi công khai. Hãy ghi lại mật khẩu: sau này không xem lại được, chỉ đặt được mật khẩu mới bằng **Đổi mật khẩu**.
+- **Tắt tài khoản khách** có hiệu lực ngay: không ai đăng nhập được bằng tài khoản này nữa và người đang xem cũng không xem được tiếp. Bật lại thì nhập mật khẩu mới.
+- Không ai đổi được mật khẩu của tài khoản khách ngoài quản trị viên. Tài khoản này không nằm trong danh sách người dùng và không đổi được vai trò.
+
+Thẻ này chỉ hiện sau khi cơ sở dữ liệu đã được nâng cấp (xem [Nâng cấp](nang-cap.md)). Nếu trước đó bạn đã tạo một tài khoản tên `khach`, hãy xoá nó rồi mới bật tài khoản khách.
+
 ## Thông báo và duyệt tài khoản mới
 
 Tài khoản mới giữ trạng thái **chờ duyệt** cho tới khi admin duyệt. Hệ thống gửi email cho admin kèm liên kết duyệt một lần, có hiệu lực 7 ngày, ngay khi tài khoản đăng nhập lần đầu:

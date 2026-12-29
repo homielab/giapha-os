@@ -6,7 +6,8 @@ import {
   createAccount,
   removeAccount,
   setAccountActive,
-  setAccountRole
+  setAccountRole,
+  setGuestAccount
 } from './index'
 
 // The administrator's half of a data source's accounts; `failure` is what it rejects with.
@@ -25,7 +26,8 @@ function stubAccounts(
     create: mock(answer),
     setRole: mock(answer),
     setActive: mock(answer),
-    remove: mock(answer)
+    remove: mock(answer),
+    setGuest: mock(answer)
   }
   return { accounts: calls as unknown as Accounts, calls }
 }
@@ -186,5 +188,56 @@ describe('createAccount', () => {
       await createAccount(accounts, { ...form, role: 'owner', active: true })
     ).toEqual({ error: 'invalidUserRole' })
     expect(calls.create).not.toHaveBeenCalled()
+  })
+})
+
+describe('the guest account', () => {
+  test('on needs a password of the minimum length, off needs none', async () => {
+    const { accounts, calls } = stubAccounts()
+
+    expect(await setGuestAccount(accounts, true, 'short')).toEqual({
+      error: 'userAdminPasswordTooShort'
+    })
+    expect(await setGuestAccount(accounts, true, null)).toEqual({
+      error: 'userAdminPasswordTooShort'
+    })
+    expect(calls.setGuest).not.toHaveBeenCalled()
+
+    expect(await setGuestAccount(accounts, true, 'long-enough')).toEqual({
+      error: null
+    })
+    expect(calls.setGuest).toHaveBeenLastCalledWith(true, 'long-enough')
+
+    // A password left in the field is not sent along when turning it off.
+    expect(await setGuestAccount(accounts, false, 'long-enough')).toEqual({
+      error: null
+    })
+    expect(calls.setGuest).toHaveBeenLastCalledWith(false, undefined)
+  })
+
+  test('a refusal is the message to show', async () => {
+    const taken = stubAccounts({ message: 'The guest username is taken.' })
+    expect(await setGuestAccount(taken.accounts, true, 'long-enough')).toEqual({
+      error: 'guestUsernameTaken'
+    })
+
+    const denied = stubAccounts({ message: 'Access denied.' })
+    expect(await setGuestAccount(denied.accounts, false)).toEqual({
+      error: 'userAdminAccessDenied'
+    })
+
+    const error = spyOn(console, 'error').mockImplementation(() => {})
+    try {
+      const broken = stubAccounts({ message: 'boom' })
+      expect(await setGuestAccount(broken.accounts, false)).toEqual({
+        error: 'guestUnknownError'
+      })
+    } finally {
+      error.mockRestore()
+    }
+
+    expect(await setGuestAccount(null, false)).toEqual({
+      error: 'userAdminAccessDenied'
+    })
   })
 })

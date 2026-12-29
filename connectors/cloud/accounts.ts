@@ -91,6 +91,22 @@ export function createCloudAccounts(client: SupabaseClient): Accounts {
     },
     async remove(userId) {
       await call('delete_user', { target_user_id: userId })
+    },
+
+    async guest() {
+      const { data, error } = await client.rpc('get_guest_account')
+      // PGRST202 = no such function: a database from before the guest account.
+      if (error?.code === 'PGRST202') return null
+      if (error) throw toConnectorError(error)
+      return {
+        enabled: (data as { enabled?: boolean } | null)?.enabled === true
+      }
+    },
+    async setGuest(enabled, password) {
+      await call('set_guest_account', {
+        p_enabled: enabled,
+        p_password: enabled ? (password ?? null) : null
+      })
     }
   }
 }

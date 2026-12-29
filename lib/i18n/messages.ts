@@ -57,6 +57,30 @@ export const messages = {
     usernameInvalidTry:
       'Tên đăng nhập không có dấu và khoảng trắng. Hãy thử: {suggestion}',
     usernameTaken: 'Tên đăng nhập này đã có người dùng.',
+    guestTitle: 'Tài khoản khách',
+    guestIntro:
+      'Một tài khoản dùng chung cho người thân chỉ cần xem, không phải tạo tài khoản cho từng người. Khách xem được tên, ngày tháng, ảnh, sự kiện và sổ công đức như một thành viên; không thêm, sửa hay xoá được gì, không thắp hương được, và không xem được thông tin riêng tư chỉ quản trị viên mới thấy.',
+    guestShareNote:
+      'Bạn tự gửi tên đăng nhập và mật khẩu cho người thân. Ai có mật khẩu cũng xem được gia phả, nên đừng đăng ở nơi công khai; trang đăng nhập không bao giờ hiện chúng.',
+    guestStateOn: 'Đang bật. Tên đăng nhập: {name}',
+    guestStateOff: 'Đang tắt.',
+    guestPasswordLabel: 'Mật khẩu cho khách',
+    guestNewPasswordLabel: 'Mật khẩu mới cho khách',
+    guestPasswordHint:
+      'Ít nhất 8 ký tự. Hãy ghi lại: sau này không xem lại được, chỉ đặt được mật khẩu mới.',
+    guestTurnOn: 'Bật tài khoản khách',
+    guestTurnOff: 'Tắt tài khoản khách',
+    guestChangePassword: 'Đổi mật khẩu',
+    guestTurnedOn:
+      'Đã bật tài khoản khách. Tên đăng nhập: {name}, mật khẩu là mật khẩu bạn vừa nhập.',
+    guestTurnedOff:
+      'Đã tắt tài khoản khách. Người đang xem bằng tài khoản này không xem được nữa.',
+    guestPasswordChanged:
+      'Đã đổi mật khẩu của khách. Hãy gửi mật khẩu mới cho người thân.',
+    guestUsernameTaken:
+      'Đã có một tài khoản tên "khach". Hãy xoá tài khoản đó trước khi bật tài khoản khách.',
+    guestUnknownError: 'Chưa đổi được tài khoản khách. Hãy thử lại.',
+    guestLoadError: 'Chưa đọc được trạng thái tài khoản khách.',
     adminRole: 'Vai trò',
     adminStatus: 'Trạng thái',
     adminCreatedAt: 'Ngày tạo',
@@ -1661,6 +1685,30 @@ export const messages = {
     usernameInvalidTry:
       'A username has no accent marks or spaces. Try: {suggestion}',
     usernameTaken: 'This username is already taken.',
+    guestTitle: 'Guest account',
+    guestIntro:
+      'One shared account for relatives who only want to look, so you need not create an account for each of them. Guests see names, dates, photos, events and the merit book as a member does; they cannot add, change or delete anything, cannot offer incense, and never see the private details kept for administrators.',
+    guestShareNote:
+      'You send the username and the password to your relatives yourself. Anyone who has the password can read the family tree, so do not post it in public; the sign-in page never shows them.',
+    guestStateOn: 'On. Username: {name}',
+    guestStateOff: 'Off.',
+    guestPasswordLabel: 'Password for guests',
+    guestNewPasswordLabel: 'New password for guests',
+    guestPasswordHint:
+      'At least 8 characters. Write it down: it cannot be shown again later, only replaced.',
+    guestTurnOn: 'Turn on the guest account',
+    guestTurnOff: 'Turn off the guest account',
+    guestChangePassword: 'Change password',
+    guestTurnedOn:
+      'The guest account is on. Username: {name}; the password is the one you just typed.',
+    guestTurnedOff:
+      'The guest account is off. People using it can no longer see anything.',
+    guestPasswordChanged:
+      'The guest password was changed. Send the new one to your relatives.',
+    guestUsernameTaken:
+      'An account named "khach" already exists. Delete it before turning on the guest account.',
+    guestUnknownError: 'The guest account could not be changed. Try again.',
+    guestLoadError: 'The state of the guest account could not be read.',
     adminRole: 'Role',
     adminStatus: 'Status',
     adminCreatedAt: 'Created',

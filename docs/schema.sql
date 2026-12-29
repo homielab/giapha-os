@@ -50,6 +50,10 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   role public.user_role_enum DEFAULT 'member' NOT NULL,
   is_active BOOLEAN NOT NULL DEFAULT false,
   locked_at TIMESTAMPTZ, -- Set while an admin has locked the account (not just waiting for approval)
+  -- The one shared account that only reads: its policies, functions and the
+  -- trigger that guards its password are in
+  -- migrations/20261229120000_add_guest_account.sql.
+  is_guest BOOLEAN NOT NULL DEFAULT false,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );

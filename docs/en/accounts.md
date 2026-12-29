@@ -14,6 +14,17 @@ An administrator can create an account with a **username** instead of an email, 
 - No email is ever sent to a username account. Supabase stores it as `<username>@username.invalid`, an address that cannot receive mail; the site shows the username alone.
 - An administrator who signs in with a username gets no approval emails: set `ADMIN_NOTIFICATION_EMAIL`, or keep one administrator with a real email.
 
+## Guest account
+
+When many relatives only want to look, you need not create an account for each of them: at the bottom of the **Users** page there is a **Guest account** card. Type a password (at least 8 characters) and press **Turn on the guest account**; relatives sign in with the username `khach` and that password, on the website and in the app.
+
+- Guests see what a member sees: names, dates, photos, events, the ancestral hall and the merit book. They cannot add, change or delete anything (events and incense included), and never see the private details kept for administrators.
+- You send the username and the password to your relatives yourself. Anyone who has the password can read the family tree, so do not post it in public. Write the password down: it cannot be shown again later, only replaced with **Change password**.
+- **Turn off the guest account** works at once: nobody can sign in with it any more, and people who are looking stop seeing anything. Turning it on again asks for a new password.
+- Only an administrator can change the guest password. The account is not in the users list and its role cannot be changed.
+
+The card appears once the database has been upgraded (see [Upgrade](upgrade.md)). If you created an account named `khach` before, delete it first, then turn on the guest account.
+
 ## Notifications and approving new accounts
 
 A new account stays **pending approval** until an administrator approves it. The system emails administrators a one-time approval link, valid for 7 days, as soon as the account first signs in:

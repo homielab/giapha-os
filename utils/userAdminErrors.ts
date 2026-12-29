@@ -1,6 +1,6 @@
 import type { TranslationKey } from '@/lib/i18n/messages'
 
-export type UserAdminAction = 'role' | 'status' | 'delete' | 'create'
+export type UserAdminAction = 'role' | 'status' | 'delete' | 'create' | 'guest'
 
 export interface UserAdminDatabaseError {
   code?: string | null
@@ -19,14 +19,16 @@ const KNOWN_DATABASE_ERRORS: Record<string, TranslationKey> = {
   'Password must be at least 8 characters.': 'userAdminPasswordTooShort',
   'Cannot change your own active status.': 'userAdminOwnStatus',
   'Cannot deactivate the last active administrator.':
-    'userAdminLastAdminDeactivate'
+    'userAdminLastAdminDeactivate',
+  'The guest username is taken.': 'guestUsernameTaken'
 }
 
 const UNKNOWN_ERROR_KEYS: Record<UserAdminAction, TranslationKey> = {
   role: 'adminUnknownRoleError',
   status: 'adminUnknownStatusError',
   delete: 'adminUnknownDeleteError',
-  create: 'adminUnknownCreateError'
+  create: 'adminUnknownCreateError',
+  guest: 'guestUnknownError'
 }
 
 /** Returns the translation key for a known database error, or null. */

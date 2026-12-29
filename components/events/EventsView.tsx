@@ -40,6 +40,7 @@ export default function EventsView() {
         customEvents={customEvents}
         currentUserId={session.userId}
         isAdmin={session.isAdmin}
+        canAdd={!session.isGuest}
       />
     </main>
   )

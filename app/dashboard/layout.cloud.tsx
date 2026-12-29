@@ -101,7 +101,8 @@ export default async function DashboardLayout({
         session: {
           userId: user.id,
           isAdmin,
-          isEditor: isAdmin || profile.role === 'editor'
+          isEditor: isAdmin || profile.role === 'editor',
+          isGuest: profile.is_guest === true
         }
       }}>
       <CloudConnectorProvider>

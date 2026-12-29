@@ -306,7 +306,7 @@ export default function HallView() {
           key={hall.id}
           hallId={hall.id}
           hallName={hall.name}
-          incenseEnabled={hall.incenseEnabled}
+          incenseEnabled={hall.incenseEnabled && !session.isGuest}
           board={hall.inscriptions.find((i) => i.kind === 'board')}
           couplet={hall.inscriptions.find((i) => i.kind === 'couplet')}
           tablets={tablets}
