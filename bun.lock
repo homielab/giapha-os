@@ -6,7 +6,7 @@
       "name": "giapha-os",
       "dependencies": {
         "@homielab/vietnam-ui-sans": "^1.1.1",
-        "@homielab/vui": "0.15.0",
+        "@homielab/vui": "0.16.0",
         "@supabase/ssr": "^0.12.7",
         "@supabase/supabase-js": "^2.121.0",
         "@tauri-apps/api": "^2.13.0",
@@ -123,7 +123,7 @@
 
     "@homielab/vietnam-ui-sans": ["@homielab/vietnam-ui-sans@1.1.1", "", {}, "sha512-mVwk/a/iOS4p3ovYMerkyBsT6pakaanAEq+Lk2Dx3nGki3BVPstyYYV8BPLhCg4e1xaKNfkdpE5wsOqKj6pBKg=="],
 
-    "@homielab/vui": ["@homielab/vui@0.15.0", "", {}, "sha512-NUg0rYWDTJRi7fS7Nm+8qowi+HL8aroM/zTFXR99TRMxKZAgV7wOTU1mlF2OkyIHfZkZmQDQVS28ydxG3GwCKA=="],
+    "@homielab/vui": ["@homielab/vui@0.16.0", "", {}, "sha512-24RA/ji8E2zc+3bFqpJ5TXOS0LJhA7D7OGT4l9+ZTvKoznydVrPKIuVJaM5TImEo1BgtzNIM79U1OAaq1qm3Ag=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 

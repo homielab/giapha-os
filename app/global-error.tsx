@@ -42,7 +42,7 @@ export default function GlobalError({
           justifyContent: 'center',
           padding: 16,
           fontFamily:
-            "'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
+            "'Vietnam UI Sans', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
           lineHeight: 1.5,
           background: '#ecefe8',
           color: '#1e211b'

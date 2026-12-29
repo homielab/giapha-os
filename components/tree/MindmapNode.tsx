@@ -4,7 +4,11 @@ import { AnimatePresence, m } from 'framer-motion'
 import Image from 'next/image'
 import { memo, useMemo, useState } from 'react'
 
-import { ChevronDownIcon, ChevronRightIcon } from '@/components/ui/icons'
+import {
+  CalendarIcon,
+  ChevronDownIcon,
+  ChevronRightIcon
+} from '@/components/ui/icons'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { deathYearOf, lifeYearsLabel } from '@/core/members/memberSearch'
 import {
@@ -126,19 +130,7 @@ function NodeCard({
               {person.full_name}
             </span>
             <span className='flex items-center gap-1 truncate text-sm font-medium text-ink-muted'>
-              <svg
-                aria-hidden='true'
-                className='size-3 shrink-0 text-ink-muted'
-                fill='none'
-                viewBox='0 0 24 24'
-                stroke='currentColor'>
-                <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  strokeWidth={2}
-                  d='M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'
-                />
-              </svg>
+              <CalendarIcon className='size-3 text-ink-muted' />
               <span className='truncate'>
                 {person.is_deceased && deathYearOf(person) === null
                   ? t('deceased')
