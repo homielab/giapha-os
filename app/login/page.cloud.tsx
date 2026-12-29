@@ -1,5 +1,6 @@
 'use client'
 
+import { Card } from '@homielab/vui-react/card'
 import {
   ArrowLeftIcon,
   InfoIcon,
@@ -7,7 +8,7 @@ import {
 } from '@homielab/vui-react/icons'
 import { Seal } from '@homielab/vui-react/seal'
 import { ThemeToggle } from '@homielab/vui-react/theme-toggle'
-import { buttonProps } from '@homielab/vui-react/vui'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -31,6 +32,8 @@ import { browserAccounts } from '@/connectors/cloud/browserConnector'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { arrivalNoticeKey, authErrorKey } from '@/utils/authErrors'
 import { oauthRedirectTo, safeNextPath } from '@/utils/safeNextPath'
+
+const quietLink = buttonProps({ variant: 'quiet' })
 
 export default function LoginPage() {
   const { t } = useI18n()
@@ -194,8 +197,8 @@ export default function LoginPage() {
       <header className='relative z-20 flex w-full flex-wrap items-center justify-between gap-3 px-4 pt-6 sm:px-6'>
         <Link
           href='/'
-          {...buttonProps({ variant: 'quiet' })}
-          className='vui-btn shrink-0'>
+          {...quietLink}
+          className={cx(quietLink.className, 'shrink-0')}>
           <ArrowLeftIcon className='size-4' aria-hidden='true' />
           {t('home')}
         </Link>
@@ -209,11 +212,7 @@ export default function LoginPage() {
             toDarkLabel={t('themeToDark')}
             toLightLabel={t('themeToLight')}
           />
-          <Link
-            href='/about'
-            {...buttonProps({ variant: 'quiet' })}
-            className='vui-btn'
-            aria-label={t('about')}>
+          <Link href='/about' {...quietLink} aria-label={t('about')}>
             <InfoIcon className='size-4' aria-hidden='true' />
             <span className='hidden sm:inline'>{t('about')}</span>
           </Link>
@@ -222,96 +221,98 @@ export default function LoginPage() {
 
       <div className='relative z-10 flex w-full flex-1 items-center justify-center px-4 py-12'>
         <m.div
-          className='vui-card w-full max-w-md p-5 sm:p-10'
+          className='w-full max-w-md'
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}>
-          <div className='mb-8 text-center'>
-            <Link href='/' className='mb-5 inline-flex rounded-md'>
-              <Seal size='lg' label={config.siteName}>
-                {['Gia', 'Phả']}
-              </Seal>
-            </Link>
-            <h1 className='font-display text-title font-semibold text-ink'>
-              {isLogin ? t('login') : t('signUp')}
-            </h1>
-            <p className='mt-3 text-sm font-medium text-ink-muted'>
-              {isLogin ? t('loginDescription') : t('signUpDescription')}
-            </p>
-            <DemoNotice show={isDemo} />
-          </div>
+          <Card role='none' className='*:block *:p-5 sm:*:p-10'>
+            <div className='mb-8 text-center'>
+              <Link href='/' className='mb-5 inline-flex rounded-md'>
+                <Seal size='lg' label={config.siteName}>
+                  {['Gia', 'Phả']}
+                </Seal>
+              </Link>
+              <h1 className='font-display text-title font-semibold text-ink'>
+                {isLogin ? t('login') : t('signUp')}
+              </h1>
+              <p className='mt-3 text-sm font-medium text-ink-muted'>
+                {isLogin ? t('loginDescription') : t('signUpDescription')}
+              </p>
+              <DemoNotice show={isDemo} />
+            </div>
 
-          <form className='space-y-5' onSubmit={handleSubmit}>
-            <div className='space-y-4'>
-              <AccountField
-                isLogin={isLogin}
-                value={email}
-                onChange={setEmail}
+            <form className='space-y-5' onSubmit={handleSubmit}>
+              <div className='space-y-4'>
+                <AccountField
+                  isLogin={isLogin}
+                  value={email}
+                  onChange={setEmail}
+                />
+
+                <AuthField
+                  id='password'
+                  label={t('password')}
+                  icon={<KeyRoundIcon className='block size-5' />}
+                  type='password'
+                  autoComplete={isLogin ? 'current-password' : 'new-password'}
+                  required
+                  placeholder={t('passwordPlaceholder')}
+                  value={password}
+                  onChange={setPassword}
+                />
+
+                <AnimatePresence>
+                  {!isLogin && (
+                    <m.div
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.3 }}
+                      className='relative mt-4'>
+                      <AuthField
+                        id='confirmPassword'
+                        label={t('confirmPassword')}
+                        icon={<KeyRoundIcon className='block size-5' />}
+                        type='password'
+                        autoComplete='new-password'
+                        required={!isLogin}
+                        placeholder={t('confirmPasswordPlaceholder')}
+                        value={confirmPassword}
+                        onChange={setConfirmPassword}
+                      />
+                    </m.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              <AuthAlerts
+                error={error ?? arrivalNotice}
+                successMessage={successMessage}
               />
 
-              <AuthField
-                id='password'
-                label={t('password')}
-                icon={<KeyRoundIcon className='block size-5' />}
-                type='password'
-                autoComplete={isLogin ? 'current-password' : 'new-password'}
-                required
-                placeholder={t('passwordPlaceholder')}
-                value={password}
-                onChange={setPassword}
-              />
+              <SsoNotice show={ssoError} />
 
-              <AnimatePresence>
-                {!isLogin && (
-                  <m.div
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.3 }}
-                    className='relative mt-4'>
-                    <AuthField
-                      id='confirmPassword'
-                      label={t('confirmPassword')}
-                      icon={<KeyRoundIcon className='block size-5' />}
-                      type='password'
-                      autoComplete='new-password'
-                      required={!isLogin}
-                      placeholder={t('confirmPasswordPlaceholder')}
-                      value={confirmPassword}
-                      onChange={setConfirmPassword}
-                    />
-                  </m.div>
+              <div className='flex flex-col gap-4 pt-4'>
+                <AuthSubmitButton loading={loading} isLogin={isLogin} />
+
+                {!ssoDisabled && (
+                  <SsoButtons loading={loading} onOAuth={handleOAuthLogin} />
                 )}
-              </AnimatePresence>
-            </div>
 
-            <AuthAlerts
-              error={error ?? arrivalNotice}
-              successMessage={successMessage}
-            />
-
-            <SsoNotice show={ssoError} />
-
-            <div className='flex flex-col gap-4 pt-4'>
-              <AuthSubmitButton loading={loading} isLogin={isLogin} />
-
-              {!ssoDisabled && (
-                <SsoButtons loading={loading} onOAuth={handleOAuthLogin} />
-              )}
-
-              <AuthModeToggle
-                isLogin={isLogin}
-                isDemo={isDemo}
-                onToggle={(notice) => {
-                  setAttempted(true)
-                  setIsLogin(!isLogin)
-                  setError(notice)
-                  setSuccessMessage(null)
-                  setSsoError(false)
-                }}
-              />
-            </div>
-          </form>
+                <AuthModeToggle
+                  isLogin={isLogin}
+                  isDemo={isDemo}
+                  onToggle={(notice) => {
+                    setAttempted(true)
+                    setIsLogin(!isLogin)
+                    setError(notice)
+                    setSuccessMessage(null)
+                    setSsoError(false)
+                  }}
+                />
+              </div>
+            </form>
+          </Card>
         </m.div>
       </div>
 

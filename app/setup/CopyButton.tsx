@@ -1,7 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import { CheckIcon, ClipboardCopyIcon } from '@homielab/vui-react/icons'
-import { buttonProps } from '@homielab/vui-react/vui'
 import { useState } from 'react'
 
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -25,11 +26,7 @@ export default function CopyButton({ content }: { content: string }) {
 
   return (
     <div className='w-full'>
-      <button
-        type='button'
-        onClick={handleCopy}
-        {...buttonProps({ variant: 'secondary' })}
-        className='vui-btn w-full'>
+      <Button variant='secondary' onClick={handleCopy} className='w-full'>
         {copied ? (
           <>
             <CheckIcon className='size-5 text-success' aria-hidden='true' />
@@ -41,11 +38,11 @@ export default function CopyButton({ content }: { content: string }) {
             {t('copyAllSql')}
           </>
         )}
-      </button>
+      </Button>
       {error && (
-        <div role='alert' className='vui-alert mt-2' data-tone='danger'>
-          <p className='vui-alert-text'>{error}</p>
-        </div>
+        <Alert tone='danger' live className='mt-2'>
+          {error}
+        </Alert>
       )}
     </div>
   )

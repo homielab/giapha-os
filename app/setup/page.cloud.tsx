@@ -1,12 +1,14 @@
 import { promises as fs } from 'fs'
 import path from 'path'
 
+import { Card } from '@homielab/vui-react/card'
 import {
   ArrowLeftIcon,
   DatabaseIcon,
   PlayIcon
 } from '@homielab/vui-react/icons'
-import { buttonProps } from '@homielab/vui-react/vui'
+import { Link as VuiLink } from '@homielab/vui-react/link'
+import { buttonProps, cx } from '@homielab/vui-react/vui'
 import Link from 'next/link'
 
 import Footer from '@/components/layout/Footer'
@@ -15,6 +17,8 @@ import { getServerTranslations } from '@/lib/i18n/server'
 
 import CopyButton from './CopyButton'
 import InstallButton from './InstallButton'
+
+const backLink = buttonProps({ variant: 'quiet' })
 
 export default async function SetupPage() {
   const { t } = await getServerTranslations()
@@ -56,7 +60,7 @@ export default async function SetupPage() {
   return (
     <div className='relative flex min-h-screen flex-col overflow-hidden bg-canvas select-none'>
       <div className='mx-auto flex w-full max-w-5xl flex-1 flex-col items-center px-4 pt-20 pb-12'>
-        <div className='vui-card mb-8 w-full p-8 sm:p-10'>
+        <Card role='none' className='mb-8 w-full *:block *:p-8 sm:*:p-10'>
           <div className='mb-6 flex items-center gap-4'>
             <div className='rounded-md bg-info-soft p-4 text-info'>
               <DatabaseIcon className='block size-8' aria-hidden='true' />
@@ -105,13 +109,13 @@ export default async function SetupPage() {
                   </li>
                   <li className='leading-relaxed'>
                     {t('open')}{' '}
-                    <a
+                    <VuiLink
                       href='https://supabase.com/dashboard/project/_/sql/new'
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='vui-link font-medium'>
+                      className='font-medium'>
                       Supabase SQL Editor
-                    </a>{' '}
+                    </VuiLink>{' '}
                     {t('openSqlEditor')}
                   </li>
                   <li className='leading-relaxed'>{t('pasteSql')}</li>
@@ -138,13 +142,13 @@ export default async function SetupPage() {
               </div>
             </div>
           </div>
-        </div>
+        </Card>
       </div>
 
       <Link
         href='/login'
-        {...buttonProps({ variant: 'quiet' })}
-        className='vui-btn absolute top-6 left-6 z-20'>
+        {...backLink}
+        className={cx(backLink.className, 'absolute top-6 left-6 z-20')}>
         <ArrowLeftIcon className='size-4' aria-hidden='true' />
         {t('backToLogin')}
       </Link>

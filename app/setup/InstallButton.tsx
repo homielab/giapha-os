@@ -1,7 +1,8 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import { DatabaseIcon } from '@homielab/vui-react/icons'
-import { buttonProps } from '@homielab/vui-react/vui'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
@@ -34,24 +35,17 @@ export default function InstallButton() {
 
   return (
     <div className='w-full'>
-      <button
-        type='button'
+      <Button
+        icon={<DatabaseIcon className='block size-5' />}
         onClick={install}
-        disabled={installing}
-        aria-busy={installing || undefined}
-        {...buttonProps()}
-        className='vui-btn w-full'>
-        {installing ? (
-          <span className='vui-spinner' data-size='sm' aria-hidden='true' />
-        ) : (
-          <DatabaseIcon className='size-5' aria-hidden='true' />
-        )}
+        loading={installing}
+        className='w-full'>
         {installing ? t('setupInstalling') : t('setupInstallButton')}
-      </button>
+      </Button>
       {error && (
-        <div role='alert' className='vui-alert mt-2' data-tone='danger'>
-          <p className='vui-alert-text'>{error}</p>
-        </div>
+        <Alert tone='danger' live className='mt-2'>
+          {error}
+        </Alert>
       )}
     </div>
   )
