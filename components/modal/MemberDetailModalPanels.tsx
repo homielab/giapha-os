@@ -1,5 +1,7 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
 import { m } from 'framer-motion'
 
 import { MemberDetailSkeleton } from '@/components/member/detail/MemberDetailSkeleton'
@@ -30,16 +32,12 @@ export function ErrorPanel({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.12 }}
       className='flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center'>
-      <div role='alert' className='vui-alert text-left' data-tone='danger'>
-        <p className='vui-alert-text'>{error}</p>
-      </div>
-      <button
-        type='button'
-        onClick={onClose}
-        className='vui-btn mt-2'
-        data-variant='secondary'>
+      <Alert tone='danger' live className='text-left'>
+        {error}
+      </Alert>
+      <Button variant='secondary' onClick={onClose} className='mt-2'>
         {t('close')}
-      </button>
+      </Button>
     </m.div>
   )
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { CloudUploadIcon, XIcon } from '@homielab/vui-react/icons'
 import Image from 'next/image'
 import { RefObject } from 'react'
@@ -48,20 +49,18 @@ export default function UploadDropzone({
             height={600}
             className='mx-auto max-h-64 rounded-md object-contain shadow-sm'
           />
-          <button
-            type='button'
+          <Button
+            variant='secondary'
+            size='sm'
+            icon={<XIcon className='block size-4' />}
             onClick={(e) => {
               e.stopPropagation()
               onRemovePreview()
             }}
             aria-label={t('delete')}
             title={t('delete')}
-            className='vui-btn absolute top-2 right-2'
-            data-variant='secondary'
-            data-size='sm'
-            data-icon>
-            <XIcon className='size-4' aria-hidden='true' />
-          </button>
+            className='absolute top-2 right-2'
+          />
         </div>
       ) : (
         <div className='flex flex-col items-center justify-center space-y-3'>

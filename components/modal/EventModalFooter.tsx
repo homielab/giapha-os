@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { m } from 'framer-motion'
 
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -26,37 +27,28 @@ export default function EventModalFooter({
       transition={{ delay: 0.1 }}
       className='flex flex-col-reverse items-stretch justify-between gap-4 pt-4 sm:flex-row sm:items-center sm:pt-6'>
       {isEdit ? (
-        <button
-          type='button'
+        <Button
+          variant='danger'
           onClick={onDelete}
           disabled={loading}
-          className='vui-btn w-full sm:w-auto'
-          data-variant='danger'>
+          className='w-full sm:w-auto'>
           {t('deleteEvent')}
-        </button>
+        </Button>
       ) : (
         <div className='hidden sm:block' /> /* Empty div to push right buttons to end on desktop */
       )}
 
       <div className='flex w-full flex-col gap-3 sm:w-auto sm:flex-row'>
-        <button
-          type='button'
+        <Button
+          variant='secondary'
           onClick={onClose}
           disabled={loading}
-          className='vui-btn w-full sm:w-auto'
-          data-variant='secondary'>
+          className='w-full sm:w-auto'>
           {t('restoreCancel')}
-        </button>
-        <button
-          type='submit'
-          disabled={loading}
-          className='vui-btn w-full sm:w-auto'
-          data-variant='primary'>
-          {loading && (
-            <span className='vui-spinner' data-size='sm' aria-hidden='true' />
-          )}
+        </Button>
+        <Button type='submit' loading={loading} className='w-full sm:w-auto'>
           {loading ? t('savingEvent') : t('saveEvent')}
-        </button>
+        </Button>
       </div>
     </m.div>
   )

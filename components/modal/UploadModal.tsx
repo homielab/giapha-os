@@ -1,6 +1,10 @@
 'use client'
 
+import { Alert } from '@homielab/vui-react/alert'
+import { Button } from '@homielab/vui-react/button'
+import { Checkbox } from '@homielab/vui-react/checkbox'
 import { XIcon } from '@homielab/vui-react/icons'
+import { Select } from '@homielab/vui-react/select'
 import { AnimatePresence, m } from 'framer-motion'
 import { useId, useRef, useState } from 'react'
 
@@ -273,18 +277,16 @@ export default function UploadModal({
             exit={{ scale: 0.96, opacity: 0, y: 15 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
             className='vui-dialog flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden p-0'>
-            <button
-              type='button'
+            <Button
+              variant='quiet'
+              size='sm'
+              icon={<XIcon className='block size-4' />}
               onClick={requestClose}
               disabled={isUploading}
-              className='vui-btn vui-dialog-close z-20'
-              data-variant='quiet'
-              data-size='sm'
-              data-icon
+              className='vui-dialog-close z-20'
               title={t('close')}
-              aria-label={t('close')}>
-              <XIcon className='size-4' aria-hidden='true' />
-            </button>
+              aria-label={t('close')}
+            />
 
             {/* Title and close button stay while the form scrolls */}
             <h2
@@ -315,9 +317,9 @@ export default function UploadModal({
                 />
 
                 {error && (
-                  <div role='alert' className='vui-alert' data-tone='danger'>
-                    <p className='vui-alert-text'>{error}</p>
-                  </div>
+                  <Alert tone='danger' live>
+                    {error}
+                  </Alert>
                 )}
 
                 <UploadFormFields
@@ -336,37 +338,29 @@ export default function UploadModal({
                 />
 
                 {halls.length === 1 && (
-                  <label className='flex items-center gap-2.5 text-sm font-medium text-ink'>
-                    <input
-                      type='checkbox'
-                      className='vui-checkbox'
-                      checked={hallId !== null}
-                      disabled={isUploading}
-                      onChange={(e) =>
-                        setHallId(e.target.checked ? halls[0].id : null)
-                      }
-                    />
-                    {t('hallPhotoCheckbox')}
-                  </label>
+                  <Checkbox
+                    label={t('hallPhotoCheckbox')}
+                    checked={hallId !== null}
+                    disabled={isUploading}
+                    onChange={(e) =>
+                      setHallId(e.target.checked ? halls[0].id : null)
+                    }
+                    fieldClassName='gap-2.5 text-sm font-medium'
+                  />
                 )}
                 {halls.length > 1 && (
-                  <label className='vui-field'>
-                    <span className='vui-label'>{t('hallPhotoOf')}</span>
-                    <span className='vui-select-wrap'>
-                      <select
-                        className='vui-select'
-                        value={hallId ?? ''}
-                        disabled={isUploading}
-                        onChange={(e) => setHallId(e.target.value || null)}>
-                        <option value=''>{t('hallPhotoOfNone')}</option>
-                        {halls.map((hall) => (
-                          <option key={hall.id} value={hall.id}>
-                            {hall.name}
-                          </option>
-                        ))}
-                      </select>
-                    </span>
-                  </label>
+                  <Select
+                    label={t('hallPhotoOf')}
+                    value={hallId ?? ''}
+                    disabled={isUploading}
+                    onChange={(e) => setHallId(e.target.value || null)}>
+                    <option value=''>{t('hallPhotoOfNone')}</option>
+                    {halls.map((hall) => (
+                      <option key={hall.id} value={hall.id}>
+                        {hall.name}
+                      </option>
+                    ))}
+                  </Select>
                 )}
 
                 <UploadModalActions

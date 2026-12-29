@@ -1,6 +1,7 @@
 'use client'
 
 import { RepeatIcon } from '@homielab/vui-react/icons'
+import { Select } from '@homielab/vui-react/select'
 
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { useI18n } from '@/lib/i18n/useI18n'
@@ -27,37 +28,27 @@ export default function EventRecurrenceField({
 }: EventRecurrenceFieldProps) {
   const { t } = useI18n()
   return (
-    <div className='vui-field'>
-      <label htmlFor='custom-event-recurrence' className='vui-label'>
-        {t('eventRecurrence')}
-      </label>
-      <div className='vui-select-wrap'>
-        <RepeatIcon
-          className='pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-ink-muted'
-          aria-hidden='true'
-        />
-        <select
-          id='custom-event-recurrence'
-          value={recurrence}
-          aria-describedby={
-            recurrence === 'yearly_lunar'
-              ? 'custom-event-recurrence-hint'
-              : undefined
-          }
-          onChange={(e) => onRecurrenceChange(toRecurrence(e.target.value))}
-          className='vui-select w-full pl-9'>
-          {CUSTOM_EVENT_RECURRENCES.map((value) => (
-            <option key={value} value={value}>
-              {t(LABELS[value])}
-            </option>
-          ))}
-        </select>
-      </div>
-      {recurrence === 'yearly_lunar' && (
-        <p id='custom-event-recurrence-hint' className='vui-hint'>
-          {t('recurrenceLunarHint')}
-        </p>
-      )}
+    <div className='grid grid-cols-1 gap-y-1'>
+      <RepeatIcon
+        className='pointer-events-none z-10 col-start-1 row-start-2 ml-3 size-4 self-center text-ink-muted'
+        aria-hidden='true'
+      />
+      <Select
+        id='custom-event-recurrence'
+        label={t('eventRecurrence')}
+        hint={
+          recurrence === 'yearly_lunar' ? t('recurrenceLunarHint') : undefined
+        }
+        value={recurrence}
+        onChange={(e) => onRecurrenceChange(toRecurrence(e.target.value))}
+        className='pl-9'
+        fieldClassName='contents *:col-start-1 [&>:nth-child(2)]:row-start-2'>
+        {CUSTOM_EVENT_RECURRENCES.map((value) => (
+          <option key={value} value={value}>
+            {t(LABELS[value])}
+          </option>
+        ))}
+      </Select>
     </div>
   )
 }

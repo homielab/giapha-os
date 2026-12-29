@@ -1,5 +1,8 @@
 'use client'
 
+import { Input } from '@homielab/vui-react/input'
+import { Textarea } from '@homielab/vui-react/textarea'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface UploadFormFieldsProps {
@@ -22,47 +25,31 @@ export default function UploadFormFields({
   const { t } = useI18n()
   return (
     <div className='space-y-4'>
-      <div className='vui-field'>
-        <label htmlFor='upload-image-title' className='vui-label'>
-          {t('imageTitle')} <span className='vui-required'>*</span>
-        </label>
-        <input
-          id='upload-image-title'
-          type='text'
-          required
-          value={title}
-          onChange={(e) => onTitleChange(e.target.value)}
-          className='vui-input w-full'
-          placeholder={t('imageTitlePlaceholder')}
-        />
-      </div>
-
-      <div className='vui-field'>
-        <label htmlFor='upload-image-date' className='vui-label'>
-          {t('eventDate')}
-        </label>
-        <input
-          id='upload-image-date'
-          type='date'
-          value={eventDate}
-          onChange={(e) => onEventDateChange(e.target.value)}
-          className='vui-input w-full'
-        />
-      </div>
-
-      <div className='vui-field'>
-        <label htmlFor='upload-image-description' className='vui-label'>
-          {t('eventDescription')}
-        </label>
-        <textarea
-          id='upload-image-description'
-          value={description}
-          onChange={(e) => onDescriptionChange(e.target.value)}
-          rows={3}
-          className='vui-input w-full resize-none py-2'
-          placeholder={t('descriptionPlaceholder')}
-        />
-      </div>
+      <Input
+        id='upload-image-title'
+        label={t('imageTitle')}
+        type='text'
+        required
+        value={title}
+        onChange={(e) => onTitleChange(e.target.value)}
+        placeholder={t('imageTitlePlaceholder')}
+      />
+      <Input
+        id='upload-image-date'
+        label={t('eventDate')}
+        type='date'
+        value={eventDate}
+        onChange={(e) => onEventDateChange(e.target.value)}
+      />
+      <Textarea
+        id='upload-image-description'
+        label={t('eventDescription')}
+        value={description}
+        onChange={(e) => onDescriptionChange(e.target.value)}
+        rows={3}
+        className='resize-none py-2'
+        placeholder={t('descriptionPlaceholder')}
+      />
     </div>
   )
 }

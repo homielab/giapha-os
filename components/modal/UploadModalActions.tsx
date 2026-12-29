@@ -1,5 +1,7 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 
 interface UploadModalActionsProps {
@@ -18,31 +20,20 @@ export default function UploadModalActions({
   const { t } = useI18n()
   return (
     <div className='flex justify-end gap-3 border-t border-line pt-4'>
-      <button
-        type='button'
-        onClick={onClose}
-        disabled={isUploading}
-        className='vui-btn'
-        data-variant='secondary'>
+      <Button variant='secondary' onClick={onClose} disabled={isUploading}>
         {t('restoreCancel')}
-      </button>
-      <button
+      </Button>
+      <Button
         type='submit'
         form='upload-form'
-        disabled={isUploading || !canSubmit}
-        className='vui-btn'
-        data-variant='primary'>
-        {isUploading ? (
-          <>
-            <span className='vui-spinner' data-size='sm' aria-hidden='true' />
-            {t('savingEvent')}
-          </>
-        ) : isEdit ? (
-          t('saveChanges')
-        ) : (
-          t('saveImage')
-        )}
-      </button>
+        loading={isUploading}
+        disabled={!canSubmit}>
+        {isUploading
+          ? t('savingEvent')
+          : isEdit
+            ? t('saveChanges')
+            : t('saveImage')}
+      </Button>
     </div>
   )
 }

@@ -1,11 +1,13 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import {
   ArrowLeftIcon,
   ExternalLinkIcon,
   PencilIcon,
   XIcon
 } from '@homielab/vui-react/icons'
+import { buttonProps } from '@homielab/vui-react/vui'
 import { AnimatePresence, m } from 'framer-motion'
 import Link from 'next/link'
 import {
@@ -36,6 +38,8 @@ import { createLatestGuard } from '@/utils/latestOnly'
 import { memberHref } from '@/utils/memberLinks'
 import { shouldCloseMemberModalOnEscape } from '@/utils/memberModalEscape'
 
+const linkButton = buttonProps({ variant: 'secondary' })
+
 export function ModalHeaderActions({
   isEditing,
   canEdit,
@@ -56,22 +60,21 @@ export function ModalHeaderActions({
     <div className='absolute top-4 right-4 z-20 flex items-center gap-2 sm:top-5 sm:right-5'>
       {isEditing ? (
         /* In edit mode — show back button */
-        <button
-          type='button'
+        <Button
+          variant='secondary'
+          icon={<ArrowLeftIcon className='block size-4' />}
           onClick={onBack}
-          className='vui-btn shrink-0'
-          data-variant='secondary'
+          className='shrink-0'
           aria-label={t('backToPrevious')}>
-          <ArrowLeftIcon className='size-4' aria-hidden='true' />
           <span className='hidden sm:inline'>{t('backToPrevious')}</span>
-        </button>
+        </Button>
       ) : (
         person && (
           <>
             {/* Every role; the new URL has no memberModalId, so the modal closes */}
             <ViewOnTreeLink
               personId={person.id}
-              className='vui-btn'
+              className={linkButton.className}
               data-variant='secondary'
               compact
             />
@@ -79,36 +82,30 @@ export function ModalHeaderActions({
               <>
                 <Link
                   href={memberHref(person.id)}
-                  className='vui-btn'
-                  data-variant='secondary'
+                  {...linkButton}
                   aria-label={t('view')}>
                   <ExternalLinkIcon className='size-4' aria-hidden='true' />
                   <span className='hidden sm:inline'>{t('view')}</span>
                 </Link>
-                <button
-                  type='button'
+                <Button
+                  variant='secondary'
+                  icon={<PencilIcon className='block size-4' />}
                   onClick={onStartEdit}
-                  className='vui-btn'
-                  data-variant='secondary'
                   aria-label={t('editMember')}>
-                  <PencilIcon className='size-4' aria-hidden='true' />
                   <span className='hidden sm:inline'>{t('editMember')}</span>
-                </button>
+                </Button>
               </>
             )}
           </>
         )
       )}
-      <button
-        type='button'
+      <Button
+        variant='secondary'
+        icon={<XIcon className='block size-5' />}
         onClick={onClose}
-        className='vui-btn'
-        data-variant='secondary'
-        data-icon
         title={t('close')}
-        aria-label={t('close')}>
-        <XIcon className='size-5' aria-hidden='true' />
-      </button>
+        aria-label={t('close')}
+      />
     </div>
   )
 }

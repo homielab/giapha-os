@@ -1,6 +1,10 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
+import { Checkbox } from '@homielab/vui-react/checkbox'
+import { Fieldset } from '@homielab/vui-react/fieldset'
 import { CalendarIcon, MoonIcon, SunIcon } from '@homielab/vui-react/icons'
+import { Input } from '@homielab/vui-react/input'
 
 import { useI18n } from '@/lib/i18n/useI18n'
 import { hasLeapMonth } from '@/utils/memberFormHelpers'
@@ -42,136 +46,120 @@ export default function EventDateFields({
   lunarConvertError
 }: EventDateFieldsProps) {
   const { t } = useI18n()
+  const parts = [
+    {
+      id: 'custom-event-lunar-day',
+      label: t('day'),
+      min: 1,
+      max: 30,
+      value: lunarDay,
+      onValue: onLunarDayChange
+    },
+    {
+      id: 'custom-event-lunar-month',
+      label: t('month'),
+      min: 1,
+      max: 12,
+      value: lunarMonth,
+      onValue: onLunarMonthChange
+    },
+    {
+      id: 'custom-event-lunar-year',
+      label: t('year'),
+      value: lunarYear,
+      onValue: onLunarYearChange
+    }
+  ]
   return (
-    <div
-      className='vui-field'
-      data-invalid={lunarConvertError ? '' : undefined}>
-      <div className='flex items-center justify-between gap-2'>
-        <label
-          id='custom-event-date-label'
-          htmlFor={
-            dateMode === 'solar'
-              ? 'custom-event-date'
-              : 'custom-event-lunar-day'
-          }
-          className='vui-label'>
-          {t('eventDate')} <span className='vui-required'>*</span>
-        </label>
-        <button
-          type='button'
-          onClick={onToggleMode}
-          className='vui-btn'
-          data-variant='quiet'
-          data-size='sm'>
-          {dateMode === 'solar' ? (
-            <>
-              <MoonIcon className='size-4' aria-hidden='true' />
-              {t('enterLunar')}
-            </>
+    // A grid whose first row holds the label and the button that changes the calendar;
+    // the field's own box is `contents`, so its parts are cells of this grid.
+    <div className='grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1'>
+      <Button
+        variant='quiet'
+        size='sm'
+        onClick={onToggleMode}
+        className='col-start-2 row-start-1'
+        icon={
+          dateMode === 'solar' ? (
+            <MoonIcon className='block size-4' />
           ) : (
-            <>
-              <SunIcon className='size-4' aria-hidden='true' />
-              {t('enterSolar')}
-            </>
-          )}
-        </button>
-      </div>
+            <SunIcon className='block size-4' />
+          )
+        }>
+        {dateMode === 'solar' ? t('enterLunar') : t('enterSolar')}
+      </Button>
 
       {dateMode === 'solar' ? (
-        <div className='relative'>
+        <>
           <CalendarIcon
-            className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted'
+            className='pointer-events-none z-10 col-start-1 row-start-2 ml-3 size-4 self-center text-ink-muted'
             aria-hidden='true'
           />
-          <input
+          <Input
             id='custom-event-date'
+            label={t('eventDate')}
             required
             type='date'
-            className='vui-input w-full pl-9'
+            className='col-span-2 col-start-1 row-start-2 pl-9'
+            fieldClassName='contents [&>.vui-hint]:col-span-2'
             value={eventDate}
             onChange={(e) => onEventDateChange(e.target.value)}
           />
-        </div>
+        </>
       ) : (
-        <div className='space-y-3'>
-          <div
-            role='group'
-            aria-labelledby='custom-event-date-label'
-            className='grid grid-cols-3 gap-3'>
-            <input
-              id='custom-event-lunar-day'
-              type='number'
-              aria-label={t('day')}
-              aria-invalid={lunarConvertError ? true : undefined}
-              aria-describedby={
-                lunarConvertError ? 'custom-event-lunar-error' : undefined
-              }
-              placeholder={t('day')}
-              min='1'
-              max='30'
-              value={lunarDay}
-              onChange={(e) =>
-                onLunarDayChange(e.target.value ? Number(e.target.value) : '')
-              }
-              className='vui-input w-full'
-            />
-            <input
-              type='number'
-              aria-label={t('month')}
-              aria-invalid={lunarConvertError ? true : undefined}
-              aria-describedby={
-                lunarConvertError ? 'custom-event-lunar-error' : undefined
-              }
-              placeholder={t('month')}
-              min='1'
-              max='12'
-              value={lunarMonth}
-              onChange={(e) =>
-                onLunarMonthChange(e.target.value ? Number(e.target.value) : '')
-              }
-              className='vui-input w-full'
-            />
-            <input
-              type='number'
-              aria-label={t('year')}
-              aria-invalid={lunarConvertError ? true : undefined}
-              aria-describedby={
-                lunarConvertError ? 'custom-event-lunar-error' : undefined
-              }
-              placeholder={t('year')}
-              value={lunarYear}
-              onChange={(e) =>
-                onLunarYearChange(e.target.value ? Number(e.target.value) : '')
-              }
-              className='vui-input w-full'
-            />
-          </div>
-          {hasLeapMonth(lunarMonth, lunarYear) && (
-            <label className='vui-check text-sm'>
-              <input
-                type='checkbox'
+        <Fieldset
+          legend={
+            <>
+              {t('eventDate')}{' '}
+              <span className='vui-required' aria-hidden='true'>
+                *
+              </span>
+            </>
+          }
+          error={
+            lunarConvertError && (
+              <span id='custom-event-lunar-error'>{lunarConvertError}</span>
+            )
+          }
+          className='contents [&>.vui-hint]:col-span-2 [&>legend]:col-start-1 [&>legend]:row-start-1 [&>legend]:p-0'>
+          <div className='col-span-2 flex flex-col gap-3'>
+            <div className='grid grid-cols-3 gap-3'>
+              {parts.map(({ onValue, ...input }) => (
+                <Input
+                  key={input.id}
+                  {...input}
+                  type='number'
+                  placeholder={input.label}
+                  aria-invalid={lunarConvertError ? true : undefined}
+                  aria-describedby={
+                    lunarConvertError ? 'custom-event-lunar-error' : undefined
+                  }
+                  onChange={(e) =>
+                    onValue(e.target.value ? Number(e.target.value) : '')
+                  }
+                  fieldClassName='[&>label]:sr-only'
+                />
+              ))}
+            </div>
+            {hasLeapMonth(lunarMonth, lunarYear) && (
+              <Checkbox
+                label={t('lunarLeapMonth')}
                 checked={lunarLeap}
                 onChange={(e) => onLunarLeapChange(e.target.checked)}
-                className='vui-checkbox'
+                fieldClassName='text-sm'
               />
-              {t('lunarLeapMonth')}
-            </label>
-          )}
-          {lunarConvertError && (
-            <p id='custom-event-lunar-error' role='alert' className='vui-hint'>
-              {lunarConvertError}
-            </p>
-          )}
-          {lunarSolarDate && (
-            <p className='flex items-center gap-1.5 text-sm text-ink-muted'>
-              <SunIcon className='size-4 text-ink-muted' aria-hidden='true' />
-              {t('solarDate')}:{' '}
-              <span className='font-medium text-ink'>
-                {lunarSolarDate.split('-').reverse().join('/')}
-              </span>
-            </p>
-          )}
-        </div>
+            )}
+            {lunarSolarDate && (
+              <p className='flex items-center gap-1.5 text-sm text-ink-muted'>
+                <SunIcon className='size-4 text-ink-muted' aria-hidden='true' />
+                {t('solarDate')}:{' '}
+                <span className='font-medium text-ink'>
+                  {lunarSolarDate.split('-').reverse().join('/')}
+                </span>
+              </p>
+            )}
+          </div>
+        </Fieldset>
       )}
     </div>
   )
