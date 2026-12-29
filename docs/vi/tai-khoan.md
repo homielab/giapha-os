@@ -10,7 +10,7 @@
 
 Quản trị viên có thể tạo tài khoản bằng **tên đăng nhập** thay cho email, ở trang Người dùng: nhập tên đăng nhập (3 đến 30 ký tự: chữ không dấu a–z, số, dấu chấm, gạch ngang hoặc gạch dưới) và mật khẩu, rồi đưa cả hai cho người thân. Họ đăng nhập bằng cách gõ tên đăng nhập vào ô "Tên đăng nhập hoặc email", trên website và trong ứng dụng; viết hoa hay viết thường đều được.
 
-- Chỉ quản trị viên tạo được tài khoản bằng tên đăng nhập; tự đăng ký vẫn cần email.
+- Chỉ quản trị viên tạo được tài khoản bằng tên đăng nhập; tự đăng ký vẫn cần email. Sau khi chạy migration `20261229180000_username_accounts_by_administrators.sql`, chính database từ chối mọi cách khác.
 - Không có thư nào gửi tới tài khoản bằng tên đăng nhập. Supabase lưu nó dưới dạng `<tên đăng nhập>@username.invalid`, một địa chỉ không thể nhận thư; website chỉ hiện tên đăng nhập.
 - Quản trị viên đăng nhập bằng tên đăng nhập sẽ không nhận được thư duyệt tài khoản: hãy đặt `ADMIN_NOTIFICATION_EMAIL`, hoặc giữ một quản trị viên có email thật.
 

@@ -10,7 +10,7 @@
 
 An administrator can create an account with a **username** instead of an email, on the Users page: type the username (3 to 30 characters: letters a–z without accent marks, digits, dot, dash or underscore) and a password, then pass both on to the relative. They sign in by typing the username in the "Username or email" field, on the website and in the app; capitals do not matter.
 
-- Only an administrator creates username accounts; signing up by oneself still needs an email.
+- Only an administrator creates username accounts; signing up by oneself still needs an email. The database itself refuses any other way once the migration `20261229180000_username_accounts_by_administrators.sql` has run.
 - No email is ever sent to a username account. Supabase stores it as `<username>@username.invalid`, an address that cannot receive mail; the site shows the username alone.
 - An administrator who signs in with a username gets no approval emails: set `ADMIN_NOTIFICATION_EMAIL`, or keep one administrator with a real email.
 

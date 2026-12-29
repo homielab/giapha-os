@@ -34,6 +34,8 @@ Admin có thể mở mục **Nâng cấp hệ thống** trong menu quản trị 
 
 **App kết nối được với trang web của dòng họ sau khi chạy migration `20261228160000_schema_version_for_the_app.sql`.** Migration không đổi bảng nào: nó cập nhật `schema_version()` và cho phép đọc hàm này trước khi đăng nhập (hàm chỉ trả về tên migration mới nhất), để app biết trang web đã đủ mới chưa. Chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, trang web vẫn hoạt động như cũ; app từ chối kết nối và nhắc nâng cấp.
 
+**Chỉ quản trị viên tạo được tài khoản bằng tên đăng nhập sau khi chạy migration `20261229180000_username_accounts_by_administrators.sql`.** Migration thêm một quy tắc trên bảng tài khoản: đăng ký mới hoặc đổi địa chỉ thành dạng `@username.invalid` bị từ chối, trừ khi quản trị viên tạo ở trang Người dùng. Nó cũng cập nhật `schema_version()`. Không đổi bảng hay dữ liệu nào; các tài khoản đang có, kể cả tài khoản bằng tên đăng nhập, đăng nhập như cũ; sao lưu và khôi phục không đổi. Chạy lại nhiều lần không lỗi. Trang **Nâng cấp hệ thống** tự liệt kê migration này.
+
 **Giới thiệu dòng họ và cách gọi riêng cần migration `20261223120000_add_family_settings.sql`.** Migration thêm bảng `family_settings` (một dòng: lời giới thiệu và bảng cách gọi; thành viên đã duyệt xem được, chỉ admin sửa). Chỉ thêm, chạy lại nhiều lần không lỗi, không xoá dữ liệu. Trang **Nâng cấp hệ thống** tự liệt kê migration này. Khi chưa chạy, ứng dụng hoạt động như cũ, chỉ chưa viết được lời giới thiệu và chưa đổi được cách gọi.
 
 ## Hướng dẫn cập nhật source code

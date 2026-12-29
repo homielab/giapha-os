@@ -34,6 +34,8 @@ Administrators can open **System upgrade** from the administration menu to check
 
 **The app connects to your family's site once the migration `20261228160000_schema_version_for_the_app.sql` has run.** It changes no table: it updates `schema_version()` and lets it be read before sign-in (it returns the name of the newest migration, nothing else), so the app can tell whether the site is recent enough. Safe to run again, deletes no data. The **System upgrade** page lists this migration by itself. Until it runs, the website works as before; the app refuses to connect and asks for the upgrade.
 
+**Only an administrator can create username accounts once the migration `20261229180000_username_accounts_by_administrators.sql` has run.** It adds one rule on the accounts table: a sign-up, or a change of address, that ends in `@username.invalid` is refused unless an administrator makes it on the Users page. It also updates `schema_version()`. No table or row changes; existing accounts, username ones included, sign in as before; backup and restore are unchanged. Safe to run again. The **System upgrade** page lists this migration by itself.
+
 **The family introduction and custom kinship terms need the migration `20261223120000_add_family_settings.sql`.** It adds the table `family_settings` (one row: the introduction and the custom terms; approved members read it, only admins edit it). Additive, safe to run again, deletes no data. The **System upgrade** page lists this migration by itself. Until it runs, the app works as before; the introduction and the terms just cannot be edited.
 
 ## Source code updates

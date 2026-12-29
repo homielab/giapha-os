@@ -258,8 +258,11 @@ describe('guest account', () => {
     const other = await openPostgres()
     try {
       const owner = await createAccount(other, 'admin')
-      await other.query(
-        `INSERT INTO auth.users (email) VALUES ('khach@username.invalid')`
+      await queryAs(
+        other,
+        owner,
+        `SELECT public.admin_create_user('khach@username.invalid', $1, 'member', true)`,
+        [PASSWORD]
       )
       const result = await queryAs(
         other,
