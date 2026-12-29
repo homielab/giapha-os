@@ -13,7 +13,8 @@ interface TreeToolbarProps extends BaseToolbarProps {
   handleResetZoom: () => void
   handleFit: () => void
   isFullscreen: boolean
-  onToggleFullscreen: () => void
+  /** Left out where the browser has no full screen: no button then. */
+  onToggleFullscreen?: () => void
 }
 
 type TreeToolbarControlsProps = Pick<
@@ -85,20 +86,22 @@ export function TreeToolbarControls({
         <Scan className='size-4' aria-hidden='true' />
       </button>
 
-      <button
-        type='button'
-        onClick={onToggleFullscreen}
-        className='vui-btn'
-        data-variant='secondary'
-        data-icon
-        aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
-        title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>
-        {isFullscreen ? (
-          <Minimize2 className='size-4' aria-hidden='true' />
-        ) : (
-          <Maximize2 className='size-4' aria-hidden='true' />
-        )}
-      </button>
+      {onToggleFullscreen && (
+        <button
+          type='button'
+          onClick={onToggleFullscreen}
+          className='vui-btn'
+          data-variant='secondary'
+          data-icon
+          aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
+          title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>
+          {isFullscreen ? (
+            <Minimize2 className='size-4' aria-hidden='true' />
+          ) : (
+            <Maximize2 className='size-4' aria-hidden='true' />
+          )}
+        </button>
+      )}
     </>
   )
 }

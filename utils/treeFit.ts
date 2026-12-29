@@ -20,6 +20,54 @@ export function fitScale(available: number, treeWidth: number): number {
   return Math.min(1, Math.max(LOWEST_FIT_SCALE, scale))
 }
 
+/** One direction of the view: the frame's size and the scaled tree's, in pixels. */
+export interface ViewAxis {
+  view: number
+  content: number
+  /** A tree narrower than the frame sits in its middle (sideways only). */
+  centred: boolean
+}
+
+const inset = ({ view, content, centred }: ViewAxis) =>
+  centred ? Math.max(0, (view - content) / 2) : 0
+
+/** The place on the unscaled tree that is in the middle of the view. */
+export function centrePoint(
+  scroll: number,
+  axis: ViewAxis,
+  scale: number
+): number {
+  if (!(scale > 0)) return 0
+  return (scroll + axis.view / 2 - inset(axis)) / scale
+}
+
+/**
+ * The scroll offset that puts `point` back in the middle of a view of another
+ * size, as near as the tree's edges allow.
+ */
+export function scrollForCentre(
+  point: number,
+  axis: ViewAxis,
+  scale: number
+): number {
+  const wanted = point * scale + inset(axis) - axis.view / 2
+  const furthest = Math.max(0, axis.content - axis.view)
+  return Math.min(furthest, Math.max(0, wanted))
+}
+
+/**
+ * Where a place on the tree is once the tree itself has another size (cards
+ * are wider on a wider screen): the same share of the way across.
+ */
+export function pointOnResizedTree(
+  point: number,
+  oldSize: number,
+  newSize: number
+): number {
+  if (!(oldSize > 0) || !(newSize > 0)) return point
+  return (point * newSize) / oldSize
+}
+
 /** The next depth to try with fewer generations open; null when none is left. */
 export function fewerGenerations(level: number): number | null {
   return FEWER_LEVELS.find((next) => next < level || level <= 0) ?? null

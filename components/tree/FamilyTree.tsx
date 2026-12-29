@@ -68,7 +68,11 @@ export default function FamilyTree({
   }
 
   const frameRef = useRef<HTMLDivElement>(null)
-  const { isFullscreen, toggle: toggleFullscreen } = useFullscreen(frameRef)
+  const {
+    isFullscreen,
+    isSupported: canFullscreen,
+    toggle: toggleFullscreen
+  } = useFullscreen(frameRef)
 
   const treeRef = useRef<HTMLDivElement>(null)
   // Unscaled size of the tree (transforms don't change offsetWidth/Height).
@@ -300,7 +304,7 @@ export default function FamilyTree({
           handleResetZoom={handleResetZoom}
           handleFit={handleFit}
           isFullscreen={isFullscreen}
-          onToggleFullscreen={toggleFullscreen}
+          onToggleFullscreen={canFullscreen ? toggleFullscreen : undefined}
           hideExpandButtons={hideExpandButtons}
           setHideExpandButtons={setHideExpandButtons}
           autoCollapseLevel={autoCollapseLevel}

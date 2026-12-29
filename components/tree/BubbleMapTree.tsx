@@ -4,32 +4,20 @@ import 'd3-transition'
 
 import { select } from 'd3-selection'
 import { type ZoomBehavior } from 'd3-zoom'
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore
-} from 'react'
-import { createPortal } from 'react-dom'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import BubbleTreeToolbar from '@/components/tree/BubbleTreeToolbar'
 import ExportButton from '@/components/tree/ExportButton'
+import ToolbarHost from '@/components/tree/ToolbarHost'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { buildBubbleGraph, GraphLink, GraphNode } from '@/core/tree/bubbleGraph'
 import { bubbleNodeLabel } from '@/core/tree/bubbleLayout'
 import { Person, Relationship } from '@/core/types'
 import { useBubbleTreeRender } from '@/hooks/useBubbleTreeRender'
+import { useFullscreen } from '@/hooks/useFullscreen'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { prepareBubbleExport } from '@/utils/bubbleExport'
 import { fitBubbleView } from '@/utils/bubbleTreeRenderer'
-
-// The toolbar row above the canvas (MembersViews), shared with the tree and
-// mind map views. Read after hydration; null on the server.
-const noSubscribe = () => () => {}
-const toolbarSlot = () => document.getElementById('tree-toolbar-portal')
-const noSlot = () => null
 
 // Theme colours of the map drawn by d3. CSS beats the SVG presentation
 // attributes the renderer sets, and resolves var() (attributes don't).
@@ -71,7 +59,20 @@ export default function BubbleMapTree({
   const [error, setError] = useState<Error | null>(null)
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null)
   const [zoomLevel, setZoomLevel] = useState(1)
-  const [isFullscreen, setIsFullscreen] = useState(false)
+  const {
+    isFullscreen,
+    isSupported: canFullscreen,
+    toggle: toggleFullscreen
+  } = useFullscreen(fullscreenRef)
+
+  // The toolbar moves with full screen, taking the pressed button away: the
+  // map gets the focus, so Tab goes on from its people.
+  const wasFullscreen = useRef(isFullscreen)
+  useEffect(() => {
+    if (wasFullscreen.current === isFullscreen) return
+    wasFullscreen.current = isFullscreen
+    svgRef.current?.focus({ preventScroll: true })
+  }, [isFullscreen])
 
   const { nodes, links } = useMemo(
     () => buildBubbleGraph(personsMap, relationships, roots),
@@ -119,16 +120,6 @@ export default function BubbleMapTree({
 
     return descendantIds
   }, [effectiveSelectedNodeId, relationships])
-
-  useEffect(() => {
-    const handleFullscreenChange = () => {
-      setIsFullscreen(document.fullscreenElement === fullscreenRef.current)
-    }
-
-    document.addEventListener('fullscreenchange', handleFullscreenChange)
-    return () =>
-      document.removeEventListener('fullscreenchange', handleFullscreenChange)
-  }, [])
 
   // Stable callbacks: the D3 effect depends on these, so identity churn here
   // would tear down and rebuild the simulation on every render.
@@ -257,22 +248,6 @@ export default function BubbleMapTree({
     fitBubbleView(svgRef.current, zoomRef.current, 220)
   }
 
-  const slot = useSyncExternalStore(noSubscribe, toolbarSlot, noSlot)
-
-  const toggleFullscreen = async () => {
-    if (!fullscreenRef.current) return
-
-    try {
-      if (document.fullscreenElement === fullscreenRef.current) {
-        await document.exitFullscreen()
-      } else if (!document.fullscreenElement) {
-        await fullscreenRef.current.requestFullscreen()
-      }
-    } catch (fullscreenError) {
-      console.error('Fullscreen error:', fullscreenError)
-    }
-  }
-
   const toolbar = (
     <div className='flex flex-wrap items-center justify-center gap-2'>
       <BubbleTreeToolbar
@@ -282,7 +257,7 @@ export default function BubbleMapTree({
         isFullscreen={isFullscreen}
         onZoomChange={changeZoom}
         onResetZoom={resetZoom}
-        onToggleFullscreen={toggleFullscreen}
+        onToggleFullscreen={canFullscreen ? toggleFullscreen : undefined}
       />
       {canEdit && (
         <ExportButton
@@ -306,23 +281,27 @@ export default function BubbleMapTree({
   return (
     <div
       ref={fullscreenRef}
-      className={`bubble-map absolute inset-0 overflow-hidden bg-canvas ${
-        isFullscreen ? 'rounded-none border-0' : 'rounded-lg border border-line'
+      className={`bubble-map inset-0 overflow-hidden bg-canvas ${
+        isFullscreen
+          ? 'fixed m-0 h-full max-h-none w-full max-w-none rounded-none border-0 p-0 text-ink'
+          : 'absolute rounded-lg border border-line'
       }`}>
       <style dangerouslySetInnerHTML={{ __html: BUBBLE_STYLE }} />
       {/* In the toolbar row like the other views; inside the canvas in
           full screen, where that row is hidden. */}
-      {slot && !isFullscreen ? (
-        createPortal(toolbar, slot)
-      ) : (
-        <div className='absolute top-4 right-4 z-50'>{toolbar}</div>
-      )}
+      <div className='absolute top-4 right-4 z-50'>
+        <ToolbarHost inPlace={isFullscreen}>{toolbar}</ToolbarHost>
+      </div>
 
       <div
         ref={containerRef}
         id='bubble-export-container'
         className='h-full w-full'>
-        <svg ref={svgRef} className='block h-full w-full' />
+        <svg
+          ref={svgRef}
+          tabIndex={-1}
+          className='block h-full w-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus'
+        />
       </div>
     </div>
   )

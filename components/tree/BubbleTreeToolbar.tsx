@@ -13,7 +13,8 @@ interface BubbleTreeToolbarProps {
   isFullscreen: boolean
   onZoomChange: (nextLevel: number) => void
   onResetZoom: () => void
-  onToggleFullscreen: () => void
+  /** Left out where the browser has no full screen: no button then. */
+  onToggleFullscreen?: () => void
 }
 
 export default function BubbleTreeToolbar({
@@ -79,23 +80,27 @@ export default function BubbleTreeToolbar({
         title={t('resetZoomLevel')}>
         <Scan className='size-4' aria-hidden='true' />
       </button>
-      <div className='mx-0.5 h-5 w-px bg-line' aria-hidden='true' />
-      <button
-        type='button'
-        onClick={onToggleFullscreen}
-        className='vui-btn'
-        data-variant='quiet'
-        data-size='sm'
-        data-icon
-        aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
-        aria-pressed={isFullscreen}
-        title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>
-        {isFullscreen ? (
-          <Minimize2 className='size-4' aria-hidden='true' />
-        ) : (
-          <Maximize2 className='size-4' aria-hidden='true' />
-        )}
-      </button>
+      {onToggleFullscreen && (
+        <>
+          <div className='mx-0.5 h-5 w-px bg-line' aria-hidden='true' />
+          <button
+            type='button'
+            onClick={onToggleFullscreen}
+            className='vui-btn'
+            data-variant='quiet'
+            data-size='sm'
+            data-icon
+            aria-label={isFullscreen ? t('exitFullscreen') : t('fullscreen')}
+            aria-pressed={isFullscreen}
+            title={isFullscreen ? t('exitFullscreen') : t('fullscreen')}>
+            {isFullscreen ? (
+              <Minimize2 className='size-4' aria-hidden='true' />
+            ) : (
+              <Maximize2 className='size-4' aria-hidden='true' />
+            )}
+          </button>
+        </>
+      )}
     </div>
   )
 }

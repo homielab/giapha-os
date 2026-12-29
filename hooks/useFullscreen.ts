@@ -1,14 +1,30 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore
+} from 'react'
+
+const noSubscribe = () => () => {}
+/** Whether one of the two ways below works in this browser. */
+const canShowFullscreen = () =>
+  document.fullscreenEnabled === true || 'showPopover' in HTMLElement.prototype
 
 /**
  * Shows an element on the whole screen. Where the browser has no full screen
  * for elements (iPhone, some app windows) the element covers the page instead,
  * as a manual popover: that puts it above everything without moving it, and
- * dialogs opened later still show on top. Esc leaves both.
+ * dialogs opened later still show on top. Esc leaves both. `isSupported` is
+ * false where neither exists: show no button there.
  */
 export function useFullscreen(ref: React.RefObject<HTMLElement | null>) {
   const [isNative, setIsNative] = useState(false)
   const [isCover, setIsCover] = useState(false)
+  const isSupported = useSyncExternalStore(
+    noSubscribe,
+    canShowFullscreen,
+    () => true
+  )
 
   useEffect(() => {
     const onChange = () =>
@@ -56,5 +72,5 @@ export function useFullscreen(ref: React.RefObject<HTMLElement | null>) {
     }
   }
 
-  return { isFullscreen, toggle }
+  return { isFullscreen, isSupported, toggle }
 }

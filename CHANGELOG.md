@@ -41,7 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Data page: after a restore or an added file, "Export one branch only" lists the new people right away, and the button that drops the chosen branch is now called "Clear the branch".
 - After importing a GEDCOM file from another program, the message points to Lineage order, where generations and in-law marks are filled in with a preview first.
 - The demo site's front page shows the sample family's tree, says in plain words what the software does, and has one button to try the demo and one to install it for your family.
-- Family tree: it opens sized to your screen, with the names still readable. A new button fits it again, and another shows the tree full screen.
+- Family tree: it opens sized to your screen, with the names still readable. A new button fits it again, and another shows the tree full screen without losing your place.
 - Family book: husband and wife now share one entry with their children listed once, and every entry has a number like 2.1, so relatives are easy to find.
 - Home page: today's date is a small calendar leaf, and the card stays short when no events are coming up, so everything else is closer at hand.
 - Member list: easier to read, with couples on one card, small headings for each family, and many more people on one screen.

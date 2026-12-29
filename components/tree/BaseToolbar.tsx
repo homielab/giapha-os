@@ -3,13 +3,13 @@
 import { AnimatePresence, m } from 'framer-motion'
 import { Filter } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 
 import { useMemberListView } from '@/context/useMemberListView'
 import { useI18n } from '@/lib/i18n/useI18n'
 import { disclosureButtonProps } from '@/utils/a11y'
 
 import ExportButton from './ExportButton'
+import ToolbarHost from './ToolbarHost'
 
 export interface BaseToolbarProps {
   hideDaughtersInLaw: boolean
@@ -218,13 +218,5 @@ export default function BaseToolbar({
       {canEdit && <ExportButton />}
     </div>
   )
-  if (inPlace) return toolbar
-
-  const portalNode =
-    typeof document !== 'undefined'
-      ? document.getElementById('tree-toolbar-portal')
-      : null
-  if (!portalNode) return null
-
-  return createPortal(toolbar, portalNode)
+  return <ToolbarHost inPlace={inPlace}>{toolbar}</ToolbarHost>
 }
