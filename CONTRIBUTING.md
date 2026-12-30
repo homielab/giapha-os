@@ -29,8 +29,8 @@ The code is cut into layers (`core/`, `connectors/`, `repositories/`, `services/
 CI (`.github/workflows/test.yml`) runs these on every push to `main` and every pull request (changes to Markdown files only are skipped). Run them before you open one:
 
 ```bash
-bun run lint          # eslint, no warnings allowed
-bun run format:check  # prettier; `bun run format` fixes it
+bun run lint          # bun lint (rules: eslint.config.mjs), no warnings allowed
+bun run format:check  # bun fmt; `bun run format` fixes it
 bun run typecheck     # tsc --noEmit
 bun run test          # bun test --parallel (each file on its own)
 ```

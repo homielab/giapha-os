@@ -10,10 +10,10 @@
     "build:app": "BUILD_TARGET=app next build",
     "tauri": "tauri",
     "start": "next start",
-    "lint": "eslint --max-warnings 0",
-    "lint:fix": "eslint --fix .",
-    "format": "prettier . --write",
-    "format:check": "prettier . --check",
+    "lint": "bun lint --max-warnings 0",
+    "lint:fix": "bun lint --fix",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
     "test": "bun test --parallel",
     "typecheck": "tsc --noEmit"
   },
@@ -44,7 +44,6 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
     "@happy-dom/global-registrator": "^21.0.4",
-    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@sqlite.org/sqlite-wasm": "^3.55.0-build1",
     "@tailwindcss/postcss": "^4.3.5",
     "@tauri-apps/cli": "^2.13.1",
@@ -62,8 +61,6 @@
     "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "^10.2.0",
     "ical.js": "^2.2.1",
-    "prettier": "^3.10.3",
-    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
