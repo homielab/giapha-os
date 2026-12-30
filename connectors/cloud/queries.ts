@@ -1,21 +1,21 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import type { Row } from '@/core'
+import type { RelationshipRow, Row } from '@/core'
 import { PERSON_LIST_COLUMNS } from '@/core/members/personColumns'
 
-import type { LinkedPerson, Marriage, PersonLink, Queries } from '../types'
+import type { LinkedPerson, PersonLink, Queries } from '../types'
 import { toConnectorError } from './errors'
 import { fetchAllRows, fetchInChunks } from './fetchAll'
 
-// The link, its note and when it was added (spouse order); the member at the other end is
-// embedded with the list columns only.
-const LINK_COLUMNS = 'id, type, note, created_at'
+// The whole link, so a database without the newest columns (divorced) still answers; the
+// member at the other end is embedded with the list columns only.
+const LINK_COLUMNS = '*'
 const linkColumns = (other: 'person_a' | 'person_b') =>
   `${LINK_COLUMNS}, target:persons!${other}(${PERSON_LIST_COLUMNS})`
-const MARRIAGE_COLUMNS = `${LINK_COLUMNS}, person_a, person_b, person_a_data:persons!person_a(${PERSON_LIST_COLUMNS}), person_b_data:persons!person_b(${PERSON_LIST_COLUMNS})`
+const MARRIAGE_COLUMNS = `${LINK_COLUMNS}, person_a_data:persons!person_a(${PERSON_LIST_COLUMNS}), person_b_data:persons!person_b(${PERSON_LIST_COLUMNS})`
 
-type LinkRow = Omit<PersonLink, 'side' | 'person'> & { target: LinkedPerson }
-type MarriageRow = Omit<Marriage, 'spouse_a' | 'spouse_b'> & {
+type LinkRow = RelationshipRow & { target: LinkedPerson }
+type MarriageRow = RelationshipRow & {
   person_a_data: LinkedPerson | null
   person_b_data: LinkedPerson | null
 }
@@ -27,6 +27,16 @@ const MEMBER_FILTER = 'member_filter'
 const PAST_THE_END = 'PGRST103'
 
 type GalleryRow = Row<'gallery_items'> & { [MEMBER_FILTER]?: unknown }
+
+const linkOf = (row: RelationshipRow) => ({
+  id: row.id,
+  type: row.type,
+  note: row.note,
+  created_at: row.created_at,
+  ...(row.divorced === undefined
+    ? {}
+    : { divorced: row.divorced, divorce_year: row.divorce_year })
+})
 
 /** The named queries on Supabase: PostgREST embeds, as the signed-in user. */
 export function createCloudQueries(client: SupabaseClient): Queries {
@@ -61,10 +71,10 @@ export function createCloudQueries(client: SupabaseClient): Queries {
       if (error) throw toConnectorError(error)
 
       const links = (rows: LinkRow[] | null, at: 'a' | 'b'): PersonLink[] =>
-        (rows ?? []).map(({ target, ...link }) => ({
-          ...link,
+        (rows ?? []).map((row) => ({
+          ...linkOf(row),
           side: at,
-          person: target
+          person: row.target
         }))
       return [...links(asA.data, 'a'), ...links(asB.data, 'b')]
     },
@@ -92,10 +102,12 @@ export function createCloudQueries(client: SupabaseClient): Queries {
       return data
         .filter((m) => !seen.has(m.id) && !!seen.add(m.id))
         .sort((x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0))
-        .map(({ person_a_data, person_b_data, ...marriage }) => ({
-          ...marriage,
-          spouse_a: person_a_data,
-          spouse_b: person_b_data
+        .map((row) => ({
+          ...linkOf(row),
+          person_a: row.person_a,
+          person_b: row.person_b,
+          spouse_a: row.person_a_data,
+          spouse_b: row.person_b_data
         }))
     },
 

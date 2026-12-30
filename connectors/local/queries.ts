@@ -12,7 +12,14 @@ type SqlRow = Record<string, SqlValue>
 /** Ids per statement: a marriage query binds each twice, far below SQLite's limit. */
 const CHUNK = 5000
 
-const LINK_FIELDS = ['id', 'type', 'note', 'created_at'] as const
+const LINK_FIELDS = [
+  'id',
+  'type',
+  'note',
+  'divorced',
+  'divorce_year',
+  'created_at'
+] as const
 
 const marks = (count: number) =>
   Array.from({ length: count }, () => '?').join(', ')

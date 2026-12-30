@@ -61,6 +61,9 @@ export interface Relationship {
   person_a: string // UUID
   person_b: string // UUID
   note?: string | null
+  /** The marriage ended in a divorce. Missing on databases without the column yet. */
+  divorced?: boolean
+  divorce_year?: number | null
   created_at: string
   updated_at: string
 }

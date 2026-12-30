@@ -512,6 +512,23 @@ export function describeGatewayContract(
       test('check', async () => {
         expect(await failure(link(ids.An, ids.An))).toBe('check')
       })
+      test('check: only a marriage can be divorced, only a divorce has a year', async () => {
+        const refused = [
+          { type: 'biological_child', divorced: true },
+          { type: 'adopted_child', divorced: true, divorce_year: 1990 },
+          { type: 'marriage', divorce_year: 1990 },
+          { type: 'marriage', divorced: true, divorce_year: 0 }
+        ] as const
+        for (const row of refused) {
+          expect(
+            await failure(
+              gateway.insert('relationships', [
+                { ...row, person_a: ids.An, person_b: ids.Chi }
+              ])
+            )
+          ).toBe('check')
+        }
+      })
       test('not_null', async () => {
         expect(
           await failure(

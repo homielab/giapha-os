@@ -120,8 +120,17 @@ CREATE TABLE IF NOT EXISTS public.relationships (
   person_a UUID REFERENCES public.persons(id) ON DELETE CASCADE NOT NULL,
   person_b UUID REFERENCES public.persons(id) ON DELETE CASCADE NOT NULL,
   note TEXT,
+  -- Only a marriage can be divorced; the year is optional.
+  divorced BOOLEAN NOT NULL DEFAULT false,
+  divorce_year INT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW(),
+
+  CONSTRAINT relationships_divorce_check CHECK (
+    (NOT divorced AND divorce_year IS NULL)
+    OR (type = 'marriage' AND divorced
+        AND (divorce_year IS NULL OR divorce_year BETWEEN 1 AND 9999))
+  ),
   
   -- Prevent self-relationships
   CONSTRAINT no_self_relationship CHECK (person_a != person_b),

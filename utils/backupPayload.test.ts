@@ -666,6 +666,38 @@ describe('burial place in backups', () => {
   })
 })
 
+describe('divorces in backups', () => {
+  const marriage = (more: object) =>
+    buildRestorePayload({
+      ...validPayload(),
+      relationships: [{ type: 'marriage', person_a: A, person_b: B, ...more }]
+    }).relationships[0]
+
+  test('a divorce is restored, with its year when it is one', () => {
+    expect(marriage({ divorced: true, divorce_year: 1990 })).toMatchObject({
+      divorced: true,
+      divorce_year: 1990
+    })
+    for (const year of [undefined, null, 0, 1990.5, '1990'])
+      expect(marriage({ divorced: true, divorce_year: year })).toMatchObject({
+        divorced: true,
+        divorce_year: null
+      })
+  })
+
+  test('without one the keys are left out: an older database takes the row', () => {
+    for (const more of [
+      {},
+      { divorced: false, divorce_year: null },
+      { divorce_year: 1990 },
+      { type: 'biological_child', divorced: true, divorce_year: 1990 }
+    ]) {
+      expect(marriage(more)).not.toHaveProperty('divorced')
+      expect(marriage(more)).not.toHaveProperty('divorce_year')
+    }
+  })
+})
+
 describe('text limits', () => {
   test('a note the form accepts (2000 characters) restores', () => {
     const payload = withChange((p) => {

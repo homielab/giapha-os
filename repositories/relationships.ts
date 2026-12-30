@@ -122,6 +122,18 @@ export function relationshipsRepository(gateway: Gateway) {
       return gateway.insert('relationships', rows)
     },
 
+    /** Records the divorce of a marriage, or takes it back; false when no row changed. */
+    async setDivorce(
+      id: string,
+      divorce: Pick<RelationshipRow, 'divorced' | 'divorce_year'>
+    ) {
+      const rows = await gateway.update('relationships', divorce, [
+        eq('id', id),
+        eq('type', 'marriage')
+      ])
+      return rows.length > 0
+    },
+
     /** Deletes every link. */
     async removeAll() {
       await gateway.remove('relationships', [notNull('id')])

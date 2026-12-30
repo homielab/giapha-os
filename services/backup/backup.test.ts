@@ -209,6 +209,33 @@ describe('backup', () => {
     ])
   })
 
+  test('a divorce comes back from a restore and from an added file', async () => {
+    const people = personsRepository(db.gateway)
+    const a = (await people.create({ full_name: 'A', gender: 'male' }))!.id
+    const b = (await people.create({ full_name: 'B', gender: 'female' }))!.id
+    const links = relationshipsRepository(db.gateway)
+    await links.create([
+      {
+        type: 'marriage',
+        person_a: a,
+        person_b: b,
+        divorced: true,
+        divorce_year: 1990
+      }
+    ])
+    const file = asFile(await exportBackup(db.gateway))
+    await links.removeAll()
+
+    await restoreBackup(db, file)
+    await appendImport(db, file)
+    expect(
+      (await links.list()).map((row) => [row.divorced, row.divorce_year])
+    ).toEqual([
+      [true, 1990],
+      [true, 1990]
+    ])
+  })
+
   const ACCOUNT = {
     bin: '970436',
     account: '0123456789',

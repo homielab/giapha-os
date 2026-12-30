@@ -20,6 +20,7 @@ import {
   BACKUP_VERSION,
   toCustomEventExport,
   toPersonExport,
+  toRelationshipExport,
   type BackupPayload,
   type CustomEventExport,
   type GalleryTagExport,
@@ -42,15 +43,9 @@ export async function exportBackup(
       gateway
     ).listByCreation()) as unknown as PersonExport[]
   ).map(toPersonExport)
-  const relationships = await relationshipsRepository(gateway).listByCreation([
-    'id',
-    'type',
-    'person_a',
-    'person_b',
-    'note',
-    'created_at',
-    'updated_at'
-  ])
+  const relationships = (
+    await relationshipsRepository(gateway).listByCreation()
+  ).map(toRelationshipExport)
   const details = (await privateDetailsRepository(gateway).list()).map(
     ({ person_id, phone_number, occupation, current_residence }) => ({
       person_id,

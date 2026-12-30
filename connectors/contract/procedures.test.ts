@@ -90,6 +90,9 @@ const link = (n: number, a: number, b: number, type: string, more: Json = {}) =>
     person_a: idOf('persons', a),
     person_b: idOf('persons', b),
     type,
+    // Only a marriage can be divorced, and only a divorce has a year.
+    divorced: type === 'marriage',
+    divorce_year: type === 'marriage' ? 2000 + n : null,
     ...more
   })
 const details = (n: number, overrides: Json = {}) =>
@@ -852,6 +855,43 @@ describe('mergePersons', () => {
     expect(done.tables.gallery_item_persons).toEqual(
       sorted([tag(1, 1), tag(2, 1), tag(3, 3)])
     )
+  })
+
+  test('a divorce recorded only on the removed marriage stays', async () => {
+    const running = { divorced: false, divorce_year: null }
+    const ended = (year: number | null) => ({
+      divorced: true,
+      divorce_year: year
+    })
+    const done = await onBoth(
+      {
+        persons: [1, 2, 3, 4, 5, 6].map((n) => person(n)),
+        relationships: [
+          link(1, 1, 3, 'marriage', running),
+          link(2, 3, 2, 'marriage', ended(1990)),
+          // A year known only on the removed one.
+          link(3, 4, 1, 'marriage', ended(null)),
+          link(4, 4, 2, 'marriage', ended(1995)),
+          // The kept member's own year wins.
+          link(5, 1, 5, 'marriage', ended(2001)),
+          link(6, 2, 5, 'marriage', ended(2002)),
+          // A marriage that goes on does not undo a divorce, and is moved as it is.
+          link(7, 2, 6, 'marriage', running)
+        ]
+      },
+      (p) => p.mergePersons(KEEP, DROP)
+    )
+    const divorceWith = (n: number) => {
+      const other = idOf('persons', n)
+      const rows = done.tables.relationships.filter(
+        (row) => row.person_a === other || row.person_b === other
+      )
+      return rows.map((row) => [row.divorced, row.divorce_year])
+    }
+    expect(divorceWith(3)).toEqual([[true, 1990]])
+    expect(divorceWith(4)).toEqual([[true, 1995]])
+    expect(divorceWith(5)).toEqual([[true, 2001]])
+    expect(divorceWith(6)).toEqual([[false, null]])
   })
 
   test('halls that name the merged member name the kept one, once', async () => {

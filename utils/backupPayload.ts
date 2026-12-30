@@ -56,6 +56,9 @@ export interface RelationshipExport {
   person_a: string
   person_b: string
   note?: string | null
+  /** Since v10, only on a divorced marriage; missing = not divorced. */
+  divorced?: boolean
+  divorce_year?: number | null
   created_at?: string
   updated_at?: string
 }
@@ -170,10 +173,10 @@ export const RESTORE_PAYLOAD_VERSION = 1
  * in gallery photos, v7 the ancestral halls and the family settings
  * (introduction, own kinship terms), v8 the gallery photos (their files and
  * the avatars travel beside the JSON in the .zip backup), v9 the halls' merit
- * books and receiving accounts. Raise it when the backup format changes; files
+ * books and receiving accounts, v10 the divorces. Raise it when the backup format changes; files
  * with a higher version are refused.
  */
-export const BACKUP_VERSION = 9
+export const BACKUP_VERSION = 10
 
 // Keep in sync with private.restore_backup in docs/migrations.
 export const MAX_PERSONS = 10000
@@ -511,6 +514,42 @@ export function legacyPersonRows(persons: SanitizedPerson[]): object[] {
   })
 }
 
+/**
+ * The divorce of a marriage, or nothing: without one the keys are left out, so a
+ * database that does not have the columns yet still takes the row.
+ */
+function divorceOf(
+  r: RelationshipExport
+): Pick<RelationshipExport, 'divorced' | 'divorce_year'> {
+  if (r.type !== 'marriage' || r.divorced !== true) return {}
+  const year = r.divorce_year
+  const known =
+    typeof year === 'number' &&
+    Number.isInteger(year) &&
+    year >= 1 &&
+    year <= 9999
+  return { divorced: true, divorce_year: known ? year : null }
+}
+
+/**
+ * The exported fields of a relationships row (read with '*', so a database without the
+ * divorce columns yet still exports).
+ */
+export function toRelationshipExport(
+  r: RelationshipExport
+): RelationshipExport {
+  return {
+    id: r.id,
+    type: r.type,
+    person_a: r.person_a,
+    person_b: r.person_b,
+    note: r.note ?? null,
+    ...divorceOf(r),
+    created_at: r.created_at,
+    updated_at: r.updated_at
+  }
+}
+
 export function sanitizeRelationship(
   r: RelationshipExport
 ): SanitizedRelationship {
@@ -519,6 +558,7 @@ export function sanitizeRelationship(
     person_a: r.person_a,
     person_b: r.person_b,
     note: r.note ?? null,
+    ...divorceOf(r),
     // Kept so a restore keeps the spouse order; a missing or invalid value
     // is left out and the database uses the restore time.
     ...(typeof r.created_at === 'string' && !isNaN(Date.parse(r.created_at))

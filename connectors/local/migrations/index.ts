@@ -1,6 +1,7 @@
 import initial from './0001_initial'
 import enforceRules from './0002_enforce_rules'
 import hallMeritBook from './0003_hall_merit_book'
+import divorce from './0004_divorce'
 
 /**
  * One change to the SQLite database: its statements, run in one transaction.
@@ -28,5 +29,6 @@ export type Migration = readonly string[] | { rebuild: readonly string[] }
 export const MIGRATIONS: readonly Migration[] = [
   initial,
   enforceRules,
-  hallMeritBook
+  hallMeritBook,
+  divorce
 ]

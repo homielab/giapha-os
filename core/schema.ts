@@ -149,6 +149,9 @@ export const SCHEMA = {
       person_a: references(uuid(), 'persons'),
       person_b: references(uuid(), 'persons'),
       note: nullable(text()),
+      /** Only on a marriage, the year only on a divorce (checked by the database). */
+      divorced: flag(),
+      divorce_year: nullable(integer()),
       created_at: now(),
       updated_at: now()
     },

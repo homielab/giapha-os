@@ -28,7 +28,8 @@ describe('cloud queries: requests', () => {
     ])
     expect(calls[0].columns).toContain('target:persons!person_b(id, full_name')
     expect(calls[1].columns).toContain('target:persons!person_a(id, full_name')
-    expect(calls[0].columns).not.toContain('*')
+    // The member at the other end comes with the list columns only.
+    expect(calls[0].columns).not.toContain('(*')
     expect(most).toBe(2)
   })
 

@@ -261,7 +261,9 @@ export interface FileStore {
 /** A member as the named queries embed one: the columns of the member lists. */
 export type LinkedPerson = Pick<PersonRow, (typeof PERSON_LIST_FIELDS)[number]>
 
-type Link = Pick<RelationshipRow, 'id' | 'type' | 'note' | 'created_at'>
+type Link = Pick<RelationshipRow, 'id' | 'type' | 'note' | 'created_at'> &
+  // Missing on a family's database that is not upgraded yet.
+  Partial<Pick<RelationshipRow, 'divorced' | 'divorce_year'>>
 
 /** A link of one member, with the member at its other end. */
 export interface PersonLink extends Link {

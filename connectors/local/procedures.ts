@@ -162,10 +162,20 @@ function treeInserts(sections: Sections): SqlStatement[] {
     ),
     ...inserts(
       'relationships',
-      ['id', 'type', 'person_a', 'person_b', 'note', 'created_at'],
+      [
+        'id',
+        'type',
+        'person_a',
+        'person_b',
+        'note',
+        'divorced',
+        'divorce_year',
+        'created_at'
+      ],
       sections.relationships.map((row) => ({
         ...row,
         id: crypto.randomUUID(),
+        divorced: row.divorced ?? false,
         // Spouse order follows created_at; a file without it gets the time of the import.
         created_at: row.created_at ?? now
       }))
@@ -587,7 +597,7 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
         )
       }
       const links = await query(
-        `SELECT type, person_a, person_b FROM relationships
+        `SELECT id, type, person_a, person_b, divorced, divorce_year FROM relationships
          WHERE person_a IN (?, ?) OR person_b IN (?, ?)`,
         [keep, drop, keep, drop]
       )
@@ -610,10 +620,10 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
       const moving = others.filter(
         (link) => link.person_a === drop || link.person_b === drop
       )
-      const duplicates = moving.filter((link) => {
+      const sameAs = (link: Stored) => {
         const a = link.person_a === drop ? keep : link.person_a
         const b = link.person_b === drop ? keep : link.person_b
-        return others.some(
+        return others.find(
           (kept) =>
             kept.type === link.type &&
             ((kept.person_a === a && kept.person_b === b) ||
@@ -621,7 +631,8 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
                 kept.person_a === b &&
                 kept.person_b === a))
         )
-      })
+      }
+      const duplicates = moving.filter(sameAs)
       const moved = moving.length - duplicates.length
 
       const now = new Date().toISOString()
@@ -634,7 +645,16 @@ export function createLocalProcedures(driver: SqlDriver): Procedures {
           changes: pair.length
         },
         // 2. Relationships the kept member already has are removed instead of moved; a
-        //    marriage also matches the other way round.
+        //    marriage also matches the other way round. A divorce recorded only on the
+        //    removed marriage is kept on the other.
+        ...duplicates
+          .filter((link) => link.divorced === 1)
+          .map((link) => ({
+            sql: `UPDATE relationships
+              SET divorced = 1, divorce_year = COALESCE(divorce_year, ?) WHERE id = ?`,
+            params: [link.divorce_year, sameAs(link)!.id],
+            changes: 1
+          })),
         {
           sql: `DELETE FROM relationships AS r
             WHERE (r.person_a = ? OR r.person_b = ?)
