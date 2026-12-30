@@ -6,8 +6,8 @@
       "name": "giapha-os",
       "dependencies": {
         "@homielab/vietnam-ui-sans": "^1.1.1",
-        "@homielab/vui": "0.16.0",
-        "@homielab/vui-react": "0.16.0",
+        "@homielab/vui": "0.16.1",
+        "@homielab/vui-react": "0.16.1",
         "@supabase/ssr": "^0.12.7",
         "@supabase/supabase-js": "^2.121.0",
         "@tauri-apps/api": "^2.13.0",
@@ -136,9 +136,9 @@
 
     "@homielab/vietnam-ui-sans": ["@homielab/vietnam-ui-sans@1.1.1", "", {}, "sha512-mVwk/a/iOS4p3ovYMerkyBsT6pakaanAEq+Lk2Dx3nGki3BVPstyYYV8BPLhCg4e1xaKNfkdpE5wsOqKj6pBKg=="],
 
-    "@homielab/vui": ["@homielab/vui@0.16.0", "", {}, "sha512-24RA/ji8E2zc+3bFqpJ5TXOS0LJhA7D7OGT4l9+ZTvKoznydVrPKIuVJaM5TImEo1BgtzNIM79U1OAaq1qm3Ag=="],
+    "@homielab/vui": ["@homielab/vui@0.16.1", "", {}, "sha512-VwRJzu8M9IyNf2oxwH4HAqodcbMp8QRooriYh9fcYb8hfzWgI/QQ1DSr0lhfjVLwGKQgN/ZYv7AYUpfW19cg0w=="],
 
-    "@homielab/vui-react": ["@homielab/vui-react@0.16.0", "", { "dependencies": { "@base-ui/react": "^1.10.0" }, "peerDependencies": { "@homielab/vui": "^0.16.0", "@types/react": ">=19", "react": ">=19", "react-dom": ">=19" }, "optionalPeers": ["@types/react"] }, "sha512-9bUUw6vcUSSMzk/ChX0flkgg7ABagKp2ZM2vPUROQAUnfyJWJszP4D5uWBqyTHbmkKxvLA8Il1HuEx1X2vxmew=="],
+    "@homielab/vui-react": ["@homielab/vui-react@0.16.1", "", { "dependencies": { "@base-ui/react": "^1.10.0" }, "peerDependencies": { "@homielab/vui": "^0.16.1", "@types/react": ">=19", "react": ">=19", "react-dom": ">=19" }, "optionalPeers": ["@types/react"] }, "sha512-ihmH3ND45XM2CetEOsBslcv2U4ExOHoDf0EQU7jofwEI54+s7sw3Jj5yGvKYnQ3+B1C6SGTNBQdvu8zINrvcNQ=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
