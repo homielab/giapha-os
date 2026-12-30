@@ -31,7 +31,7 @@
     "d3-zoom": "^3.0.1",
     "dayjs": "^1.11.23",
     "framer-motion": "^15.0.3",
-    "html-to-image": "^1.11.13",
+    "html-to-image": "^2.3.87",
     "jspdf": "^4.2.1",
     "jszip": "^3.10.2",
     "next": "16.5.3",
