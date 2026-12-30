@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The approve button in the new-account email works again.
+
 ## [2.16.1] - 2026-12-30
 
 ### Changed

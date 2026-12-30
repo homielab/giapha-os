@@ -14,6 +14,7 @@ import {
   TranslationValues
 } from '@/lib/i18n/messages'
 import { hashApprovalToken } from '@/utils/approval'
+import { isSameOriginRequest } from '@/utils/sameOrigin'
 import { accountName } from '@/utils/username'
 
 export const runtime = 'nodejs'
@@ -89,7 +90,9 @@ function htmlResponse(content: string, status = 200, locale: Locale = 'vi') {
       headers: {
         'Cache-Control': 'no-store',
         'Content-Type': 'text/html; charset=utf-8',
-        'Referrer-Policy': 'no-referrer',
+        // Keeps the token in the address away from other sites. Not `no-referrer`: with it
+        // the browser sends `Origin: null` with the form and the approval is refused.
+        'Referrer-Policy': 'same-origin',
         'X-Content-Type-Options': 'nosniff'
       }
     }
@@ -184,13 +187,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
 export async function POST(_request: Request, { params }: RouteContext) {
   const { locale, t } = getRequestTranslations(_request)
   try {
-    const requestOrigin = new URL(_request.url).origin
-    const requestOriginHeader = _request.headers.get('origin')
-    const requestReferer = _request.headers.get('referer')
-    if (
-      (requestOriginHeader && requestOriginHeader !== requestOrigin) ||
-      (requestReferer && !requestReferer.startsWith(`${requestOrigin}/`))
-    ) {
+    if (!isSameOriginRequest(_request)) {
       return htmlResponse(
         `<h1 style="margin-top:0;font-weight:600;color:#5f2a10">${t('approvalInvalidRequestTitle')}</h1>`,
         403,

@@ -111,10 +111,13 @@ const { GET, POST } = await import('./route.cloud')
 
 const token = createApprovalToken()
 
-function post() {
+const SAME_ORIGIN = { 'sec-fetch-site': 'same-origin' }
+
+function post(headers: Record<string, string> = SAME_ORIGIN) {
   return POST(
-    new Request(`https://tree.example.com/api/admin/approve/${token}`, {
-      method: 'POST'
+    new Request(`http://tree.example.com/api/admin/approve/${token}`, {
+      method: 'POST',
+      headers
     }),
     { params: Promise.resolve({ token }) }
   )
@@ -133,7 +136,7 @@ function postWithCookie(cookie: string) {
   return POST(
     new Request(`https://tree.example.com/api/admin/approve/${token}`, {
       method: 'POST',
-      headers: { cookie }
+      headers: { ...SAME_ORIGIN, cookie }
     }),
     { params: Promise.resolve({ token }) }
   )
@@ -191,6 +194,27 @@ describe('POST /api/admin/approve/[token]', () => {
       p_token_hash: hashApprovalToken(token)
     })
     expect(calls.some((call) => call.op === 'update')).toBe(false)
+  })
+
+  test('approves behind a proxy that ends TLS', async () => {
+    // The browser is on https, the server sees http.
+    const response = await post({ origin: 'https://tree.example.com' })
+
+    expect(response.status).toBe(200)
+    expect(profile?.is_active).toBe(true)
+  })
+
+  test('refuses a form sent from another site', async () => {
+    const foreign: Record<string, string>[] = [
+      { 'sec-fetch-site': 'cross-site' },
+      { origin: 'https://evil.example' },
+      { origin: 'null' }
+    ]
+    for (const headers of foreign) {
+      expect((await post(headers)).status).toBe(403)
+    }
+    expect(profile?.is_active).toBe(false)
+    expect(calls).toHaveLength(0)
   })
 
   test('the success page shows the escaped email', async () => {
@@ -284,7 +308,8 @@ describe('POST /api/admin/approve/[token]', () => {
   test('a malformed token never reaches the database', async () => {
     const response = await POST(
       new Request('https://tree.example.com/api/admin/approve/short', {
-        method: 'POST'
+        method: 'POST',
+        headers: SAME_ORIGIN
       }),
       { params: Promise.resolve({ token: 'short' }) }
     )
@@ -347,6 +372,8 @@ describe('GET /api/admin/approve/[token]', () => {
 
     expect(response.status).toBe(200)
     expect(await response.text()).toContain('<form method="post">')
+    // `no-referrer` makes browsers send `Origin: null` with the form.
+    expect(response.headers.get('Referrer-Policy')).toBe('same-origin')
   })
 
   test('a revoked link says so and offers no confirm button', async () => {
