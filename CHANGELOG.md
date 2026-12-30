@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.17.0] - 2026-12-30
+
 ### Added
 
 - Mark a couple as divorced in Edit relationships, with the year if you know it: the former spouse stays in the tree, labelled Divorced. Self-hosted sites: run System upgrade first.
