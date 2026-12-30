@@ -13,6 +13,7 @@ fn is_web(url: &Url) -> bool {
 
 /// The app's own pages: the bundled files, and the dev server of `tauri dev`.
 fn is_own(url: &Url) -> bool {
+  #[allow(clippy::match_like_matches_macro)] // one rule per line reads better
   match (url.scheme(), url.host_str()) {
     ("tauri", _) => true,
     ("http" | "https", Some("tauri.localhost")) => true,

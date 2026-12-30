@@ -85,7 +85,7 @@ fn from_sql(value: ValueRef) -> Result<Value, Failure> {
 
 fn run(connection: &Connection, sql: &str, params: &[Value]) -> Result<Vec<Row>, Failure> {
   let mut statement = connection.prepare(sql)?;
-  let names: Vec<String> = statement.column_names().into_iter().map(String::from).collect();
+  let names: Vec<String> = statement.column_names().map(String::from).collect();
   let bound = params.iter().map(to_sql).collect::<Result<Vec<_>, _>>()?;
   let mut rows = statement.query(rusqlite::params_from_iter(bound))?;
   let mut found = Vec::new();
