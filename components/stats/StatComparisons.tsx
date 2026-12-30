@@ -91,6 +91,18 @@ export default function StatComparisons({
     })
   }
 
+  const marriage: Part[] = [
+    { label: t('married'), count: stats.married, color: 'bg-chart-2' },
+    { label: t('unmarried'), count: stats.unmarried, color: 'bg-chart-5' }
+  ]
+  if (stats.divorced > 0) {
+    marriage.push({
+      label: t('divorced'),
+      count: stats.divorced,
+      color: 'bg-chart-8'
+    })
+  }
+
   return (
     <Card role='none' className='*:gap-6 *:p-5 sm:*:p-8'>
       <h2 className='sr-only'>{t('statsComparisons')}</h2>
@@ -98,10 +110,7 @@ export default function StatComparisons({
       <Comparison
         title={t('statsMarriage')}
         total={stats.total}
-        parts={[
-          { label: t('married'), count: stats.married, color: 'bg-chart-2' },
-          { label: t('unmarried'), count: stats.unmarried, color: 'bg-chart-5' }
-        ]}
+        parts={marriage}
       />
       <Comparison
         title={t('statsInLaws')}

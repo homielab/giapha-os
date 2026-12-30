@@ -1117,3 +1117,60 @@ describe("gender 'other' gives the neutral terms", () => {
     expect(kin('con', 'bo').hasNeutralGender).toBe(false)
   })
 })
+
+describe('a divorced couple', () => {
+  const persons = [
+    person('chong', 'male'),
+    person('vo', 'female'),
+    person('khac', 'other'),
+    person('con', 'male'),
+    person('ong', 'male'),
+    person('ba', 'female')
+  ]
+  const divorce = (a: string, b: string): RelEdge => ({
+    ...marriage(a, b),
+    divorced: true
+  })
+  const rels = [
+    divorce('chong', 'vo'),
+    divorce('khac', 'vo'),
+    child('chong', 'con'),
+    child('vo', 'con'),
+    child('ong', 'chong'),
+    child('ba', 'chong'),
+    marriage('ong', 'ba')
+  ]
+  const lasting = rels.map(({ type, person_a, person_b }) => ({
+    type,
+    person_a,
+    person_b
+  }))
+
+  test('call each other former husband and wife', () => {
+    expect(terms('chong', 'vo', persons, rels)).toEqual(['Vợ cũ', 'Chồng cũ'])
+    expect(terms('vo', 'khac', persons, rels)).toEqual([
+      'Vợ cũ/Chồng cũ',
+      'Vợ cũ'
+    ])
+    expect(terms('ong', 'ba', persons, rels)).toEqual(['Vợ', 'Chồng'])
+  })
+
+  test('is told apart in the sentence and the path', () => {
+    const r = computeKinship(persons[1], persons[0], persons, rels)!
+    expect(r.description.kind).toBe('formerMarriage')
+    expect(r.pathLabels).toEqual([
+      { kind: 'formerSpouses', nameA: 'vo', nameB: 'chong' }
+    ])
+  })
+
+  test('everyone else keeps the same terms', () => {
+    for (const [a, b] of [
+      ['vo', 'ong'],
+      ['vo', 'ba'],
+      ['con', 'vo'],
+      ['con', 'chong'],
+      ['con', 'khac']
+    ])
+      expect(terms(a, b, persons, rels)).toEqual(terms(a, b, persons, lasting))
+  })
+})

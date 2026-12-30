@@ -56,6 +56,8 @@ export const COMMON_KINSHIP_TERMS = [
   'Chít',
   'Vợ',
   'Chồng',
+  'Vợ cũ',
+  'Chồng cũ',
   'Bố vợ',
   'Mẹ vợ',
   'Bố chồng',

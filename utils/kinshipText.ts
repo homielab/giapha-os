@@ -66,6 +66,9 @@ export function describeKinship(
     case 'marriage':
       text = t('kinshipDescMarriage')
       break
+    case 'formerMarriage':
+      text = t('kinshipDescFormerMarriage')
+      break
     case 'viaSpouse':
       text = t('kinshipDescViaSpouse', { name: description.name })
       break
@@ -126,6 +129,11 @@ export function describePathStep(step: KinshipPathStep, t: Translate): string {
       })
     case 'spouses':
       return t('kinshipPathSpouses', { nameA: step.nameA, nameB: step.nameB })
+    case 'formerSpouses':
+      return t('kinshipPathFormerSpouses', {
+        nameA: step.nameA,
+        nameB: step.nameB
+      })
     case 'childOf':
       return t('kinshipPathChildOf', { name: step.name, parent: step.parent })
     case 'spouseOf':

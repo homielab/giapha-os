@@ -446,6 +446,17 @@ function viaSharedSpouse(
   return null
 }
 
+/** True when the couple has a marriage and every one between them ended in divorce. */
+function areDivorced(a: string, b: string, relationships: RelEdge[]): boolean {
+  const marriages = relationships.filter(
+    (r) =>
+      r.type === 'marriage' &&
+      ((r.person_a === a && r.person_b === b) ||
+        (r.person_a === b && r.person_b === a))
+  )
+  return marriages.length > 0 && marriages.every((r) => r.divorced)
+}
+
 function resolveKinship(
   personA: PersonNode,
   personB: PersonNode,
@@ -458,13 +469,22 @@ function resolveKinship(
 
   // 0. Kiểm tra quan hệ hôn nhân trực tiếp
   if ((graph.spouseMap.get(personA.id) ?? []).includes(personB.id)) {
+    const divorced = areDivorced(personA.id, personB.id, relationships)
+    const spouseTerm = ({ gender }: PersonNode) =>
+      divorced
+        ? byGenderOf(gender, 'Chồng cũ', 'Vợ cũ', 'Vợ cũ/Chồng cũ')
+        : byGenderOf(gender, 'Chồng', 'Vợ', 'Vợ/Chồng')
     return {
-      aCallsB: byGenderOf(personB.gender, 'Chồng', 'Vợ', 'Vợ/Chồng'),
-      bCallsA: byGenderOf(personA.gender, 'Chồng', 'Vợ', 'Vợ/Chồng'),
-      description: { kind: 'marriage' },
+      aCallsB: spouseTerm(personB),
+      bCallsA: spouseTerm(personA),
+      description: { kind: divorced ? 'formerMarriage' : 'marriage' },
       distance: 0,
       pathLabels: [
-        { kind: 'spouses', nameA: personA.full_name, nameB: personB.full_name }
+        {
+          kind: divorced ? 'formerSpouses' : 'spouses',
+          nameA: personA.full_name,
+          nameB: personB.full_name
+        }
       ]
     }
   }

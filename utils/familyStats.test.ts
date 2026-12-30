@@ -98,6 +98,16 @@ describe('computeFamilyStats', () => {
     expect(stats.unmarried).toBe(2)
   })
 
+  test('divorced counts those with no marriage left; the three add up to all', () => {
+    const s = computeFamilyStats(persons, [
+      { ...rel('marriage', 'grandpa', 'grandma'), divorced: true },
+      rel('marriage', 'grandpa', 'aunt')
+    ])
+    // Grandpa married again
+    expect([s.married, s.divorced, s.unmarried]).toEqual([2, 1, 3])
+    expect(stats.divorced).toBe(0)
+  })
+
   test('generations are sorted ascending and skip unknown ones', () => {
     const withUnknown = computeFamilyStats(
       [...persons, person('stray', 'male')],

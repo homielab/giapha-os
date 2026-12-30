@@ -6,11 +6,7 @@ import {
 } from '@/core/tree/lineageBook'
 import type { Person, Relationship } from '@/core/types'
 import { personsRepository, relationshipsRepository } from '@/repositories'
-import {
-  computeFamilyStats,
-  STATS_PERSON_COLUMNS,
-  STATS_RELATIONSHIP_COLUMNS
-} from '@/utils/familyStats'
+import { computeFamilyStats, STATS_PERSON_COLUMNS } from '@/utils/familyStats'
 
 import { signAvatarUrls } from '../members/avatars'
 import { loadFamilySettings } from '../settings'
@@ -56,9 +52,8 @@ export async function loadFamilyTree(
 export async function loadFamilyStats(gateway: Gateway) {
   const [persons, marriages] = await Promise.all([
     personsRepository(gateway).list(STATS_PERSON_COLUMNS),
-    relationshipsRepository(gateway).list(STATS_RELATIONSHIP_COLUMNS, {
-      type: 'marriage'
-    })
+    // Whole rows, so a database without the divorce columns yet still has its statistics.
+    relationshipsRepository(gateway).list(undefined, { type: 'marriage' })
   ])
   return computeFamilyStats(persons, marriages)
 }
@@ -69,11 +64,8 @@ export async function loadKinshipSources(
 ) {
   const [persons, relationships, settings] = await Promise.all([
     personsRepository(connector.gateway).listByBirthYear(KINSHIP_PERSON_FIELDS),
-    relationshipsRepository(connector.gateway).list([
-      'type',
-      'person_a',
-      'person_b'
-    ]),
+    // Whole rows, so a database without the divorce columns yet still answers.
+    relationshipsRepository(connector.gateway).list(),
     loadFamilySettings(connector.gateway)
   ])
   return {

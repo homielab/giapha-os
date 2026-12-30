@@ -19,6 +19,7 @@ describe('kinship text', () => {
       describeKinship({ kind: 'stepParent', name: 'Ann' }, en),
       describeKinship({ kind: 'stepChild', name: 'Ann' }, en),
       describeKinship({ kind: 'marriage' }, en),
+      describeKinship({ kind: 'formerMarriage' }, en),
       describeKinship(
         { kind: 'coParentsInLaw', childA: 'Bo', childB: 'Cy' },
         en
@@ -82,6 +83,7 @@ describe('kinship text', () => {
     const steps = [
       { kind: 'generations', name: 'Bo', ancestor: 'Cy', depth: 2 },
       { kind: 'spouses', nameA: 'Bo', nameB: 'Cy' },
+      { kind: 'formerSpouses', nameA: 'Bo', nameB: 'Cy' },
       { kind: 'childOf', name: 'Bo', parent: 'Cy' },
       { kind: 'spouseOf', name: 'Bo', spouse: 'Cy', spouseRole: 'husband' },
       { kind: 'spouseOf', name: 'Bo', spouse: 'Cy', spouseRole: 'wife' },

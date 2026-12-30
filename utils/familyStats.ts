@@ -1,4 +1,4 @@
-import type { PersonRow, RelationshipRow } from '@/core'
+import type { PersonRow } from '@/core'
 import { Person, Relationship } from '@/core/types'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import {
@@ -27,13 +27,6 @@ export const STATS_PERSON_COLUMNS = [
   'updated_at'
 ] as const satisfies readonly (keyof PersonRow)[]
 
-/** Relationship columns the stats need (only marriages are counted). */
-export const STATS_RELATIONSHIP_COLUMNS = [
-  'type',
-  'person_a',
-  'person_b'
-] as const satisfies readonly (keyof RelationshipRow)[]
-
 export type StatsPerson = Pick<
   Person,
   | 'id'
@@ -55,7 +48,7 @@ export type StatsPerson = Pick<
 
 export type StatsRelationship = Pick<
   Relationship,
-  'type' | 'person_a' | 'person_b'
+  'type' | 'person_a' | 'person_b' | 'divorced'
 >
 
 export interface FamilyStatsResult {
@@ -68,7 +61,10 @@ export interface FamilyStatsResult {
   sonsInLaw: number
   deceased: number
   firstBorn: number
+  /** At least one marriage that did not end in divorce. */
   married: number
+  /** Every marriage ended in divorce; married + divorced + unmarried = total. */
+  divorced: number
   unmarried: number
   generationBreakdown: { gen: number; count: number }[]
   zodiacBreakdown: { name: TranslationKey; count: number }[]
@@ -207,16 +203,20 @@ export function computeFamilyStats(
     (p) => p.birth_order === 1 && !p.is_in_law
   ).length
 
-  // Married / unmarried (based on marriage relationships)
+  // Married / divorced / unmarried (based on marriage relationships)
+  const everMarriedIds = new Set<string>()
   const marriedIds = new Set<string>()
   relationships
     .filter((r) => r.type === 'marriage')
     .forEach((r) => {
-      marriedIds.add(r.person_a)
-      marriedIds.add(r.person_b)
+      for (const id of [r.person_a, r.person_b]) {
+        everMarriedIds.add(id)
+        if (!r.divorced) marriedIds.add(id)
+      }
     })
   const married = persons.filter((p) => marriedIds.has(p.id)).length
-  const unmarried = total - married
+  const unmarried = persons.filter((p) => !everMarriedIds.has(p.id)).length
+  const divorced = total - married - unmarried
 
   // Generation breakdown
   const genMap = new Map<number, number>()
@@ -271,6 +271,7 @@ export function computeFamilyStats(
     deceased,
     firstBorn,
     married,
+    divorced,
     unmarried,
     generationBreakdown,
     zodiacBreakdown,

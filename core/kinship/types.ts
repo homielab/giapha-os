@@ -36,6 +36,8 @@ export type KinshipDescription = (
   | { kind: 'relatives'; side: KinshipSide }
   | { kind: 'relativesGeneric' }
   | { kind: 'marriage' }
+  /** A and B were married and are divorced. */
+  | { kind: 'formerMarriage' }
   | { kind: 'viaSpouse'; name: string }
   /** B married A's parent `name`, who is not B's parent: Bố dượng, Mẹ kế. */
   | { kind: 'stepParent'; name: string }
@@ -87,7 +89,7 @@ export type KinshipPathStep =
       ancestor: string | null
       depth: number
     }
-  | { kind: 'spouses'; nameA: string; nameB: string }
+  | { kind: 'spouses' | 'formerSpouses'; nameA: string; nameB: string }
   | { kind: 'childOf'; name: string; parent: string }
   | {
       kind: 'spouseOf'
@@ -137,4 +139,6 @@ export interface RelEdge {
   type: 'marriage' | 'biological_child' | 'adopted_child' | string
   person_a: string
   person_b: string
+  /** Marriages only; the in-laws of a divorced couple keep their terms. */
+  divorced?: boolean
 }
