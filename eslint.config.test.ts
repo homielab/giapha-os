@@ -1,8 +1,11 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, setDefaultTimeout, test } from 'bun:test'
 import { ESLint } from 'eslint'
 
 // The layer rules of docs/architecture.md, checked on files that don't exist on disk.
 const eslint = new ESLint({ cwd: import.meta.dir })
+
+// ESLint loads its config and plugins on the first call: over bun's 5 s on a busy machine.
+setDefaultTimeout(60_000)
 
 async function restricted(filePath: string, code: string) {
   const [result] = await eslint.lintText(code, { filePath })
