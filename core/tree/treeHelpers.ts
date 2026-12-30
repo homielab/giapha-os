@@ -4,6 +4,9 @@ import { Person, Relationship } from '@/core/types'
 export interface SpouseData {
   person: Person
   note?: string | null
+  /** The couple is divorced, in `divorceYear` when it is known. */
+  divorced?: boolean
+  divorceYear?: number | null
 }
 
 export interface SpouseOrderKey {
@@ -60,7 +63,13 @@ export function buildAdjacencyLists(
       if (!spouses.has(r.person_a)) spouses.set(r.person_a, [])
       if (!spouses.has(r.person_b)) spouses.set(r.person_b, [])
 
-      const meta = { note: r.note, createdAt: r.created_at ?? '', relId: r.id }
+      const meta = {
+        note: r.note,
+        divorced: r.divorced === true,
+        divorceYear: r.divorce_year ?? null,
+        createdAt: r.created_at ?? '',
+        relId: r.id
+      }
       const pB = personsMap.get(r.person_b)
       if (pB) spouses.get(r.person_a)?.push({ person: pB, ...meta })
 
@@ -83,7 +92,12 @@ export function buildAdjacencyLists(
     list.sort(compareSpouses)
     spousesByPersonId.set(
       id,
-      list.map(({ person, note }) => ({ person, note }))
+      list.map(({ person, note, divorced, divorceYear }) => ({
+        person,
+        note,
+        divorced,
+        divorceYear
+      }))
     )
   })
 

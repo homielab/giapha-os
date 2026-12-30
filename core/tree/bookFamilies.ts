@@ -21,6 +21,12 @@ export interface BookLinks {
   children: (id: string) => BookLink[]
   /** In the same order as the tree. */
   spouses: (id: string) => LineageBookPerson[]
+  /** How the marriage of two spouses ended; null while it lasts. */
+  divorce: (id: string, spouseId: string) => BookDivorce | null
+}
+
+export interface BookDivorce {
+  year: number | null
 }
 
 const genderRank = (gender: Gender) =>
@@ -36,7 +42,12 @@ export function readBookLinks(
   const children = new Map<string, BookLink[]>()
   const spouses = new Map<
     string,
-    { person: LineageBookPerson; createdAt: string; relId: string }[]
+    {
+      person: LineageBookPerson
+      createdAt: string
+      relId: string
+      divorce: BookDivorce | null
+    }[]
   >()
   const add = <T extends { person: LineageBookPerson }>(
     lists: Map<string, T[]>,
@@ -56,7 +67,11 @@ export function readBookLinks(
       add(parents, b.id, { person: a, adopted })
       add(children, a.id, { person: b, adopted })
     } else if (r.type === 'marriage') {
-      const link = { createdAt: r.created_at ?? '', relId: r.id }
+      const link = {
+        createdAt: r.created_at ?? '',
+        relId: r.id,
+        divorce: r.divorced ? { year: r.divorce_year ?? null } : null
+      }
       add(spouses, a.id, { person: b, ...link })
       add(spouses, b.id, { person: a, ...link })
     }
@@ -73,7 +88,9 @@ export function readBookLinks(
   return {
     parents: (id) => parents.get(id) ?? [],
     children: (id) => children.get(id) ?? [],
-    spouses: (id) => (spouses.get(id) ?? []).map((s) => s.person)
+    spouses: (id) => (spouses.get(id) ?? []).map((s) => s.person),
+    divorce: (id, spouseId) =>
+      spouses.get(id)?.find((s) => s.person.id === spouseId)?.divorce ?? null
   }
 }
 

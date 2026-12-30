@@ -186,6 +186,25 @@ export function countByGeneration(persons: Person[]): Map<number, number> {
   return counts
 }
 
+/**
+ * The people of a couple group to mark as divorced: of each divorced couple in it, the one
+ * who married into the family, or the later one when that does not tell them apart.
+ */
+export function divorcedInGroup(
+  group: Person[],
+  divorcedFrom: SpousesOf
+): Set<string> {
+  const marked = new Set<string>()
+  group.forEach((a, i) => {
+    const former = divorcedFrom.get(a.id)
+    if (!former) return
+    for (const b of group.slice(i + 1))
+      if (former.includes(b.id))
+        marked.add(a.is_in_law && !b.is_in_law ? a.id : b.id)
+  })
+  return marked
+}
+
 // Group family members into couple clusters connected by spouse relationships,
 // with bloodline members balanced toward the center of each cluster.
 export function groupIntoCoupleGroups(

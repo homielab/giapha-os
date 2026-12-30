@@ -305,6 +305,8 @@ export const messages = {
     lineageBookDeathLunar: 'Giỗ ngày {date} âm lịch.',
     lineageBookBuried: 'An táng tại {place}.',
     lineageBookAlsoMarried: 'Còn kết hôn với {name}.',
+    lineageBookOnceMarried: 'Từng kết hôn với {name}, đã ly hôn.',
+    lineageBookOnceMarriedYear: 'Từng kết hôn với {name}, ly hôn năm {year}.',
     lineageBookChildren: 'Con',
     lineageBookChildrenWith: 'Con với {name}',
     lineageBookChildrenOf: 'Con của {name}',
@@ -1517,6 +1519,21 @@ export const messages = {
     relationInLawChildren: 'Con dâu / Con rể',
     noFamilyInfo: 'Chưa có thông tin.',
     adoptedChild: 'Con nuôi',
+    divorced: 'Đã ly hôn',
+    divorcedInYear: 'Đã ly hôn năm {year}',
+    divorce: 'Ly hôn',
+    divorceFrom: 'Ly hôn với {name}',
+    divorceHint:
+      'Người vợ/chồng cũ vẫn ở trên cây gia phả. Bỏ chọn để trở lại là vợ chồng.',
+    divorceYear: 'Năm ly hôn (tuỳ chọn)',
+    divorceInvalidYear:
+      'Năm ly hôn không hợp lệ: chỉ nhập số nguyên từ 1 trở lên (ví dụ 1990), hoặc để trống.',
+    divorceFutureYear: 'Năm ly hôn không được sau năm nay. Kiểm tra lại năm.',
+    divorceUpgradeDatabase:
+      'Chưa lưu: trang web chưa được nâng cấp nên chưa ghi được ly hôn. Quản trị viên nâng cấp ở trang Nâng cấp hệ thống (/dashboard/upgrade).',
+    divorceNotSaved:
+      'Chưa lưu: bạn không còn quyền hoặc quan hệ đã bị xoá. Hãy tải lại trang.',
+    divorceSaveError: 'Không lưu được: {error}',
     deleteRelationship: 'Xóa mối quan hệ',
     editRelationships: 'Sửa quan hệ',
     doneEditingRelationships: 'Xong',
@@ -1950,6 +1967,8 @@ export const messages = {
       'The death anniversary is on {date} of the lunar calendar.',
     lineageBookBuried: 'Buried at {place}.',
     lineageBookAlsoMarried: 'Also married to {name}.',
+    lineageBookOnceMarried: 'Once married to {name}, divorced.',
+    lineageBookOnceMarriedYear: 'Once married to {name}, divorced in {year}.',
     lineageBookChildren: 'Children',
     lineageBookChildrenWith: 'Children with {name}',
     lineageBookChildrenOf: 'Children of {name}',
@@ -3173,6 +3192,22 @@ export const messages = {
     relationInLawChildren: 'Children-in-law',
     noFamilyInfo: 'No information yet.',
     adoptedChild: 'Adopted child',
+    divorced: 'Divorced',
+    divorcedInYear: 'Divorced in {year}',
+    divorce: 'Divorce',
+    divorceFrom: 'Divorce from {name}',
+    divorceHint:
+      'The former spouse stays in the family tree. Untick it to go back to being married.',
+    divorceYear: 'Year of divorce (optional)',
+    divorceInvalidYear:
+      'Invalid year of divorce: enter a whole number from 1 up (for example 1990), or leave it empty.',
+    divorceFutureYear:
+      'The year of divorce cannot be after this year. Check the year.',
+    divorceUpgradeDatabase:
+      'Not saved: the website is not upgraded yet, so it cannot record a divorce. An administrator upgrades it on the System upgrade page (/dashboard/upgrade).',
+    divorceNotSaved:
+      'Not saved: you no longer have permission, or the relationship was already removed. Reload the page.',
+    divorceSaveError: 'Could not save: {error}',
     deleteRelationship: 'Delete relationship',
     editRelationships: 'Edit relationships',
     doneEditingRelationships: 'Done',

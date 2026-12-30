@@ -21,6 +21,8 @@ interface FamilyNodeCardProps {
   onClickCard?: () => void
   onClickName?: (e: React.MouseEvent) => void
   isRingVisible?: boolean
+  /** A former spouse of the person whose row this card is in. */
+  isDivorced?: boolean
   level: number
 }
 
@@ -127,15 +129,18 @@ function FamilyNodeCard({
   person,
   onClickCard,
   onClickName,
-  isRingVisible = false
+  isRingVisible = false,
+  isDivorced = false
 }: FamilyNodeCardProps) {
+  const { t } = useI18n()
   const { showAvatar, setMemberModalId } = useMemberListView()
 
   const isDeceased = person.is_deceased
 
+  // The room under "Đã ly hôn" keeps it clear of the row's +/- button.
   const content = (
     <div
-      className={`group relative flex h-full flex-col items-center justify-start rounded-lg px-1 py-2 transition-colors hover:bg-fill ${showAvatar ? 'w-20 sm:w-24 md:w-28' : 'px-3'}`}>
+      className={`group relative flex h-full flex-col items-center justify-start rounded-lg px-1 pt-2 transition-colors hover:bg-fill ${isDivorced ? 'pb-4' : 'pb-2'} ${showAvatar ? 'w-20 sm:w-24 md:w-28' : 'px-3'}`}>
       {onClickCard && (
         <button
           type='button'
@@ -157,6 +162,11 @@ function FamilyNodeCard({
           onClickName={onClickName}
         />
         {isDeceased && <LifeYears person={person} stacked={!showAvatar} />}
+        {isDivorced && (
+          <span className='max-w-full text-center text-small leading-tight text-ink-muted'>
+            {t('divorced')}
+          </span>
+        )}
       </div>
     </div>
   )

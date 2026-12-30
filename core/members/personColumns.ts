@@ -53,9 +53,9 @@ export const PERSON_PICKER_PHOTO_FIELDS = [
 ] as const satisfies readonly (keyof PersonRow)[]
 
 /**
- * Relationship columns the members and lineage views read: only the links.
- * `note`, `created_at` and `updated_at` are left out (the detail modal, the
- * member page and the edit form still load the whole row).
+ * Relationship columns the data checks read: only the links. The members, book,
+ * kinship and statistics pages load whole rows, so that they still open on a
+ * database without the newest columns.
  */
 export const RELATIONSHIP_FIELDS = [
   'id',

@@ -37,7 +37,9 @@ export async function loadRelationshipData(
           : 'parent',
     targetPerson: link.person as Person,
     note: link.note,
-    createdAt: link.created_at
+    createdAt: link.created_at,
+    divorced: link.divorced === true,
+    divorceYear: link.divorce_year ?? null
   }))
 
   const children = relationships.filter((r) => r.direction === 'child')
@@ -77,7 +79,9 @@ export async function loadRelationshipData(
       type: 'marriage',
       direction: 'child_in_law',
       targetPerson: spousePerson as Person,
-      note: noteLabel
+      note: noteLabel,
+      divorced: m.divorced === true,
+      divorceYear: m.divorce_year ?? null
     })
   }
 

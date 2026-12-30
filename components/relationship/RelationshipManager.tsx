@@ -28,6 +28,7 @@ import { RelationshipNotDeletedError } from '@/utils/writeErrors'
 
 import AddRelationshipSection from './AddRelationshipSection'
 import BulkAddChildrenSection from './BulkAddChildrenSection'
+import DivorceDialog from './DivorceDialog'
 import QuickAddSpouseSection from './QuickAddSpouseSection'
 import RelationshipAddButtons from './RelationshipAddButtons'
 import { relationshipControls } from './relationshipEditing'
@@ -83,6 +84,8 @@ export default function RelationshipManager({
   const [isAddingBulk, setIsAddingBulk] = useState(false)
   const [isAddingSpouse, setIsAddingSpouse] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
+  // The marriage whose divorce is being recorded or changed
+  const [divorceOf, setDivorceOf] = useState<EnrichedRelationship | null>(null)
   // The member whose add and delete controls are shown; another member starts closed
   const [editingFor, setEditingFor] = useState<string | null>(null)
   const editing = editingFor === personId
@@ -214,6 +217,7 @@ export default function RelationshipManager({
       canEdit={controls}
       onPersonClick={handlePersonClick}
       onDelete={handleDelete}
+      onEditDivorce={setDivorceOf}
     />
   )
 
@@ -247,6 +251,14 @@ export default function RelationshipManager({
         <AvatarUrlProvider signedUrls={signedAvatarUrls}>
           {relationshipList}
         </AvatarUrlProvider>
+      )}
+
+      {controls && divorceOf && (
+        <DivorceDialog
+          marriage={divorceOf}
+          onClose={() => setDivorceOf(null)}
+          onSaved={fetchRelationships}
+        />
       )}
 
       {/* Add Buttons (Admin) */}

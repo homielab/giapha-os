@@ -4,6 +4,7 @@ import { Person } from '@/core/types'
 
 import {
   countByGeneration,
+  divorcedInGroup,
   groupIntoCoupleGroups,
   sortPersonsByGeneration,
   sortPersonsFlat
@@ -31,6 +32,22 @@ function linkMap(pairs: [string, string][], both = true) {
 }
 
 const ids = (list: Person[]) => list.map((p) => p.id)
+
+describe('divorcedInGroup', () => {
+  test('marks the one who married in, and only of the divorced couple', () => {
+    const group = [
+      person('w1', 'female', { is_in_law: true }),
+      person('husband', 'male'),
+      person('w2', 'female', { is_in_law: true })
+    ]
+    const marked = (pair: [string, string]) => [
+      ...divorcedInGroup(group, linkMap([pair]))
+    ]
+    expect(marked(['husband', 'w1'])).toEqual(['w1'])
+    expect(marked(['w2', 'husband'])).toEqual(['w2'])
+    expect(marked(['husband', 'someone else'])).toEqual([])
+  })
+})
 
 describe('groupIntoCoupleGroups', () => {
   test('a single person is a group of one', () => {

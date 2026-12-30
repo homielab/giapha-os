@@ -5,6 +5,7 @@ import { openSqlite, type TestConnector } from '@/connectors/testing/sqlite'
 import type { NewRow } from '@/core'
 import { NO_SIGNED_AVATAR_URLS } from '@/core/members/avatar'
 import type { TranslationKey, TranslationValues } from '@/lib/i18n/messages'
+import { relationshipsRepository } from '@/repositories'
 
 import { loadRelationshipData, signRelationshipAvatars } from '.'
 
@@ -74,6 +75,30 @@ describe('loadRelationshipData', () => {
     expect(spouse.note).toBe('cưới 1990')
     expect(Date.parse(spouse.createdAt!)).toBe(Date.UTC(2024, 0, 1, 0, 1))
     expect(spouse.targetPerson.gender).toBe('female')
+  })
+
+  test('a divorce comes with the spouse and with the child’s spouse', async () => {
+    const [me, wife, son, daughterInLaw] = [
+      await person('Tôi'),
+      await person('Vợ', 'female'),
+      await person('Con'),
+      await person('Dâu', 'female')
+    ]
+    const own = await link('marriage', me, wife)
+    await link('biological_child', me, son)
+    const sons = await link('marriage', son, daughterInLaw)
+    const repo = relationshipsRepository(db.gateway)
+    await repo.setDivorce(own, { divorced: true, divorce_year: 1995 })
+    await repo.setDivorce(sons, { divorced: true, divorce_year: null })
+
+    const { relationships } = await loadRelationshipData(db.queries, me, t)
+    const divorceOf = (direction: string) => {
+      const r = relationships.find((x) => x.direction === direction)!
+      return [r.divorced, r.divorceYear]
+    }
+    expect(divorceOf('spouse')).toEqual([true, 1995])
+    expect(divorceOf('child_in_law')).toEqual([true, null])
+    expect(divorceOf('child')[0]).toBe(false)
   })
 
   test('the children’s spouses are in-laws, named after the child', async () => {

@@ -7,11 +7,13 @@ import type {
   BookEntry,
   BookMember,
   BookRef,
-  BookSpouse
+  BookSpouse,
+  BookSpouseRef
 } from '@/core/tree/lineageBook'
 import type { TranslationValues } from '@/lib/i18n/interpolate'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { formatLunarDate } from '@/utils/dateHelpers'
+import { divorceLabel } from '@/utils/divorceLabel'
 import { memberHref } from '@/utils/memberLinks'
 
 export type Translate = (
@@ -133,10 +135,12 @@ function Children({ group, t }: { group: BookChildGroup; t: Translate }) {
 /** A spouse described here, or one sentence pointing to their own entry. */
 function Spouse({ spouse, t }: { spouse: BookSpouse; t: Translate }) {
   const sentence = t(SPOUSE_SENTENCES[spouse.label])
+  const ended = spouse.divorce && `${divorceLabel(spouse.divorce.year, t)}.`
   if (!spouse.described)
     return (
       <p className='mt-4'>
         {fill(sentence, { name: <RefLink member={spouse} numbered /> })}
+        {ended && ` ${ended}`}
       </p>
     )
   return (
@@ -150,6 +154,7 @@ function Spouse({ spouse, t }: { spouse: BookSpouse; t: Translate }) {
             </strong>
           )
         })}
+        ended={ended}
         otherSpouses={spouse.described.otherSpouses}
         t={t}
       />
@@ -216,19 +221,23 @@ function deathSentence(member: BookMember, t: Translate): string | null {
 function MemberText({
   member,
   lead,
+  ended,
   otherSpouses = [],
   t
 }: {
   member: BookMember
   /** Opens the paragraph, e.g. "Vợ là …." for a spouse. */
   lead?: ReactNode
-  otherSpouses?: BookRef[]
+  /** Follows the lead when that marriage ended: "Đã ly hôn năm …." */
+  ended?: string | null
+  otherSpouses?: BookSpouseRef[]
   t: Translate
 }) {
   const p = member.person
   const born = formatSolarDate(p.birth_year, p.birth_month, p.birth_day)
   const sentences: ReactNode[] = []
   if (lead) sentences.push(lead)
+  if (ended) sentences.push(ended)
   if (p.other_names)
     sentences.push(t('lineageBookOtherNames', { names: p.other_names }))
   // A spouse's paragraph already says whose wife or husband they are.
@@ -254,9 +263,19 @@ function MemberText({
     )
   for (const spouse of otherSpouses)
     sentences.push(
-      fill(t('lineageBookAlsoMarried'), {
-        name: <RefLink member={spouse} numbered />
-      })
+      fill(
+        t(
+          !spouse.divorce
+            ? 'lineageBookAlsoMarried'
+            : spouse.divorce.year == null
+              ? 'lineageBookOnceMarried'
+              : 'lineageBookOnceMarriedYear'
+        ),
+        {
+          name: <RefLink member={spouse} numbered />,
+          year: spouse.divorce?.year
+        }
+      )
     )
 
   return (

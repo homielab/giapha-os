@@ -15,10 +15,12 @@ import {
   AdjacencyLists,
   childrenOffPath,
   extendPath,
-  getFilteredTreeData
+  getFilteredTreeData,
+  type SpouseData
 } from '@/core/tree/treeHelpers'
 import { Person, Relationship } from '@/core/types'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { divorceLabel } from '@/utils/divorceLabel'
 import { EXPORT_IGNORE_PROPS } from '@/utils/exportFilter'
 import { getAvatarBg } from '@/utils/styleHelpers'
 
@@ -110,7 +112,7 @@ function NodeCard({
 }: {
   person: Person
   ctx: MindmapContextData
-  spouses: { person: Person; note?: string | null }[]
+  spouses: SpouseData[]
 }) {
   const { t } = useI18n()
   return (
@@ -152,7 +154,7 @@ function SpouseChips({
   spouses,
   ctx
 }: {
-  spouses: { person: Person; note?: string | null }[]
+  spouses: SpouseData[]
   ctx: MindmapContextData
 }) {
   const avatarUrl = useAvatarUrl()
@@ -170,10 +172,12 @@ function SpouseChips({
             }}
             className={`group/spouse flex cursor-pointer flex-col items-center gap-1 rounded-md border border-line bg-fill p-1.5 transition-colors hover:border-primary`}
             title={
-              spouseData.note ||
-              (spouseData.person.gender === 'male'
-                ? t('inLawMale')
-                : t('inLawFemale'))
+              spouseData.divorced
+                ? divorceLabel(spouseData.divorceYear, t)
+                : spouseData.note ||
+                  (spouseData.person.gender === 'male'
+                    ? t('inLawMale')
+                    : t('inLawFemale'))
             }>
             {ctx.showAvatar && (
               <div
@@ -200,6 +204,11 @@ function SpouseChips({
                 {deathYearOf(spouseData.person) === null
                   ? t('deceased')
                   : `→ ${deathYearOf(spouseData.person)}`}
+              </span>
+            )}
+            {spouseData.divorced && (
+              <span className='text-small leading-none whitespace-nowrap text-ink-muted'>
+                {t('divorced')}
               </span>
             )}
           </button>

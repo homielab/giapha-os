@@ -12,7 +12,7 @@ import FamilyNodeCard from './FamilyNodeCard'
 
 interface TreeData {
   person: Person | null
-  spouses: { person: Person }[]
+  spouses: { person: Person; divorced?: boolean }[]
   children: { id: string }[]
 }
 
@@ -112,12 +112,14 @@ const TreeNode = memo(function TreeNode({
           className={`tree-row relative z-10 flex h-full items-stretch ${ctx.showAvatar ? 'rounded-lg border border-line bg-raised' : ''}`}>
           <FamilyNodeCard person={data.person} level={level} />
 
-          {/* A ring before every spouse: each is married to the person on
-              the left (a "+" before the second read as an add button). */}
+          {/* A ring before every spouse still married to the person on the
+              left (a "+" before the second read as an add button); a divorced
+              one says so under the name. */}
           {data.spouses.map((spouseData) => (
             <div key={spouseData.person.id} className='relative flex'>
               <FamilyNodeCard
-                isRingVisible
+                isRingVisible={!spouseData.divorced}
+                isDivorced={spouseData.divorced}
                 person={spouseData.person}
                 level={level}
               />

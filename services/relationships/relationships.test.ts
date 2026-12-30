@@ -23,7 +23,8 @@ import {
   addRelationshipWithTargetSync,
   bulkCreateChildren,
   createSpouseWithMarriage,
-  deleteRelationship
+  deleteRelationship,
+  saveDivorce
 } from '.'
 
 const NOBODY = '99999999-9999-4999-8999-999999999999'
@@ -357,6 +358,56 @@ describe('deleteRelationship', () => {
   test('a database error is thrown as is', async () => {
     const gateway = intercept(db.gateway, () => 'fail')
     await expect(deleteRelationship(gateway, NOBODY)).rejects.toThrow('boom')
+  })
+})
+
+describe('saveDivorce', () => {
+  const marriage = async () => {
+    const [a, b] = [await person(), await person({ gender: 'female' })]
+    const [{ id }] = await links().create([
+      { type: 'marriage', person_a: a.id, person_b: b.id }
+    ])
+    return id
+  }
+  const stored = async () => (await links().list())[0]
+
+  test('records the divorce, changes its year and takes it back', async () => {
+    const id = await marriage()
+    const save = (divorced: boolean, year: string) =>
+      saveDivorce(db.gateway, id, { divorced, year })
+    expect(await save(true, ' 1995 ')).toBe('saved')
+    expect(await stored()).toMatchObject({ divorced: true, divorce_year: 1995 })
+    expect(await save(true, '')).toBe('saved')
+    expect(await stored()).toMatchObject({ divorced: true, divorce_year: null })
+    // A year left in the field does not matter once the couple is not divorced.
+    expect(await save(false, 'abc')).toBe('saved')
+    expect(await stored()).toMatchObject({
+      divorced: false,
+      divorce_year: null
+    })
+  })
+
+  test('a wrong year is refused before anything is written', async () => {
+    const id = await marriage()
+    const save = (year: string) =>
+      saveDivorce(db.gateway, id, { divorced: true, year })
+    for (const year of ['0', '-5', '19a', '1990.5'])
+      expect(await save(year)).toBe('invalidYear')
+    expect(await save('9000')).toBe('futureYear')
+    expect(await stored()).toMatchObject({ divorced: false })
+  })
+
+  test('says when no row changed or the database is too old', async () => {
+    const divorce = { divorced: true, year: '' }
+    expect(await saveDivorce(db.gateway, NOBODY, divorce)).toBe('refused')
+    const old = {
+      ...db.gateway,
+      update: () =>
+        Promise.reject(new ConnectorError('missing_column', 'divorced'))
+    }
+    expect(await saveDivorce(old, NOBODY, divorce)).toBe('upgrade')
+    const broken = intercept(db.gateway, () => 'fail')
+    await expect(saveDivorce(broken, NOBODY, divorce)).rejects.toThrow('boom')
   })
 })
 

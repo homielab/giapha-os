@@ -20,6 +20,8 @@ interface PersonCardProps {
   person: Person
   /** For lists that are not already grouped by generation. */
   showGeneration?: boolean
+  /** Divorced from the person this card stands beside. */
+  isDivorced?: boolean
 }
 
 function getGenderStyle(gender: string) {
@@ -63,11 +65,9 @@ function PersonAvatar({ person }: { person: Person }) {
 /** The quiet line under the name: years, place in the family, and what the years do not say. */
 export function PersonDetails({
   person,
-  showGeneration = false
-}: {
-  person: Person
-  showGeneration?: boolean
-}) {
+  showGeneration = false,
+  isDivorced = false
+}: PersonCardProps) {
   const { t } = useI18n()
   const place = person.is_in_law
     ? person.gender === 'male'
@@ -93,12 +93,13 @@ export function PersonDetails({
       {person.is_deceased && deathYearOf(person) === null && (
         <Tag>{t('deceased')}</Tag>
       )}
+      {isDivorced && <Tag>{t('divorced')}</Tag>}
     </span>
   )
 }
 
 /** One person as a button that opens their details; the box around it is the caller's. */
-function PersonCard({ person, showGeneration }: PersonCardProps) {
+function PersonCard({ person, showGeneration, isDivorced }: PersonCardProps) {
   const { setMemberModalId } = useMemberListView()
 
   return (
@@ -112,7 +113,11 @@ function PersonCard({ person, showGeneration }: PersonCardProps) {
         <span className='block truncate text-base font-semibold text-ink transition-colors group-hover:text-primary'>
           {person.full_name}
         </span>
-        <PersonDetails person={person} showGeneration={showGeneration} />
+        <PersonDetails
+          person={person}
+          showGeneration={showGeneration}
+          isDivorced={isDivorced}
+        />
       </span>
     </button>
   )

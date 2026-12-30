@@ -1,8 +1,5 @@
 import type { Connector, Gateway } from '@/connectors'
-import {
-  PERSON_LIST_FIELDS,
-  RELATIONSHIP_FIELDS
-} from '@/core/members/personColumns'
+import { PERSON_LIST_FIELDS } from '@/core/members/personColumns'
 import {
   buildLineageBook,
   type LineageBookPerson
@@ -44,14 +41,12 @@ export async function loadFamilyTree(
 ) {
   const [persons, relationships] = await Promise.all([
     personsRepository(connector.gateway).listByBirthYear(PERSON_LIST_FIELDS),
-    relationshipsRepository(connector.gateway).listByCreation(
-      RELATIONSHIP_FIELDS
-    )
+    // Whole rows, so a database without the divorce columns yet still opens.
+    relationshipsRepository(connector.gateway).listByCreation()
   ])
   return {
     // PERSON_LIST_FIELDS leaves out note/created_at; no view reads them.
     persons: persons as Person[],
-    // RELATIONSHIP_FIELDS leaves out note/updated_at; no view reads them.
     relationships: relationships as Relationship[],
     signedAvatarUrls: await signAvatarUrls(connector.files, persons)
   }
@@ -91,12 +86,12 @@ export async function loadKinshipSources(
 
 /** The family book, generation by generation, and the text printed before it. */
 export async function loadLineageBook(gateway: Gateway) {
-  // Whole person rows, so a database without the burial_place column yet still prints the book.
+  // Whole rows, so a database without the newest columns yet still prints the book.
   const [persons, relationships, settings] = await Promise.all([
     personsRepository(gateway).listByBirthYear() as Promise<
       LineageBookPerson[]
     >,
-    relationshipsRepository(gateway).listByCreation(RELATIONSHIP_FIELDS),
+    relationshipsRepository(gateway).listByCreation(),
     loadFamilySettings(gateway)
   ])
   return {

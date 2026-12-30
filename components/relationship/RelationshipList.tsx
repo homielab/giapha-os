@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@homielab/vui-react/button'
 import { Trash2Icon } from '@homielab/vui-react/icons'
 import Image from 'next/image'
 
@@ -7,6 +8,7 @@ import DefaultAvatar from '@/components/member/DefaultAvatar'
 import { EnrichedRelationship } from '@/components/relationship/relationshipTypes'
 import { useAvatarUrl } from '@/context/AvatarUrlContext'
 import { useI18n } from '@/lib/i18n/useI18n'
+import { divorceLabel } from '@/utils/divorceLabel'
 import { sortRelationshipGroup } from '@/utils/relationshipOrder'
 import { getAvatarBg } from '@/utils/styleHelpers'
 
@@ -16,6 +18,8 @@ interface RelationshipListProps {
   canEdit: boolean
   onPersonClick: (id: string) => void
   onDelete: (relId: string) => void
+  /** Records the divorce of a marriage, or changes what is recorded. */
+  onEditDivorce: (marriage: EnrichedRelationship) => void
 }
 
 const GROUP_ORDER = ['parent', 'spouse', 'child', 'child_in_law'] as const
@@ -25,7 +29,8 @@ export default function RelationshipList({
   isAdmin,
   canEdit,
   onPersonClick,
-  onDelete
+  onDelete,
+  onEditDivorce
 }: RelationshipListProps) {
   const avatarUrl = useAvatarUrl()
   const { t } = useI18n()
@@ -96,8 +101,25 @@ export default function RelationshipList({
                             ({t('adoptedChild')})
                           </span>
                         )}
+                        {rel.divorced && (
+                          <span className='mt-0.5 text-sm text-ink-muted'>
+                            {divorceLabel(rel.divorceYear, t)}
+                          </span>
+                        )}
                       </div>
                     </button>
+                    {canEdit && rel.direction === 'spouse' && (
+                      <Button
+                        variant='quiet'
+                        size='sm'
+                        className='ml-2 shrink-0 print:hidden'
+                        aria-label={t('divorceFrom', {
+                          name: rel.targetPerson.full_name
+                        })}
+                        onClick={() => onEditDivorce(rel)}>
+                        {t('divorce')}
+                      </Button>
+                    )}
                     {canEdit && rel.direction !== 'child_in_law' && (
                       <button
                         type='button'

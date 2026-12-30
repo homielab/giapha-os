@@ -5,6 +5,7 @@ import { Seal } from '@homielab/vui-react/seal'
 
 import PersonCard from '@/components/member/PersonCard'
 import {
+  divorcedInGroup,
   FamilySortedPerson,
   groupIntoCoupleGroups
 } from '@/core/members/memberSorting'
@@ -16,6 +17,8 @@ interface MemberGenerationViewProps {
   generationSort: 'generation_asc' | 'generation_desc'
   parentsOf: Map<string, string[]>
   spousesOf: Map<string, string[]>
+  /** Each person's former spouses; they stay in `spousesOf`. */
+  divorcedFrom: Map<string, string[]>
   personMap: Map<string, Person>
   /** People of each generation (0 = unknown) in the whole list, shown or not. */
   generationCounts: Map<number, number>
@@ -26,6 +29,7 @@ export default function MemberGenerationView({
   generationSort,
   parentsOf,
   spousesOf,
+  divorcedFrom,
   personMap,
   generationCounts
 }: MemberGenerationViewProps) {
@@ -95,7 +99,11 @@ export default function MemberGenerationView({
                     <div className='grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3'>
                       {groupIntoCoupleGroups(famPersons, spousesOf).map(
                         (group) => (
-                          <PersonGroupCard key={group[0].id} group={group} />
+                          <PersonGroupCard
+                            key={group[0].id}
+                            group={group}
+                            divorced={divorcedInGroup(group, divorcedFrom)}
+                          />
                         )
                       )}
                     </div>
@@ -113,7 +121,13 @@ export default function MemberGenerationView({
  * One card for a person and their spouses. The card's own colour shows through
  * the 1 px gaps as the line between them; the last row's people grow to fill it.
  */
-function PersonGroupCard({ group }: { group: Person[] }) {
+function PersonGroupCard({
+  group,
+  divorced
+}: {
+  group: Person[]
+  divorced: Set<string>
+}) {
   const span =
     group.length === 1
       ? ''
@@ -128,7 +142,7 @@ function PersonGroupCard({ group }: { group: Person[] }) {
         <div
           key={person.id}
           className='min-w-0 bg-raised md:flex-1 md:basis-56'>
-          <PersonCard person={person} />
+          <PersonCard person={person} isDivorced={divorced.has(person.id)} />
         </div>
       ))}
     </Card>

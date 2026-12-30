@@ -8,6 +8,9 @@ export interface EnrichedRelationship {
   note: string | null
   /** When the link was added; orders spouses like the tree. */
   createdAt?: string | null
+  /** Marriages only: the couple is divorced, in `divorceYear` when it is known. */
+  divorced?: boolean
+  divorceYear?: number | null
 }
 
 export interface RelationshipStats {

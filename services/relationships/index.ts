@@ -11,6 +11,7 @@ export {
   type BulkChildInput,
   type BulkCreateResult
 } from './bulkChildren'
+export { saveDivorce, type SaveDivorceResult } from './divorce'
 export { createSpouseWithMarriage, type SpouseInput } from './spouse'
 export { errorMessage } from './shared'
 export { loadRelationshipData, signRelationshipAvatars } from './load'

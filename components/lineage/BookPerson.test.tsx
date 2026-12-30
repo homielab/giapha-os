@@ -159,3 +159,38 @@ describe('the text of an entry', () => {
     )
   })
 })
+
+describe('a divorce in the family book', () => {
+  const t = (key: Parameters<typeof translate>[1], values?: object) =>
+    translate('vi', key, values as never)
+  const persons = [
+    member('root', 1),
+    member('wife', 1, wife),
+    member('other', 1, { is_in_law: true })
+  ]
+  const render = (divorce: Partial<BookRelationshipRow>) => {
+    const [entry] = buildLineageBook(persons, [
+      { ...rel('marriage', 'root', 'wife'), ...divorce },
+      { ...rel('marriage', 'other', 'wife'), ...divorce }
+    ]).generations[0].entries
+    const html = renderToStaticMarkup(<BookPerson entry={entry} t={t} />)
+    return html.replace(/<[^>]+>/g, '')
+  }
+
+  test('is told after the spouse’s name and for their other marriages', () => {
+    const dated = render({ divorced: true, divorce_year: 1995 })
+    expect(dated).toContain(`${t('divorcedInYear', { year: 1995 })}.`)
+    expect(dated).toContain(
+      t('lineageBookOnceMarriedYear', { name: 'Name root (1.2)', year: 1995 })
+    )
+    const undated = render({ divorced: true })
+    expect(undated).toContain(`${t('divorced')}.`)
+    expect(undated).toContain(
+      t('lineageBookOnceMarried', { name: 'Name root (1.2)' })
+    )
+  })
+
+  test('is not mentioned while the marriage lasts', () => {
+    expect(render({})).not.toContain(t('divorced'))
+  })
+})

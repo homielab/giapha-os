@@ -62,6 +62,7 @@ describe('screen readers hear each person once, with gender', () => {
         canEdit={false}
         onPersonClick={noop}
         onDelete={noop}
+        onEditDivorce={noop}
       />
     )
     expect(html).toMatch(/<img[^>]*alt=""/)

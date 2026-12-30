@@ -89,9 +89,10 @@ export default function MemberList({
     [initialPersons]
   )
 
-  const { parentsOf, spousesOf } = useMemo(() => {
+  const { parentsOf, spousesOf, divorcedFrom } = useMemo(() => {
     const pOf = new Map<string, string[]>()
     const sOf = new Map<string, string[]>()
+    const dOf = new Map<string, string[]>()
 
     relationships?.forEach((rel) => {
       if (rel.type === 'biological_child' || rel.type === 'adopted_child') {
@@ -106,10 +107,12 @@ export default function MemberList({
         if (!sOf.has(p2)) sOf.set(p2, [])
         sOf.get(p1)!.push(p2)
         sOf.get(p2)!.push(p1)
+        if (rel.divorced) dOf.set(p1, [...(dOf.get(p1) ?? []), p2])
+        if (rel.divorced) dOf.set(p2, [...(dOf.get(p2) ?? []), p1])
       }
     })
 
-    return { parentsOf: pOf, spousesOf: sOf }
+    return { parentsOf: pOf, spousesOf: sOf, divorcedFrom: dOf }
   }, [relationships])
 
   const sortedPersons = useMemo(() => {
@@ -176,6 +179,7 @@ export default function MemberList({
               }
               parentsOf={parentsOf}
               spousesOf={spousesOf}
+              divorcedFrom={divorcedFrom}
               personMap={personMap}
               generationCounts={generationCounts}
             />

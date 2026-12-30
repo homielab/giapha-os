@@ -6,6 +6,7 @@ import {
   groupOwnChildren,
   membersWithEntry,
   readBookLinks,
+  type BookDivorce,
   type ChildGroupKind,
   type ChildLinks
 } from './bookFamilies'
@@ -47,6 +48,9 @@ export interface BookRelationshipRow {
   person_a: string
   person_b: string
   created_at?: string | null
+  /** Missing on databases not upgraded yet. */
+  divorced?: boolean
+  divorce_year?: number | null
 }
 
 export type ParentLabel = 'father' | 'mother' | 'parent'
@@ -75,10 +79,15 @@ export interface BookMember {
   burialPlace: string | null
 }
 
-export interface BookSpouse extends BookRef {
+/** A spouse of someone, and how that marriage ended if it did. */
+export interface BookSpouseRef extends BookRef {
+  divorce: BookDivorce | null
+}
+
+export interface BookSpouse extends BookSpouseRef {
   label: SpouseLabel
   /** Null when they are described in another entry: one line points there. */
-  described: (BookMember & { otherSpouses: BookRef[] }) | null
+  described: (BookMember & { otherSpouses: BookSpouseRef[] }) | null
 }
 
 export interface BookChildGroup {
@@ -218,6 +227,7 @@ export function buildLineageBook(
     const spouses = links.spouses(person.id).map((s): BookSpouse => ({
       ...refTo(s),
       label: spouseLabel(s.gender),
+      divorce: links.divorce(person.id, s.id),
       described:
         home.get(s.id) === person.id
           ? {
@@ -225,7 +235,10 @@ export function buildLineageBook(
               otherSpouses: links
                 .spouses(s.id)
                 .filter((other) => other.id !== person.id)
-                .map(refTo)
+                .map((other) => ({
+                  ...refTo(other),
+                  divorce: links.divorce(s.id, other.id)
+                }))
             }
           : null
     }))
