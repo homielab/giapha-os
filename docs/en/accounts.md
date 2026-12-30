@@ -20,7 +20,7 @@ When many relatives only want to look, you need not create an account for each o
 
 - Guests see what a member sees: names, dates, photos, events, the ancestral hall and the merit book. They cannot add, change or delete anything (events and incense included), and never see the private details kept for administrators.
 - You send the username and the password to your relatives yourself. Anyone who has the password can read the family tree, so do not post it in public. Write the password down: it cannot be shown again later, only replaced with **Change password**.
-- **Turn off the guest account** works at once: nobody can sign in with it any more, and people who are looking stop seeing anything. Turning it on again asks for a new password.
+- **Turn off the guest account** works at once: nobody can sign in with it any more, and people who are looking stop seeing anything. Anyone who tries is told that the account is turned off and to ask the administrator. Turning it on again asks for a new password.
 - Only an administrator can change the guest password. The account is not in the users list and its role cannot be changed.
 
 The card appears once the database has been upgraded (see [Upgrade](upgrade.md)). If you created an account named `khach` before, delete it first, then turn on the guest account.

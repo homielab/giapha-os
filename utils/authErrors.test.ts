@@ -31,6 +31,13 @@ describe('authErrorKey', () => {
     )
   })
 
+  test('says a turned-off account is off, with or without a code', () => {
+    const key = authErrorKey({ code: 'user_banned' })
+    expect(key).toBe('authAccountOff')
+    expect(authErrorKey({ message: 'User is banned' })).toBe(key)
+    expect(translate('vi', key)).not.toBe(translate('en', key))
+  })
+
   test('hides unknown server text', () => {
     expect(authErrorKey({ code: 'something_new', message: 'Boom' })).toBe(
       'unexpectedError'

@@ -20,7 +20,7 @@ Khi nhiều người thân chỉ cần xem, bạn không phải tạo tài kho�
 
 - Khách xem được những gì một thành viên xem được: tên, ngày tháng, ảnh, sự kiện, nhà thờ họ và sổ công đức. Khách không thêm, sửa hay xoá được gì (kể cả sự kiện và thắp hương), và không xem được thông tin riêng tư chỉ quản trị viên mới thấy.
 - Bạn tự gửi tên đăng nhập và mật khẩu cho người thân. Ai có mật khẩu cũng xem được gia phả, nên đừng đăng ở nơi công khai. Hãy ghi lại mật khẩu: sau này không xem lại được, chỉ đặt được mật khẩu mới bằng **Đổi mật khẩu**.
-- **Tắt tài khoản khách** có hiệu lực ngay: không ai đăng nhập được bằng tài khoản này nữa và người đang xem cũng không xem được tiếp. Bật lại thì nhập mật khẩu mới.
+- **Tắt tài khoản khách** có hiệu lực ngay: không ai đăng nhập được bằng tài khoản này nữa và người đang xem cũng không xem được tiếp. Ai thử đăng nhập sẽ được báo tài khoản đã bị tắt và nên hỏi quản trị viên. Bật lại thì nhập mật khẩu mới.
 - Không ai đổi được mật khẩu của tài khoản khách ngoài quản trị viên. Tài khoản này không nằm trong danh sách người dùng và không đổi được vai trò.
 
 Thẻ này chỉ hiện sau khi cơ sở dữ liệu đã được nâng cấp (xem [Nâng cấp](nang-cap.md)). Nếu trước đó bạn đã tạo một tài khoản tên `khach`, hãy xoá nó rồi mới bật tài khoản khách.

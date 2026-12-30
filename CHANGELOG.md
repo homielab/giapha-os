@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Signing in to an account that was turned off now says so and whom to ask.
+
 ## [2.16.2] - 2026-12-30
 
 ### Fixed

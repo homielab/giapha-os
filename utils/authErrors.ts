@@ -5,6 +5,7 @@ type AuthErrorLike = { code?: string | null; message?: string | null }
 const BY_CODE: Record<string, TranslationKey> = {
   invalid_credentials: 'authInvalidCredentials',
   email_not_confirmed: 'authEmailNotConfirmed',
+  user_banned: 'authAccountOff',
   user_already_exists: 'authUserExists',
   email_exists: 'authUserExists',
   weak_password: 'authWeakPassword',
@@ -17,6 +18,7 @@ const BY_CODE: Record<string, TranslationKey> = {
 const BY_MESSAGE: [RegExp, TranslationKey][] = [
   [/invalid login credentials/i, 'authInvalidCredentials'],
   [/email not confirmed/i, 'authEmailNotConfirmed'],
+  [/user is banned/i, 'authAccountOff'],
   [/user already registered/i, 'authUserExists'],
   [/rate limit/i, 'authRateLimited']
 ]
