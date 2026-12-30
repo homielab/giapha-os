@@ -33,7 +33,7 @@ tauri-plugin-opener = "2"
 tauri-plugin-updater = { version = "2", optional = true }
 
 [dev-dependencies]
-base64 = "0.22"
+base64 = "0.23"
 # The mock runtime of examples/bridge.rs.
 tauri = { version = "2.13", features = ["test"] }
 
