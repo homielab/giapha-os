@@ -63,6 +63,8 @@ export function exportToGedcom(data: {
     children: string[]
     /** The marriage's note (FAM records of marriages only). */
     note?: string
+    /** The marriage ended in divorce, in `year` when it is known. */
+    divorce?: { year: number | null }
   }
   const families: ExportFamily[] = []
   // GEDCOM has no "spouse" role without a sex: a man (or a person of another
@@ -98,7 +100,10 @@ export function exportToGedcom(data: {
       husb: swap ? pB.id : pA.id,
       wife: swap ? pA.id : pB.id,
       children: [],
-      ...(marriage.note ? { note: marriage.note } : {})
+      ...(marriage.note ? { note: marriage.note } : {}),
+      ...(marriage.divorced
+        ? { divorce: { year: marriage.divorce_year ?? null } }
+        : {})
     }
     families.push(fam)
     marriageFamilies.push(fam)
@@ -256,6 +261,11 @@ export function exportToGedcom(data: {
     if (fam.wife) gedcom += `1 WIFE ${getIndiXref(fam.wife)}\n`
     for (const childId of fam.children) {
       gedcom += `1 CHIL ${getIndiXref(childId)}\n`
+    }
+    // An event without a date needs the Y to say that it happened.
+    if (fam.divorce) {
+      const date = formatDate(null, null, fam.divorce.year)
+      gedcom += date ? `1 DIV\n${date}` : '1 DIV Y\n'
     }
     if (fam.note) gedcom += noteLines(1, 'NOTE', fam.note)
   }

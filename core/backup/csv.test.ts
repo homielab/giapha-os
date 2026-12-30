@@ -46,6 +46,20 @@ async function zipWith(files: Record<string, string>): Promise<Blob> {
 }
 
 describe('exportToCsvZip', () => {
+  test('a divorce on a later row keeps its columns and reads back typed', async () => {
+    const divorce = { divorced: true, divorce_year: 1995 }
+    const blob = await exportToCsvZip({
+      persons,
+      relationships: [
+        ...relationships,
+        { ...relationships[0], id: 'r2', ...divorce }
+      ]
+    })
+    const [lasting, ended] = (await parseCsvZip(blob)).relationships
+    expect(ended).toMatchObject(divorce)
+    expect(lasting.divorced ?? null).toBeNull()
+  })
+
   test('writes persons.csv and relationships.csv with a UTF-8 BOM', async () => {
     const blob = await exportToCsvZip({ persons, relationships })
     const zip = await JSZip.loadAsync(await blob.arrayBuffer())

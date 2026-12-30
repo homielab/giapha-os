@@ -1753,7 +1753,57 @@ describe('GEDCOM marriage and divorce events', () => {
   const marriageNote = (ged: string) =>
     parseGedcom(ged).relationships.find((r) => r.type === 'marriage')?.note
 
-  test('keeps MARR date and place and DIV as note lines', () => {
+  const marriageOf = (ged: string) =>
+    parseGedcom(ged).relationships.find((r) => r.type === 'marriage')
+
+  test('DIV marks the marriage as divorced, with its year', () => {
+    const divorce = (...lines: string[]) => {
+      const { divorced, divorce_year, note } = marriageOf(fam(...lines))!
+      return [divorced, divorce_year, note]
+    }
+    expect(divorce('1 DIV Y')).toEqual([true, null, undefined])
+    expect(divorce('1 DIV', '2 DATE 1970')).toEqual([true, 1970, undefined])
+    // What a year cannot hold stays in the note.
+    expect(divorce('1 DIV', '2 DATE 12 MAR 1970', '2 PLAC Huế')).toEqual([
+      true,
+      1970,
+      'Ly hôn: 12 MAR 1970, Huế'
+    ])
+    expect(divorce('1 DIV', '2 DATE ABT 1970')).toEqual([
+      true,
+      1970,
+      'Ly hôn: ABT 1970'
+    ])
+    for (const none of [['1 DIV N'], ['1 MARR', '2 DATE 1950']])
+      expect(marriageOf(fam(...none))!.divorced).toBeUndefined()
+  })
+
+  test('a divorce in a family with one spouse is counted as dropped', () => {
+    const ged = fam('1 DIV Y').replace('1 WIFE @I2@\n', '')
+    const { relationships, stats } = parseGedcom(ged)
+    expect(relationships).toEqual([])
+    expect(stats.droppedFamilyNotes).toBe(1)
+  })
+
+  test('a divorce survives export and import, and is not written for others', () => {
+    for (const lines of [
+      ['1 DIV Y'],
+      ['1 DIV', '2 DATE 1970'],
+      ['1 DIV', '2 DATE 12 MAR 1970']
+    ]) {
+      const first = parseGedcom(fam(...lines))
+      const again = marriageOf(exportToGedcom(first))!
+      const before = marriageOf(fam(...lines))!
+      expect([again.divorced, again.divorce_year, again.note]).toEqual([
+        before.divorced,
+        before.divorce_year,
+        before.note
+      ])
+    }
+    expect(exportToGedcom(parseGedcom(fam()))).not.toContain('DIV')
+  })
+
+  test('keeps the date and place of MARR as a note line', () => {
     expect(
       marriageNote(
         fam(
@@ -1764,8 +1814,7 @@ describe('GEDCOM marriage and divorce events', () => {
           '1 DIV Y'
         )
       )
-    ).toBe('Cưới ở quê\n\nKết hôn: 12 MAR 1950, Huế\nLy hôn')
-    expect(marriageNote(fam('1 DIV', '2 DATE 1970'))).toBe('Ly hôn: 1970')
+    ).toBe('Cưới ở quê\n\nKết hôn: 12 MAR 1950, Huế')
   })
 
   test('a bare MARR adds nothing', () => {
@@ -1777,7 +1826,7 @@ describe('GEDCOM marriage and divorce events', () => {
       fam('1 MARR', '2 DATE 1950', '2 PLAC Huế', '1 DIV Y')
     )
     const note = first.relationships.find((r) => r.type === 'marriage')?.note
-    expect(note).toBe('Kết hôn: 1950, Huế\nLy hôn')
+    expect(note).toBe('Kết hôn: 1950, Huế')
     const ged = exportToGedcom(first)
     expect(marriageNote(ged)).toBe(note)
     // A program that kept the note and wrote the events again: no duplicate.

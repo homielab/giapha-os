@@ -30,6 +30,9 @@ export interface GedcomRelationship {
   person_b?: string
   /** Note of a marriage: the FAM record's `NOTE` (and cited sources on import). */
   note?: string | null
+  /** Marriages only: the FAM record's `DIV`, with its year when known. */
+  divorced?: boolean
+  divorce_year?: number | null
 }
 
 /** What a GEDCOM import could not keep, shown before the restore. */
@@ -38,7 +41,7 @@ export interface GedcomImportStats {
   missingNotes: number
   /** SOUR and REPO records; only source titles survive, in notes. */
   sources: number
-  /** FAM records with a NOTE or SOUR but without both spouses (no marriage to keep it). */
+  /** FAM records with a NOTE, SOUR or DIV but without both spouses (no marriage to keep it). */
   droppedFamilyNotes: number
   /** INDI records without a name, saved under the placeholder name. */
   unnamed: number

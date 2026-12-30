@@ -1,3 +1,4 @@
+import { parseGedcomDate } from './dates'
 import { createNoteReader } from './notes'
 import type { PersonContext } from './persons'
 import type { ParseRecord } from './records'
@@ -9,10 +10,12 @@ import type { GedcomRelationship } from './types'
 // each of them to every CHIL. `ctx.adoptedLinks` holds `${indiXref}
 // ${famXref}` of FAMC links marked PEDI ADOPTED, FOSTER, STEP
 // or SEALING. Members missing from `idMap`
-// are skipped. MARR (DATE, PLAC) and DIV become "Kết hôn: …" / "Ly hôn: …"
-// lines of the note, unless the note already has that line (a file this app
-// exported). A family without both spouses has no marriage, so its notes
-// and sources are dropped and counted in `ctx.stats.droppedFamilyNotes`.
+// are skipped. DIV marks the marriage as divorced, in the year of its DATE.
+// MARR (DATE, PLAC), and what a DIV says beyond a year, become
+// "Kết hôn: …" / "Ly hôn: …" lines of the note, unless the note already has
+// that line (a file this app exported). A family without both spouses has no
+// marriage, so its notes, sources and divorce are dropped and counted in
+// `ctx.stats.droppedFamilyNotes`.
 export function readFamilies(
   records: ParseRecord[],
   idMap: Map<string, string>,
@@ -25,6 +28,8 @@ export function readFamilies(
     const children: { uuid: string; xref: string }[] = []
     const noteReader = createNoteReader(ctx.noteTexts, ctx.stats)
     let inNote = false
+    let divorced = false
+    let divorceYear: number | null = null
     let event: { label: string; parts: string[] } | null = null
     const events: { label: string; parts: string[] }[] = []
 
@@ -41,21 +46,32 @@ export function readFamilies(
       }
       if (line.startsWith('1 ')) {
         inNote = false
-        const tag = line.split(/\s+/)[1]
+        const [, tag, value] = line.split(/\s+/)
         event =
           tag === 'MARR'
             ? { label: 'Kết hôn', parts: [] }
-            : tag === 'DIV'
+            : // Some programs write "DIV N" for a couple who did not divorce.
+              tag === 'DIV' && value?.toUpperCase() !== 'N'
               ? { label: 'Ly hôn', parts: [] }
               : null
         if (event) {
+          if (event.label === 'Ly hôn') divorced = true
           events.push(event)
           continue
         }
       }
       const detail = line.match(/^2\s+(DATE|PLAC)\s+(.+)$/)
       if (event && detail && detail[2].trim()) {
-        event.parts.push(detail[2].trim())
+        const text = detail[2].trim()
+        if (event.label === 'Ly hôn' && detail[1] === 'DATE') {
+          const { year } = parseGedcomDate(text)
+          if (year !== null && year >= 1 && year <= 9999) {
+            divorceYear ??= year
+            // The year has its own place; the note keeps only what adds to it.
+            if (text === String(year)) continue
+          }
+        }
+        event.parts.push(text)
         continue
       }
 
@@ -80,10 +96,8 @@ export function readFamilies(
       .join('\n\n')
     const noteLines = new Set(baseNote.split('\n'))
     const eventLines = events
-      .filter((e) => e.label === 'Ly hôn' || e.parts.length > 0)
-      .map((e) =>
-        e.parts.length > 0 ? `${e.label}: ${e.parts.join(', ')}` : e.label
-      )
+      .filter((e) => e.parts.length > 0)
+      .map((e) => `${e.label}: ${e.parts.join(', ')}`)
       .filter((l, i, all) => !noteLines.has(l) && all.indexOf(l) === i)
     const note = [baseNote, eventLines.join('\n')].filter(Boolean).join('\n\n')
     if (husb && wife && husb !== wife) {
@@ -91,10 +105,11 @@ export function readFamilies(
         type: 'marriage',
         person_a: husb,
         person_b: wife,
-        ...(note ? { note } : {})
+        ...(note ? { note } : {}),
+        ...(divorced ? { divorced, divorce_year: divorceYear } : {})
       })
-    } else if (note) {
-      // No marriage to hold the note: the import drops it and warns
+    } else if (note || divorced) {
+      // No marriage to hold them: the import drops it and warns
       ctx.stats.droppedFamilyNotes++
     }
 

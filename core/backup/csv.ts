@@ -25,6 +25,8 @@ const PERSON_TYPED_FIELDS = new Set([
   'generation'
 ])
 
+const RELATIONSHIP_TYPED_FIELDS = new Set(['divorced', 'divorce_year'])
+
 // Spreadsheet apps run a cell starting with one of these as a formula. On
 // export such cells get a leading apostrophe; cells that already start with
 // apostrophes before a trigger character get one more, so import can strip
@@ -33,7 +35,17 @@ const FORMULA_TRIGGER = /^'*[=+\-@\t\r]/
 const ESCAPED_FORMULA = /^'(?='*[=+\-@\t\r])/
 
 function unparseCsv(rows: object[]): string {
-  return UTF8_BOM + Papa.unparse(rows, { escapeFormulae: FORMULA_TRIGGER })
+  // The columns of every row: a divorce is only on the rows that have one, and
+  // on its own PapaParse writes the first row's columns.
+  const columns = [...new Set(rows.flatMap((row) => Object.keys(row)))]
+  return (
+    UTF8_BOM +
+    Papa.unparse(rows, {
+      // PapaParse refuses an empty list
+      columns: columns.length > 0 ? columns : undefined,
+      escapeFormulae: FORMULA_TRIGGER
+    })
+  )
 }
 
 function stripBom(text: string): string {
@@ -196,7 +208,8 @@ export async function parseCsvZip(zipBlob: Blob): Promise<{
     ),
     relationships: parseCsv<Partial<Relationship>>(
       relationshipsCsvRaw,
-      'relationships.csv'
+      'relationships.csv',
+      RELATIONSHIP_TYPED_FIELDS
     )
   }
 
