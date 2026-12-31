@@ -42,19 +42,27 @@ Admin có thể mở mục **Nâng cấp hệ thống** trong menu quản trị 
 
 Khi trang `/dashboard/upgrade` thông báo source code đang cũ, hãy cập nhật **toàn bộ source code** lên version mới nhất. Không chỉ sửa số `version` trong `package.json` để bỏ qua cảnh báo, vì migration có thể yêu cầu các thay đổi tương ứng trong code.
 
-**Nếu deploy trên Vercel:**
+**Nếu deploy trên Vercel** (làm hết trên trang web, không cần gõ lệnh):
 
-1. Kiểm tra project Vercel đang liên kết đúng repository `homielab/giapha-os` và branch cần deploy.
-2. Đồng bộ branch đó với code mới nhất trên GitHub. Nếu cập nhật bằng Git local:
+Trước tiên, tải một bản sao lưu ở **Sao lưu & phục hồi**. Các bước dưới đây chỉ đổi source code, không đụng tới dữ liệu hay biến môi trường. Đừng xoá project trong Vercel hoặc Supabase.
 
-   ```bash
-   git fetch origin
-   git pull --ff-only origin main
-   git push origin main
-   ```
+Mở repository của bạn trên GitHub (Vercel → project → **Settings → Git** cho biết tên). Nếu dưới tên repository có dòng "forked from homielab/giapha-os", bạn đã có fork: chỉ cần làm phần **Mỗi lần có bản mới**. Nếu không, đó là bản sao riêng do nút Deploy tạo ra, không tự lấy được bản mới: làm phần **Lần đầu** một lần.
 
-3. Chờ Vercel build/deploy hoàn tất. Nếu Vercel không tự deploy, vào **Deployments** và chọn **Redeploy** deployment mới nhất.
-4. Mở lại `/dashboard/upgrade`, bấm **Kiểm tra lại** và xác nhận version hiện tại không thấp hơn version trên GitHub.
+Lần đầu, chuyển Vercel sang một fork:
+
+1. Đăng nhập GitHub, mở [trang tạo fork](https://github.com/homielab/giapha-os/fork), đặt **Repository name** khác tên repository đang có, ví dụ `giapha-os-moi`, rồi bấm **Create fork**. Fork là công khai nhưng chỉ chứa source code, không có dữ liệu gia phả.
+2. Trong Vercel, mở project → **Settings → Git**, bấm **Disconnect**, chọn **GitHub** rồi **Connect** fork vừa tạo. Không thấy fork trong danh sách thì cấp quyền cho Vercel đọc repository đó trên GitHub.
+3. Mở **Deployments**, bấm **Create Deployment**, nhập `main` rồi xác nhận. Chờ tới khi trạng thái là **Ready**.
+4. Mở lại `/dashboard/upgrade`, bấm **Kiểm tra lại**. Khi version hiện tại không thấp hơn version trên GitHub, bấm **Áp dụng thay đổi** nếu còn migration đang chờ.
+
+Mỗi lần có bản mới:
+
+1. Mở fork trên GitHub, bấm **Sync fork → Update branch**. Vercel tự deploy bản mới.
+2. Khi Vercel báo **Ready**, làm lại bước 4 ở trên.
+
+Danh sách migration có thể gồm cả `schema.sql` và các file cũ nếu trước đây bạn cài database bằng cách dán SQL. Chạy lại chúng không làm mất dữ liệu.
+
+Nếu bạn đã tự sửa source code, fork mới không có các thay đổi đó: hãy chép chúng sang fork trước khi chuyển.
 
 **Nếu chạy local hoặc self-host:**
 

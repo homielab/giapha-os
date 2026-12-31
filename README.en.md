@@ -93,7 +93,7 @@ Enable Google or Facebook in Supabase (**Authentication → Sign In / Providers*
 
 When `/dashboard/upgrade` says the source code is out of date, update **the whole source code** to the latest version (do not just change `version` in `package.json`):
 
-- **Vercel**: sync the deployed branch with `main` of `homielab/giapha-os` and wait for Vercel to finish deploying.
+- **Vercel**: click **Sync fork** on GitHub and wait for Vercel to finish deploying. A repository made by the Deploy button does not have it: move to a fork once with the [step-by-step guide](docs/en/upgrade.md#source-code-updates).
 - **Locally or self-hosted**: run `git pull --ff-only origin main`, `bun install` and `bun run build`, then restart the app. With Docker, run `docker compose --env-file .env.local up -d --build` again.
 
 Then open `/dashboard/upgrade` to run any missing database migrations. Back up your data first. Details for each migration: [docs/en/upgrade.md](docs/en/upgrade.md).

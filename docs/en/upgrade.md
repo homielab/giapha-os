@@ -42,19 +42,27 @@ Administrators can open **System upgrade** from the administration menu to check
 
 When `/dashboard/upgrade` reports that the source code is outdated, update the **entire source tree** to the latest version. Do not only change the `version` number in `package.json` to bypass the warning, because migrations may require corresponding code changes.
 
-**If deployed on Vercel:**
+**If deployed on Vercel** (all in the browser, no commands):
 
-1. Confirm that the Vercel project is linked to the correct `homielab/giapha-os` repository and deployment branch.
-2. Synchronize that branch with the latest GitHub code. If updating from a local Git checkout:
+First download a backup from **Backup & Restore**. The steps below only change the source code, not your data or environment variables. Do not delete the project in Vercel or Supabase.
 
-   ```bash
-   git fetch origin
-   git pull --ff-only origin main
-   git push origin main
-   ```
+Open your repository on GitHub (Vercel → project → **Settings → Git** shows its name). If "forked from homielab/giapha-os" appears under the repository name, you already have a fork: only follow **For each new version**. If not, it is a separate copy made by the Deploy button and cannot fetch new versions by itself: follow **The first time** once.
 
-3. Wait for Vercel to finish building and deploying. If it does not deploy automatically, open **Deployments** and choose **Redeploy** on the latest deployment.
-4. Reopen `/dashboard/upgrade`, click **Check again**, and confirm that the current version is not lower than the GitHub version.
+The first time, move Vercel to a fork:
+
+1. Sign in to GitHub, open the [fork page](https://github.com/homielab/giapha-os/fork), set a **Repository name** different from the repository you have, for example `giapha-os-new`, and click **Create fork**. The fork is public, but it only holds the source code, not your family data.
+2. In Vercel, open the project → **Settings → Git**, click **Disconnect**, choose **GitHub**, then **Connect** the new fork. If the fork is not listed, give Vercel access to that repository on GitHub.
+3. Open **Deployments**, click **Create Deployment**, enter `main` and confirm. Wait until the status is **Ready**.
+4. Reopen `/dashboard/upgrade` and click **Check again**. Once the current version is not lower than the GitHub version, click **Apply changes** if migrations are pending.
+
+For each new version:
+
+1. Open your fork on GitHub and click **Sync fork → Update branch**. Vercel deploys the new version by itself.
+2. When Vercel shows **Ready**, repeat step 4 above.
+
+The migration list may include `schema.sql` and old files if you first installed the database by pasting the SQL. Running them again does not lose data.
+
+If you changed the source code yourself, the new fork does not have those changes: copy them to the fork before you switch.
 
 **If running locally or self-hosted:**
 

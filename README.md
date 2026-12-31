@@ -93,7 +93,7 @@ Bật Google hoặc Facebook trong Supabase (**Authentication → Sign In / Prov
 
 Khi trang `/dashboard/upgrade` báo source code đang cũ, hãy cập nhật **toàn bộ source code** lên bản mới nhất (không chỉ sửa số `version` trong `package.json`):
 
-- **Vercel**: đồng bộ branch đang deploy với `main` của `homielab/giapha-os` và chờ Vercel deploy xong.
+- **Vercel**: bấm **Sync fork** trên GitHub và chờ Vercel deploy xong. Repository do nút Deploy tạo ra không có nút này: chuyển sang fork một lần theo [hướng dẫn từng bước](docs/vi/nang-cap.md#hướng-dẫn-cập-nhật-source-code).
 - **Máy cá nhân hoặc tự host**: `git pull --ff-only origin main`, `bun install`, `bun run build`, rồi khởi động lại ứng dụng. Với Docker, chạy lại `docker compose --env-file .env.local up -d --build`.
 
 Sau đó vào `/dashboard/upgrade` để chạy các migration database còn thiếu. Nên sao lưu dữ liệu trước. Chi tiết từng migration: [docs/vi/nang-cap.md](docs/vi/nang-cap.md).
